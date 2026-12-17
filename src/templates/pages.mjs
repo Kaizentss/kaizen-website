@@ -71,7 +71,7 @@ export function manufacturersPage() {
   const body = html`
 ${simpleHero({ crumbs, eyebrow: 'Manufacturer directory', title: 'Supported vehicle manufacturers', lede: 'Domestic, Asian and European. We confirm every job against the VIN.' , img: 'fluke-terminal-kit' })}
 <section class="section section--tight"><div class="wrap">
-  ${verifyBox(['Software names are the public OEM tools for each make. Confirm any you do not use (e.g. Porsche PIWIS, Bentley ODIS, Volvo VIDA, JLR Pathfinder, Mitsubishi MUT-III) before launch.'])}
+  ${verifyBox(['Software names are the public OEM tools for each make. Confirm any you do not use (e.g. Porsche PIWIS, Bentley ODIS, Volvo VIDA, Mitsubishi MUT-III) before launch.'])}
   ${origins.map((o) => html`<div class="mfr-group">
     <h2 class="h2">${o}</h2>
     <div class="table-wrap"><table class="mfr-table">
