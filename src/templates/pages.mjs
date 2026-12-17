@@ -63,22 +63,22 @@ export function manufacturersPage() {
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Manufacturers', path }];
   const origins = ['Domestic', 'Asian', 'European'];
   const faqs = [
-    { q: 'Which vehicle manufacturers does Kaizen support?', a: `Kaizen works on ${makes.map((m) => m.name).join(', ')} vehicles. Support for a specific job depends on the model year, the module and the procedure the manufacturer allows.` },
+    { q: 'Which vehicle manufacturers does Kaizen support?', a: `Kaizen works on ${makes.map((m) => m.name).join(', ')} vehicles, using each manufacturer\'s own service software. Support for a specific job depends on the model year, the module and the procedure the manufacturer allows.` },
+    { q: 'Do you support Tesla?', a: 'Yes. Kaizen supports Tesla vehicles using Tesla Toolbox 3.' },
     { q: 'Can you program BMW, Mercedes-Benz or Ford modules remotely?', a: 'Remote programming is available for many modules on these brands through a compatible interface. Some procedures require specific hardware. Send the VIN and module to confirm.' },
     { q: 'Do you use manufacturer software?', a: 'Yes. OEM programming is performed with the manufacturer\'s own service software. Kaizen is independent and not affiliated with any vehicle manufacturer.' },
   ];
   const body = html`
 ${simpleHero({ crumbs, eyebrow: 'Manufacturer directory', title: 'Supported vehicle manufacturers', lede: 'Domestic, Asian and European. We confirm every job against the VIN.' , img: 'fluke-terminal-kit' })}
 <section class="section section--tight"><div class="wrap">
-  ${verifyBox(['Per-manufacturer capability (remote OEM programming, local programming, coding, cloning, bench, board-level, ADAS, supported interfaces) must be confirmed by Kaizen before each manufacturer gets its own page. Fill kaizenVerified in src/data/makes.mjs.', 'Confirm whether Porsche, Lexus, Subaru, Mazda, Volvo, Land Rover/Jaguar, Tesla or other EV makes should be added.'])}
+  ${verifyBox(['Software names are the public OEM tools for each make. Confirm any you do not use (e.g. Porsche PIWIS, Bentley ODIS, Volvo VIDA, JLR Pathfinder, Mitsubishi MUT-III) before launch.'])}
   ${origins.map((o) => html`<div class="mfr-group">
-    <h2 class="h2">${o} manufacturers</h2>
+    <h2 class="h2">${o}</h2>
     <div class="table-wrap"><table class="mfr-table">
-      <thead><tr><th scope="col">Manufacturer</th><th scope="col">Manufacturer service software</th><th scope="col">Typical Kaizen services</th></tr></thead>
+      <thead><tr><th scope="col">Make</th><th scope="col">Factory software</th></tr></thead>
       <tbody>${makes.filter((m) => m.origin === o).map((m) => html`<tr>
         <th scope="row">${m.full}</th>
         <td>${m.platforms.join(', ')}</td>
-        <td>${m.kaizenVerified.length ? m.kaizenVerified.join(', ') : 'Remote and local programming, module cloning, diagnostics. Confirm by VIN.'}</td>
       </tr>`)}</tbody>
     </table></div>
   </div>`)}
@@ -90,7 +90,7 @@ ${simpleHero({ crumbs, eyebrow: 'Manufacturer directory', title: 'Supported vehi
 </div></section>
 ${ctaBand()}`;
   const title = 'Supported Vehicle Manufacturers | Kaizen Automotive';
-  const description = 'Makes Kaizen supports for remote OEM programming, module cloning and diagnostics: GM, Ford, Stellantis, Toyota, Honda, BMW, Mercedes-Benz, VW and Audi.';
+  const description = 'Makes Kaizen supports for OEM programming, module cloning and diagnostics, from GM, Ford, Stellantis and Tesla to Toyota, Honda, BMW, Mercedes and VW.';
   return layout({ path, title, description, body, current: 'manufacturers', schema: [webPage({ path, title, description, type: 'CollectionPage' }), breadcrumbs(crumbs), faqPage(faqs)] });
 }
 

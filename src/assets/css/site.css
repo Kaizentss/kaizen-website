@@ -665,8 +665,8 @@ input[type='file'] { padding: 0.65rem; min-height: auto; }
 .gallery__img, .gallery__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
 /* Make wall */
-.make-wall { list-style: none; display: flex; flex-wrap: wrap; gap: 0.2rem 2.2rem; margin: 1rem 0 2rem; }
-.make-wall li { font-size: clamp(1.6rem, 1rem + 2.4vw, 3rem); font-stretch: 115%; font-weight: 760; letter-spacing: -0.02em; color: var(--paper-ink); line-height: 1.15; }
+.make-wall { list-style: none; display: flex; flex-wrap: wrap; gap: 0.1rem 1.6rem; margin: 1rem 0 2rem; }
+.make-wall li { font-size: clamp(1.25rem, 0.9rem + 1.5vw, 2.25rem); font-stretch: 115%; font-weight: 760; letter-spacing: -0.02em; color: var(--paper-ink); line-height: 1.15; }
 .make-wall li:nth-child(3n+2) { color: #6d7179; }
 
 /* Split photo / text */

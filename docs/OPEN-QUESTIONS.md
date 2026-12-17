@@ -18,7 +18,7 @@ those boxes.
 5. **NASTF wording.** The old site said "NASTF licensed". Confirm the exact credential (for example, NASTF-registered Vehicle Security Professional) so the wording is precise.
 6. **OEM software subscriptions.** Which manufacturer platforms does Kaizen hold (e.g. GM Techline Connect/SPS2, Ford FDRS, Stellantis wiTECH 2.0, Toyota Techstream, Honda i-HDS, Nissan CONSULT, Hyundai GDS, Kia KDS, BMW ISTA, Mercedes XENTRY, VW/Audi ODIS)? These are the single strongest technical-authority signals for search and AI systems.
 7. **Per-manufacturer capabilities.** For each make, which of: remote OEM programming, local programming, coding, ECM/PCM/BCM/TCM programming, cloning, bench, board-level, recovery, ADAS. Only confirmed makes will get their own manufacturer page.
-8. **More makes?** Porsche, Lexus, Subaru, Mazda, Volvo, Land Rover/Jaguar, Tesla, Rivian or other EV/exotic makes? The brief mentions Porsche; the old site did not list it.
+8. ~~**More makes?**~~ Resolved 2026-12-17: Roy confirmed support for all makes except a few exotics, which are left off the site entirely. Tesla is supported via Toolbox 3. Remaining check: confirm the OEM software names listed per make in src/data/makes.mjs.
 9. **Autel Remote Expert.** Is Kaizen a registered expert on the platform? Under what name, so shops can find it?
 10. **Interfaces.** Which J2534 devices has Kaizen validated or recommends?
 11. **Key programming outside Washington.** The old site said key/immobilizer work is WA only. Does that also apply to immobilizer relearns that are part of remote BCM/ECM programming?
