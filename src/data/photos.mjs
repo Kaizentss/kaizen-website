@@ -32,6 +32,14 @@ export const alt = {
   'dme-bench-connectors': 'Engine computer connectors with test leads on an anti-static bench mat',
   'dme-donor-on-bench': 'Cloned donor engine computer clamped on the bench, labelled ready to install',
   'dme-original-in-hand': 'Original Bosch engine computer held by a technician before cloning',
+  'fem-board-led': 'Body control module circuit board under power on the bench, status LED lit',
+  'fem-eeprom-chip': 'EEPROM memory chip on a body control module board, read directly at board level',
+  'fem-mcu-chip': 'Main processor on a body control module board, close up',
+  'fem-board-open': 'Body control module opened on the bench for board-level programming',
+  'fem-mcu-eeprom': 'Processor and EEPROM on an opened body control module board',
+  'fem-module-housing': 'Body control module housing with connectors and fuses, ready for bench work',
+  'dme-on-bench-mat': 'Bosch engine computer on the bench mat before cloning',
+  'dme-connectors-mat': 'Bosch engine computer connectors on the bench mat',
   'dme-label-used-replacement': 'Bosch engine computer label marked as the used replacement unit',
   'dme-connector-pins': 'Close view of engine computer connector pins before bench connection',
   'corroded-pcm-in-hand': 'Corroded powertrain control module held by a technician before recovery work',
@@ -72,7 +80,7 @@ export const slots = {
     'remote-tcm-programming': 'transmission-valve-body-code',
     'module-cloning': 'dme-donor-on-bench',
     'bench-programming': 'dme-bench-hexprog',
-    'board-level-programming': 'dme-bench-connectors',
+    'board-level-programming': 'fem-board-open',
     'mail-in-module-programming': 'dme-original-in-hand',
     'failed-module-recovery': 'corroded-pcm-in-hand',
     'remote-ecu-programming': 'dme-connector-pins',
@@ -91,14 +99,14 @@ export const slots = {
     { photo: 'ford-cluster-after-programming', line: 'Scanned clean before we sign off.' },
   ],
   /** Homepage "from the bay" gallery */
-  gallery: ['dme-bench-hexprog', 'adas-bsm-radar-angle', 'fuse-panel-meter', 'transmission-valve-body-code', 'dme-donor-jumpers', 'radar-connector', 'gmc-duramax-onsite', 'dme-connector-pins', 'fluke-terminal-kit', 'adas-corner-reflector-setup', 'dme-label-used-replacement', 'ford-cluster-after-programming'],
+  gallery: ['dme-bench-hexprog', 'fem-mcu-chip', 'adas-bsm-radar-angle', 'fem-board-led', 'fuse-panel-meter', 'transmission-valve-body-code', 'dme-donor-jumpers', 'radar-connector', 'gmc-duramax-onsite', 'dme-connector-pins', 'fluke-terminal-kit', 'adas-corner-reflector-setup', 'dme-label-used-replacement', 'ford-cluster-after-programming'],
 };
 
 export const has = (name) => Boolean(name && manifest[name]);
 
 /** "Our work" page sections. Photos missing from the manifest are skipped. */
 export const workGroups = [
-  { id: 'bench', title: 'Bench and cloning', photos: ['dme-bench-hexprog', 'dme-donor-jumpers', 'dme-donor-on-bench', 'dme-original-in-hand', 'dme-bench-connectors', 'dme-connector-pins', 'dme-label-used-replacement', 'corroded-pcm-in-hand', 'transmission-valve-body-code'] },
+  { id: 'bench', title: 'Bench and cloning', photos: ['dme-bench-hexprog', 'fem-board-open', 'fem-board-led', 'fem-mcu-chip', 'fem-eeprom-chip', 'fem-mcu-eeprom', 'fem-module-housing', 'dme-on-bench-mat', 'dme-donor-jumpers', 'dme-donor-on-bench', 'dme-original-in-hand', 'dme-bench-connectors', 'dme-connector-pins', 'dme-label-used-replacement', 'corroded-pcm-in-hand', 'transmission-valve-body-code'] },
   { id: 'diag', title: 'Diagnostics and wiring', photos: ['damaged-harness-found', 'chafed-wire-found', 'harness-connector-repair', 'fuse-box-circuit-test', 'fuse-panel-voltage-test', 'fuse-panel-meter', 'fluke-terminal-kit', 'radar-connector'] },
   { id: 'adas', title: 'ADAS calibration', photos: ['adas-bsm-radar-angle', 'adas-corner-reflector-setup', 'adas-floor-measurement', 'adas-rear-radar-repair', 'adas-rear-radar-bracket', 'adas-bsm-radar-sensor', 'adas-collision-repair-rear', 'adas-presense-warning', 'adas-cruise-warning'] },
   { id: 'car', title: 'On the car', photos: ['audi-q7-battery-support', 'audi-q7-hood-open', 'gmc-duramax-onsite', 'gm-cluster-after-tcm', 'ford-cluster-after-programming'] },

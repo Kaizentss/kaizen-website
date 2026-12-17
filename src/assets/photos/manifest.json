@@ -94,6 +94,11 @@
   "large": false,
   "w": 577
  },
+ "dme-connectors-mat": {
+  "h": 1024,
+  "large": false,
+  "w": 768
+ },
  "dme-donor-jumpers": {
   "h": 576,
   "large": false,
@@ -109,10 +114,45 @@
   "large": false,
   "w": 768
  },
+ "dme-on-bench-mat": {
+  "h": 769,
+  "large": true,
+  "w": 1024
+ },
  "dme-original-in-hand": {
   "h": 576,
   "large": false,
   "w": 768
+ },
+ "fem-board-led": {
+  "h": 3024,
+  "large": true,
+  "w": 4032
+ },
+ "fem-board-open": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "fem-eeprom-chip": {
+  "h": 3024,
+  "large": true,
+  "w": 4032
+ },
+ "fem-mcu-chip": {
+  "h": 3024,
+  "large": true,
+  "w": 4032
+ },
+ "fem-mcu-eeprom": {
+  "h": 3024,
+  "large": true,
+  "w": 4032
+ },
+ "fem-module-housing": {
+  "h": 3024,
+  "large": true,
+  "w": 3024
  },
  "fluke-terminal-kit": {
   "h": 1920,
