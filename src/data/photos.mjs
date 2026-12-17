@@ -27,6 +27,13 @@ export const alt = {
   'ford-cluster-after-programming': 'Ford instrument cluster powered up after module programming',
   'gmc-duramax-onsite': 'GMC Duramax pickup with the hood open and a battery maintainer connected during on-site programming',
   'transmission-valve-body-code': 'Data matrix code and casting numbers on a transmission valve body',
+  'dme-bench-hexprog': 'Bosch engine computer wired to a bench programmer on the Kaizen bench',
+  'dme-donor-jumpers': 'Donor engine computer with jumper leads connected for cloning',
+  'dme-bench-connectors': 'Engine computer connectors with test leads on an anti-static bench mat',
+  'dme-donor-on-bench': 'Cloned donor engine computer clamped on the bench, labelled ready to install',
+  'dme-original-in-hand': 'Original Bosch engine computer held by a technician before cloning',
+  'dme-label-used-replacement': 'Bosch engine computer label marked as the used replacement unit',
+  'dme-connector-pins': 'Close view of engine computer connector pins before bench connection',
   'gm-cluster-after-tcm': 'GM instrument cluster lit up after transmission control module programming',
 };
 
@@ -34,9 +41,9 @@ export const alt = {
 export const slots = {
   hero: 'audi-q7-battery-support',
   remote: 'audi-q7-hood-open',
-  cloning: null,
-  bench: null,
-  mailin: null,
+  cloning: 'dme-donor-jumpers',
+  bench: 'dme-bench-hexprog',
+  mailin: 'dme-original-in-hand',
   diagnostics: 'fuse-panel-voltage-test',
   adas: 'adas-presense-warning',
   keys: null,
@@ -46,6 +53,12 @@ export const slots = {
     'remote-oem-programming': 'audi-q7-hood-open',
     'local-oem-programming': 'gmc-duramax-onsite',
     'remote-tcm-programming': 'transmission-valve-body-code',
+    'module-cloning': 'dme-donor-on-bench',
+    'bench-programming': 'dme-bench-hexprog',
+    'board-level-programming': 'dme-bench-connectors',
+    'mail-in-module-programming': 'dme-original-in-hand',
+    'failed-module-recovery': 'dme-label-used-replacement',
+    'remote-ecu-programming': 'dme-connector-pins',
     'electrical-diagnostics': 'fuse-panel-voltage-test',
     'can-bus-network-diagnostics': 'radar-connector',
     'adas-calibration': 'adas-presense-warning',
@@ -54,7 +67,7 @@ export const slots = {
     'pre-post-repair-scanning': 'adas-cruise-warning',
   },
   /** Homepage "from the bay" gallery */
-  gallery: ['fuse-panel-meter', 'adas-cruise-warning', 'radar-connector', 'transmission-valve-body-code', 'fluke-terminal-kit', 'gm-cluster-after-tcm', 'gmc-duramax-onsite', 'ford-cluster-after-programming', 'audi-q7-hood-open'],
+  gallery: ['dme-bench-hexprog', 'adas-cruise-warning', 'fuse-panel-meter', 'transmission-valve-body-code', 'dme-donor-jumpers', 'radar-connector', 'gmc-duramax-onsite', 'dme-connector-pins', 'fluke-terminal-kit', 'gm-cluster-after-tcm', 'dme-label-used-replacement', 'ford-cluster-after-programming'],
 };
 
 export const has = (name) => Boolean(name && manifest[name]);

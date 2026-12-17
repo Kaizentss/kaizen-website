@@ -1,11 +1,27 @@
 import { html, inline } from '../lib/html.mjs';
-import { layout, breadcrumb, button, requestHref, telLink, mailLink, serviceRows, verifyBox, ctaBand, url } from './layout.mjs';
+import { photo, layout, breadcrumb, button, requestHref, telLink, mailLink, serviceRows, verifyBox, ctaBand, url } from './layout.mjs';
 import { national, washington, services, requestTypes } from '../data/services.mjs';
 import { makes } from '../data/makes.mjs';
 import { site } from '../data/site.mjs';
 import { breadcrumbs, webPage, faqPage } from '../lib/schema.mjs';
+import { tileGrid } from './home.mjs';
+import { slots } from '../data/photos.mjs';
 
-function simpleHero({ crumbs, eyebrow, title, lede, actions = '' }) {
+const fallbackSlot = (x) => (x.scope === 'wa' ? 'diagnostics' : x.group === 'Remote programming' ? 'remote' : 'bench');
+const svcTiles = (list) => tileGrid(list.map((x) => ({ slug: x.slug, name: x.navTitle || x.name, tag: x.summary, photo: slots.service[x.slug] || slots[fallbackSlot(x)] })), { big: false });
+
+function simpleHero({ crumbs, eyebrow, title, lede, actions = '', img = '' }) {
+  if (img) {
+    return html`<section class="vhero vhero--page">
+    ${photo(slots[img] || img, { cls: 'vhero__img', eager: true, label: title })}
+    <div class="wrap vhero__inner">
+      ${breadcrumb(crumbs)}
+      <p class="eyebrow">${eyebrow}</p>
+      <h1 class="vhero__title vhero__title--page">${title}</h1>
+      ${lede ? html`<p class="vhero__lede">${inline(lede)}</p>` : ''}
+      ${actions}
+    </div></section>`;
+  }
   return html`<section class="page-hero page-hero--simple"><div class="wrap">
     ${breadcrumb(crumbs)}
     <p class="eyebrow">${eyebrow}</p>
@@ -22,18 +38,18 @@ export function servicesPage() {
   const remote = national.filter((s) => s.group === 'Remote programming');
   const modules = national.filter((s) => s.group !== 'Remote programming');
   const body = html`
-${simpleHero({ crumbs, eyebrow: 'Services', title: 'Automotive programming, cloning and diagnostic services', lede: 'Remote and mail-in services are available nationwide. In-person services are available across Washington State.' })}
+${simpleHero({ crumbs, eyebrow: 'Services', title: 'Automotive programming, cloning and diagnostic services', lede: 'Remote and mail-in nationwide. In person across Washington.' , img: 'audi-q7-hood-open' })}
 <section class="section section--tight" id="nationwide" aria-labelledby="n1"><div class="wrap">
   <div class="section-head"><p class="eyebrow">Nationwide · Remote</p><h2 class="h2" id="n1">Remote programming and diagnostics</h2></div>
-  ${serviceRows(remote)}
+  ${svcTiles(remote)}
 </div></section>
 <section class="section section--tight" aria-labelledby="n2"><div class="wrap">
   <div class="section-head"><p class="eyebrow">Nationwide · Mail-in and remote</p><h2 class="h2" id="n2">Module programming, cloning and recovery</h2></div>
-  ${serviceRows(modules)}
+  ${svcTiles(modules)}
 </div></section>
 <section class="section section--tight" id="washington" aria-labelledby="n3"><div class="wrap">
   <div class="section-head"><p class="eyebrow">Washington State · In person</p><h2 class="h2" id="n3">Local services across Greater Puget Sound</h2></div>
-  ${serviceRows(washington)}
+  ${svcTiles(washington)}
 </div></section>
 ${ctaBand()}`;
   const title = 'Programming, Cloning & Diagnostic Services | Kaizen Automotive';
@@ -52,7 +68,7 @@ export function manufacturersPage() {
     { q: 'Do you use manufacturer software?', a: 'Yes. OEM programming is performed with the manufacturer\'s own service software. Kaizen is independent and not affiliated with any vehicle manufacturer.' },
   ];
   const body = html`
-${simpleHero({ crumbs, eyebrow: 'Manufacturer directory', title: 'Supported vehicle manufacturers', lede: 'Kaizen works across domestic, Asian and European platforms. Capability varies by model year, module and the procedures each manufacturer allows, so we confirm every job against the VIN.' })}
+${simpleHero({ crumbs, eyebrow: 'Manufacturer directory', title: 'Supported vehicle manufacturers', lede: 'Domestic, Asian and European. We confirm every job against the VIN.' , img: 'fluke-terminal-kit' })}
 <section class="section section--tight"><div class="wrap">
   ${verifyBox(['Per-manufacturer capability (remote OEM programming, local programming, coding, cloning, bench, board-level, ADAS, supported interfaces) must be confirmed by Kaizen before each manufacturer gets its own page. Fill kaizenVerified in src/data/makes.mjs.', 'Confirm whether Porsche, Lexus, Subaru, Mazda, Volvo, Land Rover/Jaguar, Tesla or other EV makes should be added.'])}
   ${origins.map((o) => html`<div class="mfr-group">
@@ -83,7 +99,7 @@ export function serviceAreaPage() {
   const path = '/washington-service-area.html';
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Washington service area', path }];
   const body = html`
-${simpleHero({ crumbs, eyebrow: 'Washington State', title: 'Local service across Greater Puget Sound', lede: `In-person programming, diagnostics and calibration for shops and vehicle owners in ${site.serviceArea.cities.slice(0, -1).join(', ')} and ${site.serviceArea.cities.at(-1)}. Remote and mail-in services remain available nationwide.` })}
+${simpleHero({ crumbs, eyebrow: 'Washington State', title: 'Local service across Greater Puget Sound', lede: 'In-person programming, diagnostics and calibration across Greater Puget Sound.' , img: 'washington' })}
 <section class="section section--tight"><div class="wrap area">
   <div>
     <h2 class="h2">Areas we serve</h2>
@@ -112,7 +128,7 @@ export function aboutPage() {
   const path = '/about.html';
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path }];
   const body = html`
-${simpleHero({ crumbs, eyebrow: 'About Kaizen', title: 'Automotive technology specialists', lede: 'Kaizen Automotive is a Washington-based automotive technology company specializing in OEM programming, module programming and cloning, and complex electrical and network diagnostics.' })}
+${simpleHero({ crumbs, eyebrow: 'About Kaizen', title: 'Automotive technology specialists', lede: 'OEM programming, module cloning and diagnostics. Based in Washington. Working nationwide.' , img: 'hero' })}
 <section class="section section--tight"><div class="wrap about">
   <div class="prose">
     <p>Vehicles now depend on dozens of networked control modules, and a growing share of repairs end with a programming or configuration step that only manufacturer software can complete. Most independent shops cannot justify every manufacturer subscription, interface and procedure, and they should not have to send the vehicle away to finish the job.</p>

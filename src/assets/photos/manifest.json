@@ -19,6 +19,41 @@
   "large": true,
   "w": 4284
  },
+ "dme-bench-connectors": {
+  "h": 960,
+  "large": true,
+  "w": 1280
+ },
+ "dme-bench-hexprog": {
+  "h": 576,
+  "large": false,
+  "w": 768
+ },
+ "dme-connector-pins": {
+  "h": 768,
+  "large": false,
+  "w": 577
+ },
+ "dme-donor-jumpers": {
+  "h": 576,
+  "large": false,
+  "w": 768
+ },
+ "dme-donor-on-bench": {
+  "h": 960,
+  "large": true,
+  "w": 1280
+ },
+ "dme-label-used-replacement": {
+  "h": 576,
+  "large": false,
+  "w": 768
+ },
+ "dme-original-in-hand": {
+  "h": 576,
+  "large": false,
+  "w": 768
+ },
  "fluke-terminal-kit": {
   "h": 1920,
   "large": true,
