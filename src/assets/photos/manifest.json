@@ -19,6 +19,11 @@
   "large": true,
   "w": 4284
  },
+ "corroded-pcm-in-hand": {
+  "h": 1440,
+  "large": true,
+  "w": 1920
+ },
  "dme-bench-connectors": {
   "h": 960,
   "large": true,

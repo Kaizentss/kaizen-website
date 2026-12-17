@@ -34,6 +34,7 @@ export const alt = {
   'dme-original-in-hand': 'Original Bosch engine computer held by a technician before cloning',
   'dme-label-used-replacement': 'Bosch engine computer label marked as the used replacement unit',
   'dme-connector-pins': 'Close view of engine computer connector pins before bench connection',
+  'corroded-pcm-in-hand': 'Corroded powertrain control module held by a technician before recovery work',
   'gm-cluster-after-tcm': 'GM instrument cluster lit up after transmission control module programming',
 };
 
@@ -57,7 +58,7 @@ export const slots = {
     'bench-programming': 'dme-bench-hexprog',
     'board-level-programming': 'dme-bench-connectors',
     'mail-in-module-programming': 'dme-original-in-hand',
-    'failed-module-recovery': 'dme-label-used-replacement',
+    'failed-module-recovery': 'corroded-pcm-in-hand',
     'remote-ecu-programming': 'dme-connector-pins',
     'electrical-diagnostics': 'fuse-panel-voltage-test',
     'can-bus-network-diagnostics': 'radar-connector',
