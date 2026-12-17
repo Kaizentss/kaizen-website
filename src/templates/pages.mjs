@@ -128,7 +128,7 @@ export function aboutPage() {
   const path = '/about.html';
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path }];
   const body = html`
-${simpleHero({ crumbs, eyebrow: 'About Kaizen', title: 'The Kaizen way', lede: 'Test first. Confirm first. Factory procedure. Every job documented.', img: 'dme-bench-hexprog' })}
+${simpleHero({ crumbs, eyebrow: 'About Kaizen', title: 'The Kaizen way', lede: 'Test first. Confirm first. Factory procedure. Every job documented.', img: 'hyundai-azera-kaizen-bay' })}
 ${kaizenWay()}
 <section class="section section--tight"><div class="wrap about-short">
   <p class="big-line">Independent. ${site.credentials.nastf ? 'NASTF licensed. ' : ''}Remote nationwide. In person across Washington.</p>

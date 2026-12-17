@@ -1,8 +1,18 @@
 {
+ "acura-rdx-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
  "adas-360-camera-view": {
   "h": 3840,
   "large": true,
   "w": 2160
+ },
+ "adas-bmw-rear-camera-view": {
+  "h": 1286,
+  "large": true,
+  "w": 1440
  },
  "adas-bsm-radar-angle": {
   "h": 1920,
@@ -64,6 +74,11 @@
   "large": true,
   "w": 1440
  },
+ "adas-gti-target-stand": {
+  "h": 1440,
+  "large": true,
+  "w": 1920
+ },
  "adas-presense-warning": {
   "h": 1080,
   "large": true,
@@ -104,6 +119,11 @@
   "large": true,
   "w": 4284
  },
+ "battery-support-13v": {
+  "h": 1920,
+  "large": true,
+  "w": 1080
+ },
  "bench-ecu-breakout": {
   "h": 1920,
   "large": true,
@@ -114,10 +134,30 @@
   "large": true,
   "w": 1440
  },
+ "bench-ecu-hexprog-ab": {
+  "h": 3024,
+  "large": true,
+  "w": 4032
+ },
+ "bench-ecu-probe-ab": {
+  "h": 3024,
+  "large": true,
+  "w": 4032
+ },
  "bmw-cluster": {
   "h": 4032,
   "large": true,
   "w": 3024
+ },
+ "bmw-ekpm-module": {
+  "h": 1536,
+  "large": true,
+  "w": 1440
+ },
+ "bmw-x1-hood-battery-support": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
  },
  "bmw-x5-bay": {
   "h": 4032,
@@ -128,6 +168,16 @@
   "h": 3000,
   "large": true,
   "w": 2250
+ },
+ "chevy-silverado-hd-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "chevy-tahoe-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
  },
  "corroded-pcm-in-hand": {
   "h": 1440,
@@ -179,6 +229,11 @@
   "large": true,
   "w": 3024
  },
+ "diag-fdrs-coolant-learn": {
+  "h": 982,
+  "large": true,
+  "w": 1920
+ },
  "diag-fluke-resistance": {
   "h": 2048,
   "large": true,
@@ -193,6 +248,11 @@
   "h": 4032,
   "large": true,
   "w": 3024
+ },
+ "diag-gm-tech2-dtc": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
  },
  "diag-harness-colors": {
   "h": 1920,
@@ -289,10 +349,20 @@
   "large": true,
   "w": 1280
  },
+ "dme-install-this-one": {
+  "h": 769,
+  "large": true,
+  "w": 1024
+ },
  "dme-label-used-replacement": {
   "h": 576,
   "large": false,
   "w": 768
+ },
+ "dme-marked-ok": {
+  "h": 1080,
+  "large": true,
+  "w": 1920
  },
  "dme-on-bench-mat": {
   "h": 769,
@@ -303,6 +373,11 @@
   "h": 576,
   "large": false,
   "w": 768
+ },
+ "fem-board-full": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
  },
  "fem-board-led": {
   "h": 3024,
@@ -344,6 +419,21 @@
   "large": true,
   "w": 3000
  },
+ "ford-escape-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "ford-f150-grille-off": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "ford-sync-update": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
  "fuse-box-circuit-test": {
   "h": 3000,
   "large": true,
@@ -369,7 +459,27 @@
   "large": true,
   "w": 1440
  },
+ "gm-ecm-in-truck": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "gm-module-in-hand": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "gm-tcm-in-hand": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
  "gmc-duramax-onsite": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "gmc-yukon-bay": {
   "h": 1920,
   "large": true,
   "w": 1440
@@ -378,6 +488,21 @@
   "h": 3000,
   "large": true,
   "w": 2250
+ },
+ "hyundai-azera-kaizen-bay": {
+  "h": 1080,
+  "large": true,
+  "w": 1920
+ },
+ "jeep-battery-support": {
+  "h": 1920,
+  "large": true,
+  "w": 1152
+ },
+ "jeep-wrangler-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
  },
  "key-acura-flip": {
   "h": 2112,
@@ -404,6 +529,11 @@
   "large": true,
   "w": 1440
  },
+ "nissan-pathfinder-bay": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
  "programming-crv-bay": {
   "h": 1920,
   "large": true,
@@ -418,6 +548,11 @@
   "h": 1920,
   "large": true,
   "w": 1440
+ },
+ "proof-autel-gm-key-learning": {
+  "h": 1440,
+  "large": true,
+  "w": 1920
  },
  "proof-autel-kia-network-scan": {
   "h": 877,
@@ -454,6 +589,16 @@
   "large": false,
   "w": 688
  },
+ "proof-hyundai-gds-learning": {
+  "h": 1344,
+  "large": true,
+  "w": 873
+ },
+ "proof-ista-control-unit-tree": {
+  "h": 1080,
+  "large": true,
+  "w": 1920
+ },
  "proof-odis-calibration-complete": {
   "h": 420,
   "large": false,
@@ -488,6 +633,11 @@
   "h": 1028,
   "large": true,
   "w": 1888
+ },
+ "proof-tcm-codes-cleared": {
+  "h": 531,
+  "large": true,
+  "w": 1552
  },
  "proof-topix-modules-responded": {
   "h": 930,
