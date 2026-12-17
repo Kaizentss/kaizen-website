@@ -1,13 +1,58 @@
 {
+ "adas-bsm-radar-angle": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "adas-bsm-radar-sensor": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "adas-collision-repair-rear": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "adas-corner-reflector-setup": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
  "adas-cruise-warning": {
   "h": 1080,
   "large": true,
   "w": 1920
  },
+ "adas-floor-measurement": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "adas-front-radar-after": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "adas-front-radar-before": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
  "adas-presense-warning": {
   "h": 1080,
   "large": true,
   "w": 1920
+ },
+ "adas-rear-radar-bracket": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "adas-rear-radar-repair": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
  },
  "audi-q7-battery-support": {
   "h": 1080,
@@ -19,10 +64,20 @@
   "large": true,
   "w": 4284
  },
+ "chafed-wire-found": {
+  "h": 3000,
+  "large": true,
+  "w": 2250
+ },
  "corroded-pcm-in-hand": {
   "h": 1440,
   "large": true,
   "w": 1920
+ },
+ "damaged-harness-found": {
+  "h": 3000,
+  "large": true,
+  "w": 2250
  },
  "dme-bench-connectors": {
   "h": 960,
@@ -69,6 +124,11 @@
   "large": true,
   "w": 3000
  },
+ "fuse-box-circuit-test": {
+  "h": 3000,
+  "large": true,
+  "w": 2250
+ },
  "fuse-panel-meter": {
   "h": 1920,
   "large": true,
@@ -88,6 +148,21 @@
   "h": 1920,
   "large": true,
   "w": 1440
+ },
+ "harness-connector-repair": {
+  "h": 3000,
+  "large": true,
+  "w": 2250
+ },
+ "proof-fdrs-lin-init-complete": {
+  "h": 381,
+  "large": true,
+  "w": 1411
+ },
+ "proof-odis-calibration-complete": {
+  "h": 420,
+  "large": false,
+  "w": 793
  },
  "radar-connector": {
   "h": 1920,

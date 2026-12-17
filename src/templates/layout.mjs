@@ -47,31 +47,19 @@ export function button(href, label, variant = 'primary', attrs = '') {
 
 export const requestHref = (type) => `/request-service.html${type ? `?service=${type}` : ''}`;
 
-function navMenu(id, label, items, footer) {
-  return html`<li class="nav__item nav__item--menu">
-    <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="${id}">${label}<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
-    <div class="nav__panel" id="${id}">
-      <ul class="nav__list">${items.map((s) => html`<li><a href="${url(s.slug)}"><span class="nav__name">${s.navTitle || s.name}</span><span class="nav__sum">${s.summary}</span></a></li>`)}</ul>
-      ${footer}
-    </div>
-  </li>`;
-}
-
 function header(current) {
-  const remote = national.filter((s) => s.group === 'Remote programming');
-  const modules = national.filter((s) => s.group !== 'Remote programming');
+  const link = (href, label, key) => html`<li class="nav__item"><a class="nav__link" href="${href}"${current === key ? raw(' aria-current="page"') : ''}>${label}</a></li>`;
   return html`<header class="site-header" data-header>
   <div class="site-header__inner">
     <a class="brand" href="/" aria-label="${site.name} home">${mark(36)}<span class="brand__word"><span class="brand__name">Kaizen</span><span class="brand__sub">Automotive</span></span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle><span class="sr-only">Menu</span><span class="nav-toggle__bars" aria-hidden="true"></span></button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul class="nav__root">
-        ${navMenu('menu-remote', 'Remote Programming', remote, html`<a class="nav__all" href="/services.html#nationwide">All nationwide services</a>`)}
-        ${navMenu('menu-modules', 'Modules & Cloning', modules, html`<a class="nav__all" href="/mail-in-module-programming.html">How mail-in service works</a>`)}
-        ${navMenu('menu-wa', 'Washington', washington, html`<a class="nav__all" href="/washington-service-area.html">Washington service area</a>`)}
-        <li class="nav__item"><a class="nav__link" href="/manufacturers.html"${current === 'manufacturers' ? raw(' aria-current="page"') : ''}>Manufacturers</a></li>
-        <li class="nav__item"><a class="nav__link" href="/knowledge/"${current === 'knowledge' ? raw(' aria-current="page"') : ''}>Knowledge Center</a></li>
-        <li class="nav__item"><a class="nav__link" href="/about.html"${current === 'about' ? raw(' aria-current="page"') : ''}>About</a></li>
+        ${link('/services.html', 'Services', 'services')}
+        ${link('/work.html', 'Our Work', 'work')}
+        ${link('/manufacturers.html', 'Makes', 'manufacturers')}
+        ${link('/washington-service-area.html', 'Washington', 'washington')}
+        ${link('/about.html', 'About', 'about')}
       </ul>
       <div class="nav__actions">
         ${telLink('nav__phone')}

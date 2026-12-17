@@ -30,6 +30,17 @@ export function tileGrid(tiles, { big = true } = {}) {
     </a></li>`)}</ul>`;
 }
 
+export function kaizenWay() {
+  const items = slots.way.filter((w) => w.photo);
+  return html`<section class="section section--flush" aria-labelledby="way-title">
+  <div class="wrap">
+    <p class="eyebrow">The Kaizen way</p>
+    <h2 class="h2 sr-only" id="way-title">The Kaizen way</h2>
+    <ul class="way">${items.map((w) => html`<li class="way__item" data-reveal>${photo(w.photo, { cls: 'way__img', sizes: '(max-width: 760px) 100vw, 50vw' })}<p class="way__line">${w.line}</p></li>`)}</ul>
+  </div>
+</section>`;
+}
+
 export function homePage({ articles }) {
   const body = html`
 <section class="vhero" aria-labelledby="hero-title">
@@ -60,6 +71,20 @@ export function homePage({ articles }) {
   </div>
 </section>
 
+${kaizenWay()}
+
+<section class="section section--flush" aria-labelledby="proof-title">
+  <div class="wrap">
+    <p class="eyebrow">Proof</p>
+    <h2 class="h2" id="proof-title">Front radar. Before and after.</h2>
+    <div class="ba">
+      <figure class="ba__item" data-reveal>${photo(slots.proof[0], { cls: 'ba__img', sizes: '(max-width: 760px) 50vw, 40vw' })}<figcaption><span>Before</span>4.3°</figcaption></figure>
+      <figure class="ba__item" data-reveal>${photo(slots.proof[1], { cls: 'ba__img', sizes: '(max-width: 760px) 50vw, 40vw' })}<figcaption><span>After</span>0.9°</figcaption></figure>
+    </div>
+    <p class="more-link"><a class="link-arrow" href="/work.html">More proof from real jobs</a></p>
+  </div>
+</section>
+
 <section class="section section--panel" aria-labelledby="how-title">
   <div class="wrap">
     <p class="eyebrow">Remote programming</p>
@@ -77,6 +102,7 @@ ${slots.gallery.length ? html`<section class="section section--flush" aria-label
     <p class="eyebrow">From our bays</p>
     <h2 class="h2" id="gal-title">Real jobs. Real modules.</h2>
     <ul class="gallery">${slots.gallery.map((g) => html`<li data-reveal>${photo(g, { cls: 'gallery__img', sizes: '(max-width: 760px) 50vw, 25vw' })}</li>`)}</ul>
+    <p class="more-link"><a class="link-arrow" href="/work.html">See all our work</a></p>
   </div>
 </section>` : ''}
 

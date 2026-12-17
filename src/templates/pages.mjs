@@ -4,8 +4,8 @@ import { national, washington, services, requestTypes } from '../data/services.m
 import { makes } from '../data/makes.mjs';
 import { site } from '../data/site.mjs';
 import { breadcrumbs, webPage, faqPage } from '../lib/schema.mjs';
-import { tileGrid } from './home.mjs';
-import { slots } from '../data/photos.mjs';
+import { tileGrid, kaizenWay } from './home.mjs';
+import { slots, manifest, alt as photoAlt, workGroups } from '../data/photos.mjs';
 
 const fallbackSlot = (x) => (x.scope === 'wa' ? 'diagnostics' : x.group === 'Remote programming' ? 'remote' : 'bench');
 const svcTiles = (list) => tileGrid(list.map((x) => ({ slug: x.slug, name: x.navTitle || x.name, tag: x.summary, photo: slots.service[x.slug] || slots[fallbackSlot(x)] })), { big: false });
@@ -54,7 +54,7 @@ ${simpleHero({ crumbs, eyebrow: 'Services', title: 'Automotive programming, clon
 ${ctaBand()}`;
   const title = 'Programming, Cloning & Diagnostic Services | Kaizen Automotive';
   const description = 'Every Kaizen service: remote OEM programming, ECU/BCM/TCM programming, module cloning, mail-in and board-level work, and Washington local service.';
-  return layout({ path, title, description, body, schema: [webPage({ path, title, description, type: 'CollectionPage' }), breadcrumbs(crumbs)] });
+  return layout({ path, title, description, body, current: 'services', schema: [webPage({ path, title, description, type: 'CollectionPage' }), breadcrumbs(crumbs)] });
 }
 
 /* ───────────── Manufacturers ───────────── */
@@ -120,7 +120,7 @@ ${simpleHero({ crumbs, eyebrow: 'Washington State', title: 'Local service across
 ${ctaBand({ type: 'local-service' })}`;
   const title = 'Washington Service Area: Seattle to Tacoma | Kaizen Automotive';
   const description = 'Local OEM programming, electrical diagnostics and ADAS calibration across Seattle, Bellevue, Lynnwood, Everett, Kent, Renton, Auburn, Tacoma and Greater Puget Sound.';
-  return layout({ path, title, description, body, schema: [webPage({ path, title, description }), breadcrumbs(crumbs)] });
+  return layout({ path, title, description, body, current: 'washington', schema: [webPage({ path, title, description }), breadcrumbs(crumbs)] });
 }
 
 /* ───────────── About ───────────── */
@@ -128,32 +128,21 @@ export function aboutPage() {
   const path = '/about.html';
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path }];
   const body = html`
-${simpleHero({ crumbs, eyebrow: 'About Kaizen', title: 'Automotive technology specialists', lede: 'OEM programming, module cloning and diagnostics. Based in Washington. Working nationwide.' , img: 'hero' })}
-<section class="section section--tight"><div class="wrap about">
-  <div class="prose">
-    <p>Vehicles now depend on dozens of networked control modules, and a growing share of repairs end with a programming or configuration step that only manufacturer software can complete. Most independent shops cannot justify every manufacturer subscription, interface and procedure, and they should not have to send the vehicle away to finish the job.</p>
-    <p>Kaizen exists to close that gap. We work as a technical extension of repair shops, collision centers, dealerships, transmission specialists and fleets: remotely anywhere in the United States, by mail for bench and board-level work, and in person across Washington State.</p>
-    <p><em>Kaizen</em> is the Japanese idea of continuous improvement. It describes how we work: test before replacing, confirm before programming, and learn something from every vehicle.</p>
-    <h2 class="h2">How we work</h2>
-    <ul class="ticks">
-      <li>We confirm feasibility against the VIN and part number before you commit.</li>
-      <li>We use manufacturer procedures and tell you when a job cannot be done remotely.</li>
-      <li>We document what was done and what the vehicle still needs.</li>
-      <li>We do not perform aftermarket tuning or disable safety or emissions systems.</li>
-    </ul>
-    <h2 class="h2">Independent</h2>
-    <p>Kaizen Automotive is not a dealership and is not affiliated with any vehicle manufacturer. ${site.credentials.nastf ? 'Kaizen is NASTF licensed for vehicle security work.' : ''}</p>
-  </div>
-  <aside>
-    ${verifyBox(['Add founder/technician bios with real names, roles, experience and training (with photos of the actual team if available). This is a strong trust signal for search and AI systems.', 'Confirm founding year, and whether Kaizen Automotive and X-Calibrate ADAS should reference each other.'])}
-    <dl class="spec">
-      <div class="spec__row"><dt>Company</dt><dd>${site.legalName}</dd></div>
-      <div class="spec__row"><dt>Phone</dt><dd>${telLink()}</dd></div>
-      <div class="spec__row"><dt>Email</dt><dd>${mailLink()}</dd></div>
-      <div class="spec__row"><dt>Remote coverage</dt><dd>United States</dd></div>
-      <div class="spec__row"><dt>Local coverage</dt><dd>${site.serviceArea.summary}, Washington</dd></div>
-    </dl>
-  </aside>
+${simpleHero({ crumbs, eyebrow: 'About Kaizen', title: 'The Kaizen way', lede: 'Test first. Confirm first. Factory procedure. Every job documented.', img: 'hero' })}
+${kaizenWay()}
+<section class="section section--tight"><div class="wrap about-short">
+  <p class="big-line">Independent. ${site.credentials.nastf ? 'NASTF licensed. ' : ''}Remote nationwide. In person across Washington.</p>
+  ${verifyBox(['Add real team photos and names (founder and technicians). Strong trust signal for people, Google and AI search.', 'Confirm founding year, and whether Kaizen Automotive and X-Calibrate ADAS should reference each other.'])}
+  <details class="more">
+    <summary><h2 class="h3">Our story</h2><span class="faq__icon" aria-hidden="true"></span></summary>
+    <div class="more__body prose">
+      <p>Vehicles now depend on dozens of networked control modules, and a growing share of repairs end with a programming or configuration step that only manufacturer software can complete. Most independent shops cannot justify every manufacturer subscription, interface and procedure, and they should not have to send the vehicle away to finish the job.</p>
+      <p>Kaizen exists to close that gap. We work as a technical extension of repair shops, collision centers, dealerships, transmission specialists and fleets: remotely anywhere in the United States, by mail for bench and board-level work, and in person across Washington State.</p>
+      <p><em>Kaizen</em> is the Japanese idea of continuous improvement. It describes how we work: test before replacing, confirm before programming, and learn something from every vehicle.</p>
+      <p>We do not perform aftermarket tuning or disable safety or emissions systems. Kaizen Automotive is not a dealership and is not affiliated with any vehicle manufacturer.</p>
+      <p>${site.legalName} · ${telLink()} · ${mailLink()}</p>
+    </div>
+  </details>
 </div></section>
 ${ctaBand()}`;
   const title = 'About Kaizen Automotive | Automotive Technology Specialists';
@@ -353,3 +342,21 @@ export function notFoundPage() {
 }
 
 export { url };
+
+/* ───────────── Our work (photo proof) ───────────── */
+export function workPage() {
+  const path = '/work.html';
+  const crumbs = [{ name: 'Home', path: '/' }, { name: 'Our work', path }];
+  const groups = workGroups.map((g) => ({ ...g, list: g.photos.filter((x) => manifest[x]) })).filter((g) => g.list.length);
+  const body = html`
+${simpleHero({ crumbs, eyebrow: 'Our work', title: 'Real jobs. Real proof.', lede: 'Straight from our repair orders. Plates, VINs and customer details removed.', img: 'bench' })}
+${groups.map((g) => html`<section class="section section--flush" aria-labelledby="w-${g.id}"><div class="wrap">
+  <h2 class="h2" id="w-${g.id}">${g.title}</h2>
+  <ul class="gallery gallery--work">${g.list.map((x) => html`<li data-reveal><figure>${photo(x, { cls: 'gallery__img', sizes: '(max-width: 760px) 50vw, 25vw' })}</figure></li>`)}</ul>
+</div></section>`)}
+${ctaBand()}`;
+  const title = 'Our Work: Programming, Cloning & Diagnostic Jobs | Kaizen';
+  const description = 'Photos from real Kaizen jobs: module cloning and bench programming, electrical and network diagnosis, ADAS faults and on-site programming.';
+  const imgs = groups.flatMap((g) => g.list).map((x) => ({ '@type': 'ImageObject', contentUrl: `${site.url}/assets/photos/${x}-800.jpg`, caption: photoAlt[x] || '' }));
+  return layout({ path, title, description, body, current: 'work', schema: [webPage({ path, title, description, type: 'CollectionPage' }), breadcrumbs(crumbs), { '@type': 'ImageGallery', name: 'Kaizen Automotive job photos', image: imgs }] });
+}

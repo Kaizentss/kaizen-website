@@ -19,7 +19,7 @@ import { parseFrontMatter, markdown } from '../src/lib/markdown.mjs';
 import { assetVersion, PREVIEW } from '../src/templates/layout.mjs';
 import { homePage } from '../src/templates/home.mjs';
 import { servicePage } from '../src/templates/service.mjs';
-import { servicesPage, manufacturersPage, serviceAreaPage, aboutPage, contactPage, requestPage, privacyPage, notFoundPage } from '../src/templates/pages.mjs';
+import { servicesPage, manufacturersPage, serviceAreaPage, aboutPage, workPage, contactPage, requestPage, privacyPage, notFoundPage } from '../src/templates/pages.mjs';
 import { knowledgeIndex, articlePage, TYPE_LABELS } from '../src/templates/knowledge.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -65,6 +65,7 @@ for (const s of services) {
 add('/manufacturers.html', manufacturersPage(), { priority: 0.7 });
 add('/washington-service-area.html', serviceAreaPage(), { priority: 0.7 });
 add('/about.html', aboutPage(), { priority: 0.5 });
+add('/work.html', workPage(), { priority: 0.7 });
 add('/contact.html', contactPage(), { priority: 0.5 });
 add('/request-service.html', requestPage(), { priority: 0.7 });
 add('/privacy.html', privacyPage(), { priority: 0.2 });
