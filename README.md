@@ -17,8 +17,18 @@ Requires Node 18 or newer.
 
 ## Deploying
 
-Configure the host with **build command** `npm run build` and **publish directory** `dist`.
-`dist/_redirects` and `dist/_headers` are picked up automatically by Netlify and Cloudflare Pages.
+The live site is a **Render static site** behind Cloudflare DNS. On the Render service:
+
+| Setting | Value |
+|---|---|
+| Branch | `main` |
+| Build command | `npm run build` |
+| Publish directory | `dist` |
+| Node | 18 or newer (Render default is fine; no dependencies are installed) |
+
+Redirects and headers for Render are in `render.yaml` (enter them in the Dashboard, or sync the file as a Blueprint after setting `name` to the existing service). Render does not serve `404.html` for missing paths by itself; missing pages return Render's plain 404, which is correct for search engines. Do not add a catch-all rewrite to `/404.html`, which would return status 200.
+
+If the site ever moves to Cloudflare Pages or Netlify, `dist/_redirects`, `dist/_headers` and `dist/404.html` work there with no extra setup.
 
 ## Where things live
 

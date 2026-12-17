@@ -8,7 +8,7 @@ those boxes.
 
 ## Blocking launch
 
-1. **Hosting.** Which service deploys `main` to kaizen-automotive.com (Netlify, Vercel, Cloudflare Pages, other)? The new site needs a build step: build command `npm run build`, publish directory `dist`. **Do not merge until the host is configured**, or the live site will serve the source folder instead of the built pages.
+1. **Hosting (answered: Render, behind Cloudflare DNS).** Before merging, set the Render service's build command to `npm run build` and publish directory to `dist`. **Do not merge until that is saved**, or the live site will serve the source folder instead of the built pages. See README "Deploying" and `render.yaml`.
 2. **Form delivery.** No form backend exists. Until one is configured, the request form opens the visitor's email app with the request filled in (and says so). Choose one: Formspree, Basin, Netlify Forms, or a custom endpoint, then set `site.forms.endpoint` in `src/data/site.mjs`. File uploads only work with an endpoint.
 3. **Customer-facing address.** The Lynnwood address was removed. Is there any address customers should see? If yes, add it to `site.address` and LocalBusiness schema turns on automatically. If no, local SEO runs as a service-area business (Google Business Profile with the address hidden).
 4. **How local Washington service is delivered.** Mobile to shops, at a Kaizen facility, or both? Local pages are worded neutrally until confirmed.

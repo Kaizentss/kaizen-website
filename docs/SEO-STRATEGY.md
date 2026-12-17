@@ -91,7 +91,7 @@ GSC regex filters: remote `remote|j2534|autel|pass.?thru`; cloning `clon|used (e
 
 ## 7. Launch checklist
 
-- [ ] Host configured (build `npm run build`, publish `dist`), preview deploy reviewed
+- [ ] Render service set to build `npm run build`, publish `dist`; redirects and headers from `render.yaml` added; PR preview reviewed
 - [ ] `npm run check` passes
 - [ ] Google Ads tag fires on all pages (Tag Assistant)
 - [ ] Verify domain in Google Search Console and Bing Webmaster Tools; submit `/sitemap.xml`
