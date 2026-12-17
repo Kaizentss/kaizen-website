@@ -7,6 +7,7 @@
  * sizes to src/assets/photos/ with manifest.json.
  *
  * Rule: no plates, VINs, customer names or shop/customer paperwork visible.
+ * Rule (Roy): no people. Hands and vehicles only; no bodies or faces.
  */
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -49,7 +50,6 @@ export const alt = {
   'adas-clean-bay-4runner': 'Toyota 4Runner in a clean, bright bay for ADAS calibration',
   'key-smart-fob': 'Lexus smart key fob after programming',
   'key-programmer-frequency': 'Key tool checking remote frequency before programming a new key',
-  'onsite-programming-camry': 'Kaizen technician on site, programming a Toyota Camry with the hood up',
   'dme-label-used-replacement': 'Bosch engine computer label marked as the used replacement unit',
   'dme-connector-pins': 'Close view of engine computer connector pins before bench connection',
   'corroded-pcm-in-hand': 'Corroded powertrain control module held by a technician before recovery work',
@@ -82,7 +82,7 @@ export const slots = {
   proof: ['adas-front-radar-before', 'adas-front-radar-after'],
   adas: 'adas-bsm-radar-angle',
   keys: 'key-smart-fob',
-  washington: 'onsite-programming-camry',
+  washington: 'adas-rear-radar-repair',
   /** Service slug -> photo name. Every service gets its own photo. */
   service: {
     'remote-oem-programming': 'audi-q7-hood-open',
@@ -122,7 +122,7 @@ export const has = (name) => Boolean(name && manifest[name]);
 export const workGroups = [
   { id: 'proof', title: 'Receipts: the job, finished', photos: ['adas-front-radar-before', 'adas-front-radar-after', 'proof-piwis-front-radar-calibrated', 'proof-piwis-rear-radar-calibrated', 'proof-piwis-component-protection', 'proof-piwis-radar-programming-campaign', 'proof-piwis-coding-complete', 'proof-odis-calibration-complete', 'proof-fdrs-lin-init-complete', 'proof-autel-smart-key-added', 'ford-cluster-after-programming'] },
   { id: 'bench', title: 'Bench, board-level and cloning', photos: ['fem-board-open', 'fem-board-led', 'fem-mcu-chip', 'fem-eeprom-chip', 'fem-module-housing', 'dme-on-bench-mat', 'dme-bench-connectors', 'dme-donor-jumpers', 'dme-donor-on-bench', 'dme-original-in-hand', 'dme-connector-pins', 'dme-label-used-replacement', 'corroded-pcm-in-hand', 'transmission-valve-body-code', 'dme-connectors-mat'] },
-  { id: 'car', title: 'On the car', photos: ['onsite-programming-camry', 'audi-q7-battery-support', 'audi-q7-hood-open', 'gmc-duramax-onsite', 'key-smart-fob', 'key-programmer-frequency'] },
+  { id: 'car', title: 'On the car', photos: ['audi-q7-battery-support', 'audi-q7-hood-open', 'gmc-duramax-onsite', 'key-smart-fob', 'key-programmer-frequency'] },
   { id: 'adas', title: 'ADAS calibration', photos: ['adas-clean-bay-4runner', 'adas-bsm-radar-angle', 'adas-corner-reflector-setup', 'adas-floor-measurement', 'adas-rear-radar-repair', 'adas-rear-radar-bracket', 'adas-bsm-radar-sensor', 'adas-collision-repair-rear', 'adas-presense-warning', 'adas-cruise-warning'] },
   { id: 'diag', title: 'Diagnostics and wiring', photos: ['damaged-harness-found', 'chafed-wire-found', 'harness-connector-repair', 'fuse-box-circuit-test', 'fuse-panel-voltage-test', 'fuse-panel-meter', 'fluke-terminal-kit', 'radar-connector'] },
 ];
