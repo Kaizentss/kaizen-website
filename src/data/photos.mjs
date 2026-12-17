@@ -50,6 +50,31 @@ export const alt = {
   'adas-clean-bay-4runner': 'Toyota 4Runner in a clean, bright bay for ADAS calibration',
   'key-smart-fob': 'Lexus smart key fob after programming',
   'key-programmer-frequency': 'Key tool checking remote frequency before programming a new key',
+  'diag-test-light-fuse-box': 'Test light checking circuits at an underdash fuse box',
+  'diag-meter-battery-voltage': 'Multimeter reading battery voltage before diagnosis',
+  'diag-probe-under-dash': 'Hand probing an underdash connector during electrical diagnosis',
+  'diag-fluke-resistance': 'Fluke meter measuring circuit resistance',
+  'diag-connector-pins-orange': 'Close-up of module connector terminals inspected for damage',
+  'diag-backprobe-meter': 'Back-probe leads and meter connected at a door module connector',
+  'diag-connector-in-hand': 'Unplugged sensor connector inspected by hand',
+  'diag-connector-wires': 'Sensor connector and wiring checked at the terminal',
+  'diag-probe-terminal': 'Test probe at a connector terminal',
+  'proof-autel-kia-network-scan': 'Autel network scan of a Kia, module by module, with ADAS modules flagged',
+  'proof-piwis-acc-calibrated': 'Porsche PIWIS screen: distance sensor (ACC) calibration performed successfully',
+  'proof-forscan-dtc-p0315': 'FORScan diagnostic screen: P0315 crankshaft position variation not learned, confirmed in the PCM',
+  'proof-forscan-pats-keys': 'FORScan log: PATS key programming, security access granted, service procedure completed successfully',
+  'proof-consult-vehicle-condition': 'Nissan CONSULT screen: vehicle conditions checked OK before reprogramming',
+  'proof-consult-calibration-saved': 'Nissan CONSULT screen: calibration data saved, result OK',
+  'programming-lightning-bay': 'Ford F-150 Lightning in the bay for module programming',
+  'programming-crv-bay': 'Honda CR-V in the bay for programming and calibration',
+  'programming-sentra-bay': 'Nissan Sentra on the lift with the hood up for ECM reprogramming',
+  'adas-road-test-crv': 'Road test after ADAS calibration, view over the dash',
+  'adas-cluster-lane-display': 'Instrument cluster showing lane and driver-assist status after calibration',
+  'adas-camera-angle-gauge': 'Digital angle gauge on a windshield camera bracket',
+  'adas-camera-mounted': 'Forward camera mounted behind the windshield after replacement',
+  'ram-cluster-after-programming': 'Ram instrument cluster powered up after programming',
+  'adas-windshield-camera-level': 'Windshield camera checked for level with a digital angle gauge',
+  'adas-360-camera-view': 'Surround view camera image on the screen after calibration',
   'dme-label-used-replacement': 'Bosch engine computer label marked as the used replacement unit',
   'dme-connector-pins': 'Close view of engine computer connector pins before bench connection',
   'corroded-pcm-in-hand': 'Corroded powertrain control module held by a technician before recovery work',
@@ -98,12 +123,12 @@ export const slots = {
     'mail-in-module-programming': 'dme-on-bench-mat',
     'failed-module-recovery': 'corroded-pcm-in-hand',
     'module-coding-configuration': 'proof-piwis-coding-complete',
-    'local-oem-programming': 'gmc-duramax-onsite',
+    'local-oem-programming': 'programming-sentra-bay',
     'electrical-diagnostics': 'damaged-harness-found',
     'can-bus-network-diagnostics': 'radar-connector',
     'adas-calibration': 'adas-clean-bay-4runner',
     'key-programming': 'key-smart-fob',
-    'pre-post-repair-scanning': 'adas-cruise-warning',
+    'pre-post-repair-scanning': 'proof-autel-kia-network-scan',
   },
   /** "The Kaizen way": photo + one line each */
   way: [
@@ -113,16 +138,16 @@ export const slots = {
     { photo: 'proof-odis-calibration-complete', line: 'Scanned clean before we sign off.' },
   ],
   /** Homepage "from the bay" gallery. Nothing here repeats elsewhere on the homepage. */
-  gallery: ['fem-mcu-chip', 'key-programmer-frequency', 'fem-board-led', 'dme-connectors-mat', 'chafed-wire-found', 'fem-mcu-eeprom', 'dme-connector-pins', 'adas-floor-measurement', 'fem-eeprom-chip', 'adas-bsm-radar-sensor', 'harness-connector-repair', 'adas-rear-radar-bracket'],
+  gallery: ['fem-mcu-chip', 'key-programmer-frequency', 'fem-board-led', 'dme-connectors-mat', 'diag-probe-terminal', 'fem-mcu-eeprom', 'dme-connector-pins', 'adas-windshield-camera-level', 'fem-eeprom-chip', 'adas-bsm-radar-sensor', 'harness-connector-repair', 'adas-rear-radar-bracket'],
 };
 
 export const has = (name) => Boolean(name && manifest[name]);
 
 /** "Our work" page sections. Photos missing from the manifest are skipped. */
 export const workGroups = [
-  { id: 'proof', title: 'Receipts: the job, finished', photos: ['adas-front-radar-before', 'adas-front-radar-after', 'proof-piwis-front-radar-calibrated', 'proof-piwis-rear-radar-calibrated', 'proof-piwis-component-protection', 'proof-piwis-radar-programming-campaign', 'proof-piwis-coding-complete', 'proof-odis-calibration-complete', 'proof-fdrs-lin-init-complete', 'proof-autel-smart-key-added', 'ford-cluster-after-programming'] },
+  { id: 'proof', title: 'Receipts: the job, finished', photos: ['adas-front-radar-before', 'adas-front-radar-after', 'proof-piwis-front-radar-calibrated', 'proof-piwis-rear-radar-calibrated', 'proof-piwis-component-protection', 'proof-piwis-radar-programming-campaign', 'proof-piwis-coding-complete', 'proof-odis-calibration-complete', 'proof-fdrs-lin-init-complete', 'proof-autel-smart-key-added', 'proof-forscan-pats-keys', 'proof-piwis-acc-calibrated', 'proof-consult-calibration-saved', 'proof-consult-vehicle-condition', 'proof-forscan-dtc-p0315', 'proof-autel-kia-network-scan', 'ford-cluster-after-programming', 'ram-cluster-after-programming'] },
   { id: 'bench', title: 'Bench, board-level and cloning', photos: ['fem-board-open', 'fem-board-led', 'fem-mcu-chip', 'fem-eeprom-chip', 'fem-module-housing', 'dme-on-bench-mat', 'dme-bench-connectors', 'dme-donor-jumpers', 'dme-donor-on-bench', 'dme-original-in-hand', 'dme-connector-pins', 'dme-label-used-replacement', 'corroded-pcm-in-hand', 'transmission-valve-body-code', 'dme-connectors-mat'] },
-  { id: 'car', title: 'On the car', photos: ['audi-q7-battery-support', 'audi-q7-hood-open', 'gmc-duramax-onsite', 'key-smart-fob', 'key-programmer-frequency'] },
-  { id: 'adas', title: 'ADAS calibration', photos: ['adas-clean-bay-4runner', 'adas-bsm-radar-angle', 'adas-corner-reflector-setup', 'adas-floor-measurement', 'adas-rear-radar-repair', 'adas-rear-radar-bracket', 'adas-bsm-radar-sensor', 'adas-collision-repair-rear', 'adas-presense-warning', 'adas-cruise-warning'] },
-  { id: 'diag', title: 'Diagnostics and wiring', photos: ['damaged-harness-found', 'chafed-wire-found', 'harness-connector-repair', 'fuse-box-circuit-test', 'fuse-panel-voltage-test', 'fuse-panel-meter', 'fluke-terminal-kit', 'radar-connector'] },
+  { id: 'car', title: 'On the car', photos: ['programming-lightning-bay', 'programming-crv-bay', 'programming-sentra-bay', 'audi-q7-battery-support', 'audi-q7-hood-open', 'gmc-duramax-onsite', 'key-smart-fob', 'key-programmer-frequency'] },
+  { id: 'adas', title: 'ADAS calibration', photos: ['adas-clean-bay-4runner', 'adas-windshield-camera-level', 'adas-camera-angle-gauge', 'adas-camera-mounted', 'adas-360-camera-view', 'adas-road-test-crv', 'adas-cluster-lane-display', 'adas-bsm-radar-angle', 'adas-corner-reflector-setup', 'adas-floor-measurement', 'adas-rear-radar-repair', 'adas-rear-radar-bracket', 'adas-bsm-radar-sensor', 'adas-collision-repair-rear', 'adas-presense-warning', 'adas-cruise-warning'] },
+  { id: 'diag', title: 'Diagnostics and wiring', photos: ['diag-probe-under-dash', 'diag-test-light-fuse-box', 'diag-backprobe-meter', 'diag-fluke-resistance', 'diag-meter-battery-voltage', 'diag-connector-pins-orange', 'diag-connector-in-hand', 'diag-connector-wires', 'diag-probe-terminal', 'damaged-harness-found', 'chafed-wire-found', 'harness-connector-repair', 'fuse-box-circuit-test', 'fuse-panel-voltage-test', 'fuse-panel-meter', 'fluke-terminal-kit', 'radar-connector'] },
 ];

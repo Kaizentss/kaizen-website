@@ -1,4 +1,9 @@
 {
+ "adas-360-camera-view": {
+  "h": 3840,
+  "large": true,
+  "w": 2160
+ },
  "adas-bsm-radar-angle": {
   "h": 1920,
   "large": true,
@@ -9,8 +14,23 @@
   "large": true,
   "w": 1440
  },
+ "adas-camera-angle-gauge": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "adas-camera-mounted": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
  "adas-clean-bay-4runner": {
   "h": 1080,
+  "large": true,
+  "w": 1920
+ },
+ "adas-cluster-lane-display": {
+  "h": 1440,
   "large": true,
   "w": 1920
  },
@@ -59,6 +79,16 @@
   "large": true,
   "w": 1440
  },
+ "adas-road-test-crv": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "adas-windshield-camera-level": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
  "audi-q7-battery-support": {
   "h": 1080,
   "large": true,
@@ -80,6 +110,51 @@
   "w": 1920
  },
  "damaged-harness-found": {
+  "h": 3000,
+  "large": true,
+  "w": 2250
+ },
+ "diag-backprobe-meter": {
+  "h": 2112,
+  "large": true,
+  "w": 1188
+ },
+ "diag-connector-in-hand": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "diag-connector-pins-orange": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "diag-connector-wires": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "diag-fluke-resistance": {
+  "h": 2048,
+  "large": true,
+  "w": 1536
+ },
+ "diag-meter-battery-voltage": {
+  "h": 2048,
+  "large": true,
+  "w": 1536
+ },
+ "diag-probe-terminal": {
+  "h": 3840,
+  "large": true,
+  "w": 2160
+ },
+ "diag-probe-under-dash": {
+  "h": 2048,
+  "large": true,
+  "w": 1536
+ },
+ "diag-test-light-fuse-box": {
   "h": 3000,
   "large": true,
   "w": 2250
@@ -209,20 +284,65 @@
   "large": true,
   "w": 1080
  },
+ "programming-crv-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "programming-lightning-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "programming-sentra-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "proof-autel-kia-network-scan": {
+  "h": 877,
+  "large": true,
+  "w": 1491
+ },
  "proof-autel-smart-key-added": {
   "h": 723,
   "large": true,
   "w": 1483
+ },
+ "proof-consult-calibration-saved": {
+  "h": 768,
+  "large": true,
+  "w": 1024
+ },
+ "proof-consult-vehicle-condition": {
+  "h": 768,
+  "large": true,
+  "w": 1024
  },
  "proof-fdrs-lin-init-complete": {
   "h": 381,
   "large": true,
   "w": 1411
  },
+ "proof-forscan-dtc-p0315": {
+  "h": 500,
+  "large": false,
+  "w": 688
+ },
+ "proof-forscan-pats-keys": {
+  "h": 507,
+  "large": false,
+  "w": 688
+ },
  "proof-odis-calibration-complete": {
   "h": 420,
   "large": false,
   "w": 793
+ },
+ "proof-piwis-acc-calibrated": {
+  "h": 710,
+  "large": true,
+  "w": 1255
  },
  "proof-piwis-coding-complete": {
   "h": 1032,
@@ -253,6 +373,11 @@
   "h": 1920,
   "large": true,
   "w": 1440
+ },
+ "ram-cluster-after-programming": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
  },
  "transmission-valve-body-code": {
   "h": 1200,

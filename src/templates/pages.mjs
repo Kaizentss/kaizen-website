@@ -352,7 +352,7 @@ export function workPage() {
 ${simpleHero({ crumbs, eyebrow: 'Our work', title: 'Real jobs. Real proof.', lede: 'Straight from our repair orders. Plates, VINs and customer details removed.', img: 'fem-mcu-eeprom' })}
 ${groups.map((g) => html`<section class="section section--flush" aria-labelledby="w-${g.id}"><div class="wrap">
   <h2 class="h2" id="w-${g.id}">${g.title}</h2>
-  <ul class="gallery gallery--work">${g.list.map((x) => html`<li data-reveal><figure>${photo(x, { cls: 'gallery__img', sizes: '(max-width: 760px) 50vw, 25vw' })}</figure></li>`)}</ul>
+  <ul class="gallery gallery--work${g.id === 'proof' ? ' gallery--receipts' : ''}">${g.list.map((x) => html`<li data-reveal><figure>${photo(x, { cls: 'gallery__img', sizes: '(max-width: 760px) 50vw, 25vw' })}</figure></li>`)}</ul>
 </div></section>`)}
 ${ctaBand()}`;
   const title = 'Our Work: Programming, Cloning & Diagnostic Jobs | Kaizen';
