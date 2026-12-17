@@ -39,7 +39,8 @@ for f in sorted(SRC.iterdir()):
         W, H = im.size
         b = (int(box[0] * W), int(box[1] * H), int(box[2] * W), int(box[3] * H))
         region = im.crop(b)
-        small = region.resize((max(1, region.width // 24), max(1, region.height // 24)))
+        d = max(24, region.height // 4)
+        small = region.resize((max(1, region.width // d), max(1, region.height // d)))
         im.paste(small.resize(region.size, Image.NEAREST).filter(ImageFilter.GaussianBlur(6)), b)
     W, H = im.size
     for w in (800, 1600):

@@ -84,6 +84,11 @@
   "large": true,
   "w": 1440
  },
+ "adas-tacoma-calibration-frame": {
+  "h": 5120,
+  "large": true,
+  "w": 3840
+ },
  "adas-windshield-camera-level": {
   "h": 4032,
   "large": true,
@@ -98,6 +103,26 @@
   "h": 5712,
   "large": true,
   "w": 4284
+ },
+ "bench-ecu-breakout": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "bench-ecu-harness": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "bmw-cluster": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "bmw-x5-bay": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
  },
  "chafed-wire-found": {
   "h": 3000,
@@ -114,10 +139,25 @@
   "large": true,
   "w": 2250
  },
+ "diag-backprobe-green-connector": {
+  "h": 1440,
+  "large": true,
+  "w": 1920
+ },
  "diag-backprobe-meter": {
   "h": 2112,
   "large": true,
   "w": 1188
+ },
+ "diag-breakout-box-acura": {
+  "h": 3024,
+  "large": true,
+  "w": 4032
+ },
+ "diag-breakout-lead-kit": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
  },
  "diag-connector-in-hand": {
   "h": 4032,
@@ -129,6 +169,11 @@
   "large": true,
   "w": 3024
  },
+ "diag-connector-terminals": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
  "diag-connector-wires": {
   "h": 4032,
   "large": true,
@@ -139,10 +184,55 @@
   "large": true,
   "w": 1536
  },
+ "diag-fuse-box": {
+  "h": 200,
+  "large": false,
+  "w": 200
+ },
+ "diag-fuse-box-probe": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "diag-harness-colors": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "diag-harness-floor-repair": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "diag-harness-repair-splice": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "diag-meter-battery": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
  "diag-meter-battery-voltage": {
   "h": 2048,
   "large": true,
   "w": 1536
+ },
+ "diag-meter-door-module": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "diag-meter-engine-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "diag-obd-connector": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
  },
  "diag-probe-terminal": {
   "h": 3840,
@@ -153,6 +243,16 @@
   "h": 2048,
   "large": true,
   "w": 1536
+ },
+ "diag-relay-probe": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "diag-scan-tablet": {
+  "h": 1920,
+  "large": true,
+  "w": 1080
  },
  "diag-test-light-fuse-box": {
   "h": 3000,
@@ -264,6 +364,11 @@
   "large": true,
   "w": 1440
  },
+ "gm-cluster-programmed": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
  "gmc-duramax-onsite": {
   "h": 1920,
   "large": true,
@@ -274,6 +379,16 @@
   "large": true,
   "w": 2250
  },
+ "key-acura-flip": {
+  "h": 2112,
+  "large": true,
+  "w": 1188
+ },
+ "key-lexus-smart-fob": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
  "key-programmer-frequency": {
   "h": 1920,
   "large": true,
@@ -283,6 +398,11 @@
   "h": 1920,
   "large": true,
   "w": 1080
+ },
+ "lexus-ls-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
  },
  "programming-crv-bay": {
   "h": 1920,
@@ -369,6 +489,11 @@
   "large": true,
   "w": 1888
  },
+ "proof-topix-modules-responded": {
+  "h": 930,
+  "large": true,
+  "w": 1892
+ },
  "radar-connector": {
   "h": 1920,
   "large": true,
@@ -378,6 +503,56 @@
   "h": 4032,
   "large": true,
   "w": 3024
+ },
+ "range-rover-cluster": {
+  "h": 1440,
+  "large": true,
+  "w": 1920
+ },
+ "range-rover-velar-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "rav4-bay": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "silverado-hood-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1267
+ },
+ "tesla-frunk-open": {
+  "h": 3024,
+  "large": true,
+  "w": 4032
+ },
+ "tesla-model-y": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "tesla-model-y-bay-programming": {
+  "h": 3024,
+  "large": true,
+  "w": 4032
+ },
+ "tesla-service-alerts": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "tesla-service-mode": {
+  "h": 3024,
+  "large": true,
+  "w": 4032
+ },
+ "transit-van-lift": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
  },
  "transmission-valve-body-code": {
   "h": 1200,

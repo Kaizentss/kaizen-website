@@ -69,7 +69,7 @@ export function manufacturersPage() {
     { q: 'Do you use manufacturer software?', a: 'Yes. OEM programming is performed with the manufacturer\'s own service software. Kaizen is independent and not affiliated with any vehicle manufacturer.' },
   ];
   const body = html`
-${simpleHero({ crumbs, eyebrow: 'Manufacturer directory', title: 'Supported vehicle manufacturers', lede: 'Domestic, Asian and European. We confirm every job against the VIN.' , img: 'fluke-terminal-kit' })}
+${simpleHero({ crumbs, eyebrow: 'Manufacturer directory', title: 'Supported vehicle manufacturers', lede: 'Domestic, Asian and European. We confirm every job against the VIN.' , img: 'tesla-model-y-bay-programming' })}
 <section class="section section--tight"><div class="wrap">
   ${verifyBox(['Software names are the public OEM tools for each make. Confirm any you do not use (e.g. Porsche PIWIS, Bentley ODIS, Volvo VIDA, Mitsubishi MUT-III) before launch.'])}
   ${origins.map((o) => html`<div class="mfr-group">
