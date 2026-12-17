@@ -35,10 +35,10 @@ function simpleHero({ crumbs, eyebrow, title, lede, actions = '', img = '' }) {
 export function servicesPage() {
   const path = '/services.html';
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path }];
-  const remote = national.filter((s) => s.group === 'Remote programming');
+  const remote = national.filter((s) => s.group === 'Remote programming' && !s.parent);
   const modules = national.filter((s) => s.group !== 'Remote programming');
   const body = html`
-${simpleHero({ crumbs, eyebrow: 'Services', title: 'Automotive programming, cloning and diagnostic services', lede: 'Remote and mail-in nationwide. In person across Washington.' , img: 'audi-q7-hood-open' })}
+${simpleHero({ crumbs, eyebrow: 'Services', title: 'Automotive programming, cloning and diagnostic services', lede: 'Remote and mail-in nationwide. In person across Washington.' , img: 'gm-cluster-after-tcm' })}
 <section class="section section--tight" id="nationwide" aria-labelledby="n1"><div class="wrap">
   <div class="section-head"><p class="eyebrow">Nationwide · Remote</p><h2 class="h2" id="n1">Remote programming and diagnostics</h2></div>
   ${svcTiles(remote)}
@@ -128,7 +128,7 @@ export function aboutPage() {
   const path = '/about.html';
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path }];
   const body = html`
-${simpleHero({ crumbs, eyebrow: 'About Kaizen', title: 'The Kaizen way', lede: 'Test first. Confirm first. Factory procedure. Every job documented.', img: 'hero' })}
+${simpleHero({ crumbs, eyebrow: 'About Kaizen', title: 'The Kaizen way', lede: 'Test first. Confirm first. Factory procedure. Every job documented.', img: 'dme-bench-hexprog' })}
 ${kaizenWay()}
 <section class="section section--tight"><div class="wrap about-short">
   <p class="big-line">Independent. ${site.credentials.nastf ? 'NASTF licensed. ' : ''}Remote nationwide. In person across Washington.</p>
@@ -349,7 +349,7 @@ export function workPage() {
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Our work', path }];
   const groups = workGroups.map((g) => ({ ...g, list: g.photos.filter((x) => manifest[x]) })).filter((g) => g.list.length);
   const body = html`
-${simpleHero({ crumbs, eyebrow: 'Our work', title: 'Real jobs. Real proof.', lede: 'Straight from our repair orders. Plates, VINs and customer details removed.', img: 'bench' })}
+${simpleHero({ crumbs, eyebrow: 'Our work', title: 'Real jobs. Real proof.', lede: 'Straight from our repair orders. Plates, VINs and customer details removed.', img: 'fem-mcu-eeprom' })}
 ${groups.map((g) => html`<section class="section section--flush" aria-labelledby="w-${g.id}"><div class="wrap">
   <h2 class="h2" id="w-${g.id}">${g.title}</h2>
   <ul class="gallery gallery--work">${g.list.map((x) => html`<li data-reveal><figure>${photo(x, { cls: 'gallery__img', sizes: '(max-width: 760px) 50vw, 25vw' })}</figure></li>`)}</ul>

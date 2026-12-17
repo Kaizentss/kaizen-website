@@ -742,3 +742,7 @@ input[type='file'] { padding: 0.65rem; min-height: auto; }
 .ba__item figcaption span { display: block; font: 500 var(--fs-0)/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--silver-2); margin-bottom: 0.25rem; }
 .ba__item:last-child figcaption { background: var(--red); }
 .ba__item:last-child figcaption span { color: rgba(255,255,255,0.8); }
+.chips--links li { padding: 0; }
+.chips--links a { display: block; padding: 0.7rem 1.1rem; color: #fff; text-decoration: none; }
+.chips--links a::after { content: ' →'; color: var(--red, #e10600); }
+.chips--links a:hover { background: var(--ink-3, #222); }

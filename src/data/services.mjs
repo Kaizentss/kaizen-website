@@ -43,7 +43,7 @@ export const services = [
     metaDescription: 'Manufacturer-software programming done remotely through your J2534 or Autel interface: module setup, updates and replacement programming, nationwide.',
     eyebrow: 'Nationwide · Remote',
     lede: 'Manufacturer-software programming performed remotely on the vehicle in your bay. You supply the interface and the connection; we supply the OEM software, the procedure and the experience.',
-    summary: 'Manufacturer software, run remotely on the vehicle in your bay.',
+    summary: 'ECU, BCM, TCM and more. Factory software, run remotely on the car in your bay.',
     overview: [
       'Most replacement modules and many repairs now end with a programming step that only the manufacturer\'s own software can complete. Buying and maintaining a subscription for every brand that comes through the door is rarely worth it for an independent shop.',
       'With remote OEM programming, your technician connects the vehicle to a pass-thru interface and a laptop, and Kaizen connects to that laptop to run the manufacturer\'s programming procedure. The vehicle stays in your shop, and you keep the repair.',
@@ -67,12 +67,13 @@ export const services = [
       { q: 'Can every module be programmed remotely?', a: 'No. Some procedures are restricted by the manufacturer, some used modules cannot be reprogrammed to a new VIN, and some modules need bench or board-level work. When remote programming is not the right path we will tell you, and point you to [bench programming](/bench-programming.html) or [module cloning](/module-cloning.html) where they apply.' },
       { q: 'What happens if the connection drops during programming?', a: 'Stable power and a stable connection are required precisely because an interrupted flash can leave a module unresponsive. If it happens, recovery is often possible. See [failed module recovery](/failed-module-recovery.html).' },
     ],
-    related: ['remote-ecu-programming', 'j2534-remote-programming', 'autel-remote-expert', 'module-coding-configuration'],
+    related: ['module-cloning', 'bench-programming', 'module-coding-configuration'],
     requestType: 'remote-programming',
     verify: ['Confirm which OEM software subscriptions Kaizen holds so the page can list them by name.', 'Confirm remote desktop software used and any pricing or session-booking details to publish.'],
   },
   {
     slug: 'remote-ecu-programming',
+    parent: 'remote-oem-programming',
     scope: 'national',
     group: 'Remote programming',
     name: 'Remote ECU, ECM & PCM Programming',
@@ -113,6 +114,7 @@ export const services = [
   },
   {
     slug: 'remote-bcm-programming',
+    parent: 'remote-oem-programming',
     scope: 'national',
     group: 'Remote programming',
     name: 'Remote BCM Programming',
@@ -149,6 +151,7 @@ export const services = [
   },
   {
     slug: 'remote-tcm-programming',
+    parent: 'remote-oem-programming',
     scope: 'national',
     group: 'Remote programming',
     name: 'Remote TCM Programming',
@@ -188,6 +191,7 @@ export const services = [
   },
   {
     slug: 'autel-remote-expert',
+    parent: 'remote-oem-programming',
     scope: 'national',
     group: 'Remote programming',
     name: 'Autel Remote Expert',
@@ -234,6 +238,7 @@ export const services = [
   },
   {
     slug: 'j2534-remote-programming',
+    parent: 'remote-oem-programming',
     scope: 'national',
     group: 'Remote programming',
     name: 'J2534 Remote Programming',

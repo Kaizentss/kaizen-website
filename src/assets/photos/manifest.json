@@ -9,6 +9,11 @@
   "large": true,
   "w": 1440
  },
+ "adas-clean-bay-4runner": {
+  "h": 1080,
+  "large": true,
+  "w": 1920
+ },
  "adas-collision-repair-rear": {
   "h": 1920,
   "large": true,
@@ -194,6 +199,26 @@
   "large": true,
   "w": 2250
  },
+ "key-programmer-frequency": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "key-smart-fob": {
+  "h": 1920,
+  "large": true,
+  "w": 1080
+ },
+ "onsite-programming-camry": {
+  "h": 1080,
+  "large": true,
+  "w": 1920
+ },
+ "proof-autel-smart-key-added": {
+  "h": 723,
+  "large": true,
+  "w": 1483
+ },
  "proof-fdrs-lin-init-complete": {
   "h": 381,
   "large": true,
@@ -203,6 +228,31 @@
   "h": 420,
   "large": false,
   "w": 793
+ },
+ "proof-piwis-coding-complete": {
+  "h": 1032,
+  "large": true,
+  "w": 1882
+ },
+ "proof-piwis-component-protection": {
+  "h": 908,
+  "large": true,
+  "w": 1749
+ },
+ "proof-piwis-front-radar-calibrated": {
+  "h": 1048,
+  "large": true,
+  "w": 1891
+ },
+ "proof-piwis-radar-programming-campaign": {
+  "h": 1005,
+  "large": true,
+  "w": 1753
+ },
+ "proof-piwis-rear-radar-calibrated": {
+  "h": 1028,
+  "large": true,
+  "w": 1888
  },
  "radar-connector": {
   "h": 1920,

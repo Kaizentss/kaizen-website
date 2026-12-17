@@ -1,7 +1,7 @@
 import { html, inline, plain } from '../lib/html.mjs';
 import { layout, breadcrumb, button, requestHref, verifyBox, faqList, ctaBand, url, photo } from './layout.mjs';
 import { slots } from '../data/photos.mjs';
-import { bySlug } from '../data/services.mjs';
+import { bySlug, services } from '../data/services.mjs';
 import { tileGrid } from './home.mjs';
 import { breadcrumbs, service as serviceLd, faqPage, webPage } from '../lib/schema.mjs';
 import { site } from '../data/site.mjs';
@@ -28,6 +28,7 @@ export function servicePage(s, { articles = [] } = {}) {
   const caseStudies = articles.filter((a) => a.type === 'case-study');
   const guides = articles.filter((a) => a.type !== 'case-study');
 
+  const children = services.filter((x) => x.parent === s.slug);
   const groupSlot = { national: s.group === 'Remote programming' ? 'remote' : 'bench', wa: 'diagnostics' }[s.scope];
   const heroPhoto = slots.service[s.slug] || slots[groupSlot];
   const coverage = s.scope === 'national' ? 'Nationwide · remote or mail-in' : 'Washington · in person';
@@ -49,6 +50,11 @@ export function servicePage(s, { articles = [] } = {}) {
 
 <div class="wrap svc">
   ${verifyBox(s.verify)}
+
+  ${children.length ? html`<section class="svc__block" aria-labelledby="covers-h">
+    <h2 class="h2" id="covers-h">What we program</h2>
+    <ul class="chips chips--big chips--links">${children.map((c) => html`<li><a href="${url(c.slug)}">${c.navTitle || c.name}</a></li>`)}</ul>
+  </section>` : ''}
 
   <section class="svc__block" aria-labelledby="process-h">
     <h2 class="h2" id="process-h">How it works</h2>
