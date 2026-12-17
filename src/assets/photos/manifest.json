@@ -1,0 +1,62 @@
+{
+ "adas-cruise-warning": {
+  "h": 1080,
+  "large": true,
+  "w": 1920
+ },
+ "adas-presense-warning": {
+  "h": 1080,
+  "large": true,
+  "w": 1920
+ },
+ "audi-q7-battery-support": {
+  "h": 1080,
+  "large": true,
+  "w": 1920
+ },
+ "audi-q7-hood-open": {
+  "h": 5712,
+  "large": true,
+  "w": 4284
+ },
+ "fluke-terminal-kit": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "ford-cluster-after-programming": {
+  "h": 2250,
+  "large": true,
+  "w": 3000
+ },
+ "fuse-panel-meter": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "fuse-panel-voltage-test": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "gm-cluster-after-tcm": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "gmc-duramax-onsite": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "radar-connector": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "transmission-valve-body-code": {
+  "h": 1200,
+  "large": true,
+  "w": 1600
+ }
+}

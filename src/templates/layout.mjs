@@ -2,6 +2,7 @@ import { html, raw, inline } from '../lib/html.mjs';
 import { site, year } from '../data/site.mjs';
 import { national, washington, bySlug } from '../data/services.mjs';
 import { abs, graph, organization, website } from '../lib/schema.mjs';
+import { manifest, alt as photoAlt } from '../data/photos.mjs';
 
 export const PREVIEW = process.env.KAIZEN_PREVIEW === '1';
 
@@ -22,6 +23,22 @@ export function verifyBox(notes, title = 'Needs confirmation before launch') {
 
 export function mark(size = 40, cls = 'mark') {
   return html`<picture class="${cls}"><source srcset="/assets/img/kaizen-mark-96.webp 1x, /assets/img/kaizen-mark-192.webp 2x" type="image/webp"><img src="/assets/img/kaizen-mark-96.png" width="${size}" height="${size}" alt="" decoding="async"></picture>`;
+}
+
+/**
+ * Responsive photo. Falls back to a branded placeholder when the photo
+ * has not been added yet (labelled only in preview builds).
+ */
+export function photo(name, { cls = '', sizes = '100vw', eager = false, label = '' } = {}) {
+  const m = name && manifest[name];
+  if (!m) {
+    return html`<div class="ph ${cls}" role="presentation">${PREVIEW && label ? html`<span class="ph__label">Photo: ${label}</span>` : ''}</div>`;
+  }
+  const base = `/assets/photos/${name}`;
+  const w800 = Math.min(800, m.w);
+  const h800 = Math.round((m.h * w800) / m.w);
+  const webp = m.large ? `${base}-800.webp 800w, ${base}-1600.webp ${Math.min(1600, m.w)}w` : `${base}-800.webp ${w800}w`;
+  return html`<picture class="${cls}"><source type="image/webp" srcset="${webp}" sizes="${sizes}"><img src="${base}-800.jpg" width="${w800}" height="${h800}" alt="${photoAlt[name] || ''}" ${raw(eager ? 'fetchpriority="high"' : 'loading="lazy"')} decoding="async"></picture>`;
 }
 
 export function button(href, label, variant = 'primary', attrs = '') {
@@ -170,7 +187,7 @@ ${footer()}
 }
 
 /** Shared closing call-to-action band. */
-export function ctaBand({ title = 'Tell us about the vehicle.', text = 'Send the year, make, model, VIN and what you need. We will confirm whether we can do the job, and how, before you commit.', type = '' } = {}) {
+export function ctaBand({ title = 'Send the VIN. We confirm before you commit.', text = 'Year, make, model and what you need.', type = '' } = {}) {
   return html`<section class="cta-band" aria-labelledby="cta-title">
   <div class="wrap cta-band__inner">
     <div>
@@ -214,8 +231,8 @@ export function related(slugs) {
     </div></section>`;
 }
 
-export function faqList(faqs, id = 'faq') {
-  return html`<div class="faq">${faqs.map((f, i) => html`<details class="faq__item" ${i === 0 ? raw('open') : ''}>
+export function faqList(faqs, id = 'faq', { openFirst = true } = {}) {
+  return html`<div class="faq">${faqs.map((f, i) => html`<details class="faq__item" ${i === 0 && openFirst ? raw('open') : ''}>
     <summary><h3 class="faq__q">${f.q}</h3><span class="faq__icon" aria-hidden="true"></span></summary>
     <div class="faq__a"><p>${inline(f.a)}</p></div>
   </details>`)}</div>`;
