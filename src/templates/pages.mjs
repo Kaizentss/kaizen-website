@@ -1,0 +1,339 @@
+import { html, inline } from '../lib/html.mjs';
+import { layout, breadcrumb, button, requestHref, telLink, mailLink, serviceRows, verifyBox, ctaBand, url } from './layout.mjs';
+import { national, washington, services, requestTypes } from '../data/services.mjs';
+import { makes } from '../data/makes.mjs';
+import { site } from '../data/site.mjs';
+import { breadcrumbs, webPage, faqPage } from '../lib/schema.mjs';
+
+function simpleHero({ crumbs, eyebrow, title, lede, actions = '' }) {
+  return html`<section class="page-hero page-hero--simple"><div class="wrap">
+    ${breadcrumb(crumbs)}
+    <p class="eyebrow">${eyebrow}</p>
+    <h1 class="h1">${title}</h1>
+    ${lede ? html`<p class="lede">${inline(lede)}</p>` : ''}
+    ${actions}
+  </div></section>`;
+}
+
+/* ───────────── Services directory ───────────── */
+export function servicesPage() {
+  const path = '/services.html';
+  const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path }];
+  const remote = national.filter((s) => s.group === 'Remote programming');
+  const modules = national.filter((s) => s.group !== 'Remote programming');
+  const body = html`
+${simpleHero({ crumbs, eyebrow: 'Services', title: 'Automotive programming, cloning and diagnostic services', lede: 'Remote and mail-in services are available nationwide. In-person services are available across Washington State.' })}
+<section class="section section--tight" id="nationwide" aria-labelledby="n1"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Nationwide · Remote</p><h2 class="h2" id="n1">Remote programming and diagnostics</h2></div>
+  ${serviceRows(remote)}
+</div></section>
+<section class="section section--tight" aria-labelledby="n2"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Nationwide · Mail-in and remote</p><h2 class="h2" id="n2">Module programming, cloning and recovery</h2></div>
+  ${serviceRows(modules)}
+</div></section>
+<section class="section section--tight" id="washington" aria-labelledby="n3"><div class="wrap">
+  <div class="section-head"><p class="eyebrow">Washington State · In person</p><h2 class="h2" id="n3">Local services across Greater Puget Sound</h2></div>
+  ${serviceRows(washington)}
+</div></section>
+${ctaBand()}`;
+  const title = 'Programming, Cloning & Diagnostic Services | Kaizen Automotive';
+  const description = 'Every Kaizen service: remote OEM programming, ECU/BCM/TCM programming, module cloning, mail-in and board-level work, and Washington local service.';
+  return layout({ path, title, description, body, schema: [webPage({ path, title, description, type: 'CollectionPage' }), breadcrumbs(crumbs)] });
+}
+
+/* ───────────── Manufacturers ───────────── */
+export function manufacturersPage() {
+  const path = '/manufacturers.html';
+  const crumbs = [{ name: 'Home', path: '/' }, { name: 'Manufacturers', path }];
+  const origins = ['Domestic', 'Asian', 'European'];
+  const faqs = [
+    { q: 'Which vehicle manufacturers does Kaizen support?', a: `Kaizen works on ${makes.map((m) => m.name).join(', ')} vehicles. Support for a specific job depends on the model year, the module and the procedure the manufacturer allows.` },
+    { q: 'Can you program BMW, Mercedes-Benz or Ford modules remotely?', a: 'Remote programming is available for many modules on these brands through a compatible interface. Some procedures require specific hardware. Send the VIN and module to confirm.' },
+    { q: 'Do you use manufacturer software?', a: 'Yes. OEM programming is performed with the manufacturer\'s own service software. Kaizen is independent and not affiliated with any vehicle manufacturer.' },
+  ];
+  const body = html`
+${simpleHero({ crumbs, eyebrow: 'Manufacturer directory', title: 'Supported vehicle manufacturers', lede: 'Kaizen works across domestic, Asian and European platforms. Capability varies by model year, module and the procedures each manufacturer allows, so we confirm every job against the VIN.' })}
+<section class="section section--tight"><div class="wrap">
+  ${verifyBox(['Per-manufacturer capability (remote OEM programming, local programming, coding, cloning, bench, board-level, ADAS, supported interfaces) must be confirmed by Kaizen before each manufacturer gets its own page. Fill kaizenVerified in src/data/makes.mjs.', 'Confirm whether Porsche, Lexus, Subaru, Mazda, Volvo, Land Rover/Jaguar, Tesla or other EV makes should be added.'])}
+  ${origins.map((o) => html`<div class="mfr-group">
+    <h2 class="h2">${o} manufacturers</h2>
+    <div class="table-wrap"><table class="mfr-table">
+      <thead><tr><th scope="col">Manufacturer</th><th scope="col">Manufacturer service software</th><th scope="col">Typical Kaizen services</th></tr></thead>
+      <tbody>${makes.filter((m) => m.origin === o).map((m) => html`<tr>
+        <th scope="row">${m.full}</th>
+        <td>${m.platforms.join(', ')}</td>
+        <td>${m.kaizenVerified.length ? m.kaizenVerified.join(', ') : 'Remote and local programming, module cloning, diagnostics. Confirm by VIN.'}</td>
+      </tr>`)}</tbody>
+    </table></div>
+  </div>`)}
+  <p class="fineprint">Manufacturer software names are listed to describe each manufacturer's service ecosystem and are trademarks of their owners. Listing does not imply affiliation or endorsement.</p>
+</div></section>
+<section class="section section--tight section--panel"><div class="wrap home-faq">
+  <div><p class="eyebrow">Questions</p><h2 class="h2">Manufacturer coverage</h2></div>
+  <div class="faq">${faqs.map((f) => html`<details class="faq__item"><summary><h3 class="faq__q">${f.q}</h3><span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__a"><p>${f.a}</p></div></details>`)}</div>
+</div></section>
+${ctaBand()}`;
+  const title = 'Supported Vehicle Manufacturers | Kaizen Automotive';
+  const description = 'Makes Kaizen supports for remote OEM programming, module cloning and diagnostics: GM, Ford, Stellantis, Toyota, Honda, BMW, Mercedes-Benz, VW and Audi.';
+  return layout({ path, title, description, body, current: 'manufacturers', schema: [webPage({ path, title, description, type: 'CollectionPage' }), breadcrumbs(crumbs), faqPage(faqs)] });
+}
+
+/* ───────────── Washington service area ───────────── */
+export function serviceAreaPage() {
+  const path = '/washington-service-area.html';
+  const crumbs = [{ name: 'Home', path: '/' }, { name: 'Washington service area', path }];
+  const body = html`
+${simpleHero({ crumbs, eyebrow: 'Washington State', title: 'Local service across Greater Puget Sound', lede: `In-person programming, diagnostics and calibration for shops and vehicle owners in ${site.serviceArea.cities.slice(0, -1).join(', ')} and ${site.serviceArea.cities.at(-1)}. Remote and mail-in services remain available nationwide.` })}
+<section class="section section--tight"><div class="wrap area">
+  <div>
+    <h2 class="h2">Areas we serve</h2>
+    <ul class="area__cities">${site.serviceArea.cities.map((c) => html`<li>${c}</li>`)}<li>Greater Puget Sound</li></ul>
+    <p class="fineprint">These are service areas, not office locations. Contact us to confirm availability for your location.</p>
+    ${verifyBox(['Confirm how local service is delivered and whether any customer-facing facility address should be published. Lynnwood and Kent are not shown as locations until confirmed.'])}
+  </div>
+  <div>
+    <h2 class="h2">Local services</h2>
+    ${serviceRows(washington)}
+  </div>
+</div></section>
+<section class="section section--tight section--panel"><div class="wrap">
+  <div class="section-head section-head--split"><div><p class="eyebrow">Outside Washington?</p><h2 class="h2">Remote and mail-in, nationwide.</h2></div>
+  <p class="section-head__text">Shops anywhere in the US can use remote OEM programming, remote diagnostics and mail-in module services.</p></div>
+  ${button('/services.html#nationwide', 'Nationwide services', 'ghost')}
+</div></section>
+${ctaBand({ type: 'local-service' })}`;
+  const title = 'Washington Service Area: Seattle to Tacoma | Kaizen Automotive';
+  const description = 'Local OEM programming, electrical diagnostics and ADAS calibration across Seattle, Bellevue, Lynnwood, Everett, Kent, Renton, Auburn, Tacoma and Greater Puget Sound.';
+  return layout({ path, title, description, body, schema: [webPage({ path, title, description }), breadcrumbs(crumbs)] });
+}
+
+/* ───────────── About ───────────── */
+export function aboutPage() {
+  const path = '/about.html';
+  const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path }];
+  const body = html`
+${simpleHero({ crumbs, eyebrow: 'About Kaizen', title: 'Automotive technology specialists', lede: 'Kaizen Automotive is a Washington-based automotive technology company specializing in OEM programming, module programming and cloning, and complex electrical and network diagnostics.' })}
+<section class="section section--tight"><div class="wrap about">
+  <div class="prose">
+    <p>Vehicles now depend on dozens of networked control modules, and a growing share of repairs end with a programming or configuration step that only manufacturer software can complete. Most independent shops cannot justify every manufacturer subscription, interface and procedure, and they should not have to send the vehicle away to finish the job.</p>
+    <p>Kaizen exists to close that gap. We work as a technical extension of repair shops, collision centers, dealerships, transmission specialists and fleets: remotely anywhere in the United States, by mail for bench and board-level work, and in person across Washington State.</p>
+    <p><em>Kaizen</em> is the Japanese idea of continuous improvement. It describes how we work: test before replacing, confirm before programming, and learn something from every vehicle.</p>
+    <h2 class="h2">How we work</h2>
+    <ul class="ticks">
+      <li>We confirm feasibility against the VIN and part number before you commit.</li>
+      <li>We use manufacturer procedures and tell you when a job cannot be done remotely.</li>
+      <li>We document what was done and what the vehicle still needs.</li>
+      <li>We do not perform aftermarket tuning or disable safety or emissions systems.</li>
+    </ul>
+    <h2 class="h2">Independent</h2>
+    <p>Kaizen Automotive is not a dealership and is not affiliated with any vehicle manufacturer. ${site.credentials.nastf ? 'Kaizen is NASTF licensed for vehicle security work.' : ''}</p>
+  </div>
+  <aside>
+    ${verifyBox(['Add founder/technician bios with real names, roles, experience and training (with photos of the actual team if available). This is a strong trust signal for search and AI systems.', 'Confirm founding year, and whether Kaizen Automotive and X-Calibrate ADAS should reference each other.'])}
+    <dl class="spec">
+      <div class="spec__row"><dt>Company</dt><dd>${site.legalName}</dd></div>
+      <div class="spec__row"><dt>Phone</dt><dd>${telLink()}</dd></div>
+      <div class="spec__row"><dt>Email</dt><dd>${mailLink()}</dd></div>
+      <div class="spec__row"><dt>Remote coverage</dt><dd>United States</dd></div>
+      <div class="spec__row"><dt>Local coverage</dt><dd>${site.serviceArea.summary}, Washington</dd></div>
+    </dl>
+  </aside>
+</div></section>
+${ctaBand()}`;
+  const title = 'About Kaizen Automotive | Automotive Technology Specialists';
+  const description = 'Kaizen Automotive is a Washington-based automotive technology company: remote OEM programming, module cloning and diagnostics for repair shops.';
+  return layout({ path, title, description, body, current: 'about', schema: [webPage({ path, title, description, type: 'AboutPage' }), breadcrumbs(crumbs)] });
+}
+
+/* ───────────── Contact ───────────── */
+export function contactPage() {
+  const path = '/contact.html';
+  const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path }];
+  const body = html`
+${simpleHero({ crumbs, eyebrow: 'Contact', title: 'Contact Kaizen Automotive', lede: 'For a specific vehicle, the request form is fastest because it collects everything we need to confirm the job.' })}
+<section class="section section--tight"><div class="wrap contact">
+  <dl class="spec spec--wide">
+    <div class="spec__row"><dt>Phone</dt><dd>${telLink('link-strong')}</dd></div>
+    <div class="spec__row"><dt>Email</dt><dd>${mailLink('link-strong')}</dd></div>
+    <div class="spec__row"><dt>Remote and mail-in</dt><dd>Nationwide</dd></div>
+    <div class="spec__row"><dt>In-person service</dt><dd>${site.serviceArea.cities.join(', ')} and Greater Puget Sound</dd></div>
+    ${site.address ? html`<div class="spec__row"><dt>Address</dt><dd>${site.address.street}, ${site.address.locality}, ${site.address.region} ${site.address.postalCode}</dd></div>` : ''}
+  </dl>
+  <div class="contact__choices">
+    ${requestTypes.filter((r) => r.value !== 'quote').map((r) => html`<a class="choice" href="${requestHref(r.value)}"><span>Request ${r.label.replace(' (Washington)', '')}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>`)}
+    <a class="choice" href="${requestHref('quote')}"><span>Request a Quote</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+  </div>
+  ${verifyBox(['Add business hours once confirmed (site.openingHours).'])}
+</div></section>`;
+  const title = 'Contact Kaizen Automotive | Remote Programming & Diagnostics';
+  const description = `Contact Kaizen Automotive at ${site.phone.display} or ${site.email} for remote programming, module cloning, diagnostics and Washington local service.`;
+  return layout({ path, title, description, body, schema: [webPage({ path, title, description, type: 'ContactPage' }), breadcrumbs(crumbs)] });
+}
+
+/* ───────────── Request form ───────────── */
+export function requestPage() {
+  const path = '/request-service.html';
+  const crumbs = [{ name: 'Home', path: '/' }, { name: 'Request service', path }];
+  const endpoint = site.forms.endpoint;
+  const modules = ['ECM / PCM / ECU (engine or powertrain)', 'TCM (transmission)', 'BCM (body)', 'Instrument cluster', 'Immobilizer / keyless module', 'ADAS camera or radar', 'Airbag / restraint module', 'Gateway', 'Other / not sure'];
+  const equipment = ['J2534 pass-thru device', 'Autel MaxiSYS tablet', 'Manufacturer (OEM) tool', 'Programming power supply', 'None of these'];
+  const body = html`
+${simpleHero({ crumbs, eyebrow: 'Request service', title: 'Request service or a quote', lede: 'Tell us about the vehicle and the job. We review every request and reply with whether we can do it, what it needs, and next steps.' })}
+<section class="section section--tight"><div class="wrap request">
+  <form class="form" id="request-form" ${endpoint ? html`action="${endpoint}" method="post" enctype="multipart/form-data"` : html`action="mailto:${site.email}" method="post" enctype="text/plain"`} data-endpoint="${endpoint || ''}" data-mailto="${site.email}" novalidate>
+    <fieldset class="form__set">
+      <legend class="form__legend"><span>01</span> What do you need?</legend>
+      <div class="field">
+        <label for="f-service">Requested service <span class="req" aria-hidden="true">*</span></label>
+        <select id="f-service" name="service" required>
+          <option value="">Choose a service</option>
+          ${requestTypes.map((r) => html`<option value="${r.value}">${r.label}</option>`)}
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-specific">Specific service <span class="opt">(optional)</span></label>
+        <select id="f-specific" name="specific_service">
+          <option value="">Not sure</option>
+          ${services.map((s) => html`<option value="${s.slug}">${s.name}</option>`)}
+        </select>
+      </div>
+      <fieldset class="field field--choices">
+        <legend>Service preference</legend>
+        ${['Remote', 'Local (Washington)', 'Mail-in', 'Not sure'].map((v, i) => html`<label class="choice-input"><input type="radio" name="preference" value="${v}" ${i === 3 ? 'checked' : ''}><span>${v}</span></label>`)}
+      </fieldset>
+    </fieldset>
+
+    <fieldset class="form__set">
+      <legend class="form__legend"><span>02</span> Vehicle</legend>
+      <div class="field-row field-row--3">
+        <div class="field"><label for="f-year">Year <span class="req" aria-hidden="true">*</span></label><input id="f-year" name="vehicle_year" inputmode="numeric" pattern="(19|20)[0-9]{2}" maxlength="4" required autocomplete="off"></div>
+        <div class="field"><label for="f-make">Make <span class="req" aria-hidden="true">*</span></label><input id="f-make" name="vehicle_make" list="makes" required autocomplete="off"><datalist id="makes">${makes.map((m) => html`<option value="${m.name}">`)}</datalist></div>
+        <div class="field"><label for="f-model">Model <span class="req" aria-hidden="true">*</span></label><input id="f-model" name="vehicle_model" required autocomplete="off"></div>
+      </div>
+      <div class="field">
+        <label for="f-vin">VIN <span class="opt">(17 characters, recommended)</span></label>
+        <input id="f-vin" name="vin" maxlength="17" pattern="[A-HJ-NPR-Za-hj-npr-z0-9]{17}" autocomplete="off" spellcheck="false" aria-describedby="vin-help" class="mono">
+        <p class="help" id="vin-help">The VIN lets us confirm software and part compatibility. It is used only to assess your request.</p>
+      </div>
+    </fieldset>
+
+    <fieldset class="form__set">
+      <legend class="form__legend"><span>03</span> Module and equipment</legend>
+      <div class="field-row">
+        <div class="field">
+          <label for="f-module">Target module</label>
+          <select id="f-module" name="target_module"><option value="">Not applicable / not sure</option>${modules.map((m) => html`<option>${m}</option>`)}</select>
+        </div>
+        <div class="field">
+          <label for="f-partno">Module part number <span class="opt">(if known)</span></label>
+          <input id="f-partno" name="module_part_number" autocomplete="off" class="mono">
+        </div>
+      </div>
+      <fieldset class="field field--choices">
+        <legend>Replacement module condition</legend>
+        ${['Original', 'New', 'Used', 'Remanufactured', 'Not applicable'].map((v) => html`<label class="choice-input"><input type="radio" name="module_condition" value="${v}"><span>${v}</span></label>`)}
+      </fieldset>
+      <fieldset class="field field--choices">
+        <legend>Equipment available at the vehicle</legend>
+        ${equipment.map((v) => html`<label class="choice-input"><input type="checkbox" name="equipment" value="${v}"><span>${v}</span></label>`)}
+      </fieldset>
+      <div class="field">
+        <label for="f-equip-detail">Interface make and model <span class="opt">(optional)</span></label>
+        <input id="f-equip-detail" name="equipment_detail" autocomplete="off">
+      </div>
+    </fieldset>
+
+    <fieldset class="form__set">
+      <legend class="form__legend"><span>04</span> The problem</legend>
+      <div class="field">
+        <label for="f-desc">Description <span class="req" aria-hidden="true">*</span></label>
+        <textarea id="f-desc" name="description" rows="6" required aria-describedby="desc-help"></textarea>
+        <p class="help" id="desc-help">Symptoms, codes, what has been tested or replaced, and anything that happened before the problem started.</p>
+      </div>
+      <div class="field" data-uploads ${endpoint ? '' : 'hidden'}>
+        <label for="f-files">Photos or documents <span class="opt">(optional, up to ${site.forms.maxUploadMB} MB total)</span></label>
+        <input id="f-files" name="attachments" type="file" multiple accept="image/*,.pdf">
+        <p class="help">Module labels, scan reports and wiring photos are helpful.</p>
+      </div>
+      <p class="help" data-uploads-mailto ${endpoint ? 'hidden' : ''}>You can attach photos of module labels or scan reports in the email this form prepares.</p>
+    </fieldset>
+
+    <fieldset class="form__set">
+      <legend class="form__legend"><span>05</span> Your details</legend>
+      <div class="field-row">
+        <div class="field"><label for="f-name">Name or business <span class="req" aria-hidden="true">*</span></label><input id="f-name" name="name" required autocomplete="organization"></div>
+        <div class="field"><label for="f-phone">Phone <span class="req" aria-hidden="true">*</span></label><input id="f-phone" name="phone" type="tel" required autocomplete="tel"></div>
+      </div>
+      <div class="field"><label for="f-email">Email <span class="req" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" required autocomplete="email"></div>
+      <div class="hp" aria-hidden="true"><label for="f-website">Leave this field empty</label><input id="f-website" name="website" tabindex="-1" autocomplete="off"></div>
+    </fieldset>
+
+    <div class="form__submit">
+      <button class="btn btn--primary" type="submit"><span>${endpoint ? 'Send request' : 'Prepare request email'}</span></button>
+      <p class="help">${endpoint ? 'We reply by phone or email.' : html`This opens your email app with the request filled in, addressed to ${site.email}. Nothing is sent until you press send in your email app.`} See our <a href="/privacy.html">privacy notice</a>.</p>
+    </div>
+    <div class="form__status" role="status" aria-live="polite" tabindex="-1" data-status hidden></div>
+    <noscript><p class="help">JavaScript is off. You can also call ${site.phone.display} or email ${site.email} with the details above.</p></noscript>
+  </form>
+  <aside class="request__aside">
+    <div class="sticky">
+      <p class="eyebrow">Prefer to call?</p>
+      <p class="request__phone">${telLink('link-strong')}</p>
+      <p>${mailLink()}</p>
+      <h2 class="h3">Have ready</h2>
+      <ul class="ticks">
+        <li>Year, make, model and VIN</li>
+        <li>Module part number and a photo of its label</li>
+        <li>The interface you have at the vehicle</li>
+        <li>Codes and what has been tried</li>
+      </ul>
+      ${verifyBox(['Form delivery: no backend exists yet, so the form prepares an email. Set site.forms.endpoint to a form service URL (e.g. Formspree, Basin, Netlify Forms or your own) to enable direct submission and file uploads.'])}
+    </div>
+  </aside>
+</div></section>`;
+  const title = 'Request Programming, Cloning or Local Service | Kaizen';
+  const description = 'Request remote programming, module programming or cloning, Washington local service, electrical diagnostics or ADAS calibration from Kaizen Automotive.';
+  return layout({ path, title, description, body, schema: [webPage({ path, title, description }), breadcrumbs(crumbs)] });
+}
+
+/* ───────────── Privacy ───────────── */
+export function privacyPage() {
+  const path = '/privacy.html';
+  const crumbs = [{ name: 'Home', path: '/' }, { name: 'Privacy', path }];
+  const body = html`
+${simpleHero({ crumbs, eyebrow: 'Privacy', title: 'Privacy notice' })}
+<section class="section section--tight"><div class="wrap"><div class="prose prose--narrow">
+  ${verifyBox(['Have this notice reviewed before launch.'])}
+  <h2 class="h3">What we collect</h2>
+  <p>When you send a service request we receive the details you provide: your name or business, contact details, vehicle information including the VIN, and a description of the problem, plus any files you attach.</p>
+  <h2 class="h3">How we use it</h2>
+  <p>We use it to assess and respond to your request and to perform the work. We do not sell your information. Vehicle details from service work may be used, anonymized and without VINs or customer details, in technical articles.</p>
+  <h2 class="h3">Analytics and advertising</h2>
+  <p>This site uses Google tags to measure visits and advertising performance. Google may set cookies for this purpose. You can control ad personalization at <a href="https://adssettings.google.com" rel="noopener">Google Ad Settings</a>.</p>
+  <h2 class="h3">Contact</h2>
+  <p>Questions about your information: ${mailLink()}.</p>
+</div></div></section>`;
+  const title = 'Privacy Notice | Kaizen Automotive';
+  const description = 'How Kaizen Automotive collects and uses information submitted through service requests and website analytics.';
+  return layout({ path, title, description, body, schema: [webPage({ path, title, description }), breadcrumbs(crumbs)] });
+}
+
+/* ───────────── 404 ───────────── */
+export function notFoundPage() {
+  const body = html`
+<section class="page-hero page-hero--simple notfound"><div class="wrap">
+  <p class="eyebrow">Error 404</p>
+  <h1 class="h1">This page could not be found.</h1>
+  <p class="lede">The address may have changed. These are the most requested pages:</p>
+  <ul class="notfound__links">
+    <li><a href="/remote-oem-programming.html">Remote OEM programming</a></li>
+    <li><a href="/module-cloning.html">Module cloning</a></li>
+    <li><a href="/services.html">All services</a></li>
+    <li><a href="/request-service.html">Request service</a></li>
+    <li><a href="/">Home</a></li>
+  </ul>
+</div></section>`;
+  return layout({ path: '/404.html', title: 'Page not found | Kaizen Automotive', description: 'The requested page could not be found.', body, noindex: true });
+}
+
+export { url };
