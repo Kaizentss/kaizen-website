@@ -1,0 +1,47 @@
+# Render Blueprint for the Kaizen Automotive static site.
+#
+# The live site is an existing Render static site. Applying this file as a
+# Blueprint is optional: the same settings can be entered in the Render
+# Dashboard on the existing service (Settings > Build & Deploy, and
+# Redirects/Rewrites, and Headers). If you do sync it as a Blueprint, set
+# `name` to the existing service's name first so Render updates that service
+# instead of creating a new one.
+services:
+  - type: web
+    runtime: static
+    name: kaizen-website
+    branch: main
+    buildCommand: npm run build
+    staticPublishPath: dist
+    pullRequestPreviewsEnabled: true
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+    routes:
+      # Short aliases (same list as redirects.txt). No catch-all rewrite:
+      # a rewrite to /404.html would answer 200 and create soft 404s.
+      - type: redirect
+        source: /remote-programming
+        destination: /remote-oem-programming.html
+      - type: redirect
+        source: /ecu-cloning
+        destination: /module-cloning.html
+      - type: redirect
+        source: /module-programming
+        destination: /services.html
+      - type: redirect
+        source: /request
+        destination: /request-service.html

@@ -1,0 +1,222 @@
+import { html, raw, inline } from '../lib/html.mjs';
+import { site, year } from '../data/site.mjs';
+import { national, washington, bySlug } from '../data/services.mjs';
+import { abs, graph, organization, website } from '../lib/schema.mjs';
+
+export const PREVIEW = process.env.KAIZEN_PREVIEW === '1';
+
+/** Cache-busting version for CSS/JS, set by the build. */
+export const assetVersion = { v: '1' };
+
+const telLink = (cls = '') => html`<a href="tel:${site.phone.e164}" class="${cls}" data-track="phone">${site.phone.display}</a>`;
+const mailLink = (cls = '') => html`<a href="mailto:${site.email}" class="${cls}" data-track="email">${site.email}</a>`;
+export { telLink, mailLink };
+
+export const url = (slug) => `/${slug}.html`;
+
+/** Review-only placeholder. Never rendered in production builds. */
+export function verifyBox(notes, title = 'Needs confirmation before launch') {
+  if (!PREVIEW || !notes || !notes.length) return '';
+  return html`<aside class="verify" role="note"><p class="verify__title">${title}</p><ul>${notes.map((n) => html`<li>${n}</li>`)}</ul></aside>`;
+}
+
+export function mark(size = 40, cls = 'mark') {
+  return html`<picture class="${cls}"><source srcset="/assets/img/kaizen-mark-96.webp 1x, /assets/img/kaizen-mark-192.webp 2x" type="image/webp"><img src="/assets/img/kaizen-mark-96.png" width="${size}" height="${size}" alt="" decoding="async"></picture>`;
+}
+
+export function button(href, label, variant = 'primary', attrs = '') {
+  return html`<a class="btn btn--${variant}" href="${href}" ${raw(attrs)}><span>${label}</span><svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>`;
+}
+
+export const requestHref = (type) => `/request-service.html${type ? `?service=${type}` : ''}`;
+
+function navMenu(id, label, items, footer) {
+  return html`<li class="nav__item nav__item--menu">
+    <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="${id}">${label}<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+    <div class="nav__panel" id="${id}">
+      <ul class="nav__list">${items.map((s) => html`<li><a href="${url(s.slug)}"><span class="nav__name">${s.navTitle || s.name}</span><span class="nav__sum">${s.summary}</span></a></li>`)}</ul>
+      ${footer}
+    </div>
+  </li>`;
+}
+
+function header(current) {
+  const remote = national.filter((s) => s.group === 'Remote programming');
+  const modules = national.filter((s) => s.group !== 'Remote programming');
+  return html`<header class="site-header" data-header>
+  <div class="site-header__inner">
+    <a class="brand" href="/" aria-label="${site.name} home">${mark(36)}<span class="brand__word"><span class="brand__name">Kaizen</span><span class="brand__sub">Automotive</span></span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle><span class="sr-only">Menu</span><span class="nav-toggle__bars" aria-hidden="true"></span></button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul class="nav__root">
+        ${navMenu('menu-remote', 'Remote Programming', remote, html`<a class="nav__all" href="/services.html#nationwide">All nationwide services</a>`)}
+        ${navMenu('menu-modules', 'Modules & Cloning', modules, html`<a class="nav__all" href="/mail-in-module-programming.html">How mail-in service works</a>`)}
+        ${navMenu('menu-wa', 'Washington', washington, html`<a class="nav__all" href="/washington-service-area.html">Washington service area</a>`)}
+        <li class="nav__item"><a class="nav__link" href="/manufacturers.html"${current === 'manufacturers' ? raw(' aria-current="page"') : ''}>Manufacturers</a></li>
+        <li class="nav__item"><a class="nav__link" href="/knowledge/"${current === 'knowledge' ? raw(' aria-current="page"') : ''}>Knowledge Center</a></li>
+        <li class="nav__item"><a class="nav__link" href="/about.html"${current === 'about' ? raw(' aria-current="page"') : ''}>About</a></li>
+      </ul>
+      <div class="nav__actions">
+        ${telLink('nav__phone')}
+        ${button('/request-service.html', 'Request Service', 'primary', 'data-track="cta-header"')}
+      </div>
+    </nav>
+  </div>
+</header>`;
+}
+
+function footer() {
+  return html`<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <a class="brand brand--footer" href="/">${mark(44)}<span class="brand__word"><span class="brand__name">Kaizen</span><span class="brand__sub">Automotive</span></span></a>
+        <p>Automotive programming, module cloning and diagnostics. Remote service nationwide. Local service across Washington State.</p>
+        <p class="site-footer__contact">${telLink()}<br>${mailLink()}</p>
+      </div>
+      <div class="site-footer__col">
+        <h2 class="site-footer__h">Nationwide</h2>
+        <ul>${national.map((s) => html`<li><a href="${url(s.slug)}">${s.navTitle || s.name}</a></li>`)}</ul>
+      </div>
+      <div class="site-footer__col">
+        <h2 class="site-footer__h">Washington State</h2>
+        <ul>${washington.map((s) => html`<li><a href="${url(s.slug)}">${s.navTitle || s.name}</a></li>`)}</ul>
+        <h2 class="site-footer__h site-footer__h--gap">Company</h2>
+        <ul>
+          <li><a href="/about.html">About Kaizen</a></li>
+          <li><a href="/manufacturers.html">Manufacturers</a></li>
+          <li><a href="/knowledge/">Knowledge Center</a></li>
+          <li><a href="/washington-service-area.html">Service area</a></li>
+          <li><a href="/contact.html">Contact</a></li>
+          <li><a href="/request-service.html">Request service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="site-footer__bottom">
+      <p>© ${year} ${site.legalName}. Kaizen Automotive is an independent automotive technology company and is not affiliated with any vehicle manufacturer. Manufacturer names are used to describe compatibility only.</p>
+      <p><a href="/privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>`;
+}
+
+function tracking() {
+  const ids = [site.tracking.googleAdsId, site.tracking.ga4Id].filter(Boolean);
+  if (!ids.length) return '';
+  return raw(`<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=${ids[0]}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+${ids.map((id) => `  gtag('config', '${id}');`).join('\n')}
+</script>`);
+}
+
+/**
+ * @param {object} p
+ * @param {string} p.path        canonical path, e.g. "/module-cloning.html"
+ * @param {string} p.title       <title>
+ * @param {string} p.description meta description
+ * @param {Array}  p.schema      extra JSON-LD nodes
+ * @param {string} p.body        main content
+ */
+export function layout({ path, title, description, schema = [], body, current = '', ogType = 'website', noindex = false, image = '/assets/img/og-default.png' }) {
+  const canonical = abs(path === '/index.html' ? '/' : path);
+  const ld = graph(organization(), website(), ...schema);
+  const robots = noindex || PREVIEW ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1';
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+${tracking()}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${html`${title}`}</title>
+<meta name="description" content="${html`${description}`}">
+<link rel="canonical" href="${canonical}">
+<meta name="robots" content="${robots}">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:type" content="${ogType}">
+<meta property="og:site_name" content="${site.name}">
+<meta property="og:locale" content="${site.locale}">
+<meta property="og:title" content="${html`${title}`}">
+<meta property="og:description" content="${html`${description}`}">
+<meta property="og:url" content="${canonical}">
+<meta property="og:image" content="${abs(image)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/kaizen-mark-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css?v=${assetVersion.v}">
+<script>document.documentElement.classList.add('js')</script>
+<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+${PREVIEW ? '<div class="preview-bar" role="note">Preview build. Highlighted boxes mark content waiting for confirmation and are removed from the production build.</div>' : ''}
+${header(current)}
+<main id="main">
+${body}
+</main>
+${footer()}
+<script src="/assets/js/site.js?v=${assetVersion.v}" defer></script>
+</body>
+</html>
+`;
+}
+
+/** Shared closing call-to-action band. */
+export function ctaBand({ title = 'Tell us about the vehicle.', text = 'Send the year, make, model, VIN and what you need. We will confirm whether we can do the job, and how, before you commit.', type = '' } = {}) {
+  return html`<section class="cta-band" aria-labelledby="cta-title">
+  <div class="wrap cta-band__inner">
+    <div>
+      <p class="eyebrow eyebrow--dark">Request service</p>
+      <h2 class="cta-band__title" id="cta-title">${title}</h2>
+      <p class="cta-band__text">${text}</p>
+    </div>
+    <div class="cta-band__actions">
+      ${button(requestHref(type), 'Start a request', 'light', 'data-track="cta-band"')}
+      <p class="cta-band__direct">Or call ${telLink()}<br>Email ${mailLink()}</p>
+    </div>
+  </div>
+</section>`;
+}
+
+export function breadcrumb(items) {
+  return html`<nav class="crumbs" aria-label="Breadcrumb"><ol>${items.map((it, i) =>
+    i === items.length - 1
+      ? html`<li><span aria-current="page">${it.name}</span></li>`
+      : html`<li><a href="${it.path}">${it.name}</a></li>`)}</ol></nav>`;
+}
+
+export function serviceRows(list, { headingLevel = 3 } = {}) {
+  const H = `h${headingLevel}`;
+  return html`<ul class="rows">${list.map((s, i) => html`<li class="rows__item" data-reveal>
+    <a class="rows__link" href="${url(s.slug)}">
+      <span class="rows__idx" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+      ${raw(`<${H} class="rows__name">`)}${s.navTitle || s.name}${raw(`</${H}>`)}
+      <span class="rows__sum">${s.summary}</span>
+      <svg class="rows__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    </a></li>`)}</ul>`;
+}
+
+export function related(slugs) {
+  const list = slugs.map((s) => bySlug[s]).filter(Boolean);
+  if (!list.length) return '';
+  return html`<section class="section section--tight" aria-labelledby="related-title">
+    <div class="wrap">
+      <div class="section-head"><p class="eyebrow">Related services</p><h2 id="related-title" class="h2">Often needed alongside this</h2></div>
+      ${serviceRows(list)}
+    </div></section>`;
+}
+
+export function faqList(faqs, id = 'faq') {
+  return html`<div class="faq">${faqs.map((f, i) => html`<details class="faq__item" ${i === 0 ? raw('open') : ''}>
+    <summary><h3 class="faq__q">${f.q}</h3><span class="faq__icon" aria-hidden="true"></span></summary>
+    <div class="faq__a"><p>${inline(f.a)}</p></div>
+  </details>`)}</div>`;
+}

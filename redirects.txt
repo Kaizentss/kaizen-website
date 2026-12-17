@@ -1,0 +1,8 @@
+# Permanent redirects (Netlify / Cloudflare Pages _redirects format).
+# The original URLs are all kept as real pages, so nothing old needs redirecting.
+# These are short aliases that people or other sites may type or link to.
+/remote-programming        /remote-oem-programming.html   301
+/ecu-cloning               /module-cloning.html           301
+/module-programming        /services.html                 301
+/request                   /request-service.html          301
+/knowledge                 /knowledge/                    301
