@@ -3,6 +3,16 @@ import { site, year } from '../data/site.mjs';
 import { national, washington, bySlug } from '../data/services.mjs';
 import { abs, graph, organization, website } from '../lib/schema.mjs';
 import { manifest, alt as photoAlt } from '../data/photos.mjs';
+import { readFileSync as readLogos } from 'node:fs';
+
+const logoSizes = JSON.parse(readLogos(new URL('../assets/logos/logos.json', import.meta.url), 'utf8'));
+const logoSlug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+/** Manufacturer logo (decorative next to the make name). */
+export function makeLogo(name, cls = 'make-logo') {
+  const slug = logoSlug(name); const sz = logoSizes[slug];
+  if (!sz) return '';
+  return html`<img class="${cls}" src="/assets/logos/${slug}.webp" width="${sz[0]}" height="${sz[1]}" alt="" loading="lazy" decoding="async">`;
+}
 
 export const PREVIEW = process.env.KAIZEN_PREVIEW === '1';
 

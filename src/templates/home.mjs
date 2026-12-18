@@ -1,5 +1,5 @@
 import { html } from '../lib/html.mjs';
-import { layout, button, requestHref, url, ctaBand, photo } from './layout.mjs';
+import { layout, button, requestHref, url, ctaBand, photo, makeLogo } from './layout.mjs';
 import { slots, workGroups, manifest } from '../data/photos.mjs';
 import { washington } from '../data/services.mjs';
 import { makes } from '../data/makes.mjs';
@@ -76,7 +76,7 @@ export function homePage({ articles }) {
   <div class="wrap">
     <p class="eyebrow">Makes we work on</p>
     <h2 class="h2 sr-only" id="makes-title">Makes we work on</h2>
-    <ul class="make-wall">${makes.map((m) => html`<li>${m.name}</li>`)}</ul>
+    <ul class="logo-wall">${makes.map((m) => html`<li>${makeLogo(m.name)}<span>${m.name}</span></li>`)}</ul>
     <a class="link-arrow link-arrow--dark" href="/manufacturers.html">Check your vehicle</a>
   </div>
 </section>

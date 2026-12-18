@@ -1,5 +1,5 @@
 import { html, raw, inline } from '../lib/html.mjs';
-import { photo, layout, breadcrumb, button, requestHref, telLink, mailLink, serviceRows, verifyBox, ctaBand, url } from './layout.mjs';
+import { photo, layout, breadcrumb, button, requestHref, telLink, mailLink, serviceRows, verifyBox, ctaBand, url, makeLogo } from './layout.mjs';
 import { national, washington, services, requestTypes, serviceGroups } from '../data/services.mjs';
 import { makes } from '../data/makes.mjs';
 import { site } from '../data/site.mjs';
@@ -84,12 +84,12 @@ ${simpleHero({ crumbs, eyebrow: 'Manufacturer directory', title: 'Supported vehi
     <div class="table-wrap"><table class="mfr-table">
       <thead><tr><th scope="col">Make</th><th scope="col">Factory software</th></tr></thead>
       <tbody>${makes.filter((m) => m.origin === o).map((m) => html`<tr>
-        <th scope="row">${m.full}</th>
+        <th scope="row"><span class="mfr-make">${makeLogo(m.name, 'mfr-logo')}<span>${m.full}</span></span></th>
         <td>${m.platforms.join(', ')}</td>
       </tr>`)}</tbody>
     </table></div>
   </div>`)}
-  <p class="fineprint">Manufacturer software names are listed to describe each manufacturer's service ecosystem and are trademarks of their owners. Listing does not imply affiliation or endorsement.</p>
+  <p class="fineprint">Manufacturer software names are listed to describe each manufacturer's service ecosystem and and logos are trademarks of their owners. Listing does not imply affiliation or endorsement.</p>
 </div></section>
 <section class="section section--tight section--panel"><div class="wrap home-faq">
   <div><p class="eyebrow">Questions</p><h2 class="h2">Manufacturer coverage</h2></div>
