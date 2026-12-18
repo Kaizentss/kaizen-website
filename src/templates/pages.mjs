@@ -124,7 +124,7 @@ ${simpleHero({ crumbs, eyebrow: 'Pacific Northwest', title: 'Local in Washington
   <p class="section-head__text">Remote OEM programming, remote diagnostics and mail-in module work for shops anywhere in the US.</p></div>
   ${button('/services.html#nationwide', 'Nationwide services', 'ghost')}
 </div></section>
-${servedMap({ full: true })}
+${servedMap()}
 <section class="section section--tight"><div class="wrap about-short">
   <p class="big-line">Independent. ${site.credentials.nastf ? 'NASTF licensed. ' : ''}Based in Washington.</p>
   ${verifyBox(['Add real team photos and names (founder and technicians). Strong trust signal for people, Google and AI search.', 'Confirm founding year, and whether Kaizen Automotive and X-Calibrate ADAS should reference each other.'])}
