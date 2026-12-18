@@ -51,6 +51,7 @@ ${simpleHero({ crumbs, eyebrow: 'Services', title: 'Programming, cloning and dia
         <label class="picker__check"><input type="checkbox" name="services" value="${x}"><span><strong>${bySlug[x].navTitle || bySlug[x].name}</strong><small>${bySlug[x].summary}</small></span></label>
         <a class="picker__more" href="${url(x)}" aria-label="${bySlug[x].name} details">Details</a>
       </li>`)}</ul>
+      ${g.stepsFrom && bySlug[g.stepsFrom]?.steps ? html`<ol class="picker__steps">${bySlug[g.stepsFrom].steps.map((st, k) => html`<li><span>${k + 1}</span><strong>${st.t}</strong><small>${st.d}</small></li>`)}</ol>` : ''}
     </details>`)}
     <div class="picker__bar" data-picker-bar>
       <p class="picker__status" data-picker-status aria-live="polite">Nothing selected yet</p>

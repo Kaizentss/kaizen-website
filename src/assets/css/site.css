@@ -780,3 +780,8 @@ input[type='file'] { padding: 0.65rem; min-height: auto; }
 .picker__status { margin: 0; color: var(--silver); }
 .picker.has-selection .picker__status { color: #fff; }
 @media (max-width: 600px) { .picker__head { grid-template-columns: 64px 1fr 14px; } .picker__thumb, .picker__thumb img { width: 64px; height: 48px; } .picker__count { display: none; } }
+.picker__steps { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 10px; margin: 0 0 1.5rem; padding: 0; }
+.picker__steps li { border-top: 2px solid var(--red); padding: 0.9rem 0 0; }
+.picker__steps span { display: block; font: 500 var(--fs-0)/1 var(--mono); color: var(--red-2); margin-bottom: 0.5rem; }
+.picker__steps strong { display: block; color: #fff; }
+.picker__steps small { display: block; margin-top: 0.3rem; color: var(--silver-3); font-size: var(--fs-0); line-height: 1.4; }
