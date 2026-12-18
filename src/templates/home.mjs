@@ -66,7 +66,6 @@ export function homePage({ articles }) {
 
 <section class="section section--flush" aria-labelledby="work-title">
   <div class="wrap">
-    <p class="eyebrow">Our work</p>
     <h2 class="h2 sr-only" id="work-title">Our work</h2>
     <ul class="gallery">${homeWall().map((g) => html`<li data-reveal>${photo(g, { cls: 'gallery__img', sizes: '(max-width: 760px) 50vw, 33vw' })}</li>`)}</ul>
     <p class="more-link"><a class="link-arrow" href="/work.html">All our work</a></p>
