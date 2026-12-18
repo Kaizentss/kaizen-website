@@ -105,7 +105,7 @@ export function aboutPage() {
   const path = '/about.html';
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path }];
   const body = html`
-${simpleHero({ crumbs, eyebrow: 'Pacific Northwest', title: 'Local in Washington. Nationwide by remote.', lede: 'In person across Greater Puget Sound. Remote and mail-in anywhere in the US.', img: 'bmw-x1-hood-battery-support' })}
+${simpleHero({ crumbs, eyebrow: 'Pacific Northwest', title: 'Local in Washington. Nationwide by remote.', lede: 'Mobile across Greater Puget Sound: we come to your shop. Remote and mail-in anywhere in the US.', img: 'bmw-x1-hood-battery-support' })}
 <section class="section section--tight" id="washington"><div class="wrap area">
   <div>
     <h2 class="h2">Washington service area</h2>
