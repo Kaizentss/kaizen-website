@@ -942,3 +942,8 @@ code { background: var(--steel); border-radius: 4px; }
   .vhero--map { flex-direction: column; align-items: stretch; }
   .vhero--map .vhero__inner { padding-top: 0; }
 }
+
+/* No diamond accents anywhere (Roy 2026-12-18) */
+.eyebrow::before, .badges__list li::before, .hero::before, .hero::after, .page-hero::after, .cta-band::after, .link-diagram__chain li::before, .ticks li::before { content: none; display: none; }
+.eyebrow { gap: 0; }
+.ticks li { padding-left: 0; }
