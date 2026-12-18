@@ -1,6 +1,6 @@
 import { html } from '../lib/html.mjs';
 import { layout, button, requestHref, url, ctaBand, photo } from './layout.mjs';
-import { slots } from '../data/photos.mjs';
+import { slots, workGroups, manifest } from '../data/photos.mjs';
 import { washington } from '../data/services.mjs';
 import { makes } from '../data/makes.mjs';
 import { site } from '../data/site.mjs';
@@ -30,6 +30,15 @@ export function tileGrid(tiles, { big = true } = {}) {
     </a></li>`)}</ul>`;
 }
 
+/** Home photo wall: bench/board-level and cars in the shop, alternating, skipping photos used elsewhere on home. */
+function homeWall(n = 24) {
+  const used = new Set([slots.hero, slots.washington, ...homeTiles.map((t) => slots[t.slot])]);
+  const pick = (id) => (workGroups.find((g) => g.id === id)?.photos || []).filter((x) => manifest[x] && !used.has(x));
+  const a = pick('bench'), b = pick('car'), out = [];
+  for (let i = 0; out.length < n && (i < a.length || i < b.length); i++) { if (a[i]) out.push(a[i]); if (b[i] && out.length < n) out.push(b[i]); }
+  return out;
+}
+
 export function kaizenWay() {
   const items = slots.way.filter((w) => w.photo);
   return html`<section class="section section--flush" aria-labelledby="way-title">
@@ -56,55 +65,23 @@ export function homePage({ articles }) {
   </div>
 </section>
 
-<section class="badges" aria-label="Capabilities">
-  <ul class="wrap badges__list">
-    ${site.credentials.nastf ? html`<li>NASTF licensed</li>` : ''}
-    <li>OEM software</li><li>J2534 pass-thru</li><li>Autel Remote Expert</li><li>Bench &amp; board-level</li>
-  </ul>
+<section class="section section--flush" aria-labelledby="work-title">
+  <div class="wrap">
+    <p class="eyebrow">Our work</p>
+    <h2 class="h2 sr-only" id="work-title">Our work</h2>
+    <ul class="gallery">${homeWall().map((g) => html`<li data-reveal>${photo(g, { cls: 'gallery__img', sizes: '(max-width: 760px) 50vw, 33vw' })}</li>`)}</ul>
+    <p class="more-link"><a class="link-arrow" href="/work.html">All our work</a></p>
+  </div>
 </section>
 
 <section class="section section--flush" aria-labelledby="svc-title">
   <div class="wrap">
+    <p class="eyebrow">Services</p>
     <h2 class="h2 sr-only" id="svc-title">Services</h2>
     ${tileGrid(homeTiles)}
     <p class="more-link"><a class="link-arrow" href="/services.html">All services</a></p>
   </div>
 </section>
-
-${kaizenWay()}
-
-<section class="section section--flush" aria-labelledby="proof-title">
-  <div class="wrap">
-    <p class="eyebrow">Proof</p>
-    <h2 class="h2" id="proof-title">Front radar. Before and after.</h2>
-    <div class="ba">
-      <figure class="ba__item" data-reveal>${photo(slots.proof[0], { cls: 'ba__img', sizes: '(max-width: 760px) 50vw, 40vw' })}<figcaption><span>Before</span>4.3°</figcaption></figure>
-      <figure class="ba__item" data-reveal>${photo(slots.proof[1], { cls: 'ba__img', sizes: '(max-width: 760px) 50vw, 40vw' })}<figcaption><span>After</span>0.9°</figcaption></figure>
-    </div>
-    <p class="more-link"><a class="link-arrow" href="/work.html">More proof from real jobs</a></p>
-  </div>
-</section>
-
-<section class="section section--panel" aria-labelledby="how-title">
-  <div class="wrap">
-    <p class="eyebrow">Remote programming</p>
-    <h2 class="h2" id="how-title">Three steps. No shipping the car.</h2>
-    <ol class="big-steps">
-      <li data-reveal><span class="big-steps__n">1</span><strong>Connect</strong><span>Your J2534 or Autel tool, laptop and battery support.</span></li>
-      <li data-reveal><span class="big-steps__n">2</span><strong>We program</strong><span>Factory software, run remotely by our specialist.</span></li>
-      <li data-reveal><span class="big-steps__n">3</span><strong>Done</strong><span>Coded, relearned and scanned before we disconnect.</span></li>
-    </ol>
-  </div>
-</section>
-
-${slots.gallery.length ? html`<section class="section section--flush" aria-labelledby="gal-title">
-  <div class="wrap">
-    <p class="eyebrow">From our bays</p>
-    <h2 class="h2" id="gal-title">Real jobs. Real modules.</h2>
-    <ul class="gallery">${slots.gallery.map((g) => html`<li data-reveal>${photo(g, { cls: 'gallery__img', sizes: '(max-width: 760px) 50vw, 25vw' })}</li>`)}</ul>
-    <p class="more-link"><a class="link-arrow" href="/work.html">See all our work</a></p>
-  </div>
-</section>` : ''}
 
 <section class="section section--light" aria-labelledby="makes-title">
   <div class="wrap">
@@ -115,13 +92,21 @@ ${slots.gallery.length ? html`<section class="section section--flush" aria-label
   </div>
 </section>
 
+<section class="badges" aria-label="Capabilities">
+  <ul class="wrap badges__list">
+    ${site.credentials.nastf ? html`<li>NASTF licensed</li>` : ''}
+    <li>OEM software</li><li>J2534 pass-thru</li><li>Autel Remote Expert</li><li>Bench &amp; board-level</li>
+  </ul>
+</section>
+
 <section class="split" aria-labelledby="wa-title">
   ${photo(slots.washington, { cls: 'split__img', sizes: '(max-width: 900px) 100vw, 50vw', label: 'Washington: on-site job' })}
   <div class="split__body">
-    <p class="eyebrow">Washington State</p>
-    <h2 class="h2" id="wa-title">We come to your shop.</h2>
+    <p class="eyebrow">Pacific Northwest</p>
+    <h2 class="h2" id="wa-title">Local in Washington. Nationwide by remote.</h2>
     <ul class="chips">${site.serviceArea.cities.map((c) => html`<li>${c}</li>`)}</ul>
     <ul class="mini-links">${washington.map((s) => html`<li><a href="${url(s.slug)}">${s.navTitle || s.name}</a></li>`)}</ul>
+    <p class="more-link"><a class="link-arrow" href="/about.html">About Kaizen</a></p>
   </div>
 </section>
 

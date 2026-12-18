@@ -617,7 +617,7 @@ export const services = [
     ],
     faqs: [
       { q: 'Do you come to our shop?', a: 'Contact us with your location and the job. We will confirm how and where the work can be done.' },
-      { q: 'Which areas do you cover?', a: 'Greater Puget Sound, including Seattle, Bellevue, Lynnwood, Everett, Kent, Renton, Auburn and Tacoma. See [service area](/washington-service-area.html).' },
+      { q: 'Which areas do you cover?', a: 'Greater Puget Sound, including Seattle, Bellevue, Lynnwood, Everett, Kent, Renton, Auburn and Tacoma. See [service area](/about.html#washington).' },
     ],
     related: ['electrical-diagnostics', 'key-programming', 'adas-calibration', 'remote-oem-programming'],
     requestType: 'local-service',
@@ -841,6 +841,11 @@ export const services = [
     ],
     faqs: [
       { q: 'Why are pre- and post-repair scans required?', a: 'Modern vehicles can store faults with no warning light. Scans document the vehicle\'s condition and confirm the repair is complete, which many manufacturers require after collision repair.' },
+    ],
+    receiptsTitle: 'The scan report: factory software',
+    receipts: [
+      { photo: 'proof-ista-control-unit-tree', tool: 'BMW ISTA.', caption: 'Control unit tree after a full vehicle test. Fault memory 0.' },
+      { photo: 'proof-topix-modules-responded', tool: 'JLR TOPIx.', caption: 'Every module responded. No DTCs in the selected range.' },
     ],
     related: ['adas-calibration', 'electrical-diagnostics', 'can-bus-network-diagnostics', 'local-oem-programming'],
     requestType: 'local-service',

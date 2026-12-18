@@ -34,6 +34,12 @@ services:
       # Short aliases (same list as redirects.txt). No catch-all rewrite:
       # a rewrite to /404.html would answer 200 and create soft 404s.
       - type: redirect
+        source: /washington-service-area.html
+        destination: /about.html
+      - type: redirect
+        source: /washington-service-area
+        destination: /about.html
+      - type: redirect
         source: /remote-programming
         destination: /remote-oem-programming.html
       - type: redirect

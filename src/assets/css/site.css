@@ -747,3 +747,10 @@ input[type='file'] { padding: 0.65rem; min-height: auto; }
 .chips--links a::after { content: ' →'; color: var(--red, #e10600); }
 .chips--links a:hover { background: var(--ink-3, #222); }
 .gallery--receipts .gallery__img img, .gallery--receipts img { object-fit: contain; background: #f4f4f4; }
+
+/* ---------- Scan report receipts (service pages) ---------- */
+.receipts { display: grid; gap: 1.5rem; }
+.receipt { margin: 0; background: #f4f4f4; border: 1px solid var(--line); }
+.receipt__img, .receipt__img img { display: block; width: 100%; height: auto; }
+.receipt figcaption { padding: 0.9rem 1.1rem; background: var(--ink); border-top: 2px solid var(--red); font-size: var(--fs-1); color: var(--silver); }
+.receipt figcaption strong { color: #fff; font-weight: 700; margin-right: 0.35rem; }

@@ -55,11 +55,10 @@ function header(current) {
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle><span class="sr-only">Menu</span><span class="nav-toggle__bars" aria-hidden="true"></span></button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul class="nav__root">
-        ${link('/services.html', 'Services', 'services')}
         ${link('/work.html', 'Our Work', 'work')}
+        ${link('/services.html', 'Services', 'services')}
         ${link('/manufacturers.html', 'Makes', 'manufacturers')}
-        ${link('/washington-service-area.html', 'Washington', 'washington')}
-        ${link('/about.html', 'About', 'about')}
+        ${link('/about.html', 'Washington & About', 'about')}
       </ul>
       <div class="nav__actions">
         ${telLink('nav__phone')}
@@ -91,7 +90,7 @@ function footer() {
           <li><a href="/about.html">About Kaizen</a></li>
           <li><a href="/manufacturers.html">Manufacturers</a></li>
           <li><a href="/knowledge/">Knowledge Center</a></li>
-          <li><a href="/washington-service-area.html">Service area</a></li>
+          <li><a href="/about.html#washington">Service area</a></li>
           <li><a href="/contact.html">Contact</a></li>
           <li><a href="/request-service.html">Request service</a></li>
         </ul>

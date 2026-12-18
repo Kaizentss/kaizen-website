@@ -6,3 +6,5 @@
 /module-programming        /services.html                 301
 /request                   /request-service.html          301
 /knowledge                 /knowledge/                    301
+/washington-service-area.html /about.html 301
+/washington-service-area /about.html 301

@@ -94,17 +94,18 @@ ${ctaBand()}`;
   return layout({ path, title, description, body, current: 'manufacturers', schema: [webPage({ path, title, description, type: 'CollectionPage' }), breadcrumbs(crumbs), faqPage(faqs)] });
 }
 
-/* ───────────── Washington service area ───────────── */
-export function serviceAreaPage() {
-  const path = '/washington-service-area.html';
-  const crumbs = [{ name: 'Home', path: '/' }, { name: 'Washington service area', path }];
+/* ───────────── About ───────────── */
+export function aboutPage() {
+  const path = '/about.html';
+  const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path }];
   const body = html`
-${simpleHero({ crumbs, eyebrow: 'Washington State', title: 'Local service across Greater Puget Sound', lede: 'In-person programming, diagnostics and calibration across Greater Puget Sound.' , img: 'washington' })}
-<section class="section section--tight"><div class="wrap area">
+${simpleHero({ crumbs, eyebrow: 'Pacific Northwest', title: 'Local in Washington. Nationwide by remote.', lede: 'In person across Greater Puget Sound. Remote and mail-in anywhere in the US.', img: 'bmw-x1-hood-battery-support' })}
+${kaizenWay()}
+<section class="section section--tight" id="washington"><div class="wrap area">
   <div>
-    <h2 class="h2">Areas we serve</h2>
+    <h2 class="h2">Washington service area</h2>
     <ul class="area__cities">${site.serviceArea.cities.map((c) => html`<li>${c}</li>`)}<li>Greater Puget Sound</li></ul>
-    <p class="fineprint">These are service areas, not office locations. Contact us to confirm availability for your location.</p>
+    <p class="fineprint">Service areas, not office locations. Call to confirm availability for your location.</p>
     ${verifyBox(['Confirm how local service is delivered and whether any customer-facing facility address should be published. Lynnwood and Kent are not shown as locations until confirmed.'])}
   </div>
   <div>
@@ -112,41 +113,28 @@ ${simpleHero({ crumbs, eyebrow: 'Washington State', title: 'Local service across
     ${serviceRows(washington)}
   </div>
 </div></section>
-<section class="section section--tight section--panel"><div class="wrap">
-  <div class="section-head section-head--split"><div><p class="eyebrow">Outside Washington?</p><h2 class="h2">Remote and mail-in, nationwide.</h2></div>
-  <p class="section-head__text">Shops anywhere in the US can use remote OEM programming, remote diagnostics and mail-in module services.</p></div>
+<section class="section section--tight section--panel" id="nationwide"><div class="wrap">
+  <div class="section-head section-head--split"><div><p class="eyebrow">Outside Washington</p><h2 class="h2">Remote and mail-in, nationwide.</h2></div>
+  <p class="section-head__text">Remote OEM programming, remote diagnostics and mail-in module work for shops anywhere in the US.</p></div>
   ${button('/services.html#nationwide', 'Nationwide services', 'ghost')}
 </div></section>
-${ctaBand({ type: 'local-service' })}`;
-  const title = 'Washington Service Area: Seattle to Tacoma | Kaizen Automotive';
-  const description = 'Local OEM programming, electrical diagnostics and ADAS calibration across Seattle, Bellevue, Lynnwood, Everett, Kent, Renton, Auburn, Tacoma and Greater Puget Sound.';
-  return layout({ path, title, description, body, current: 'washington', schema: [webPage({ path, title, description }), breadcrumbs(crumbs)] });
-}
-
-/* ───────────── About ───────────── */
-export function aboutPage() {
-  const path = '/about.html';
-  const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path }];
-  const body = html`
-${simpleHero({ crumbs, eyebrow: 'About Kaizen', title: 'The Kaizen way', lede: 'Test first. Confirm first. Factory procedure. Every job documented.', img: 'hyundai-azera-kaizen-bay' })}
-${kaizenWay()}
 <section class="section section--tight"><div class="wrap about-short">
-  <p class="big-line">Independent. ${site.credentials.nastf ? 'NASTF licensed. ' : ''}Remote nationwide. In person across Washington.</p>
+  <p class="big-line">Independent. ${site.credentials.nastf ? 'NASTF licensed. ' : ''}Based in Washington.</p>
   ${verifyBox(['Add real team photos and names (founder and technicians). Strong trust signal for people, Google and AI search.', 'Confirm founding year, and whether Kaizen Automotive and X-Calibrate ADAS should reference each other.'])}
   <details class="more">
     <summary><h2 class="h3">Our story</h2><span class="faq__icon" aria-hidden="true"></span></summary>
     <div class="more__body prose">
       <p>Vehicles now depend on dozens of networked control modules, and a growing share of repairs end with a programming or configuration step that only manufacturer software can complete. Most independent shops cannot justify every manufacturer subscription, interface and procedure, and they should not have to send the vehicle away to finish the job.</p>
-      <p>Kaizen exists to close that gap. We work as a technical extension of repair shops, collision centers, dealerships, transmission specialists and fleets: remotely anywhere in the United States, by mail for bench and board-level work, and in person across Washington State.</p>
-      <p><em>Kaizen</em> is the Japanese idea of continuous improvement. It describes how we work: test before replacing, confirm before programming, and learn something from every vehicle.</p>
+      <p>Kaizen works as a technical extension of repair shops, collision centers, dealerships, transmission specialists and fleets: in person across Washington State, remotely anywhere in the United States, and by mail for bench and board-level work.</p>
+      <p><em>Kaizen</em> is the Japanese idea of continuous improvement: test before replacing, confirm before programming, and learn something from every vehicle.</p>
       <p>We do not perform aftermarket tuning or disable safety or emissions systems. Kaizen Automotive is not a dealership and is not affiliated with any vehicle manufacturer.</p>
       <p>${site.legalName} · ${telLink()} · ${mailLink()}</p>
     </div>
   </details>
 </div></section>
 ${ctaBand()}`;
-  const title = 'About Kaizen Automotive | Automotive Technology Specialists';
-  const description = 'Kaizen Automotive is a Washington-based automotive technology company: remote OEM programming, module cloning and diagnostics for repair shops.';
+  const title = 'About Kaizen Automotive | Washington-Based, Nationwide Remote';
+  const description = 'Kaizen Automotive is based in Washington: in-person programming, diagnostics and ADAS calibration across Seattle to Tacoma, plus remote OEM programming nationwide.';
   return layout({ path, title, description, body, current: 'about', schema: [webPage({ path, title, description, type: 'AboutPage' }), breadcrumbs(crumbs)] });
 }
 
@@ -343,13 +331,13 @@ export function notFoundPage() {
 
 export { url };
 
-/* ───────────── Our work (photo proof) ───────────── */
+/* ───────────── Our work ───────────── */
 export function workPage() {
   const path = '/work.html';
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Our work', path }];
   const groups = workGroups.map((g) => ({ ...g, list: g.photos.filter((x) => manifest[x]) })).filter((g) => g.list.length);
   const body = html`
-${simpleHero({ crumbs, eyebrow: 'Our work', title: 'Real jobs. Real proof.', lede: 'Straight from our repair orders. Plates, VINs and customer details removed.', img: 'fem-mcu-eeprom' })}
+${simpleHero({ crumbs, eyebrow: 'Our work', title: 'Our work', lede: 'Board-level, bench and on the car.', img: 'fem-mcu-eeprom' })}
 ${groups.map((g) => html`<section class="section section--flush" aria-labelledby="w-${g.id}"><div class="wrap">
   <h2 class="h2" id="w-${g.id}">${g.title}</h2>
   <ul class="gallery gallery--work${g.id === 'proof' ? ' gallery--receipts' : ''}">${g.list.map((x) => html`<li data-reveal><figure>${photo(x, { cls: 'gallery__img', sizes: '(max-width: 760px) 50vw, 25vw' })}</figure></li>`)}</ul>

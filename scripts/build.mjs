@@ -19,7 +19,7 @@ import { parseFrontMatter, markdown } from '../src/lib/markdown.mjs';
 import { assetVersion, PREVIEW } from '../src/templates/layout.mjs';
 import { homePage } from '../src/templates/home.mjs';
 import { servicePage } from '../src/templates/service.mjs';
-import { servicesPage, manufacturersPage, serviceAreaPage, aboutPage, workPage, contactPage, requestPage, privacyPage, notFoundPage } from '../src/templates/pages.mjs';
+import { servicesPage, manufacturersPage, aboutPage, workPage, contactPage, requestPage, privacyPage, notFoundPage } from '../src/templates/pages.mjs';
 import { knowledgeIndex, articlePage, TYPE_LABELS } from '../src/templates/knowledge.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -63,7 +63,6 @@ for (const s of services) {
   add(`/${s.slug}.html`, servicePage(s, { articles: rel }), { priority: s.scope === 'national' ? 0.9 : 0.8 });
 }
 add('/manufacturers.html', manufacturersPage(), { priority: 0.7 });
-add('/washington-service-area.html', serviceAreaPage(), { priority: 0.7 });
 add('/about.html', aboutPage(), { priority: 0.5 });
 add('/work.html', workPage(), { priority: 0.7 });
 add('/contact.html', contactPage(), { priority: 0.5 });
@@ -126,7 +125,7 @@ ${services.filter((s) => s.scope === 'wa').map(svcLine).join('\n')}
 ## Reference
 - [All services](${site.url}/services.html)
 - [Supported manufacturers](${site.url}/manufacturers.html)
-- [Washington service area](${site.url}/washington-service-area.html)
+- [Washington service area and about](${site.url}/about.html)
 - [Request service](${site.url}/request-service.html)
 
 ## Knowledge Center

@@ -56,6 +56,11 @@ export function servicePage(s, { articles = [] } = {}) {
     <ul class="chips chips--big chips--links">${children.map((c) => html`<li><a href="${url(c.slug)}">${c.navTitle || c.name}</a></li>`)}</ul>
   </section>` : ''}
 
+  ${s.receipts?.length ? html`<section class="svc__block" aria-labelledby="receipts-h">
+    <h2 class="h2" id="receipts-h">${s.receiptsTitle || 'The report'}</h2>
+    <div class="receipts">${s.receipts.map((r) => html`<figure class="receipt" data-reveal>${photo(r.photo, { cls: 'receipt__img', sizes: '(max-width: 960px) 100vw, 1100px' })}<figcaption><strong>${r.tool}</strong> ${r.caption}</figcaption></figure>`)}</div>
+  </section>` : ''}
+
   <section class="svc__block" aria-labelledby="process-h">
     <h2 class="h2" id="process-h">How it works</h2>
     <ol class="big-steps big-steps--${Math.min(s.steps.length, 5)}">${s.steps.map((st, i) => html`<li data-reveal><span class="big-steps__n">${i + 1}</span><strong>${st.t}</strong></li>`)}</ol>
