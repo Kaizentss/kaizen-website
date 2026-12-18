@@ -338,10 +338,11 @@ export function workPage() {
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Our work', path }];
   const groups = workGroups.map((g) => ({ ...g, list: g.photos.filter((x) => manifest[x]) })).filter((g) => g.list.length);
   const body = html`
-${simpleHero({ crumbs, eyebrow: 'Our work', title: 'Our work', lede: 'Board-level, bench and on the car.', img: 'fem-mcu-eeprom' })}
-${groups.map((g) => html`<section class="section section--flush" aria-labelledby="w-${g.id}"><div class="wrap">
-  <h2 class="h2" id="w-${g.id}">${g.title}</h2>
-  <ul class="gallery gallery--work${g.id === 'proof' ? ' gallery--receipts' : ''}">${g.list.map((x) => html`<li data-reveal><figure>${photo(x, { cls: 'gallery__img', sizes: '(max-width: 760px) 50vw, 25vw' })}</figure></li>`)}</ul>
+<h1 class="sr-only">Kaizen Automotive job photos</h1>
+<nav class="jump" aria-label="Sections"><div class="wrap"><ul class="jump__list">${groups.map((g) => html`<li><a href="#w-${g.id}">${g.title}</a></li>`)}</ul></div></nav>
+${groups.map((g) => html`<section class="section section--flush work-sec" id="w-${g.id}" aria-labelledby="w-${g.id}-h"><div class="wrap">
+  <h2 class="h2" id="w-${g.id}-h">${g.title}</h2>
+  <ul class="gallery gallery--work${g.id === 'proof' ? ' gallery--receipts' : ''}" data-lightbox="${g.title}">${g.list.map((x) => html`<li data-reveal><figure><button type="button" class="gallery__open" data-full="/assets/photos/${x}-${manifest[x].large ? '1600' : '800'}.webp" data-alt="${photoAlt[x] || ''}" aria-label="Open photo: ${photoAlt[x] || g.title}">${photo(x, { cls: 'gallery__img', sizes: '(max-width: 760px) 50vw, 25vw' })}</button></figure></li>`)}</ul>
 </div></section>`)}`;
   const title = 'Our Work: Programming, Cloning & Diagnostic Jobs | Kaizen';
   const description = 'Photos from real Kaizen jobs: module cloning and bench programming, electrical and network diagnosis, ADAS faults and on-site programming.';
