@@ -89,7 +89,7 @@ export const alt = {
   'diag-backprobe-green-connector': 'Back-probing a module connector during diagnosis',
   'lexus-ls-bay': 'Lexus LS in the bay with the hood up for module work',
   'diag-meter-engine-bay': 'Meter reading taken at an engine bay connector',
-  'bench-ecu-breakout': 'Engine computer wired to a breakout box on the bench',
+  'bench-ecu-wired-on-mat': 'Engine computer wired up for programming on the bench mat',
   'bench-ecu-harness': 'Engine computer on the bench with a test harness connected',
   'adas-tacoma-calibration-frame': 'Toyota Tacoma lined up with the ADAS calibration frame',
   'diag-connector-terminals': 'Connector terminals inspected by hand',
@@ -190,7 +190,7 @@ export const slots = {
     'j2534-remote-programming': 'proof-fdrs-lin-init-complete',
     'remote-diagnostics': 'diag-scan-tablet',
     'module-cloning': 'dme-donor-on-bench',
-    'bench-programming': 'bench-ecu-breakout',
+    'bench-programming': 'bench-ecu-wired-on-mat',
     'board-level-programming': 'fem-board-open',
     'mail-in-module-programming': 'dme-on-bench-mat',
     'failed-module-recovery': 'corroded-pcm-in-hand',
@@ -228,7 +228,7 @@ export const workGroups = [
   ] },
   { id: 'bench', title: 'Bench, board-level and cloning', photos: [
     // one theme per row: bench setups, BMW FEM board, chip-level, DME donor clone job, DME units, modules in hand
-    'bench-ecu-breakout', 'bench-ecu-harness', 'dme-bench-connectors', 'dme-connector-pins',
+    'bench-ecu-wired-on-mat', 'bench-ecu-harness', 'dme-bench-connectors', 'dme-connector-pins',
     'fem-module-housing', 'fem-board-open', 'fem-board-full', 'fem-board-led',
     'fem-mcu-chip', 'fem-eeprom-chip', 'corroded-pcm-in-hand', 'transmission-valve-body-code',
     'dme-donor-jumpers', 'dme-donor-on-bench', 'dme-install-this-one', 'dme-label-used-replacement',

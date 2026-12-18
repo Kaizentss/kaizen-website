@@ -871,7 +871,7 @@ export const requestTypes = [
 /** Services page picker, in Roy's priority order. Each group lists service slugs. */
 export const serviceGroups = [
   { id: 'remote', name: 'Remote programming / remote diagnostics', where: 'Nationwide', photo: 'ford-cluster-after-programming', slugs: ['remote-oem-programming', 'remote-ecu-programming', 'remote-bcm-programming', 'remote-tcm-programming', 'autel-remote-expert', 'j2534-remote-programming', 'module-coding-configuration', 'remote-diagnostics'] },
-  { id: 'modules', name: 'Module programming, cloning and recovery', where: 'Bench, board-level and in person', photo: 'bench-ecu-breakout', slugs: ['bench-programming', 'board-level-programming', 'module-cloning', 'failed-module-recovery', 'local-oem-programming'] },
+  { id: 'modules', name: 'Module programming, cloning and recovery', where: 'Bench, board-level and in person', photo: 'bench-ecu-wired-on-mat', slugs: ['bench-programming', 'board-level-programming', 'module-cloning', 'failed-module-recovery', 'local-oem-programming'] },
   { id: 'mail-in', name: 'Mail-in module services', where: 'Nationwide', photo: 'dme-on-bench-mat', slugs: ['mail-in-module-programming'], stepsFrom: 'mail-in-module-programming' },
   { id: 'diagnostics', name: 'Diagnostics, ADAS calibration and keys', where: 'Washington · mobile, we come to your shop', photo: 'diag-breakout-lead-kit', slugs: ['electrical-diagnostics', 'can-bus-network-diagnostics', 'pre-post-repair-scanning', 'adas-calibration', 'key-programming'] },
 ];

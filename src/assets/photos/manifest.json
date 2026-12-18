@@ -129,17 +129,17 @@
   "large": true,
   "w": 1080
  },
- "bench-ecu-breakout": {
-  "h": 1920,
-  "large": true,
-  "w": 1440
- },
  "bench-ecu-harness": {
   "h": 1920,
   "large": true,
   "w": 1440
  },
  "bench-ecu-probe-ab": {
+  "h": 3024,
+  "large": true,
+  "w": 4032
+ },
+ "bench-ecu-wired-on-mat": {
   "h": 3024,
   "large": true,
   "w": 4032

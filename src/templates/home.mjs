@@ -5,7 +5,7 @@ import { washington } from '../data/services.mjs';
 import { makes } from '../data/makes.mjs';
 import { site } from '../data/site.mjs';
 import { webPage, faqPage } from '../lib/schema.mjs';
-import { servedMap } from './served.mjs';
+import { served } from '../data/served.mjs';
 
 const homeFaqs = [
   { q: 'Who offers remote automotive programming nationwide?', a: 'Kaizen Automotive provides remote OEM programming to repair shops across the United States. Your technician connects a J2534 pass-thru interface or a supported Autel tool to the vehicle, and Kaizen runs the manufacturer\'s programming software remotely.' },
@@ -34,7 +34,7 @@ export function tileGrid(tiles, { big = true } = {}) {
 /** Home photo wall: bench/board-level and cars in the shop, alternating, skipping photos used elsewhere on home. */
 function homeWall(n = 24, cols = 4) {
   // checkerboard rhythm: bench/board and vehicle alternate along each row and down each column (vehicles only from Mobile)
-  const used = new Set([slots.hero, slots.washington, ...homeTiles.map((t) => slots[t.slot])]);
+  const used = new Set([slots.washington, ...homeTiles.map((t) => slots[t.slot]), ...Object.values(slots.service)]);
   const pick = (id) => (workGroups.find((g) => g.id === id)?.photos || []).filter((x) => manifest[x] && !used.has(x));
   const detail = /^(key-|tesla-service|.*cluster|ford-sync|.*battery-support)/;
   const a = pick('bench'), b = pick('car').filter((x) => !detail.test(x)), out = [];
@@ -47,8 +47,8 @@ function homeWall(n = 24, cols = 4) {
 
 export function homePage({ articles }) {
   const body = html`
-<section class="vhero" aria-labelledby="hero-title">
-  ${photo(slots.hero, { cls: 'vhero__img', eager: true, label: 'hero: technician programming a module' })}
+<section class="vhero vhero--map" aria-labelledby="hero-title">
+  <img class="vhero__map" src="/assets/img/served-map.svg" width="1000" height="600" alt="" fetchpriority="high" decoding="async">
   <div class="wrap vhero__inner">
     <p class="eyebrow">Remote nationwide · In person in Washington</p>
     <h1 class="vhero__title" id="hero-title">OEM Programming, Module Cloning <span class="hero__amp">&amp;</span> Diagnostics</h1>
@@ -57,6 +57,10 @@ export function homePage({ articles }) {
       ${button(requestHref(), 'Request service', 'primary', 'data-track="cta-hero"')}
       <a class="btn btn--ghost" href="tel:${site.phone.e164}" data-track="phone"><span>${site.phone.display}</span></a>
     </div>
+    <ul class="vhero__stats">
+      <li><strong>${served.clients.toLocaleString('en-US')}</strong><span>Client shops served</span></li>
+      <li><strong>${served.total.toLocaleString('en-US')}</strong><span>Remote jobs completed</span></li>
+    </ul>
   </div>
 </section>
 
@@ -86,8 +90,6 @@ export function homePage({ articles }) {
     <a class="link-arrow link-arrow--dark" href="/manufacturers.html">Check your vehicle</a>
   </div>
 </section>
-
-${servedMap({ id: 'served-home' })}
 
 <section class="badges" aria-label="Capabilities">
   <ul class="wrap badges__list">
