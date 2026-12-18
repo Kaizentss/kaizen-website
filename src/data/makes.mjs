@@ -49,6 +49,6 @@ export const makes = [
   m('Jaguar', 'European', ['TOPiX', 'SDD'], 'JLR'),
   m('Fiat', 'European', ['wiTECH 2.0'], 'Stellantis'),
   m('Alfa Romeo', 'European', ['wiTECH 2.0'], 'Stellantis'),
-];
+].sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
 
 export const makeNames = makes.map((x) => x.name);
