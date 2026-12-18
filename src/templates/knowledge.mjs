@@ -35,8 +35,7 @@ export function knowledgeIndex(articles) {
       <time datetime="${a.date}">${fmtDate(a.date)}</time>
     </a></li>`)}</ul>
   </div>`)}
-</div></section>
-${ctaBand()}`;
+</div></section>`;
   const title = 'Technical Knowledge Center | Kaizen Automotive';
   const description = 'Technical guides, OEM programming requirements, module compatibility notes and anonymized case studies on remote programming, module cloning and electrical diagnostics.';
   return layout({
@@ -76,8 +75,7 @@ export function articlePage(a) {
       ${services.length ? html`<aside class="article__services"><p class="eyebrow">Related services</p><ul>${services.map((s) => html`<li><a href="${url(s.slug)}">${s.name}</a></li>`)}</ul></aside>` : ''}
     </div>
   </div>
-</article>
-${ctaBand()}`;
+</article>`;
   return layout({
     path: a.path, title: (a.seoTitle || a.title).length > 50 ? (a.seoTitle || a.title) : `${a.seoTitle || a.title} | Kaizen Automotive`, description: a.description, body, current: 'knowledge', ogType: 'article',
     schema: [webPage({ path: a.path, title: a.title, description: a.description }), breadcrumbs(crumbs), articleLd({ ...a, about: [...(a.makes || []), ...(a.modules || [])] })],

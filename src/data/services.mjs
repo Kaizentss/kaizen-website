@@ -867,3 +867,14 @@ export const requestTypes = [
   { value: 'adas-calibration', label: 'ADAS calibration' },
   { value: 'quote', label: 'Quote / other' },
 ];
+
+/** Services page picker, in Roy's priority order. Each group lists service slugs. */
+export const serviceGroups = [
+  { id: 'remote-programming', name: 'Remote programming', where: 'Nationwide', photo: 'ford-cluster-after-programming', slugs: ['remote-oem-programming', 'remote-ecu-programming', 'remote-bcm-programming', 'remote-tcm-programming', 'autel-remote-expert', 'j2534-remote-programming', 'module-coding-configuration'] },
+  { id: 'remote-diagnostics', name: 'Remote diagnostics', where: 'Nationwide', photo: 'diag-scan-tablet', slugs: ['remote-diagnostics'] },
+  { id: 'module-programming', name: 'Module programming', where: 'Bench and board-level', photo: 'bench-ecu-breakout', slugs: ['bench-programming', 'board-level-programming'] },
+  { id: 'module-cloning', name: 'Module cloning and recovery', where: 'In person or mail-in', photo: 'dme-donor-on-bench', slugs: ['module-cloning', 'failed-module-recovery'] },
+  { id: 'mail-in', name: 'Mail-in module services', where: 'Nationwide', photo: 'dme-on-bench-mat', slugs: ['mail-in-module-programming'] },
+  { id: 'diagnostics', name: 'Diagnostics', where: 'Washington, in person', photo: 'diag-breakout-lead-kit', slugs: ['electrical-diagnostics', 'can-bus-network-diagnostics', 'pre-post-repair-scanning'] },
+  { id: 'washington', name: 'On the car in Washington', where: 'Greater Puget Sound', photo: 'programming-sentra-bay', slugs: ['local-oem-programming', 'adas-calibration', 'key-programming'] },
+];

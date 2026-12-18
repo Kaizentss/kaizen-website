@@ -39,17 +39,6 @@ function homeWall(n = 24) {
   return out;
 }
 
-export function kaizenWay() {
-  const items = slots.way.filter((w) => w.photo);
-  return html`<section class="section section--flush" aria-labelledby="way-title">
-  <div class="wrap">
-    <p class="eyebrow">The Kaizen way</p>
-    <h2 class="h2 sr-only" id="way-title">The Kaizen way</h2>
-    <ul class="way">${items.map((w) => html`<li class="way__item" data-reveal>${photo(w.photo, { cls: 'way__img', sizes: '(max-width: 760px) 100vw, 50vw' })}<p class="way__line">${w.line}</p></li>`)}</ul>
-  </div>
-</section>`;
-}
-
 export function homePage({ articles }) {
   const body = html`
 <section class="vhero" aria-labelledby="hero-title">
@@ -117,7 +106,6 @@ export function homePage({ articles }) {
   </div>
 </section>
 
-${ctaBand()}
 `;
 
   const title = 'Remote OEM Programming & Module Cloning | Kaizen Automotive';

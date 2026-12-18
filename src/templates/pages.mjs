@@ -1,10 +1,10 @@
-import { html, inline } from '../lib/html.mjs';
+import { html, raw, inline } from '../lib/html.mjs';
 import { photo, layout, breadcrumb, button, requestHref, telLink, mailLink, serviceRows, verifyBox, ctaBand, url } from './layout.mjs';
-import { national, washington, services, requestTypes } from '../data/services.mjs';
+import { national, washington, services, requestTypes, serviceGroups } from '../data/services.mjs';
 import { makes } from '../data/makes.mjs';
 import { site } from '../data/site.mjs';
 import { breadcrumbs, webPage, faqPage } from '../lib/schema.mjs';
-import { tileGrid, kaizenWay } from './home.mjs';
+import { tileGrid } from './home.mjs';
 import { slots, manifest, alt as photoAlt, workGroups } from '../data/photos.mjs';
 
 const fallbackSlot = (x) => (x.scope === 'wa' ? 'diagnostics' : x.group === 'Remote programming' ? 'remote' : 'bench');
@@ -35,25 +35,31 @@ function simpleHero({ crumbs, eyebrow, title, lede, actions = '', img = '' }) {
 export function servicesPage() {
   const path = '/services.html';
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path }];
-  const remote = national.filter((s) => s.group === 'Remote programming' && !s.parent);
-  const modules = national.filter((s) => s.group !== 'Remote programming');
+  const bySlug = Object.fromEntries(services.map((x) => [x.slug, x]));
   const body = html`
-${simpleHero({ crumbs, eyebrow: 'Services', title: 'Automotive programming, cloning and diagnostic services', lede: 'Remote and mail-in nationwide. In person across Washington.' , img: 'gm-cluster-after-tcm' })}
-<section class="section section--tight" id="nationwide" aria-labelledby="n1"><div class="wrap">
-  <div class="section-head"><p class="eyebrow">Nationwide · Remote</p><h2 class="h2" id="n1">Remote programming and diagnostics</h2></div>
-  ${svcTiles(remote)}
-</div></section>
-<section class="section section--tight" aria-labelledby="n2"><div class="wrap">
-  <div class="section-head"><p class="eyebrow">Nationwide · Mail-in and remote</p><h2 class="h2" id="n2">Module programming, cloning and recovery</h2></div>
-  ${svcTiles(modules)}
-</div></section>
-<section class="section section--tight" id="washington" aria-labelledby="n3"><div class="wrap">
-  <div class="section-head"><p class="eyebrow">Washington State · In person</p><h2 class="h2" id="n3">Local services across Greater Puget Sound</h2></div>
-  ${svcTiles(washington)}
-</div></section>
-${ctaBand()}`;
+${simpleHero({ crumbs, eyebrow: 'Services', title: 'Programming, cloning and diagnostics', lede: 'Open a service, tick what you need, send one request.', img: 'gm-cluster-after-tcm' })}
+<section class="section section--tight"><div class="wrap">
+  <form class="picker" action="/request-service.html" method="get" data-picker>
+    ${serviceGroups.map((g, i) => html`<details class="picker__group" id="${g.id}"${i === 0 ? raw(' open') : ''}>
+      <summary class="picker__head">
+        ${photo(g.photo, { cls: 'picker__thumb', sizes: '120px' })}
+        <span class="picker__title"><span class="picker__n">${String(i + 1).padStart(2, '0')}</span><span class="picker__name">${g.name}</span><span class="picker__where">${g.where}</span></span>
+        <span class="picker__count" data-count hidden></span>
+        <span class="faq__icon" aria-hidden="true"></span>
+      </summary>
+      <ul class="picker__list">${g.slugs.filter((x) => bySlug[x]).map((x) => html`<li class="picker__item">
+        <label class="picker__check"><input type="checkbox" name="services" value="${x}"><span><strong>${bySlug[x].navTitle || bySlug[x].name}</strong><small>${bySlug[x].summary}</small></span></label>
+        <a class="picker__more" href="${url(x)}" aria-label="${bySlug[x].name} details">Details</a>
+      </li>`)}</ul>
+    </details>`)}
+    <div class="picker__bar" data-picker-bar>
+      <p class="picker__status" data-picker-status aria-live="polite">Nothing selected yet</p>
+      <button class="btn btn--primary" type="submit"><span>Request selected</span></button>
+    </div>
+  </form>
+</div></section>`;
   const title = 'Programming, Cloning & Diagnostic Services | Kaizen Automotive';
-  const description = 'Every Kaizen service: remote OEM programming, ECU/BCM/TCM programming, module cloning, mail-in and board-level work, and Washington local service.';
+  const description = 'Remote OEM programming, remote diagnostics, module programming, module cloning and recovery, mail-in module services, and diagnostics in Washington.';
   return layout({ path, title, description, body, current: 'services', schema: [webPage({ path, title, description, type: 'CollectionPage' }), breadcrumbs(crumbs)] });
 }
 
@@ -87,8 +93,7 @@ ${simpleHero({ crumbs, eyebrow: 'Manufacturer directory', title: 'Supported vehi
 <section class="section section--tight section--panel"><div class="wrap home-faq">
   <div><p class="eyebrow">Questions</p><h2 class="h2">Manufacturer coverage</h2></div>
   <div class="faq">${faqs.map((f) => html`<details class="faq__item"><summary><h3 class="faq__q">${f.q}</h3><span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__a"><p>${f.a}</p></div></details>`)}</div>
-</div></section>
-${ctaBand()}`;
+</div></section>`;
   const title = 'Supported Vehicle Manufacturers | Kaizen Automotive';
   const description = 'Makes Kaizen supports for OEM programming, module cloning and diagnostics, from GM, Ford, Stellantis and Tesla to Toyota, Honda, BMW, Mercedes and VW.';
   return layout({ path, title, description, body, current: 'manufacturers', schema: [webPage({ path, title, description, type: 'CollectionPage' }), breadcrumbs(crumbs), faqPage(faqs)] });
@@ -100,7 +105,6 @@ export function aboutPage() {
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path }];
   const body = html`
 ${simpleHero({ crumbs, eyebrow: 'Pacific Northwest', title: 'Local in Washington. Nationwide by remote.', lede: 'In person across Greater Puget Sound. Remote and mail-in anywhere in the US.', img: 'bmw-x1-hood-battery-support' })}
-${kaizenWay()}
 <section class="section section--tight" id="washington"><div class="wrap area">
   <div>
     <h2 class="h2">Washington service area</h2>
@@ -131,8 +135,7 @@ ${kaizenWay()}
       <p>${site.legalName} · ${telLink()} · ${mailLink()}</p>
     </div>
   </details>
-</div></section>
-${ctaBand()}`;
+</div></section>`;
   const title = 'About Kaizen Automotive | Washington-Based, Nationwide Remote';
   const description = 'Kaizen Automotive is based in Washington: in-person programming, diagnostics and ADAS calibration across Seattle to Tacoma, plus remote OEM programming nationwide.';
   return layout({ path, title, description, body, current: 'about', schema: [webPage({ path, title, description, type: 'AboutPage' }), breadcrumbs(crumbs)] });
@@ -183,13 +186,10 @@ ${simpleHero({ crumbs, eyebrow: 'Request service', title: 'Request service or a 
           ${requestTypes.map((r) => html`<option value="${r.value}">${r.label}</option>`)}
         </select>
       </div>
-      <div class="field">
-        <label for="f-specific">Specific service <span class="opt">(optional)</span></label>
-        <select id="f-specific" name="specific_service">
-          <option value="">Not sure</option>
-          ${services.map((s) => html`<option value="${s.slug}">${s.name}</option>`)}
-        </select>
-      </div>
+      <fieldset class="field field--choices">
+        <legend>Services <span class="opt">(tick all that apply)</span></legend>
+        ${serviceGroups.flatMap((g) => g.slugs).filter((x, i, a) => a.indexOf(x) === i).map((x) => services.find((y) => y.slug === x)).filter(Boolean).map((x) => html`<label class="choice-input"><input type="checkbox" name="services" value="${x.slug}" data-type="${x.requestType || ''}"><span>${x.navTitle || x.name}</span></label>`)}
+      </fieldset>
       <fieldset class="field field--choices">
         <legend>Service preference</legend>
         ${['Remote', 'Local (Washington)', 'Mail-in', 'Not sure'].map((v, i) => html`<label class="choice-input"><input type="radio" name="preference" value="${v}" ${i === 3 ? 'checked' : ''}><span>${v}</span></label>`)}
@@ -341,8 +341,7 @@ ${simpleHero({ crumbs, eyebrow: 'Our work', title: 'Our work', lede: 'Board-leve
 ${groups.map((g) => html`<section class="section section--flush" aria-labelledby="w-${g.id}"><div class="wrap">
   <h2 class="h2" id="w-${g.id}">${g.title}</h2>
   <ul class="gallery gallery--work${g.id === 'proof' ? ' gallery--receipts' : ''}">${g.list.map((x) => html`<li data-reveal><figure>${photo(x, { cls: 'gallery__img', sizes: '(max-width: 760px) 50vw, 25vw' })}</figure></li>`)}</ul>
-</div></section>`)}
-${ctaBand()}`;
+</div></section>`)}`;
   const title = 'Our Work: Programming, Cloning & Diagnostic Jobs | Kaizen';
   const description = 'Photos from real Kaizen jobs: module cloning and bench programming, electrical and network diagnosis, ADAS faults and on-site programming.';
   const imgs = groups.flatMap((g) => g.list).map((x) => ({ '@type': 'ImageObject', contentUrl: `${site.url}/assets/photos/${x}-800.jpg`, caption: photoAlt[x] || '' }));

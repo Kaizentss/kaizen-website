@@ -106,7 +106,6 @@ export function servicePage(s, { articles = [] } = {}) {
 </div>
 
 ${relatedTiles(s.related)}
-${ctaBand({ type: s.requestType })}
 `;
 
   return layout({

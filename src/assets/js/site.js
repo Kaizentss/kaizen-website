@@ -70,6 +70,24 @@
     window.gtag('event', el.getAttribute('data-track') === 'phone' ? 'click_to_call' : 'cta_click', { event_label: el.getAttribute('data-track'), link_url: el.href || '' });
   });
 
+  /* ---------- Services picker ---------- */
+  var picker = document.querySelector('[data-picker]');
+  if (picker) {
+    var pStatus = picker.querySelector('[data-picker-status]');
+    var pUpdate = function () {
+      var n = 0;
+      picker.querySelectorAll('.picker__group').forEach(function (g) {
+        var c = g.querySelectorAll('input:checked').length; n += c;
+        var badge = g.querySelector('[data-count]');
+        badge.hidden = !c; badge.textContent = c ? c + ' selected' : '';
+      });
+      pStatus.textContent = n ? n + (n === 1 ? ' service selected' : ' services selected') : 'Nothing selected yet';
+      picker.classList.toggle('has-selection', n > 0);
+    };
+    picker.addEventListener('change', pUpdate);
+    pUpdate();
+  }
+
   /* ---------- Service request form ---------- */
   var form = document.getElementById('request-form');
   if (!form) return;
@@ -78,6 +96,22 @@
   var pre = params.get('service');
   var select = form.querySelector('#f-service');
   if (pre && select && select.querySelector('option[value="' + pre.replace(/[^a-z-]/g, '') + '"]')) select.value = pre;
+  params.getAll('services').forEach(function (v) {
+    var box = form.querySelector('input[name="services"][value="' + v.replace(/[^a-z0-9-]/g, '') + '"]');
+    if (box) box.checked = true;
+  });
+  form.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.name === 'services' && t.checked && select && !select.value) {
+      var type = t.getAttribute('data-type');
+      if (type && select.querySelector('option[value="' + type + '"]')) select.value = type;
+    }
+  });
+  var firstPicked = form.querySelector('input[name="services"]:checked');
+  if (firstPicked && select && !select.value) {
+    var ft = firstPicked.getAttribute('data-type');
+    if (ft && select.querySelector('option[value="' + ft + '"]')) select.value = ft;
+  }
 
   var status = form.querySelector('[data-status]');
   var endpoint = form.getAttribute('data-endpoint');
@@ -123,7 +157,7 @@
 
   function summary(fd) {
     var labels = {
-      service: 'Requested service', specific_service: 'Specific service', preference: 'Service preference',
+      service: 'Requested service', services: 'Services', preference: 'Service preference',
       vehicle_year: 'Year', vehicle_make: 'Make', vehicle_model: 'Model', vin: 'VIN',
       target_module: 'Target module', module_part_number: 'Module part number', module_condition: 'Module condition',
       equipment: 'Equipment available', equipment_detail: 'Interface', description: 'Description',
@@ -134,6 +168,7 @@
       if (k === 'website' || k === 'attachments' || !v) return;
       var sel = form.querySelector('select[name="' + k + '"]');
       if (sel && sel.selectedOptions && sel.selectedOptions[0]) v = sel.selectedOptions[0].textContent;
+      if (k === 'services') { var lb = form.querySelector('input[name="services"][value="' + v + '"]'); if (lb && lb.nextElementSibling) v = lb.nextElementSibling.textContent; }
       out[k] = out[k] ? out[k] + ', ' + v : v;
     });
     return Object.keys(labels).filter(function (k) { return out[k]; }).map(function (k) { return labels[k] + ': ' + out[k]; }).join('\n');
