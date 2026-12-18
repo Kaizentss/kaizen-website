@@ -28,7 +28,6 @@ export const alt = {
   'ford-cluster-after-programming': 'Ford instrument cluster powered up after module programming',
   'gmc-duramax-onsite': 'GMC Duramax pickup with the hood open and a battery maintainer connected during on-site programming',
   'transmission-valve-body-code': 'Data matrix code and casting numbers on a transmission valve body',
-  'dme-bench-hexprog': 'Bosch engine computer wired to a bench programmer on the Kaizen bench',
   'dme-donor-jumpers': 'Donor engine computer with jumper leads connected for cloning',
   'dme-bench-connectors': 'Engine computer connectors with test leads on an anti-static bench mat',
   'dme-donor-on-bench': 'Cloned donor engine computer clamped on the bench, labelled ready to install',
@@ -126,7 +125,6 @@ export const alt = {
   'fem-board-full': 'BMW FEM circuit board out of its housing on the bench',
   'dme-marked-ok': 'BMW DME on the bench marked OK after programming',
   'bench-ecu-probe-ab': 'Engine computer opened on the bench with a probe on the board for a direct read',
-  'bench-ecu-hexprog-ab': 'Engine computer wired to a bench programmer for a read and write',
   'gm-ecm-in-truck': 'GM engine computer mounted in the engine bay before programming',
   'hyundai-azera-kaizen-bay': 'Hyundai Azera in the Kaizen bay on battery support during programming',
   'battery-support-13v': 'Battery support unit holding steady voltage during a programming session',
@@ -166,7 +164,7 @@ export const slots = {
   hero: 'audi-q7-battery-support',
   remote: 'ford-cluster-after-programming',
   cloning: 'dme-donor-jumpers',
-  bench: 'dme-bench-hexprog',
+  bench: 'bench-ecu-probe-ab',
   mailin: 'dme-original-in-hand',
   diagnostics: 'fuse-panel-voltage-test',
   proof: ['adas-front-radar-before', 'adas-front-radar-after'],
@@ -211,7 +209,7 @@ export const has = (name) => Boolean(name && manifest[name]);
 /** "Our work" page sections. Photos missing from the manifest are skipped. */
 export const workGroups = [
   { id: 'proof', title: 'Receipts', photos: ['adas-front-radar-before', 'adas-front-radar-after', 'proof-piwis-front-radar-calibrated', 'proof-piwis-rear-radar-calibrated', 'proof-piwis-component-protection', 'proof-piwis-radar-programming-campaign', 'proof-piwis-coding-complete', 'proof-odis-calibration-complete', 'proof-fdrs-lin-init-complete', 'proof-autel-smart-key-added', 'proof-forscan-pats-keys', 'proof-piwis-acc-calibrated', 'proof-consult-calibration-saved', 'proof-consult-vehicle-condition', 'proof-forscan-dtc-p0315', 'proof-autel-kia-network-scan', 'ford-cluster-after-programming', 'ram-cluster-after-programming', 'proof-autel-gm-key-learning', 'proof-tcm-codes-cleared'] },
-  { id: 'bench', title: 'Bench, board-level and cloning', photos: ['bench-ecu-breakout', 'bench-ecu-harness', 'fem-board-open', 'fem-board-led', 'fem-mcu-chip', 'fem-eeprom-chip', 'fem-module-housing', 'dme-on-bench-mat', 'dme-bench-connectors', 'dme-donor-jumpers', 'dme-donor-on-bench', 'dme-original-in-hand', 'dme-connector-pins', 'dme-label-used-replacement', 'corroded-pcm-in-hand', 'transmission-valve-body-code', 'dme-connectors-mat', 'dme-install-this-one', 'dme-marked-ok', 'fem-board-full', 'bench-ecu-probe-ab', 'bench-ecu-hexprog-ab', 'bmw-ekpm-module', 'gm-module-in-hand', 'gm-tcm-in-hand', 'gm-ecm-in-truck'] },
+  { id: 'bench', title: 'Bench, board-level and cloning', photos: ['bench-ecu-breakout', 'bench-ecu-harness', 'fem-board-open', 'fem-board-led', 'fem-mcu-chip', 'fem-eeprom-chip', 'fem-module-housing', 'dme-on-bench-mat', 'dme-bench-connectors', 'dme-donor-jumpers', 'dme-donor-on-bench', 'dme-original-in-hand', 'dme-connector-pins', 'dme-label-used-replacement', 'corroded-pcm-in-hand', 'transmission-valve-body-code', 'dme-connectors-mat', 'dme-install-this-one', 'dme-marked-ok', 'fem-board-full', 'bmw-ekpm-module', 'gm-module-in-hand', 'gm-tcm-in-hand', 'gm-ecm-in-truck'] },
   { id: 'car', title: 'On the car', photos: ['tesla-model-y-bay-programming', 'range-rover-velar-bay', 'programming-lightning-bay', 'bmw-x5-bay', 'lexus-ls-bay', 'silverado-hood-bay', 'transit-van-lift', 'rav4-bay', 'tesla-frunk-open', 'tesla-model-y', 'programming-crv-bay', 'programming-sentra-bay', 'audi-q7-battery-support', 'audi-q7-hood-open', 'gmc-duramax-onsite', 'key-smart-fob', 'key-lexus-smart-fob', 'key-acura-flip', 'key-programmer-frequency', 'tesla-service-mode', 'tesla-service-alerts', 'bmw-cluster', 'range-rover-cluster', 'gm-cluster-programmed', 'jeep-battery-support', 'chevy-tahoe-bay', 'acura-rdx-bay', 'ford-escape-bay', 'nissan-pathfinder-bay', 'jeep-wrangler-bay', 'chevy-silverado-hd-bay', 'ford-f150-grille-off', 'battery-support-13v', 'ford-sync-update'] },
   { id: 'adas', title: 'ADAS calibration', photos: ['adas-gti-target-stand', 'adas-clean-bay-4runner', 'adas-tacoma-calibration-frame', 'adas-windshield-camera-level', 'adas-camera-angle-gauge', 'adas-camera-mounted', 'adas-360-camera-view', 'adas-road-test-crv', 'adas-cluster-lane-display', 'adas-bsm-radar-angle', 'adas-corner-reflector-setup', 'adas-floor-measurement', 'adas-rear-radar-repair', 'adas-rear-radar-bracket', 'adas-bsm-radar-sensor', 'adas-collision-repair-rear', 'adas-presense-warning', 'adas-cruise-warning', 'adas-bmw-rear-camera-view'] },
   { id: 'diag', title: 'Diagnostics and wiring', photos: ['proof-hyundai-gds-learning', 'diag-fdrs-coolant-learn', 'diag-gm-tech2-dtc', 'diag-probe-under-dash', 'diag-test-light-fuse-box', 'diag-backprobe-meter', 'diag-fluke-resistance', 'diag-meter-battery-voltage', 'diag-connector-pins-orange', 'diag-connector-in-hand', 'diag-connector-wires', 'diag-probe-terminal', 'diag-breakout-box-acura', 'diag-breakout-lead-kit', 'diag-scan-tablet', 'diag-meter-door-module', 'diag-backprobe-green-connector', 'diag-meter-engine-bay', 'diag-harness-floor-repair', 'diag-harness-repair-splice', 'diag-harness-colors', 'diag-meter-battery', 'diag-fuse-box-probe', 'diag-relay-probe', 'diag-connector-terminals', 'diag-obd-connector', 'diag-fuse-box', 'damaged-harness-found', 'chafed-wire-found', 'harness-connector-repair', 'fuse-box-circuit-test', 'fuse-panel-voltage-test', 'fuse-panel-meter', 'fluke-terminal-kit', 'radar-connector'] },

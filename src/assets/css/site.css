@@ -746,7 +746,7 @@ input[type='file'] { padding: 0.65rem; min-height: auto; }
 .chips--links a { display: block; padding: 0.7rem 1.1rem; color: #fff; text-decoration: none; }
 .chips--links a::after { content: ' →'; color: var(--red, #e10600); }
 .chips--links a:hover { background: var(--ink-3, #222); }
-.gallery--receipts .gallery__img img, .gallery--receipts img { object-fit: contain; background: #f4f4f4; }
+.gallery--receipts .gallery__img img, .gallery--receipts img { object-fit: cover; }
 
 /* ---------- Scan report receipts (service pages) ---------- */
 .receipts { display: grid; gap: 1.5rem; }

@@ -8,7 +8,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "preview": "KAIZEN_PREVIEW=1 node scripts/build.mjs",
-    "photos": "python3 scripts/photos.py",
+    "photos": "python3 scripts/photos.py && python3 scripts/receipt-squares.py",
     "check": "node scripts/check.mjs",
     "serve": "node scripts/serve.mjs",
     "indexnow": "node scripts/indexnow.mjs"

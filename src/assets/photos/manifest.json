@@ -134,11 +134,6 @@
   "large": true,
   "w": 1440
  },
- "bench-ecu-hexprog-ab": {
-  "h": 3024,
-  "large": true,
-  "w": 4032
- },
  "bench-ecu-probe-ab": {
   "h": 3024,
   "large": true,
@@ -320,14 +315,9 @@
   "w": 2250
  },
  "dme-bench-connectors": {
-  "h": 960,
+  "h": 768,
   "large": true,
   "w": 1280
- },
- "dme-bench-hexprog": {
-  "h": 576,
-  "large": false,
-  "w": 768
  },
  "dme-connector-pins": {
   "h": 768,
@@ -552,42 +542,50 @@
  "proof-autel-gm-key-learning": {
   "h": 1440,
   "large": true,
-  "w": 1920
+  "w": 1920,
+  "sq": true
  },
  "proof-autel-kia-network-scan": {
   "h": 877,
   "large": true,
-  "w": 1491
+  "w": 1491,
+  "sq": true
  },
  "proof-autel-smart-key-added": {
   "h": 723,
   "large": true,
-  "w": 1483
+  "w": 1483,
+  "sq": true
  },
  "proof-consult-calibration-saved": {
   "h": 768,
   "large": true,
-  "w": 1024
+  "w": 1024,
+  "sq": true
  },
  "proof-consult-vehicle-condition": {
   "h": 768,
   "large": true,
-  "w": 1024
+  "w": 1024,
+  "sq": true
  },
  "proof-fdrs-lin-init-complete": {
   "h": 381,
   "large": true,
-  "w": 1411
+  "w": 1411,
+  "sq": true
  },
  "proof-forscan-dtc-p0315": {
   "h": 500,
   "large": false,
-  "w": 688
+  "w": 688,
+  "sq": true
  },
  "proof-forscan-pats-keys": {
   "h": 507,
   "large": false,
-  "w": 688
+  "w": 688,
+  "sq": true
  },
  "proof-hyundai-gds-learning": {
   "h": 1344,
@@ -602,42 +600,50 @@
  "proof-odis-calibration-complete": {
   "h": 420,
   "large": false,
-  "w": 793
+  "w": 793,
+  "sq": true
  },
  "proof-piwis-acc-calibrated": {
   "h": 710,
   "large": true,
-  "w": 1255
+  "w": 1255,
+  "sq": true
  },
  "proof-piwis-coding-complete": {
   "h": 1032,
   "large": true,
-  "w": 1882
+  "w": 1882,
+  "sq": true
  },
  "proof-piwis-component-protection": {
   "h": 908,
   "large": true,
-  "w": 1749
+  "w": 1749,
+  "sq": true
  },
  "proof-piwis-front-radar-calibrated": {
   "h": 1048,
   "large": true,
-  "w": 1891
+  "w": 1891,
+  "sq": true
  },
  "proof-piwis-radar-programming-campaign": {
   "h": 1005,
   "large": true,
-  "w": 1753
+  "w": 1753,
+  "sq": true
  },
  "proof-piwis-rear-radar-calibrated": {
   "h": 1028,
   "large": true,
-  "w": 1888
+  "w": 1888,
+  "sq": true
  },
  "proof-tcm-codes-cleared": {
   "h": 531,
   "large": true,
-  "w": 1552
+  "w": 1552,
+  "sq": true
  },
  "proof-topix-modules-responded": {
   "h": 930,
