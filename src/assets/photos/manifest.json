@@ -229,6 +229,11 @@
   "large": true,
   "w": 1920
  },
+ "diag-fjds-bcm-codes": {
+  "h": 1028,
+  "large": true,
+  "w": 1889
+ },
  "diag-fluke-resistance": {
   "h": 2048,
   "large": true,
@@ -575,16 +580,10 @@
   "w": 1411,
   "sq": true
  },
- "proof-forscan-dtc-p0315": {
-  "h": 500,
-  "large": false,
-  "w": 688,
-  "sq": true
- },
- "proof-forscan-pats-keys": {
-  "h": 507,
-  "large": false,
-  "w": 688,
+ "proof-fjds-transmission-characterization": {
+  "h": 713,
+  "large": true,
+  "w": 1327,
   "sq": true
  },
  "proof-hyundai-gds-learning": {
@@ -639,16 +638,28 @@
   "w": 1888,
   "sq": true
  },
- "proof-tcm-codes-cleared": {
-  "h": 531,
+ "proof-techline-sps-complete": {
+  "h": 970,
   "large": true,
-  "w": 1552,
+  "w": 1717,
   "sq": true
  },
  "proof-topix-modules-responded": {
   "h": 930,
   "large": true,
   "w": 1892
+ },
+ "proof-witech-network-topology": {
+  "h": 1080,
+  "large": true,
+  "w": 1920,
+  "sq": true
+ },
+ "proof-witech-pcm-no-codes": {
+  "h": 1080,
+  "large": true,
+  "w": 1920,
+  "sq": true
  },
  "radar-connector": {
   "h": 1920,

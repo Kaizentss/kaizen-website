@@ -20,14 +20,15 @@ SQ = {
     'proof-odis-calibration-complete': (0.32, 0.5, 1),
     'proof-fdrs-lin-init-complete': (0.2, 0.5, 1),
     'proof-autel-smart-key-added': (0.62, 0.5, 1),
-    'proof-forscan-pats-keys': (0.4, 0.5, 1),
     'proof-piwis-acc-calibrated': (0.45, 0.5, 1),
     'proof-consult-calibration-saved': (0.35, 0.5, 1),
     'proof-consult-vehicle-condition': (0.55, 0.5, 1),
-    'proof-forscan-dtc-p0315': (0.33, 0.5, 1),
     'proof-autel-kia-network-scan': (0.5, 0.5, 1),
     'proof-autel-gm-key-learning': (0.5, 0.5, 0.72),
-    'proof-tcm-codes-cleared': (0.17, 0.5, 1),
+    'proof-fjds-transmission-characterization': (0.3, 0.45, 1),
+    'proof-techline-sps-complete': (0.5, 0.45, 0.6),
+    'proof-witech-pcm-no-codes': (0.25, 0.5, 1),
+    'proof-witech-network-topology': (0.5, 0.57, 0.62),
 }
 
 manifest_path = OUT / 'manifest.json'
