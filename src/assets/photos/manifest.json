@@ -59,6 +59,11 @@
   "large": true,
   "w": 1920
  },
+ "adas-crv-collision-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
  "adas-floor-measurement": {
   "h": 1920,
   "large": true,
@@ -183,6 +188,12 @@
   "h": 3000,
   "large": true,
   "w": 2250
+ },
+ "diag-autel-ford-system-scan": {
+  "h": 757,
+  "large": true,
+  "w": 1275,
+  "sq": true
  },
  "diag-backprobe-green-connector": {
   "h": 1440,
@@ -574,6 +585,12 @@
   "w": 1024,
   "sq": true
  },
+ "proof-consult-write-configuration": {
+  "h": 766,
+  "large": true,
+  "w": 1032,
+  "sq": true
+ },
  "proof-fdrs-lin-init-complete": {
   "h": 381,
   "large": true,
@@ -600,6 +617,12 @@
   "h": 420,
   "large": false,
   "w": 793,
+  "sq": true
+ },
+ "proof-odis-initialization-complete": {
+  "h": 572,
+  "large": false,
+  "w": 601,
   "sq": true
  },
  "proof-piwis-acc-calibrated": {
@@ -644,6 +667,12 @@
   "w": 1717,
   "sq": true
  },
+ "proof-techstream-beam-axis-complete": {
+  "h": 454,
+  "large": false,
+  "w": 576,
+  "sq": true
+ },
  "proof-topix-modules-responded": {
   "h": 930,
   "large": true,
@@ -662,6 +691,11 @@
   "sq": true
  },
  "radar-connector": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "ram-1500-onsite": {
   "h": 1920,
   "large": true,
   "w": 1440
@@ -685,6 +719,11 @@
   "h": 4032,
   "large": true,
   "w": 3024
+ },
+ "sienna-hood-open-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
  },
  "silverado-hood-bay": {
   "h": 1920,

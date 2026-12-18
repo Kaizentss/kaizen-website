@@ -29,6 +29,10 @@ SQ = {
     'proof-techline-sps-complete': (0.5, 0.45, 0.6),
     'proof-witech-pcm-no-codes': (0.25, 0.5, 1),
     'proof-witech-network-topology': (0.5, 0.57, 0.62),
+    'proof-consult-write-configuration': (0.371, 0.5, 1),
+    'proof-techstream-beam-axis-complete': (0.4, 0.5, 1),
+    'proof-odis-initialization-complete': (0.48, 0.5, 1),
+    'diag-autel-ford-system-scan': (0.3, 0.5, 1),
 }
 
 manifest_path = OUT / 'manifest.json'
