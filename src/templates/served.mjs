@@ -14,10 +14,10 @@ export function servedMap({ full = false, id = 'served' } = {}) {
       <h2 class="h2" id="${id}-title">Remote jobs completed, by client location.</h2>
     </div>
     <ul class="served__stats">
+      <li><strong>${fmt(served.clients)}</strong><span>Client shops served</span></li>
       <li><strong>${fmt(served.total)}</strong><span>Remote jobs completed</span></li>
       <li><strong>${realStates.length}</strong><span>States</span></li>
       <li><strong>${fmt(served.cities.length)}</strong><span>US cities</span></li>
-      <li><strong>${fmt(served.canada)}</strong><span>Jobs in Canada</span></li>
     </ul>
     <img class="served__map" src="/assets/img/served-map.svg" width="1000" height="600" loading="lazy" decoding="async" alt="Dotted map of the United States with a red pin for every city where Kaizen completed remote jobs, and arcs from Washington to the busiest cities">
     <h3 class="served__h">${full ? 'By state' : 'Top states'}</h3>
