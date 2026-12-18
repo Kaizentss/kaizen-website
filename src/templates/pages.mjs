@@ -5,6 +5,7 @@ import { makes } from '../data/makes.mjs';
 import { site } from '../data/site.mjs';
 import { breadcrumbs, webPage, faqPage } from '../lib/schema.mjs';
 import { tileGrid } from './home.mjs';
+import { servedMap } from './served.mjs';
 import { slots, manifest, alt as photoAlt, workGroups } from '../data/photos.mjs';
 
 const fallbackSlot = (x) => (x.scope === 'wa' ? 'diagnostics' : x.group === 'Remote programming' ? 'remote' : 'bench');
@@ -123,6 +124,7 @@ ${simpleHero({ crumbs, eyebrow: 'Pacific Northwest', title: 'Local in Washington
   <p class="section-head__text">Remote OEM programming, remote diagnostics and mail-in module work for shops anywhere in the US.</p></div>
   ${button('/services.html#nationwide', 'Nationwide services', 'ghost')}
 </div></section>
+${servedMap({ full: true })}
 <section class="section section--tight"><div class="wrap about-short">
   <p class="big-line">Independent. ${site.credentials.nastf ? 'NASTF licensed. ' : ''}Based in Washington.</p>
   ${verifyBox(['Add real team photos and names (founder and technicians). Strong trust signal for people, Google and AI search.', 'Confirm founding year, and whether Kaizen Automotive and X-Calibrate ADAS should reference each other.'])}

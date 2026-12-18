@@ -5,6 +5,7 @@ import { washington } from '../data/services.mjs';
 import { makes } from '../data/makes.mjs';
 import { site } from '../data/site.mjs';
 import { webPage, faqPage } from '../lib/schema.mjs';
+import { servedMap } from './served.mjs';
 
 const homeFaqs = [
   { q: 'Who offers remote automotive programming nationwide?', a: 'Kaizen Automotive provides remote OEM programming to repair shops across the United States. Your technician connects a J2534 pass-thru interface or a supported Autel tool to the vehicle, and Kaizen runs the manufacturer\'s programming software remotely.' },
@@ -80,6 +81,8 @@ export function homePage({ articles }) {
     <a class="link-arrow link-arrow--dark" href="/manufacturers.html">Check your vehicle</a>
   </div>
 </section>
+
+${servedMap({ id: 'served-home' })}
 
 <section class="badges" aria-label="Capabilities">
   <ul class="wrap badges__list">
