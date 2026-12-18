@@ -217,9 +217,54 @@ export const has = (name) => Boolean(name && manifest[name]);
 
 /** "Our work" page sections. Photos missing from the manifest are skipped. */
 export const workGroups = [
-  { id: 'proof', title: 'Receipts', photos: ['adas-front-radar-before', 'adas-front-radar-after', 'proof-piwis-front-radar-calibrated', 'proof-piwis-rear-radar-calibrated', 'proof-piwis-component-protection', 'proof-piwis-radar-programming-campaign', 'proof-piwis-coding-complete', 'proof-odis-calibration-complete', 'proof-fdrs-lin-init-complete', 'proof-fjds-transmission-characterization', 'proof-techline-sps-complete', 'proof-witech-pcm-no-codes', 'proof-witech-network-topology', 'proof-autel-smart-key-added', 'proof-piwis-acc-calibrated', 'proof-consult-calibration-saved', 'proof-consult-vehicle-condition', 'proof-autel-kia-network-scan', 'ford-cluster-after-programming', 'ram-cluster-after-programming', 'proof-autel-gm-key-learning', 'proof-consult-write-configuration', 'proof-techstream-beam-axis-complete', 'proof-odis-initialization-complete'] },
-  { id: 'bench', title: 'Bench, board-level and cloning', photos: ['bench-ecu-breakout', 'bench-ecu-harness', 'fem-board-open', 'fem-board-led', 'fem-mcu-chip', 'fem-eeprom-chip', 'fem-module-housing', 'dme-on-bench-mat', 'dme-bench-connectors', 'dme-donor-jumpers', 'dme-donor-on-bench', 'dme-original-in-hand', 'dme-connector-pins', 'dme-label-used-replacement', 'corroded-pcm-in-hand', 'transmission-valve-body-code', 'dme-connectors-mat', 'dme-install-this-one', 'dme-marked-ok', 'fem-board-full', 'bmw-ekpm-module', 'gm-module-in-hand', 'gm-tcm-in-hand', 'gm-ecm-in-truck'] },
-  { id: 'car', title: 'Mobile', photos: ['tesla-model-y-bay-programming', 'range-rover-velar-bay', 'programming-lightning-bay', 'bmw-x5-bay', 'lexus-ls-bay', 'silverado-hood-bay', 'transit-van-lift', 'rav4-bay', 'tesla-frunk-open', 'tesla-model-y', 'programming-crv-bay', 'programming-sentra-bay', 'audi-q7-battery-support', 'audi-q7-hood-open', 'gmc-duramax-onsite', 'key-smart-fob', 'key-lexus-smart-fob', 'key-acura-flip', 'key-programmer-frequency', 'tesla-service-mode', 'tesla-service-alerts', 'bmw-cluster', 'range-rover-cluster', 'gm-cluster-programmed', 'jeep-battery-support', 'chevy-tahoe-bay', 'acura-rdx-bay', 'ford-escape-bay', 'nissan-pathfinder-bay', 'jeep-wrangler-bay', 'chevy-silverado-hd-bay', 'ford-f150-grille-off', 'battery-support-13v', 'ford-sync-update', 'ram-1500-onsite', 'sienna-hood-open-bay'] },
-  { id: 'adas', title: 'ADAS calibration', photos: ['adas-gti-target-stand', 'adas-clean-bay-4runner', 'adas-tacoma-calibration-frame', 'adas-windshield-camera-level', 'adas-camera-angle-gauge', 'adas-camera-mounted', 'adas-360-camera-view', 'adas-road-test-crv', 'adas-cluster-lane-display', 'adas-bsm-radar-angle', 'adas-corner-reflector-setup', 'adas-floor-measurement', 'adas-rear-radar-repair', 'adas-rear-radar-bracket', 'adas-bsm-radar-sensor', 'adas-collision-repair-rear', 'adas-presense-warning', 'adas-cruise-warning', 'adas-bmw-rear-camera-view', 'adas-crv-collision-bay'] },
-  { id: 'diag', title: 'Diagnostics and wiring', photos: ['diag-fjds-bcm-codes', 'diag-autel-ford-system-scan', 'proof-hyundai-gds-learning', 'diag-fdrs-coolant-learn', 'diag-gm-tech2-dtc', 'diag-probe-under-dash', 'diag-test-light-fuse-box', 'diag-backprobe-meter', 'diag-fluke-resistance', 'diag-meter-battery-voltage', 'diag-connector-pins-orange', 'diag-connector-in-hand', 'diag-connector-wires', 'diag-probe-terminal', 'diag-breakout-box-acura', 'diag-breakout-lead-kit', 'diag-scan-tablet', 'diag-meter-door-module', 'diag-backprobe-green-connector', 'diag-meter-engine-bay', 'diag-harness-floor-repair', 'diag-harness-repair-splice', 'diag-harness-colors', 'diag-meter-battery', 'diag-fuse-box-probe', 'diag-relay-probe', 'diag-connector-terminals', 'diag-obd-connector', 'diag-fuse-box', 'damaged-harness-found', 'chafed-wire-found', 'harness-connector-repair', 'fuse-panel-voltage-test', 'fuse-panel-meter', 'fluke-terminal-kit', 'radar-connector'] },
+  { id: 'proof', title: 'Receipts', photos: [
+    // one row per software family: before/after + PIWIS radar, PIWIS, VW/Ford, GM/Stellantis, Nissan/Toyota, Autel
+    'adas-front-radar-before', 'adas-front-radar-after', 'proof-piwis-front-radar-calibrated', 'proof-piwis-rear-radar-calibrated',
+    'proof-piwis-acc-calibrated', 'proof-piwis-radar-programming-campaign', 'proof-piwis-component-protection', 'proof-piwis-coding-complete',
+    'proof-odis-calibration-complete', 'proof-odis-initialization-complete', 'proof-fdrs-lin-init-complete', 'proof-fjds-transmission-characterization',
+    'proof-techline-sps-complete', 'proof-witech-network-topology', 'proof-witech-pcm-no-codes', 'ram-cluster-after-programming',
+    'proof-consult-vehicle-condition', 'proof-consult-write-configuration', 'proof-consult-calibration-saved', 'proof-techstream-beam-axis-complete',
+    'proof-autel-kia-network-scan', 'proof-autel-smart-key-added', 'proof-autel-gm-key-learning', 'ford-cluster-after-programming',
+  ] },
+  { id: 'bench', title: 'Bench, board-level and cloning', photos: [
+    // one theme per row: bench setups, BMW FEM board, chip-level, DME donor clone job, DME units, modules in hand
+    'bench-ecu-breakout', 'bench-ecu-harness', 'dme-bench-connectors', 'dme-connector-pins',
+    'fem-module-housing', 'fem-board-open', 'fem-board-full', 'fem-board-led',
+    'fem-mcu-chip', 'fem-eeprom-chip', 'corroded-pcm-in-hand', 'transmission-valve-body-code',
+    'dme-donor-jumpers', 'dme-donor-on-bench', 'dme-install-this-one', 'dme-label-used-replacement',
+    'dme-original-in-hand', 'dme-on-bench-mat', 'dme-connectors-mat', 'dme-marked-ok',
+    'bmw-ekpm-module', 'gm-module-in-hand', 'gm-tcm-in-hand', 'gm-ecm-in-truck',
+  ] },
+  { id: 'car', title: 'Mobile', photos: [
+    // two rows of vehicles, then one row of details, repeated
+    'tesla-model-y-bay-programming', 'tesla-frunk-open', 'tesla-model-y', 'range-rover-velar-bay',
+    'bmw-x5-bay', 'audi-q7-hood-open', 'audi-q7-battery-support', 'jeep-wrangler-bay',
+    'tesla-service-mode', 'tesla-service-alerts', 'bmw-cluster', 'range-rover-cluster',
+    'silverado-hood-bay', 'chevy-silverado-hd-bay', 'gmc-duramax-onsite', 'chevy-tahoe-bay',
+    'programming-lightning-bay', 'ford-f150-grille-off', 'transit-van-lift', 'ford-escape-bay',
+    'gm-cluster-programmed', 'ford-sync-update', 'jeep-battery-support', 'battery-support-13v',
+    'lexus-ls-bay', 'acura-rdx-bay', 'rav4-bay', 'sienna-hood-open-bay',
+    'programming-sentra-bay', 'nissan-pathfinder-bay', 'programming-crv-bay', 'ram-1500-onsite',
+    'key-smart-fob', 'key-lexus-smart-fob', 'key-acura-flip', 'key-programmer-frequency',
+  ] },
+  { id: 'adas', title: 'ADAS calibration', photos: [
+    // one theme per row: vehicles on targets, camera, radar, collision vehicles, dash screens
+    'adas-clean-bay-4runner', 'adas-tacoma-calibration-frame', 'adas-gti-target-stand', 'adas-corner-reflector-setup',
+    'adas-windshield-camera-level', 'adas-camera-mounted', 'adas-camera-angle-gauge', 'adas-360-camera-view',
+    'adas-bsm-radar-angle', 'adas-bsm-radar-sensor', 'adas-rear-radar-bracket', 'adas-rear-radar-repair',
+    'adas-crv-collision-bay', 'adas-collision-repair-rear', 'adas-floor-measurement', 'adas-road-test-crv',
+    'adas-cluster-lane-display', 'adas-bmw-rear-camera-view', 'adas-presense-warning', 'adas-cruise-warning',
+  ] },
+  { id: 'diag', title: 'Diagnostics and wiring', photos: [
+    // one theme per row: factory screens, scan tools, meters, meters in the car, fuse boxes, probing, connectors, harness repair
+    'diag-fjds-bcm-codes', 'diag-fdrs-coolant-learn', 'proof-hyundai-gds-learning', 'diag-autel-ford-system-scan',
+    'diag-gm-tech2-dtc', 'diag-scan-tablet', 'diag-obd-connector', 'diag-breakout-box-acura',
+    'diag-fluke-resistance', 'diag-meter-battery-voltage', 'diag-meter-battery', 'fluke-terminal-kit',
+    'diag-backprobe-meter', 'diag-meter-door-module', 'diag-meter-engine-bay', 'fuse-panel-meter',
+    'diag-test-light-fuse-box', 'diag-fuse-box-probe', 'diag-fuse-box', 'fuse-panel-voltage-test',
+    'diag-probe-under-dash', 'diag-probe-terminal', 'diag-relay-probe', 'diag-breakout-lead-kit',
+    'diag-connector-in-hand', 'diag-connector-terminals', 'diag-connector-wires', 'radar-connector',
+    'diag-connector-pins-orange', 'diag-backprobe-green-connector', 'harness-connector-repair', 'diag-harness-colors',
+    'damaged-harness-found', 'chafed-wire-found', 'diag-harness-floor-repair', 'diag-harness-repair-splice',
+  ] },
 ];

@@ -32,11 +32,16 @@ export function tileGrid(tiles, { big = true } = {}) {
 }
 
 /** Home photo wall: bench/board-level and cars in the shop, alternating, skipping photos used elsewhere on home. */
-function homeWall(n = 24) {
+function homeWall(n = 24, cols = 4) {
+  // checkerboard rhythm: bench/board and vehicle alternate along each row and down each column (vehicles only from Mobile)
   const used = new Set([slots.hero, slots.washington, ...homeTiles.map((t) => slots[t.slot])]);
   const pick = (id) => (workGroups.find((g) => g.id === id)?.photos || []).filter((x) => manifest[x] && !used.has(x));
-  const a = pick('bench'), b = pick('car'), out = [];
-  for (let i = 0; out.length < n && (i < a.length || i < b.length); i++) { if (a[i]) out.push(a[i]); if (b[i] && out.length < n) out.push(b[i]); }
+  const detail = /^(key-|tesla-service|.*cluster|ford-sync|.*battery-support)/;
+  const a = pick('bench'), b = pick('car').filter((x) => !detail.test(x)), out = [];
+  for (let i = 0; out.length < n && (a.length || b.length); i++) {
+    const bench = (Math.floor(i / cols) + (i % cols)) % 2 === 0;
+    out.push((bench ? a : b).shift() ?? (bench ? b : a).shift());
+  }
   return out;
 }
 
