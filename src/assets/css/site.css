@@ -1001,3 +1001,8 @@ a.cat__link .cat__text strong::after { content: ' \2192'; color: var(--red-2); }
   .brand__name { font-size: 1.4rem; }
   .brand__sub { font-size: .6rem; }
 }
+.rank-badge__logo { flex: none; display: grid; place-items: center; background: #fff; border-radius: 8px; padding: .7rem .85rem; }
+.rank-badge__logo img { display: block; width: 104px; height: auto; }
+.rank-badge { max-width: 680px; }
+.cat__credit { margin-top: 2rem; }
+@media (max-width: 560px) { .rank-badge { flex-wrap: wrap; } }

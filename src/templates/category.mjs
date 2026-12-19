@@ -15,7 +15,7 @@ export function categoryPage(c) {
     ${breadcrumb(crumbs)}
     <h1 class="vhero__title vhero__title--page">${c.title}</h1>
     <p class="vhero__lede">${c.lede}</p>
-    ${c.badge ? html`<p class="rank-badge"><span class="rank-badge__big">${c.badge.big}</span><span class="rank-badge__text">${c.badge.text}</span></p>` : ''}
+    ${c.badge ? html`<p class="rank-badge">${c.badge.logo ? html`<span class="rank-badge__logo"><img src="${c.badge.logo}" alt="${c.badge.logoAlt}" width="120" height="18"></span>` : ''}<span class="rank-badge__big">${c.badge.big}</span><span class="rank-badge__text">${c.badge.text}</span></p>` : ''}
     <div class="hero__actions">
       ${button(requestHref(c.requestType), 'Request service', 'primary', `data-track="cta-${c.slug}"`)}
       <a class="btn btn--ghost" href="tel:${site.phone.e164}" data-track="phone"><span>${site.phone.display}</span></a>
@@ -35,6 +35,7 @@ export function categoryPage(c) {
     return html`<li class="cat__item">${it.link ? html`<a class="cat__link" href="${url(it.link)}">${inner}</a>` : html`<div class="cat__link">${inner}</div>`}</li>`;
   })}</ul>
 
+  ${c.badge?.credit ? html`<p class="fineprint cat__credit">${c.badge.credit}</p>` : ''}
   ${c.makesLink ? html`<p class="more-link"><a class="link-arrow" href="/manufacturers.html">See all of the makes we support</a></p>` : ''}
 
   ${c.steps ? html`<section class="svc__block" aria-labelledby="steps-h">
