@@ -94,14 +94,6 @@ ${simpleHero({ crumbs, eyebrow: 'About Kaizen Automotive', title: 'Automotive Ex
   <p class="big-line">As the automotive industry continues to evolve, electrical systems, software, and vehicle electronics are becoming some of the most demanding aspects of automotive repair.</p>
   <div class="prose"><p>Our focus is to stay ahead of these advancements through continuous education, investment in technology, and refinement of our diagnostic and programming methods.</p></div>
 </div></section>
-<section class="section section--tight section--panel" id="founder"><div class="wrap about-split">
-  <h2 class="h2">Our Founder</h2>
-  <div class="prose">
-    <p>Kaizen was founded by ${site.founder.name}, a Toyota Master Diagnostic Technician who, at the age of 33, has accumulated over 15 years of automotive industry experience, earned ASE A1–A8 and L1 certifications, and completed all Toyota technician certification programs.</p>
-    <p>With an extensive technical background developed in the Pacific Northwest, Gino founded Kaizen around a fundamental principle of the Toyota Way: <em>Kaizen</em>, continuous improvement.</p>
-    <p>His passion for automotive technology, electrical diagnostics, and professional development continues to shape the company’s direction. This philosophy remains at the core of Kaizen, influencing how we approach diagnostics, develop our technicians, implement technology, and support our partnered repair facilities.</p>
-  </div>
-</div></section>
 <section class="section section--tight" id="nationwide"><div class="wrap about-split">
   <h2 class="h2">Nationwide Experience. Local Expertise.</h2>
   <div class="prose">
@@ -144,7 +136,15 @@ ${servedMap()}
     <p>As the automotive industry advances, so will Kaizen.</p>
   </div>
 </div></section>
-<section class="section section--tight section--panel"><div class="wrap about-block">
+<section class="section section--tight section--panel" id="founder"><div class="wrap about-split">
+  <h2 class="h2">Our Founder</h2>
+  <div class="prose">
+    <p>Kaizen was founded by ${site.founder.name}, a Toyota Master Diagnostic Technician who, at the age of 33, has accumulated over 15 years of automotive industry experience, earned ASE A1–A8 and L1 certifications, and completed all Toyota technician certification programs.</p>
+    <p>With an extensive technical background developed in the Pacific Northwest, Gino founded Kaizen around a fundamental principle of the Toyota Way: <em>Kaizen</em>, continuous improvement.</p>
+    <p>His passion for automotive technology, electrical diagnostics, and professional development continues to shape the company’s direction. This philosophy remains at the core of Kaizen, influencing how we approach diagnostics, develop our technicians, implement technology, and support our partnered repair facilities.</p>
+  </div>
+</div></section>
+<section class="section section--tight"><div class="wrap about-block">
   <p class="big-line">Continuous improvement is more than our name. It’s how we operate.</p>
   <p class="fineprint">${site.legalName} · ${telLink()} · ${mailLink()} · ${addrLink()}</p>
 </div></section>`;
