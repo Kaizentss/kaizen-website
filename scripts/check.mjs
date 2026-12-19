@@ -38,6 +38,7 @@ for (const f of files) {
   const rel = '/' + relative(dist, f);
   const html = readFileSync(f, 'utf8');
   const noindex = /<meta name="robots" content="noindex/.test(html);
+  if (/http-equiv="refresh"/.test(html)) continue; // moved-page stub (retired service URL)
 
   for (const m of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
     const h = m[1];

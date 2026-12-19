@@ -1,0 +1,79 @@
+/**
+ * The three service tabs (Roy 2026-12-19): Remote, Mobile, Mail-in.
+ * Each renders one page via src/templates/category.mjs. Copy is Roy's own
+ * wording, kept short. `photo` names come from src/data/photos.mjs.
+ * `link` on an item points to a deeper service page where one exists.
+ */
+export const categories = [
+  {
+    id: 'remote',
+    slug: 'remote',
+    name: 'Remote',
+    navSum: 'Pre-scan, post-scan, programming and diagnostics, nationwide.',
+    title: 'Remote programming and diagnostics',
+    metaTitle: 'Remote OEM Programming, Scans and Diagnostics | Kaizen Automotive',
+    metaDescription: 'Remote pre-repair scans, post-repair scans, OEM programming and diagnostics assisted by OEM software, for repair shops anywhere in the US.',
+    lede: 'Pre-scan, post-scan, programming and diagnostics. Remote, with OEM software.',
+    hero: 'ford-cluster-after-programming',
+    requestType: 'remote-programming',
+    items: [
+      { t: 'Pre-scan', d: 'Full-vehicle scan before the repair.', photo: 'proof-topix-modules-responded' },
+      { t: 'Post-scan', d: 'Full-vehicle scan after the repair.', photo: 'proof-witech-pcm-no-codes' },
+      { t: 'Programming', d: 'Module programming, coding and setup with OEM software.', photo: 'proof-techline-sps-complete' },
+      { t: 'Diagnostics', d: 'Diagnostics assisted by OEM software.', photo: 'diag-fjds-bcm-codes' },
+    ],
+    makesLink: true,
+  },
+  {
+    id: 'mobile',
+    slug: 'mobile',
+    name: 'Mobile',
+    navSum: 'On site across Washington, or at our Lynnwood center.',
+    title: 'Mobile in Washington',
+    metaTitle: 'Mobile ADAS, Programming and Diagnostics in Washington | Kaizen Automotive',
+    metaDescription: 'Seattle-founded mobile service for dealerships, independent shops, car lots and collision centers: ADAS, programming, diagnostics, A/C, SRS and high-voltage shutoff.',
+    lede: 'Seattle-founded. We partner with dealerships, independent shops, refurbishing car lots and collision repair centers.',
+    hero: 'gmc-duramax-onsite',
+    requestType: 'local-service',
+    partners: ['Dealerships', 'Independent repair shops', 'Refurbishing car lots', 'Collision repair centers'],
+    items: [
+      { t: 'ADAS systems and programming', d: 'Calibration and programming for camera and radar systems.', photo: 'adas-tacoma-calibration-frame', link: 'adas-calibration' },
+      { t: 'Mechanical jobs', d: 'On site, or at our Calibration and Diagnostics Center in Lynnwood, WA.', photo: 'chevy-silverado-hd-bay' },
+      { t: 'Mobile A/C service', d: 'R-134a and R-1234yf.', photo: '' },
+      { t: 'Electrical and communication diagnostics', d: 'Mobile diagnostics, down to the circuit and the network.', photo: 'diag-backprobe-meter', link: 'electrical-diagnostics' },
+      { t: 'SRS systems', d: 'Replacement and diagnostics for deployed systems.', photo: 'diag-autel-ford-system-scan' },
+      { t: 'High-voltage shutoff', d: 'OEM software and procedures to make the vehicle safe before collision or other repair work.', photo: 'tesla-frunk-open' },
+      { t: 'Connector repair and replacement', d: 'Electrical connector repair and replacement, with the diagnostics behind it.', photo: 'harness-connector-repair' },
+      { t: 'Warning lights', d: 'A light on the dash? We isolate the problem and resolve it.', photo: 'adas-cruise-warning' },
+    ],
+  },
+  {
+    id: 'mail-in',
+    slug: 'mail-in',
+    name: 'Mail-in',
+    navSum: 'Ship the module. Cloning, VIN and mileage correction, recovery.',
+    title: 'Mail-in module services',
+    metaTitle: 'Mail-In Module Cloning, VIN Correction and Recovery | Kaizen Automotive',
+    metaDescription: 'Ship your module to Kaizen: module cloning, VIN correction, mileage correction for replacement odometers, factory flash recovery, engine-swap security and used module reset.',
+    lede: 'Ship the module to us. It comes back ready to install.',
+    hero: 'dme-on-bench-mat',
+    requestType: 'module-cloning',
+    items: [
+      { t: 'Module cloning', d: 'Transfer the original module\u2019s data to the replacement.', photo: 'dme-donor-jumpers', link: 'module-cloning' },
+      { t: 'VIN correction', d: 'Set the module to the vehicle\u2019s VIN.', photo: 'dme-label-used-replacement' },
+      { t: 'Mileage correction', d: 'For replacement or refurbished odometers, set to the vehicle\u2019s actual mileage.', photo: 'gm-cluster-programmed' },
+      { t: 'Factory flash recovery', d: 'Tuned or failed flash, back to the factory flash.', photo: 'fem-board-led', link: 'failed-module-recovery' },
+      { t: 'Security for engine swaps', d: 'Security delete for engine swaps.', photo: 'gm-ecm-in-truck' },
+      { t: 'Used module reset', d: 'Virginize a used module so it programs and syncs like a new one.', photo: 'gm-module-in-hand' },
+    ],
+    steps: [
+      { t: 'Submit a request', d: 'Tell us the vehicle, the modules and the work needed.' },
+      { t: 'Receive instructions', d: 'We confirm the job, pricing and shipping details.' },
+      { t: 'Ship', d: 'Package and ship the modules as instructed, with tracking.' },
+      { t: 'Bench work and return', d: 'We complete and verify the work and ship the modules back.' },
+    ],
+    verify: ['Roy is sending more mail-in notes (VIN and security). Add them here.', 'Confirm typical bench turnaround and whether return shipping is included or quoted.'],
+  },
+];
+
+export const categoryBySlug = Object.fromEntries(categories.map((c) => [c.slug, c]));

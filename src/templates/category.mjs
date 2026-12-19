@@ -1,0 +1,43 @@
+import { html } from '../lib/html.mjs';
+import { layout, breadcrumb, button, requestHref, verifyBox, url, photo } from './layout.mjs';
+import { site } from '../data/site.mjs';
+import { breadcrumbs, webPage } from '../lib/schema.mjs';
+
+/** One service tab page: Remote, Mobile or Mail-in. */
+export function categoryPage(c) {
+  const path = url(c.slug);
+  const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services.html' }, { name: c.name, path }];
+  const cols = c.items.length % 4 === 0 ? 4 : 3;
+  const body = html`
+<section class="vhero vhero--page">
+  ${photo(c.hero, { cls: 'vhero__img', eager: true, label: c.name })}
+  <div class="wrap vhero__inner">
+    ${breadcrumb(crumbs)}
+    <h1 class="vhero__title vhero__title--page">${c.title}</h1>
+    <p class="vhero__lede">${c.lede}</p>
+    <div class="hero__actions">
+      ${button(requestHref(c.requestType), 'Request service', 'primary', `data-track="cta-${c.slug}"`)}
+      <a class="btn btn--ghost" href="tel:${site.phone.e164}" data-track="phone"><span>${site.phone.display}</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="wrap svc cat">
+  ${verifyBox(c.verify)}
+  ${c.partners ? html`<ul class="chips chips--big cat__partners" aria-label="Who we partner with">${c.partners.map((p) => html`<li>${p}</li>`)}</ul>` : ''}
+
+  <h2 class="sr-only">What we do</h2>
+  <ul class="cat__items cat__items--${cols}">${c.items.map((it) => {
+    const inner = html`${it.photo ? photo(it.photo, { cls: 'cat__img', square: true, sizes: `(max-width: 900px) 50vw, ${Math.round(100 / cols)}vw` }) : html`<span class="cat__img cat__img--none" aria-hidden="true"></span>`}<span class="cat__text"><strong>${it.t}</strong><span>${it.d}</span></span>`;
+    return html`<li class="cat__item">${it.link ? html`<a class="cat__link" href="${url(it.link)}">${inner}</a>` : html`<div class="cat__link">${inner}</div>`}</li>`;
+  })}</ul>
+
+  ${c.makesLink ? html`<p class="more-link"><a class="link-arrow" href="/manufacturers.html">See all of the makes we support</a></p>` : ''}
+
+  ${c.steps ? html`<section class="svc__block" aria-labelledby="steps-h">
+    <h2 class="h2" id="steps-h">How mail-in works</h2>
+    <ol class="big-steps big-steps--4">${c.steps.map((st, i) => html`<li><span class="big-steps__n">${String(i + 1).padStart(2, '0')}</span><strong>${st.t}</strong><span>${st.d}</span></li>`)}</ol>
+  </section>` : ''}
+</div>`;
+  return layout({ path, title: c.metaTitle, description: c.metaDescription, body, current: 'services', schema: [webPage({ path, title: c.metaTitle, description: c.metaDescription }), breadcrumbs(crumbs)] });
+}

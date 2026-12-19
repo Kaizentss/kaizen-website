@@ -1,6 +1,7 @@
 import { html, raw, inline } from '../lib/html.mjs';
 import { site, year } from '../data/site.mjs';
 import { national, washington, bySlug } from '../data/services.mjs';
+import { categories } from '../data/categories.mjs';
 import { abs, graph, organization, website } from '../lib/schema.mjs';
 import { manifest, alt as photoAlt } from '../data/photos.mjs';
 import { readFileSync as readLogos } from 'node:fs';
@@ -39,8 +40,11 @@ export function mark(size = 40, cls = 'mark') {
  * Responsive photo. Falls back to a branded placeholder when the photo
  * has not been added yet (labelled only in preview builds).
  */
-export function photo(name, { cls = '', sizes = '100vw', eager = false, label = '' } = {}) {
+export function photo(name, { cls = '', sizes = '100vw', eager = false, label = '', square = false } = {}) {
   const m = name && manifest[name];
+  if (m && square && m.sq) {
+    return html`<picture class="${cls}"><source type="image/webp" srcset="/assets/photos/${name}-sq.webp"><img src="/assets/photos/${name}-sq.jpg" width="600" height="600" alt="${photoAlt[name] || ''}" loading="lazy" decoding="async"></picture>`;
+  }
   if (!m) {
     return html`<div class="ph ${cls}" role="presentation">${PREVIEW && label ? html`<span class="ph__label">Photo: ${label}</span>` : ''}</div>`;
   }
@@ -66,7 +70,13 @@ function header(current) {
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul class="nav__root">
         ${link('/work.html', 'Our Work', 'work')}
-        ${link('/services.html', 'Services', 'services')}
+        <li class="nav__item nav__item--menu">
+          <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="nav-services"${current === 'services' ? raw(' data-current') : ''}>Services<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <div class="nav__panel nav__panel--narrow" id="nav-services">
+            <ul class="nav__list nav__list--one">${categories.map((c) => html`<li><a href="${url(c.slug)}"><span class="nav__name">${c.name}</span><span class="nav__sum">${c.navSum}</span></a></li>`)}</ul>
+            <a class="nav__all" href="/services.html">All services</a>
+          </div>
+        </li>
         ${link('/manufacturers.html', 'Makes', 'manufacturers')}
         ${link('/about.html', 'Washington & About', 'about')}
       </ul>
@@ -89,7 +99,9 @@ function footer() {
         <p class="site-footer__contact">${telLink()}<br>${mailLink()}</p>
       </div>
       <div class="site-footer__col">
-        <h2 class="site-footer__h">Nationwide</h2>
+        <h2 class="site-footer__h">Services</h2>
+        <ul>${categories.map((c) => html`<li><a href="${url(c.slug)}">${c.name}</a></li>`)}</ul>
+        <h2 class="site-footer__h site-footer__h--gap">Modules</h2>
         <ul>${national.map((s) => html`<li><a href="${url(s.slug)}">${s.navTitle || s.name}</a></li>`)}</ul>
       </div>
       <div class="site-footer__col">

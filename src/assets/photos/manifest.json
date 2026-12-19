@@ -243,7 +243,8 @@
  "diag-fjds-bcm-codes": {
   "h": 1028,
   "large": true,
-  "w": 1889
+  "w": 1889,
+  "sq": true
  },
  "diag-fluke-resistance": {
   "h": 2048,
@@ -676,7 +677,8 @@
  "proof-topix-modules-responded": {
   "h": 930,
   "large": true,
-  "w": 1892
+  "w": 1892,
+  "sq": true
  },
  "proof-witech-network-topology": {
   "h": 1080,

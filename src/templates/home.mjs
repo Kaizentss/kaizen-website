@@ -14,14 +14,13 @@ const homeFaqs = [
   { q: 'What do I need for a remote programming session?', a: 'A J2534-compliant interface or supported Autel tool, a Windows laptop with stable internet at the vehicle, a programming power supply, and the vehicle\'s VIN.' },
 ];
 
-export const homeTiles = [
-  { slug: 'remote-oem-programming', slot: 'remote', name: 'Remote programming', tag: 'Your bay. Our OEM software.' },
-  { slug: 'module-cloning', slot: 'cloning', name: 'Module cloning', tag: 'Used module, original data.' },
-  { slug: 'bench-programming', slot: 'bench', name: 'Bench & board-level', tag: 'Off the car. Back to life.' },
-  { slug: 'mail-in-module-programming', slot: 'mailin', name: 'Mail-in', tag: 'Ship the module to us.' },
-  { slug: 'electrical-diagnostics', slot: 'diagnostics', name: 'Diagnostics', tag: 'Electrical and network faults. WA.' },
-  { slug: 'adas-calibration', slot: 'adas', name: 'ADAS calibration', tag: 'Cameras and radar. WA.' },
+/** The three service tabs, as photo tiles (home and services page). */
+export const serviceTiles = [
+  { slug: 'remote', slot: 'remote', name: 'Remote', tag: 'Pre-scan, post-scan, programming, diagnostics.' },
+  { slug: 'mobile', photo: 'programming-lightning-bay', name: 'Mobile', tag: 'On site across Washington.' },
+  { slug: 'mail-in', slot: 'mailin', name: 'Mail-in', tag: 'Ship the module to us.' },
 ];
+export const homeTiles = serviceTiles;
 
 export function tileGrid(tiles, { big = true } = {}) {
   return html`<ul class="tiles${big ? ' tiles--big' : ''}">${tiles.map((t, i) => html`<li class="tile" data-reveal>
@@ -34,7 +33,7 @@ export function tileGrid(tiles, { big = true } = {}) {
 /** Home photo wall: bench/board-level and cars in the shop, alternating, skipping photos used elsewhere on home. */
 function homeWall(n = 24, cols = 4) {
   // checkerboard rhythm: bench/board and vehicle alternate along each row and down each column (vehicles only from Mobile)
-  const used = new Set([slots.washington, ...homeTiles.map((t) => slots[t.slot]), ...Object.values(slots.service)]);
+  const used = new Set([slots.washington, ...homeTiles.map((t) => t.photo || slots[t.slot]), ...Object.values(slots.service)]);
   const pick = (id) => (workGroups.find((g) => g.id === id)?.photos || []).filter((x) => manifest[x] && !used.has(x));
   const detail = /^(key-|tesla-service|.*cluster|ford-sync|.*battery-support)/;
   const a = pick('bench'), b = pick('car').filter((x) => !detail.test(x)), out = [];
@@ -76,7 +75,7 @@ export function homePage({ articles }) {
   <div class="wrap">
     <p class="eyebrow">Services</p>
     <h2 class="h2 sr-only" id="svc-title">Services</h2>
-    ${tileGrid(homeTiles)}
+    ${tileGrid(homeTiles, { big: false })}
     <p class="more-link"><a class="link-arrow" href="/services.html">All services</a></p>
   </div>
 </section>

@@ -53,5 +53,5 @@ Some modules use secured processors whose data cannot be transferred, and some m
 ## Related
 
 - [Automotive module cloning](/module-cloning.html)
-- [Mail-in module programming and cloning](/mail-in-module-programming.html)
+- [Mail-in module services](/mail-in.html)
 - [Board-level module programming](/board-level-programming.html)

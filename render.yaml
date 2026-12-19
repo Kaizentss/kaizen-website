@@ -34,6 +34,54 @@ services:
       # Short aliases (same list as redirects.txt). No catch-all rewrite:
       # a rewrite to /404.html would answer 200 and create soft 404s.
       - type: redirect
+        source: /remote-oem-programming.html
+        destination: /remote.html
+      - type: redirect
+        source: /remote-oem-programming
+        destination: /remote.html
+      - type: redirect
+        source: /remote-ecu-programming.html
+        destination: /remote.html
+      - type: redirect
+        source: /remote-ecu-programming
+        destination: /remote.html
+      - type: redirect
+        source: /remote-bcm-programming.html
+        destination: /remote.html
+      - type: redirect
+        source: /remote-bcm-programming
+        destination: /remote.html
+      - type: redirect
+        source: /remote-tcm-programming.html
+        destination: /remote.html
+      - type: redirect
+        source: /remote-tcm-programming
+        destination: /remote.html
+      - type: redirect
+        source: /autel-remote-expert.html
+        destination: /remote.html
+      - type: redirect
+        source: /autel-remote-expert
+        destination: /remote.html
+      - type: redirect
+        source: /j2534-remote-programming.html
+        destination: /remote.html
+      - type: redirect
+        source: /j2534-remote-programming
+        destination: /remote.html
+      - type: redirect
+        source: /remote-diagnostics.html
+        destination: /remote.html
+      - type: redirect
+        source: /remote-diagnostics
+        destination: /remote.html
+      - type: redirect
+        source: /mail-in-module-programming.html
+        destination: /mail-in.html
+      - type: redirect
+        source: /mail-in-module-programming
+        destination: /mail-in.html
+      - type: redirect
         source: /washington-service-area.html
         destination: /about.html
       - type: redirect
@@ -41,7 +89,7 @@ services:
         destination: /about.html
       - type: redirect
         source: /remote-programming
-        destination: /remote-oem-programming.html
+        destination: /remote.html
       - type: redirect
         source: /ecu-cloning
         destination: /module-cloning.html

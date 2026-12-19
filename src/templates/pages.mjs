@@ -4,7 +4,8 @@ import { national, washington, services, requestTypes, serviceGroups } from '../
 import { makes } from '../data/makes.mjs';
 import { site } from '../data/site.mjs';
 import { breadcrumbs, webPage, faqPage } from '../lib/schema.mjs';
-import { tileGrid } from './home.mjs';
+import { tileGrid, serviceTiles } from './home.mjs';
+import { categories } from '../data/categories.mjs';
 import { servedMap } from './served.mjs';
 import { slots, manifest, alt as photoAlt, workGroups } from '../data/photos.mjs';
 
@@ -17,7 +18,7 @@ function simpleHero({ crumbs, eyebrow, title, lede, actions = '', img = '' }) {
     ${photo(slots[img] || img, { cls: 'vhero__img', eager: true, label: title })}
     <div class="wrap vhero__inner">
       ${breadcrumb(crumbs)}
-      <p class="eyebrow">${eyebrow}</p>
+      ${eyebrow ? html`<p class="eyebrow">${eyebrow}</p>` : ''}
       <h1 class="vhero__title vhero__title--page">${title}</h1>
       ${lede ? html`<p class="vhero__lede">${inline(lede)}</p>` : ''}
       ${actions}
@@ -32,40 +33,20 @@ function simpleHero({ crumbs, eyebrow, title, lede, actions = '', img = '' }) {
   </div></section>`;
 }
 
-/* ───────────── Services directory ───────────── */
+/* ───────────── Services directory: the three tabs ───────────── */
 export function servicesPage() {
   const path = '/services.html';
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path }];
-  const bySlug = Object.fromEntries(services.map((x) => [x.slug, x]));
   const body = html`
-${simpleHero({ crumbs, eyebrow: 'Services', title: 'Programming, cloning and diagnostics', lede: 'Open a service, tick what you need, send one request.', img: 'gm-cluster-after-tcm' })}
+${simpleHero({ crumbs, eyebrow: '', title: 'Remote, mobile or mail-in', img: 'gm-cluster-after-tcm' })}
 <section class="section section--tight"><div class="wrap">
-  <form class="picker" action="/request-service.html" method="get" data-picker>
-    ${serviceGroups.map((g, i) => html`<details class="picker__group" id="${g.id}"${i === 0 ? raw(' open') : ''}>
-      <summary class="picker__head">
-        ${photo(g.photo, { cls: 'picker__thumb', sizes: '120px' })}
-        <span class="picker__title"><span class="picker__n">${String(i + 1).padStart(2, '0')}</span><span class="picker__name">${g.name}</span><span class="picker__where">${g.where}</span></span>
-        <span class="picker__count" data-count hidden></span>
-        <span class="faq__icon" aria-hidden="true"></span>
-      </summary>
-      <ul class="picker__list">${g.slugs.filter((x) => bySlug[x]).map((x) => html`<li class="picker__item">
-        <label class="picker__check"><input type="checkbox" name="services" value="${x}"><span><strong>${bySlug[x].navTitle || bySlug[x].name}</strong><small>${bySlug[x].summary}</small></span></label>
-        <a class="picker__more" href="${url(x)}" aria-label="${bySlug[x].name} details">Details</a>
-      </li>`)}</ul>
-      ${g.stepsFrom && bySlug[g.stepsFrom]?.steps ? html`<ol class="picker__steps">${bySlug[g.stepsFrom].steps.map((st, k) => html`<li><span>${k + 1}</span><strong>${st.t}</strong><small>${st.d}</small></li>`)}</ol>` : ''}
-    </details>`)}
-    <div class="picker__bar" data-picker-bar>
-      <p class="picker__status" data-picker-status aria-live="polite">Nothing selected yet</p>
-      <button class="btn btn--primary" type="submit"><span>Request selected</span></button>
-    </div>
-  </form>
+  ${tileGrid(serviceTiles, { big: false })}
 </div></section>`;
-  const title = 'Programming, Cloning & Diagnostic Services | Kaizen Automotive';
-  const description = 'Remote OEM programming, remote diagnostics, module programming, module cloning and recovery, mail-in module services, and diagnostics in Washington.';
+  const title = 'Remote, Mobile and Mail-In Services | Kaizen Automotive';
+  const description = 'Remote OEM programming and diagnostics nationwide, mobile service across Washington, and mail-in module cloning, VIN correction and recovery.';
   return layout({ path, title, description, body, current: 'services', schema: [webPage({ path, title, description, type: 'CollectionPage' }), breadcrumbs(crumbs)] });
 }
 
-/* ───────────── Manufacturers ───────────── */
 export function manufacturersPage() {
   const path = '/manufacturers.html';
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Manufacturers', path }];
@@ -112,7 +93,7 @@ ${simpleHero({ crumbs, eyebrow: 'Pacific Northwest', title: 'Local in Washington
     <h2 class="h2">Washington service area</h2>
     <ul class="area__cities">${site.serviceArea.cities.map((c) => html`<li>${c}</li>`)}<li>Greater Puget Sound</li></ul>
     <p class="fineprint">Service areas, not office locations. Call to confirm availability for your location.</p>
-    ${verifyBox(['Confirm how local service is delivered and whether any customer-facing facility address should be published. Lynnwood and Kent are not shown as locations until confirmed.'])}
+    ${verifyBox(['Lynnwood Calibration and Diagnostics Center confirmed by Roy (shown on Mobile). Confirm whether to publish its street address and hours. Kent is not shown as a location.'])}
   </div>
   <div>
     <h2 class="h2">Local services</h2>
@@ -122,7 +103,7 @@ ${simpleHero({ crumbs, eyebrow: 'Pacific Northwest', title: 'Local in Washington
 <section class="section section--tight section--panel" id="nationwide"><div class="wrap">
   <div class="section-head section-head--split"><div><p class="eyebrow">Outside Washington</p><h2 class="h2">Remote and mail-in, nationwide.</h2></div>
   <p class="section-head__text">Remote OEM programming, remote diagnostics and mail-in module work for shops anywhere in the US.</p></div>
-  ${button('/services.html#nationwide', 'Nationwide services', 'ghost')}
+  ${button('/remote.html', 'Remote services', 'ghost')}
 </div></section>
 ${servedMap()}
 <section class="section section--tight"><div class="wrap about-short">
@@ -191,11 +172,7 @@ ${simpleHero({ crumbs, eyebrow: 'Request service', title: 'Request service or a 
       </div>
       <fieldset class="field field--choices">
         <legend>Services <span class="opt">(tick all that apply)</span></legend>
-        ${serviceGroups.flatMap((g) => g.slugs).filter((x, i, a) => a.indexOf(x) === i).map((x) => services.find((y) => y.slug === x)).filter(Boolean).map((x) => html`<label class="choice-input"><input type="checkbox" name="services" value="${x.slug}" data-type="${x.requestType || ''}"><span>${x.navTitle || x.name}</span></label>`)}
-      </fieldset>
-      <fieldset class="field field--choices">
-        <legend>Service preference</legend>
-        ${['Remote', 'Local (Washington)', 'Mail-in', 'Not sure'].map((v, i) => html`<label class="choice-input"><input type="radio" name="preference" value="${v}" ${i === 3 ? 'checked' : ''}><span>${v}</span></label>`)}
+        ${categories.map((c) => html`<label class="choice-input"><input type="checkbox" name="services" value="${c.slug}" data-type="${c.requestType}"><span>${c.name}</span></label>`)}
       </fieldset>
     </fieldset>
 
@@ -322,7 +299,7 @@ export function notFoundPage() {
   <h1 class="h1">This page could not be found.</h1>
   <p class="lede">The address may have changed. These are the most requested pages:</p>
   <ul class="notfound__links">
-    <li><a href="/remote-oem-programming.html">Remote OEM programming</a></li>
+    <li><a href="/remote.html">Remote</a></li>
     <li><a href="/module-cloning.html">Module cloning</a></li>
     <li><a href="/services.html">All services</a></li>
     <li><a href="/request-service.html">Request service</a></li>

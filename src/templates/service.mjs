@@ -6,8 +6,8 @@ import { tileGrid } from './home.mjs';
 import { breadcrumbs, service as serviceLd, faqPage, webPage } from '../lib/schema.mjs';
 import { site } from '../data/site.mjs';
 
-const scopeLabel = { national: 'Nationwide services', wa: 'Washington services' };
-const scopeAnchor = { national: '/services.html#nationwide', wa: '/services.html#washington' };
+const scopeLabel = { national: 'Mail-in', wa: 'Mobile' };
+const scopeAnchor = { national: '/mail-in.html', wa: '/mobile.html' };
 
 export function servicePage(s, { articles = [] } = {}) {
   const path = url(s.slug);

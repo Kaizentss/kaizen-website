@@ -53,4 +53,4 @@ Where the network allows it, disconnect modules or splice packs one at a time wh
 ## Related
 
 - [CAN bus and network diagnostics](/can-bus-network-diagnostics.html)
-- [Remote automotive diagnostics](/remote-diagnostics.html)
+- [Remote diagnostics](/remote.html)

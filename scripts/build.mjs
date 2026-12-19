@@ -15,6 +15,15 @@ import { createHash } from 'node:crypto';
 
 import { site } from '../src/data/site.mjs';
 import { services } from '../src/data/services.mjs';
+import { categories } from '../src/data/categories.mjs';
+import { categoryPage } from '../src/templates/category.mjs';
+
+/** Service pages folded into the three tabs (Roy 2026-12-19). slug -> new path */
+export const RETIRED = {
+  'remote-oem-programming': '/remote.html', 'remote-ecu-programming': '/remote.html', 'remote-bcm-programming': '/remote.html',
+  'remote-tcm-programming': '/remote.html', 'autel-remote-expert': '/remote.html', 'j2534-remote-programming': '/remote.html',
+  'remote-diagnostics': '/remote.html', 'mail-in-module-programming': '/mail-in.html',
+};
 import { parseFrontMatter, markdown } from '../src/lib/markdown.mjs';
 import { assetVersion, PREVIEW } from '../src/templates/layout.mjs';
 import { homePage } from '../src/templates/home.mjs';
@@ -58,6 +67,12 @@ const articles = readdirSync(kcDir).filter((f) => f.endsWith('.md')).map((f) => 
 // Pages
 add('/index.html', homePage({ articles }), { priority: 1.0 });
 add('/services.html', servicesPage(), { priority: 0.9 });
+for (const c of categories) add(`/${c.slug}.html`, categoryPage(c), { priority: 0.9 });
+// Retired service pages: real 301s are in render.yaml (live) and redirects.txt.
+// These stubs also forward visitors on hosts without redirect rules (the preview).
+for (const [from, to] of Object.entries(RETIRED)) {
+  writeFileSync(join(out, `${from}.html`), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="${site.url}${to}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><p><a href="${to}">This page has moved.</a></p></body></html>`);
+}
 for (const s of services) {
   const rel = articles.filter((a) => a.services.includes(s.slug));
   add(`/${s.slug}.html`, servicePage(s, { articles: rel }), { priority: s.scope === 'national' ? 0.9 : 0.8 });
@@ -116,7 +131,10 @@ writeFileSync(join(out, 'llms.txt'), `# ${site.name}
 Contact: ${site.phone.display} · ${site.email}
 Service model: remote sessions through the shop's J2534 pass-thru or Autel interface; mail-in bench work; in-person service in Washington State only. Kaizen is independent and not affiliated with any vehicle manufacturer.
 
-## Nationwide services
+## Services
+${categories.map((c) => `- [${c.title}](${site.url}/${c.slug}.html): ${c.lede}`).join('\n')}
+
+## Module services
 ${services.filter((s) => s.scope === 'national').map(svcLine).join('\n')}
 
 ## Washington State services

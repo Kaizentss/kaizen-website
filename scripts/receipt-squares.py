@@ -33,6 +33,8 @@ SQ = {
     'proof-techstream-beam-axis-complete': (0.4, 0.5, 1),
     'proof-odis-initialization-complete': (0.48, 0.5, 1),
     'diag-autel-ford-system-scan': (0.3, 0.5, 1),
+    'proof-topix-modules-responded': (0.33, 0.55, 1),
+    'diag-fjds-bcm-codes': (0.72, 0.5, 1),
 }
 
 manifest_path = OUT / 'manifest.json'
