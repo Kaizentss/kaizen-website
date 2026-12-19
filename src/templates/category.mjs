@@ -8,7 +8,8 @@ import { breadcrumbs, webPage } from '../lib/schema.mjs';
 export function categoryPage(c) {
   const path = url(c.slug);
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services.html' }, { name: c.name, path }];
-  const cols = c.items.length % 4 === 0 ? 4 : 3;
+  const n = c.items.length;
+  const cols = n % 4 === 0 ? 4 : n % 5 === 0 ? 5 : 3;
   const body = html`
 <section class="vhero vhero--page">
   ${photo(c.hero, { cls: 'vhero__img', eager: true, label: c.name })}

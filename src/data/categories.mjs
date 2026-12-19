@@ -48,6 +48,8 @@ export const categories = [
       { t: 'High-voltage shutoff', d: 'OEM software and procedures to make the vehicle safe before collision or other repair work.', photo: 'tesla-frunk-open' },
       { t: 'Connector repair and replacement', d: 'Electrical connector repair and replacement, with the diagnostics behind it.', photo: 'harness-connector-repair' },
       { t: 'Warning lights', d: 'A light on the dash? We isolate the problem and resolve it.', photo: 'adas-cruise-warning' },
+      { t: 'Automotive locksmithing', d: 'Specializing in security: transponder and smart keys, all keys lost, immobilizer relearn and lockouts.', photo: 'key-smart-fob', link: 'key-programming' },
+      { t: 'Mobile module programming', d: 'OEM module programming and coding with factory software, at your shop or lot.', photo: 'ram-1500-onsite', link: 'local-oem-programming' },
     ],
   },
   {

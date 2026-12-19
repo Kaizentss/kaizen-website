@@ -955,6 +955,8 @@ code { background: var(--steel); border-radius: 4px; }
 .cat__partners { margin: 0 0 2rem; }
 .cat__items { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; }
 .cat__items--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cat__items--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.cat__items--5 .cat__text { padding: 0.9rem 0.95rem 1.1rem; }
 .cat__link { display: flex; flex-direction: column; height: 100%; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); text-decoration: none; color: inherit; }
 a.cat__link:hover { border-color: var(--red); }
 .cat__img { display: block; width: 100%; aspect-ratio: 1; overflow: hidden; flex: none; }
@@ -964,7 +966,7 @@ a.cat__link:hover { border-color: var(--red); }
 .cat__text strong { font-size: var(--fs-2); font-stretch: 108%; color: var(--hi); line-height: 1.25; }
 .cat__text span { font-size: var(--fs-1); color: var(--muted); line-height: 1.45; }
 a.cat__link .cat__text strong::after { content: ' \2192'; color: var(--red-2); }
-@media (max-width: 900px) { .cat__items, .cat__items--3 { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 900px) { .cat__items, .cat__items--3, .cat__items--5 { grid-template-columns: 1fr 1fr; } }
 
 /* About page (Roy copy 2026-12-19) */
 .about-block { max-width: var(--wrap); }
