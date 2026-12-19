@@ -64,7 +64,8 @@ export function button(href, label, variant = 'primary', attrs = '') {
   return html`<a class="btn btn--${variant}" href="${href}" ${raw(attrs)}><span>${label}</span><svg class="btn__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>`;
 }
 
-export const requestHref = (type) => `/request-service.html${type ? `?service=${type}` : ''}`;
+// Every Request Service button opens the Reggie request form (Roy 2026-12-19).
+export const requestHref = () => site.requestUrl;
 
 function header(current) {
   const link = (href, label, key) => html`<li class="nav__item"><a class="nav__link" href="${href}"${current === key ? raw(' aria-current="page"') : ''}>${label}</a></li>`;
@@ -87,7 +88,7 @@ function header(current) {
       </ul>
       <div class="nav__actions">
         ${telLink('nav__phone')}
-        ${button('/request-service.html', 'Request Service', 'primary', 'data-track="cta-header"')}
+        ${button(site.requestUrl, 'Request Service', 'primary', 'data-track="cta-header"')}
       </div>
     </nav>
   </div>
@@ -121,7 +122,7 @@ function footer() {
           <li><a href="/knowledge/">Knowledge Center</a></li>
           <li><a href="/about.html#washington">Service area</a></li>
           <li><a href="/contact.html">Contact</a></li>
-          <li><a href="/request-service.html">Request service</a></li>
+          <li><a href="${site.requestUrl}">Request service</a></li>
         </ul>
       </div>
     </div>

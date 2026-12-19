@@ -3,7 +3,9 @@
 /remote-programming        /remote.html                   301
 /ecu-cloning               /module-cloning.html           301
 /module-programming        /services.html                 301
-/request                   /request-service.html          301
+/request                   https://reggiepay.app/r/1fc1f358263346ea914d3e67fe32b1f0 301
+/request-service           https://reggiepay.app/r/1fc1f358263346ea914d3e67fe32b1f0 301
+/request-service.html      https://reggiepay.app/r/1fc1f358263346ea914d3e67fe32b1f0 301
 /knowledge                 /knowledge/                    301
 /washington-service-area.html /about.html 301
 /washington-service-area /about.html 301

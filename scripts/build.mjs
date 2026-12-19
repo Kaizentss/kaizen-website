@@ -70,8 +70,10 @@ add('/services.html', servicesPage(), { priority: 0.9 });
 for (const c of categories) add(`/${c.slug}.html`, categoryPage(c), { priority: 0.9 });
 // Retired service pages: real 301s are in render.yaml (live) and redirects.txt.
 // These stubs also forward visitors on hosts without redirect rules (the preview).
+// Request Service now lives on Reggie (Roy 2026-12-19); keep the old URL forwarding there.
+RETIRED['request-service'] = site.requestUrl;
 for (const [from, to] of Object.entries(RETIRED)) {
-  writeFileSync(join(out, `${from}.html`), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="${site.url}${to}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><p><a href="${to}">This page has moved.</a></p></body></html>`);
+  writeFileSync(join(out, `${from}.html`), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="${/^https?:/.test(to) ? to : site.url + to}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><p><a href="${to}">This page has moved.</a></p></body></html>`);
 }
 for (const s of services) {
   const rel = articles.filter((a) => a.services.includes(s.slug));
@@ -81,7 +83,6 @@ add('/manufacturers.html', manufacturersPage(), { priority: 0.7 });
 add('/about.html', aboutPage(), { priority: 0.5 });
 add('/work.html', workPage(), { priority: 0.7 });
 add('/contact.html', contactPage(), { priority: 0.5 });
-add('/request-service.html', requestPage(), { priority: 0.7 });
 add('/privacy.html', privacyPage(), { priority: 0.2 });
 add('/knowledge/', knowledgeIndex(articles), { priority: 0.7 });
 for (const a of articles) add(a.path, articlePage(a), { lastmod: a.updated || a.date, priority: 0.6 });
@@ -144,7 +145,7 @@ ${services.filter((s) => s.scope === 'wa').map(svcLine).join('\n')}
 - [All services](${site.url}/services.html)
 - [Supported manufacturers](${site.url}/manufacturers.html)
 - [Washington service area and about](${site.url}/about.html)
-- [Request service](${site.url}/request-service.html)
+- [Request service](${site.requestUrl})
 
 ## Knowledge Center
 ${articles.map((a) => `- [${a.title}](${site.url}${a.path}): ${a.description}`).join('\n')}

@@ -98,4 +98,10 @@ services:
         destination: /services.html
       - type: redirect
         source: /request
-        destination: /request-service.html
+        destination: https://reggiepay.app/r/1fc1f358263346ea914d3e67fe32b1f0
+      - type: redirect
+        source: /request-service
+        destination: https://reggiepay.app/r/1fc1f358263346ea914d3e67fe32b1f0
+      - type: redirect
+        source: /request-service.html
+        destination: https://reggiepay.app/r/1fc1f358263346ea914d3e67fe32b1f0

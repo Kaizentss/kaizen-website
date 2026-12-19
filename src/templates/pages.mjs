@@ -159,7 +159,7 @@ export function contactPage() {
   const path = '/contact.html';
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path }];
   const body = html`
-${simpleHero({ crumbs, eyebrow: 'Contact', title: 'Contact Kaizen Automotive', lede: 'For a specific vehicle, the request form is fastest because it collects everything we need to confirm the job.' })}
+${simpleHero({ crumbs, eyebrow: 'Contact', title: 'Contact Kaizen Automotive', lede: 'For a specific vehicle, Request service is fastest.' })}
 <section class="section section--tight"><div class="wrap contact">
   <dl class="spec spec--wide">
     <div class="spec__row"><dt>Phone</dt><dd>${telLink('link-strong')}</dd></div>
@@ -169,8 +169,7 @@ ${simpleHero({ crumbs, eyebrow: 'Contact', title: 'Contact Kaizen Automotive', l
     ${site.address ? html`<div class="spec__row"><dt>${site.address.name}</dt><dd>${addrLink('link-strong')}</dd></div>` : ''}
   </dl>
   <div class="contact__choices">
-    ${requestTypes.filter((r) => r.value !== 'quote').map((r) => html`<a class="choice" href="${requestHref(r.value)}"><span>Request ${r.label.replace(' (Washington)', '')}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>`)}
-    <a class="choice" href="${requestHref('quote')}"><span>Request a Quote</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    <a class="choice" href="${site.requestUrl}" data-track="cta-contact"><span>Request service</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
   </div>
   ${verifyBox(['Add business hours once confirmed (site.openingHours).'])}
 </div></section>`;
@@ -331,7 +330,7 @@ export function notFoundPage() {
     <li><a href="/remote.html">Remote</a></li>
     <li><a href="/module-cloning.html">Module cloning</a></li>
     <li><a href="/services.html">All services</a></li>
-    <li><a href="/request-service.html">Request service</a></li>
+    <li><a href="${site.requestUrl}">Request service</a></li>
     <li><a href="/">Home</a></li>
   </ul>
 </div></section>`;

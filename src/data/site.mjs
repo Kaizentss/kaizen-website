@@ -21,6 +21,9 @@ export const site = {
   },
   email: 'info@kaizen-automotive.com',
 
+  /** Request Service goes to Kaizen's Reggie request form (Roy 2026-12-19). */
+  requestUrl: 'https://reggiepay.app/r/1fc1f358263346ea914d3e67fe32b1f0',
+
   /** Calibration and Diagnostics Center. Address confirmed and published by Roy 2026-12-19. */
   address: { name: 'Calibration and Diagnostics Center', street: '2006 196th St SW', suite: 'Suite 108', locality: 'Lynnwood', region: 'WA', postalCode: '98036', country: 'US' },
   mapUrl: 'https://www.google.com/maps?q=2006+196th+St+SW+Suite+108+Lynnwood+WA+98036',
