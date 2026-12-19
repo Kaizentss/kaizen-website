@@ -15,6 +15,7 @@ export function categoryPage(c) {
     ${breadcrumb(crumbs)}
     <h1 class="vhero__title vhero__title--page">${c.title}</h1>
     <p class="vhero__lede">${c.lede}</p>
+    ${c.badge ? html`<p class="rank-badge"><span class="rank-badge__big">${c.badge.big}</span><span class="rank-badge__text">${c.badge.text}</span></p>` : ''}
     <div class="hero__actions">
       ${button(requestHref(c.requestType), 'Request service', 'primary', `data-track="cta-${c.slug}"`)}
       <a class="btn btn--ghost" href="tel:${site.phone.e164}" data-track="phone"><span>${site.phone.display}</span></a>

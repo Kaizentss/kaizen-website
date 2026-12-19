@@ -15,6 +15,8 @@ export const categories = [
     metaDescription: 'Remote pre-repair scans, post-repair scans, OEM programming and diagnostics assisted by OEM software, for repair shops anywhere in the US.',
     lede: 'Pre-scan, post-scan, programming and diagnostics. Remote, with OEM software.',
     hero: 'ford-cluster-after-programming',
+    // Owner-stated ranking (Roy 2026-12-19).
+    badge: { big: '#1', text: 'Ranked number one in the United States on the Autel Remote Expert platform as an independent company.' },
     requestType: 'remote-programming',
     items: [
       { t: 'Pre-scan', d: 'Full-vehicle scan before the repair.', photo: 'proof-topix-modules-responded' },

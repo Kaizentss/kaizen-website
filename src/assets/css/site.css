@@ -983,3 +983,8 @@ a.cat__link .cat__text strong::after { content: ' \2192'; color: var(--red-2); }
 .about-est { font-family: var(--mono); font-size: var(--fs-0); text-transform: uppercase; letter-spacing: .08em; color: var(--red); margin: 0 0 1rem; }
 .area__center { margin: 1.25rem 0 0; line-height: 1.5; }
 .cat__center { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; padding: 1rem 1.25rem; margin: 0 0 1.5rem; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); border-left: 3px solid var(--red); }
+
+/* Remote: #1 Autel Remote Expert badge (Roy 2026-12-19) */
+.rank-badge { display: inline-flex; align-items: center; gap: 1rem; margin: 0 0 1.75rem; padding: .85rem 1.25rem .85rem 1rem; max-width: 560px; background: rgba(15, 24, 29, .72); border: 1px solid rgba(255,255,255,.16); border-left: 3px solid var(--red); border-radius: var(--radius); backdrop-filter: blur(6px); }
+.rank-badge__big { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); font-weight: 800; font-stretch: 112%; line-height: 1; color: #fff; }
+.rank-badge__text { color: #eceeef; font-size: var(--fs-1); line-height: 1.4; }
