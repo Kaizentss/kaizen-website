@@ -10,7 +10,7 @@ import { served } from '../data/served.mjs';
 const homeFaqs = [
   { q: 'Who offers remote automotive programming nationwide?', a: 'Kaizen Automotive provides remote OEM programming to repair shops across the United States. Your technician connects a J2534 pass-thru interface or a supported Autel tool to the vehicle, and Kaizen runs the manufacturer\'s programming software remotely.' },
   { q: 'Can a used ECU, BCM or TCM be made to work in my vehicle?', a: 'Often, yes. Many used modules can be cloned from the vehicle\'s original module, which transfers its VIN, security and configuration data. Some can be reprogrammed instead. Kaizen confirms which approach fits the part before you buy or ship anything.' },
-  { q: 'Does Kaizen provide local service in Washington State?', a: 'Yes. Kaizen provides in-person OEM programming, advanced electrical and network diagnostics, ADAS calibration and key programming across Greater Puget Sound, including Seattle, Bellevue, Lynnwood, Everett, Kent, Renton, Auburn and Tacoma.' },
+  { q: 'Does Kaizen provide local service in Washington State?', a: 'Yes. Kaizen provides in-person OEM programming, advanced electrical and network diagnostics, ADAS calibration and key programming across Greater Puget Sound from Arlington to Olympia, including Marysville, Everett, Lynnwood, Seattle, Bellevue, Renton, Kent, Federal Way, Tacoma, Puyallup and Lacey.' },
   { q: 'What do I need for a remote programming session?', a: 'A J2534-compliant interface or supported Autel tool, a Windows laptop with stable internet at the vehicle, a programming power supply, and the vehicle\'s VIN.' },
 ];
 

@@ -40,7 +40,8 @@ export const site = {
     region: 'Washington State',
     regionCode: 'WA',
     summary: 'Greater Puget Sound',
-    cities: ['Seattle', 'Bellevue', 'Lynnwood', 'Everett', 'Kent', 'Renton', 'Auburn', 'Tacoma'],
+    // North to south along I-5, Arlington to Olympia (Roy 2026-12-19). Keep an even count (2-col grid).
+    cities: ['Arlington', 'Marysville', 'Lake Stevens', 'Everett', 'Mukilteo', 'Mill Creek', 'Lynnwood', 'Bothell', 'Shoreline', 'Seattle', 'Bellevue', 'Renton', 'Kent', 'Auburn', 'Federal Way', 'Tacoma', 'Puyallup', 'Lakewood', 'Lacey', 'Olympia'],
   },
 
   /** Credentials stated on the previous site by the owner. VERIFY exact wording. */

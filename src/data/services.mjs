@@ -274,7 +274,7 @@ export const services = [
       { label: 'Vehicle access', detail: 'The vehicle at a shop or location where it can be safely worked on.' },
       { label: 'Vehicle details', detail: 'Year, make, model, VIN and the work needed.' },
     ],
-    availability: 'Seattle, Bellevue, Lynnwood, Everett, Kent, Renton, Auburn, Tacoma and the surrounding Puget Sound area.',
+    availability: 'Greater Puget Sound from Arlington to Olympia, including Everett, Lynnwood, Seattle, Bellevue, Kent, Tacoma and Lacey.',
     steps: [
       { t: 'Request service', d: 'Send the vehicle, location and work needed.' },
       { t: 'Schedule', d: 'We confirm the job and arrange a time.' },
@@ -282,7 +282,7 @@ export const services = [
     ],
     faqs: [
       { q: 'Do you come to our shop?', a: 'Contact us with your location and the job. We will confirm how and where the work can be done.' },
-      { q: 'Which areas do you cover?', a: 'Greater Puget Sound, including Seattle, Bellevue, Lynnwood, Everett, Kent, Renton, Auburn and Tacoma. See [service area](/about.html#washington).' },
+      { q: 'Which areas do you cover?', a: 'Greater Puget Sound from Arlington to Olympia, including Marysville, Everett, Lynnwood, Seattle, Bellevue, Renton, Kent, Federal Way, Tacoma, Puyallup and Lacey. See [service area](/about.html#washington).' },
     ],
     related: ['electrical-diagnostics', 'key-programming', 'adas-calibration'],
     requestType: 'local-service',

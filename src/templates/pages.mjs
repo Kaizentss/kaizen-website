@@ -116,8 +116,8 @@ ${servedMap()}
 <section class="section section--tight" id="washington"><div class="wrap area">
   <div>
     <h2 class="h2">Washington service area</h2>
-    <ul class="area__cities">${site.serviceArea.cities.map((c) => html`<li>${c}</li>`)}<li>Greater Puget Sound</li></ul>
-    <p class="fineprint">Service areas, not office locations. Call to confirm availability for your location.</p>
+    <ul class="area__cities">${site.serviceArea.cities.map((c) => html`<li>${c}</li>`)}</ul>
+    <p class="fineprint">Greater Puget Sound, Arlington to Olympia. Service areas, not office locations. Call to confirm availability for your location.</p>
     <p class="area__center"><strong>${site.address.name}</strong><br>${addrLink('link-strong')}</p>
   </div>
   <div>
