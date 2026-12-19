@@ -1,6 +1,7 @@
 import { html } from '../lib/html.mjs';
 import { layout, breadcrumb, button, requestHref, verifyBox, url, photo, addrLink } from './layout.mjs';
 import { site } from '../data/site.mjs';
+import { gallerySets } from '../data/gallery.mjs';
 import { breadcrumbs, webPage } from '../lib/schema.mjs';
 
 /** One service tab page: Remote, Mobile or Mail-in. */
@@ -32,6 +33,12 @@ export function categoryPage(c) {
   <h2 class="sr-only">What we do</h2>
   <ul class="cat__items cat__items--${cols}">${c.items.map((it) => {
     const inner = html`${it.photo ? photo(it.photo, { cls: 'cat__img', square: true, sizes: `(max-width: 900px) 50vw, ${Math.round(100 / cols)}vw` }) : html`<span class="cat__img cat__img--none" aria-hidden="true"></span>`}<span class="cat__text"><strong>${it.t}</strong><span>${it.d}</span></span>`;
+    const g = it.gallery && gallerySets[it.gallery];
+    if (g) {
+      // Card opens the photo viewer at frame 1; the other frames ride along hidden (site.js lightbox).
+      const [first, ...rest] = g;
+      return html`<li class="cat__item" data-lightbox="${it.t}"><button type="button" class="cat__link gallery__open" data-full="${first.src}" data-alt="${first.alt}" aria-label="Open ${g.length} photos: ${it.t}">${inner}<span class="cat__count" aria-hidden="true">${g.length} photos</span></button>${rest.map((f) => html`<button type="button" class="gallery__open" data-full="${f.src}" data-alt="${f.alt}" hidden tabindex="-1">${f.alt}</button>`)}</li>`;
+    }
     return html`<li class="cat__item">${it.link ? html`<a class="cat__link" href="${url(it.link)}">${inner}</a>` : html`<div class="cat__link">${inner}</div>`}</li>`;
   })}</ul>
 
