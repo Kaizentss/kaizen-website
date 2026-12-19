@@ -34,6 +34,9 @@ export function verifyBox(notes, title = 'Needs confirmation before launch') {
   return html`<aside class="verify" role="note"><p class="verify__title">${title}</p><ul>${notes.map((n) => html`<li>${n}</li>`)}</ul></aside>`;
 }
 
+/** Wordmark: AUTOMOTIVE letters spread to exactly the width of KAIZEN, so both lines are centered on each other. */
+const brandWord = () => raw(`<span class="brand__word"><span class="brand__name">Kaizen</span><span class="brand__sub" aria-label="Automotive">${[...'AUTOMOTIVE'].map((l) => `<span aria-hidden="true">${l}</span>`).join('')}</span></span>`);
+
 export function mark(size = 40, cls = 'mark') {
   return html`<picture class="${cls}"><source srcset="/assets/img/kaizen-mark-96.webp 1x, /assets/img/kaizen-mark-192.webp 2x" type="image/webp"><img src="/assets/img/kaizen-mark-96.png" width="${size}" height="${size}" alt="" decoding="async"></picture>`;
 }
@@ -67,7 +70,7 @@ function header(current) {
   const link = (href, label, key) => html`<li class="nav__item"><a class="nav__link" href="${href}"${current === key ? raw(' aria-current="page"') : ''}>${label}</a></li>`;
   return html`<header class="site-header" data-header>
   <div class="site-header__inner">
-    <a class="brand" href="/" aria-label="${site.name} home">${mark(36)}<span class="brand__word"><span class="brand__name">Kaizen</span><span class="brand__sub">Automotive</span></span></a>
+    <a class="brand" href="/" aria-label="${site.name} home">${mark(52)}${brandWord()}</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle><span class="sr-only">Menu</span><span class="nav-toggle__bars" aria-hidden="true"></span></button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul class="nav__root">
@@ -96,7 +99,7 @@ function footer() {
   <div class="wrap">
     <div class="site-footer__top">
       <div class="site-footer__brand">
-        <a class="brand brand--footer" href="/">${mark(44)}<span class="brand__word"><span class="brand__name">Kaizen</span><span class="brand__sub">Automotive</span></span></a>
+        <a class="brand brand--footer" href="/">${mark(56)}${brandWord()}</a>
         <p>Automotive programming, module cloning and diagnostics. Remote service nationwide. Local service across Washington State.</p>
         <p class="site-footer__contact">${telLink()}<br>${mailLink()}</p>
         ${site.address ? html`<p class="site-footer__addr">${addrLink('', true)}</p>` : ''}

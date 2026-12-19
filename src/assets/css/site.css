@@ -988,3 +988,16 @@ a.cat__link .cat__text strong::after { content: ' \2192'; color: var(--red-2); }
 .rank-badge { display: inline-flex; align-items: center; gap: 1rem; margin: 0 0 1.75rem; padding: .85rem 1.25rem .85rem 1rem; max-width: 560px; background: rgba(15, 24, 29, .72); border: 1px solid rgba(255,255,255,.16); border-left: 3px solid var(--red); border-radius: var(--radius); backdrop-filter: blur(6px); }
 .rank-badge__big { font-size: clamp(2rem, 1.4rem + 2vw, 3rem); font-weight: 800; font-stretch: 112%; line-height: 1; color: #fff; }
 .rank-badge__text { color: #eceeef; font-size: var(--fs-1); line-height: 1.4; }
+
+/* Logo lockup (Roy 2026-12-19): bigger, AUTOMOTIVE spread edge to edge under KAIZEN */
+.brand { gap: .85rem; }
+.brand .mark img { width: 52px; height: 52px; }
+.brand--footer .mark img { width: 56px; height: 56px; }
+.brand__word { display: inline-grid; grid-template-columns: max-content; line-height: 1; }
+.brand__name { font-size: 1.75rem; letter-spacing: .04em; margin-right: -.04em; line-height: .9; }
+.brand__sub { display: flex; justify-content: space-between; letter-spacing: 0; font-size: .8rem; font-weight: 600; margin-top: .45rem; padding: 0 .12em 0 .2em; }
+@media (max-width: 760px) {
+  .brand .mark img { width: 42px; height: 42px; }
+  .brand__name { font-size: 1.4rem; }
+  .brand__sub { font-size: .6rem; }
+}
