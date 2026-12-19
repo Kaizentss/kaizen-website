@@ -86,8 +86,32 @@ ${simpleHero({ crumbs, eyebrow: 'Manufacturer directory', title: 'Supported vehi
 export function aboutPage() {
   const path = '/about.html';
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path }];
+  const goals = ['Keep vehicles and repairs in-house.', 'Reduce unnecessary dealership visits and tow-outs.', 'Avoid extended dealership wait times.', 'Reduce repair cycle times.', 'Expand their technical capabilities.', 'Improve operational efficiency and customer satisfaction.', 'Maintain greater control over the repair process.'];
   const body = html`
-${simpleHero({ crumbs, eyebrow: 'Pacific Northwest', title: 'Local in Washington. Nationwide by remote.', lede: 'Mobile across Greater Puget Sound: we come to your shop. Remote and mail-in anywhere in the US.', img: 'bmw-x1-hood-battery-support' })}
+${simpleHero({ crumbs, eyebrow: 'About Kaizen Automotive', title: 'Automotive Expertise. Continuous Improvement.', lede: 'Kaizen is an automotive technology specialist company focused on OEM module programming, advanced electrical diagnostics, and ADAS calibrations. From Toyota to Rolls-Royce, we support a wide range of manufacturers, helping professional automotive repair and collision facilities navigate the increasingly complex technology found in today’s vehicles.', img: 'bmw-x1-hood-battery-support' })}
+<section class="section section--tight"><div class="wrap about-block">
+  <p class="big-line">As the automotive industry continues to evolve, electrical systems, software, and vehicle electronics are becoming some of the most demanding aspects of automotive repair.</p>
+  <div class="prose"><p>Our focus is to stay ahead of these advancements through continuous education, investment in technology, and refinement of our diagnostic and programming methods.</p></div>
+</div></section>
+<section class="section section--tight section--panel" id="founder"><div class="wrap about-split">
+  <h2 class="h2">Our Founder</h2>
+  <div class="prose">
+    <p>Kaizen was founded by ${site.founder.name}, a Toyota Master Diagnostic Technician who, at the age of 33, has accumulated over 15 years of automotive industry experience, earned ASE A1–A8 and L1 certifications, and completed all Toyota technician certification programs.</p>
+    <p>With an extensive technical background developed in the Pacific Northwest, Gino founded Kaizen around a fundamental principle of the Toyota Way: <em>Kaizen</em>, continuous improvement.</p>
+    <p>His passion for automotive technology, electrical diagnostics, and professional development continues to shape the company’s direction. This philosophy remains at the core of Kaizen, influencing how we approach diagnostics, develop our technicians, implement technology, and support our partnered repair facilities.</p>
+  </div>
+</div></section>
+<section class="section section--tight" id="nationwide"><div class="wrap about-split">
+  <h2 class="h2">Nationwide Experience. Local Expertise.</h2>
+  <div class="prose">
+    <p>Based in Washington State, Kaizen supports professional automotive repair and collision facilities both locally and nationwide.</p>
+    <p>Our nationwide exposure allows us to encounter a diverse range of vehicle platforms, electrical failures, programming complications, and emerging automotive technologies. By experiencing these challenges on a national level, our team gains a broader technical perspective that benefits every repair facility we support.</p>
+    <p>Through our partnerships, we provide repair facilities with access to OEM software, factory-level programming capabilities, advanced diagnostic resources, and specialized technical expertise without requiring them to independently maintain every manufacturer’s equipment and software.</p>
+    <h3 class="h3">Our goal is to help repair facilities:</h3>
+    <ul class="about-goals">${goals.map((g) => html`<li>${g}</li>`)}</ul>
+  </div>
+</div></section>
+${servedMap()}
 <section class="section section--tight" id="washington"><div class="wrap area">
   <div>
     <h2 class="h2">Washington service area</h2>
@@ -100,29 +124,33 @@ ${simpleHero({ crumbs, eyebrow: 'Pacific Northwest', title: 'Local in Washington
     ${serviceRows(washington)}
   </div>
 </div></section>
-<section class="section section--tight section--panel" id="nationwide"><div class="wrap">
-  <div class="section-head section-head--split"><div><p class="eyebrow">Outside Washington</p><h2 class="h2">Remote and mail-in, nationwide.</h2></div>
-  <p class="section-head__text">Remote OEM programming, remote diagnostics and mail-in module work for shops anywhere in the US.</p></div>
-  ${button('/remote.html', 'Remote services', 'ghost')}
+<section class="section section--tight section--panel" id="partnerships"><div class="wrap about-split">
+  <h2 class="h2">Built Around Partnerships</h2>
+  <div class="prose">
+    <p>Kaizen is an intentionally small, specialized company that prioritizes its partnered repair facilities.</p>
+    <p>Rather than focusing solely on volume and rapid expansion, we prioritize the quality of our service and the relationships we build. Maintaining a focused network of partnered repair facilities allows us to dedicate greater attention to each client, provide responsive technical support, reduce downtime, and improve repair outcomes.</p>
+    <p>We believe successful partnerships are built through reliability, transparency, technical competence, accountability, and mutual growth.</p>
+    <p><strong>Our success is directly connected to the success of the repair facilities we support.</strong></p>
+  </div>
 </div></section>
-${servedMap()}
-<section class="section section--tight"><div class="wrap about-short">
-  <p class="big-line">Independent. ${site.credentials.nastf ? 'NASTF licensed. ' : ''}Based in Washington.</p>
-  ${verifyBox(['Add real team photos and names (founder and technicians). Strong trust signal for people, Google and AI search.', 'Confirm founding year, and whether Kaizen Automotive and X-Calibrate ADAS should reference each other.'])}
-  <details class="more">
-    <summary><h2 class="h3">Our story</h2><span class="faq__icon" aria-hidden="true"></span></summary>
-    <div class="more__body prose">
-      <p>Vehicles now depend on dozens of networked control modules, and a growing share of repairs end with a programming or configuration step that only manufacturer software can complete. Most independent shops cannot justify every manufacturer subscription, interface and procedure, and they should not have to send the vehicle away to finish the job.</p>
-      <p>Kaizen works as a technical extension of repair shops, collision centers, dealerships, transmission specialists and fleets: in person across Washington State, remotely anywhere in the United States, and by mail for bench and board-level work.</p>
-      <p><em>Kaizen</em> is the Japanese idea of continuous improvement: test before replacing, confirm before programming, and learn something from every vehicle.</p>
-      <p>We do not perform aftermarket tuning or disable safety or emissions systems. Kaizen Automotive is not a dealership and is not affiliated with any vehicle manufacturer.</p>
-      <p>${site.legalName} · ${telLink()} · ${mailLink()}</p>
-    </div>
-  </details>
+<section class="section section--tight" id="future"><div class="wrap about-split">
+  <h2 class="h2">Preparing for the Future of Automotive Repair</h2>
+  <div class="prose">
+    <p>As vehicles become increasingly software-driven, electronically complex, and electrified, the automotive repair industry must continue to adapt.</p>
+    <p>Kaizen recognizes that electrical diagnostics, OEM programming, vehicle communication networks, and advanced driver assistance systems will play an increasingly important role in the future of automotive repair.</p>
+    <p>We are committed to continuously improving our technical capabilities, investing in technician development, expanding OEM coverage, and developing more efficient methods of supporting professional repair facilities.</p>
+    <p>Our mission is to build lasting relationships with automotive professionals throughout Washington State and across the nation, helping independent repair facilities remain competitive, technically capable, and prepared to service the vehicles of tomorrow.</p>
+    <p>As the automotive industry advances, so will Kaizen.</p>
+  </div>
+</div></section>
+<section class="section section--tight section--panel"><div class="wrap about-block">
+  <p class="big-line">Continuous improvement is more than our name. It’s how we operate.</p>
+  <p class="fineprint">${site.legalName} · ${telLink()} · ${mailLink()}</p>
 </div></section>`;
-  const title = 'About Kaizen Automotive | Washington-Based, Nationwide Remote';
-  const description = 'Kaizen Automotive is based in Washington: in-person programming, diagnostics and ADAS calibration across Seattle to Tacoma, plus remote OEM programming nationwide.';
-  return layout({ path, title, description, body, current: 'about', schema: [webPage({ path, title, description, type: 'AboutPage' }), breadcrumbs(crumbs)] });
+  const title = 'About Kaizen Automotive | OEM Programming, Diagnostics & ADAS';
+  const description = 'Kaizen Automotive is a Washington-based automotive technology specialist: OEM module programming, advanced electrical diagnostics and ADAS calibration for repair and collision facilities, locally and nationwide.';
+  const founder = { '@context': 'https://schema.org', '@type': 'Person', name: site.founder.name, jobTitle: site.founder.jobTitle, hasCredential: site.founder.credentials.map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c })), worksFor: { '@type': 'AutoRepair', name: site.legalName, url: site.url } };
+  return layout({ path, title, description, body, current: 'about', schema: [webPage({ path, title, description, type: 'AboutPage' }), breadcrumbs(crumbs), founder] });
 }
 
 /* ───────────── Contact ───────────── */

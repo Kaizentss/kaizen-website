@@ -965,3 +965,13 @@ a.cat__link:hover { border-color: var(--red); }
 .cat__text span { font-size: var(--fs-1); color: var(--muted); line-height: 1.45; }
 a.cat__link .cat__text strong::after { content: ' \2192'; color: var(--red-2); }
 @media (max-width: 900px) { .cat__items, .cat__items--3 { grid-template-columns: 1fr 1fr; } }
+
+/* About page (Roy copy 2026-12-19) */
+.about-block { max-width: var(--wrap); }
+.about-block .big-line { max-width: 34ch; }
+.about-split { display: grid; gap: 1.25rem 3rem; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .about-split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; } }
+.about-split .h2 { margin: 0; }
+.about-split .prose > :first-child { margin-top: 0; }
+.about-goals { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .5rem; }
+.about-goals li { padding: .7rem 1rem; background: #fff; box-shadow: var(--shadow); border-left: 3px solid var(--red); border-radius: 8px; }

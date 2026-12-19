@@ -53,6 +53,13 @@ export const site = {
     nastf: true,
   },
 
+  /** Founder, as written by Roy for the About page (2026-12-19). */
+  founder: {
+    name: 'Gino Roy',
+    jobTitle: 'Founder',
+    credentials: ['Toyota Master Diagnostic Technician', 'ASE A1–A8 and L1 certified'],
+  },
+
   /** Equipment Kaizen has stated it uses (from previous site). Extend only with verified items. */
   equipment: [
     { label: 'Diagnostic platform', detail: 'Autel MaxiSYS' },
