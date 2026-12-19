@@ -217,7 +217,7 @@ export const has = (name) => Boolean(name && manifest[name]);
 
 /** "Our work" page sections. Photos missing from the manifest are skipped. */
 export const workGroups = [
-  { id: 'proof', title: 'Receipts', photos: [
+  { id: 'proof', title: 'Documentation', photos: [
     // one row per software family: before/after + PIWIS radar, PIWIS, VW/Ford, GM/Stellantis, Nissan/Toyota, Autel
     'adas-front-radar-before', 'adas-front-radar-after', 'proof-piwis-front-radar-calibrated', 'proof-piwis-rear-radar-calibrated',
     'proof-piwis-acc-calibrated', 'proof-piwis-radar-programming-campaign', 'proof-piwis-component-protection', 'proof-piwis-coding-complete',
