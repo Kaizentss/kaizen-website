@@ -80,7 +80,7 @@ function header(current) {
           </div>
         </li>
         ${link('/manufacturers.html', 'Makes', 'manufacturers')}
-        ${link('/about.html', 'Washington & About', 'about')}
+        ${link('/about.html', 'About', 'about')}
       </ul>
       <div class="nav__actions">
         ${telLink('nav__phone')}
