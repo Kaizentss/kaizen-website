@@ -39,7 +39,7 @@ S = {
   'post-witech-promaster': WITECH_PDF, 'post-witech-jeep': WITECH_PDF,
   'post-piwis-taycan': dict(crop=(4.5, 12, 96, 70.5)),
   'post-witech-ram': dict(crop=(0, 0, 100, 50), blur=[(78, 1.5, 95, 5.2), (6, 10.3, 17.5, 13.2)]),
-  'post-witech-ram-topology': dict(crop=(0, 0, 100, 70), blur=[(78, 1.5, 95, 5.2), (6, 10.3, 17.5, 13.2)]),
+  'post-witech-ram-topology': dict(crop=(0, 0, 100, 66), blur=[(77, 1.5, 95, 4.6), (5, 7.6, 17, 10.4)]),
   # programming
   'prog-fdrs': dict(crop=(0, 0, 100, 48), blur=[(70.5, 2.5, 86, 6.2)]),
   'prog-odis': dict(crop=(0, 0, 100, 97), blur=[(52, 3.3, 65.5, 6.3)]),
