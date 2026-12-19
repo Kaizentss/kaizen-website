@@ -975,3 +975,11 @@ a.cat__link .cat__text strong::after { content: ' \2192'; color: var(--red-2); }
 .about-split .prose > :first-child { margin-top: 0; }
 .about-goals { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .5rem; }
 .about-goals li { padding: .7rem 1rem; background: #fff; box-shadow: var(--shadow); border-left: 3px solid var(--red); border-radius: 8px; }
+
+/* Address + established (Roy 2026-12-19) */
+.site-footer__addr a { color: #fff; text-decoration: none; font-size: var(--fs-0); line-height: 1.5; }
+.site-footer__addr a:hover, .site-footer__contact a:hover { text-decoration: underline; }
+.site-footer__est { font-size: var(--fs-0); color: var(--muted); }
+.about-est { font-family: var(--mono); font-size: var(--fs-0); text-transform: uppercase; letter-spacing: .08em; color: var(--red); margin: 0 0 1rem; }
+.area__center { margin: 1.25rem 0 0; line-height: 1.5; }
+.cat__center { display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline; padding: 1rem 1.25rem; margin: 0 0 1.5rem; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); border-left: 3px solid var(--red); }

@@ -29,6 +29,7 @@ export const categories = [
     slug: 'mobile',
     name: 'Mobile',
     navSum: 'On site across Washington, or at our Lynnwood center.',
+    showAddress: true,
     title: 'Mobile in Washington',
     metaTitle: 'Mobile ADAS, Programming and Diagnostics in Washington | Kaizen Automotive',
     metaDescription: 'Seattle-founded mobile service for dealerships, independent shops, car lots and collision centers: ADAS, programming, diagnostics, A/C, SRS and high-voltage shutoff.',

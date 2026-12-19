@@ -1,5 +1,5 @@
 import { html, raw, inline } from '../lib/html.mjs';
-import { photo, layout, breadcrumb, button, requestHref, telLink, mailLink, serviceRows, verifyBox, ctaBand, url, makeLogo } from './layout.mjs';
+import { photo, layout, breadcrumb, button, requestHref, telLink, mailLink, addrLink, serviceRows, verifyBox, ctaBand, url, makeLogo } from './layout.mjs';
 import { national, washington, services, requestTypes, serviceGroups } from '../data/services.mjs';
 import { makes } from '../data/makes.mjs';
 import { site } from '../data/site.mjs';
@@ -90,6 +90,7 @@ export function aboutPage() {
   const body = html`
 ${simpleHero({ crumbs, eyebrow: 'About Kaizen Automotive', title: 'Automotive Expertise. Continuous Improvement.', lede: 'Kaizen is an automotive technology specialist company focused on OEM module programming, advanced electrical diagnostics, and ADAS calibrations. From Toyota to Rolls-Royce, we support a wide range of manufacturers, helping professional automotive repair and collision facilities navigate the increasingly complex technology found in today’s vehicles.', img: 'bmw-x1-hood-battery-support' })}
 <section class="section section--tight"><div class="wrap about-block">
+  <p class="about-est">Kaizen Automotive was established in ${site.foundingYear} in ${site.foundingCity}.</p>
   <p class="big-line">As the automotive industry continues to evolve, electrical systems, software, and vehicle electronics are becoming some of the most demanding aspects of automotive repair.</p>
   <div class="prose"><p>Our focus is to stay ahead of these advancements through continuous education, investment in technology, and refinement of our diagnostic and programming methods.</p></div>
 </div></section>
@@ -117,7 +118,7 @@ ${servedMap()}
     <h2 class="h2">Washington service area</h2>
     <ul class="area__cities">${site.serviceArea.cities.map((c) => html`<li>${c}</li>`)}<li>Greater Puget Sound</li></ul>
     <p class="fineprint">Service areas, not office locations. Call to confirm availability for your location.</p>
-    ${verifyBox(['Lynnwood Calibration and Diagnostics Center confirmed by Roy (shown on Mobile). Confirm whether to publish its street address and hours. Kent is not shown as a location.'])}
+    <p class="area__center"><strong>${site.address.name}</strong><br>${addrLink('link-strong')}</p>
   </div>
   <div>
     <h2 class="h2">Local services</h2>
@@ -145,7 +146,7 @@ ${servedMap()}
 </div></section>
 <section class="section section--tight section--panel"><div class="wrap about-block">
   <p class="big-line">Continuous improvement is more than our name. It’s how we operate.</p>
-  <p class="fineprint">${site.legalName} · ${telLink()} · ${mailLink()}</p>
+  <p class="fineprint">${site.legalName} · ${telLink()} · ${mailLink()} · ${addrLink()}</p>
 </div></section>`;
   const title = 'About Kaizen Automotive | OEM Programming, Diagnostics & ADAS';
   const description = 'Kaizen Automotive is a Washington-based automotive technology specialist: OEM module programming, advanced electrical diagnostics and ADAS calibration for repair and collision facilities, locally and nationwide.';
@@ -165,7 +166,7 @@ ${simpleHero({ crumbs, eyebrow: 'Contact', title: 'Contact Kaizen Automotive', l
     <div class="spec__row"><dt>Email</dt><dd>${mailLink('link-strong')}</dd></div>
     <div class="spec__row"><dt>Remote and mail-in</dt><dd>Nationwide</dd></div>
     <div class="spec__row"><dt>In-person service</dt><dd>${site.serviceArea.cities.join(', ')} and Greater Puget Sound</dd></div>
-    ${site.address ? html`<div class="spec__row"><dt>Address</dt><dd>${site.address.street}, ${site.address.locality}, ${site.address.region} ${site.address.postalCode}</dd></div>` : ''}
+    ${site.address ? html`<div class="spec__row"><dt>${site.address.name}</dt><dd>${addrLink('link-strong')}</dd></div>` : ''}
   </dl>
   <div class="contact__choices">
     ${requestTypes.filter((r) => r.value !== 'quote').map((r) => html`<a class="choice" href="${requestHref(r.value)}"><span>Request ${r.label.replace(' (Washington)', '')}</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>`)}

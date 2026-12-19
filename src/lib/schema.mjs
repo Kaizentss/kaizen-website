@@ -49,16 +49,18 @@ export function organization() {
     ],
   };
   if (site.foundingYear) node.foundingDate = String(site.foundingYear);
+  if (site.foundingCity) node.foundingLocation = { '@type': 'Place', name: site.foundingCity };
   if (site.sameAs.length) node.sameAs = site.sameAs;
   if (site.address) {
     node.address = {
       '@type': 'PostalAddress',
-      streetAddress: site.address.street,
+      streetAddress: [site.address.street, site.address.suite].filter(Boolean).join(', '),
       addressLocality: site.address.locality,
       addressRegion: site.address.region,
       postalCode: site.address.postalCode,
       addressCountry: site.address.country,
     };
+    if (site.mapUrl) node.hasMap = site.mapUrl;
     if (site.openingHours) node.openingHours = site.openingHours;
   }
   return node;

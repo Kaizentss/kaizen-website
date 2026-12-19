@@ -21,21 +21,16 @@ export const site = {
   },
   email: 'info@kaizen-automotive.com',
 
-  /**
-   * Physical address. Intentionally null: the previous Lynnwood address is
-   * outdated, and neither the Kent nor the Lynnwood facility may be shown as
-   * a customer-facing location without explicit confirmation. When a
-   * customer-facing address is confirmed, fill this in and the LocalBusiness
-   * schema and contact page will pick it up automatically.
-   */
-  address: null,
-  // address: { street: '', locality: '', region: 'WA', postalCode: '', country: 'US' },
+  /** Calibration and Diagnostics Center. Address confirmed and published by Roy 2026-12-19. */
+  address: { name: 'Calibration and Diagnostics Center', street: '2006 196th St SW', suite: 'Suite 108', locality: 'Lynnwood', region: 'WA', postalCode: '98036', country: 'US' },
+  mapUrl: 'https://www.google.com/maps?q=2006+196th+St+SW+Suite+108+Lynnwood+WA+98036',
 
   /** Hours. null until confirmed (VERIFY). Format: schema.org openingHours strings. */
   openingHours: null,
 
-  /** Founding year. null until confirmed (VERIFY). */
-  foundingYear: null,
+  /** Established 2019 in Seattle, Washington (Roy 2026-12-19). */
+  foundingYear: 2019,
+  foundingCity: 'Seattle, Washington',
 
   /** Social / directory profiles used for schema sameAs. Add verified URLs only. */
   sameAs: [],

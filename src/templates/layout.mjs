@@ -22,7 +22,9 @@ export const assetVersion = { v: '1' };
 
 const telLink = (cls = '') => html`<a href="tel:${site.phone.e164}" class="${cls}" data-track="phone">${site.phone.display}</a>`;
 const mailLink = (cls = '') => html`<a href="mailto:${site.email}" class="${cls}" data-track="email">${site.email}</a>`;
-export { telLink, mailLink };
+const addrText = () => (site.address ? `${site.address.street}, ${site.address.suite}, ${site.address.locality}, ${site.address.region} ${site.address.postalCode}` : '');
+const addrLink = (cls = '', lines = false) => (site.address ? html`<a href="${site.mapUrl}" class="${cls}" target="_blank" rel="noopener" data-track="map">${lines ? html`${site.address.street}, ${site.address.suite}<br>${site.address.locality}, ${site.address.region} ${site.address.postalCode}` : addrText()}</a>` : '');
+export { telLink, mailLink, addrLink, addrText };
 
 export const url = (slug) => `/${slug}.html`;
 
@@ -97,6 +99,8 @@ function footer() {
         <a class="brand brand--footer" href="/">${mark(44)}<span class="brand__word"><span class="brand__name">Kaizen</span><span class="brand__sub">Automotive</span></span></a>
         <p>Automotive programming, module cloning and diagnostics. Remote service nationwide. Local service across Washington State.</p>
         <p class="site-footer__contact">${telLink()}<br>${mailLink()}</p>
+        ${site.address ? html`<p class="site-footer__addr">${addrLink('', true)}</p>` : ''}
+        <p class="site-footer__est">Established ${site.foundingYear} in ${site.foundingCity}.</p>
       </div>
       <div class="site-footer__col">
         <h2 class="site-footer__h">Services</h2>

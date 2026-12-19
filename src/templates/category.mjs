@@ -1,5 +1,5 @@
 import { html } from '../lib/html.mjs';
-import { layout, breadcrumb, button, requestHref, verifyBox, url, photo } from './layout.mjs';
+import { layout, breadcrumb, button, requestHref, verifyBox, url, photo, addrLink } from './layout.mjs';
 import { site } from '../data/site.mjs';
 import { breadcrumbs, webPage } from '../lib/schema.mjs';
 
@@ -25,6 +25,8 @@ export function categoryPage(c) {
 <div class="wrap svc cat">
   ${verifyBox(c.verify)}
   ${c.partners ? html`<ul class="chips chips--big cat__partners" aria-label="Who we partner with">${c.partners.map((p) => html`<li>${p}</li>`)}</ul>` : ''}
+
+  ${c.showAddress && site.address ? html`<p class="cat__center"><strong>${site.address.name}</strong> ${addrLink('link-strong')}</p>` : ''}
 
   <h2 class="sr-only">What we do</h2>
   <ul class="cat__items cat__items--${cols}">${c.items.map((it) => {
