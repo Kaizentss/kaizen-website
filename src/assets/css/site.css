@@ -1019,13 +1019,13 @@ button.cat__link:focus-visible { outline: 2px solid var(--red-2); outline-offset
 
 /* Autel Remote Expert profile card (Roy 2026-12-20) */
 .re-profile { margin: 3rem 0 0; }
-.re-card { max-width: 760px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.re-card { max-width: 520px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
 .re-card__head { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.4rem; border-bottom: 1px solid var(--line); }
-.re-card__logo { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #0f181d; overflow: hidden; }
-.re-card__logo img { width: 52px; height: 52px; display: block; }
+.re-card__logo { flex: none; display: block; width: 64px; height: 64px; }
+.re-card__logo img { width: 64px; height: 64px; display: block; }
 .re-card__name { font-size: var(--fs-3, 1.35rem); font-stretch: 108%; color: var(--hi); flex: 1; line-height: 1.2; }
 .re-card__fav { display: grid; justify-items: center; gap: .15rem; font-size: var(--fs-0, .85rem); color: var(--muted); }
-.re-card__body { display: grid; grid-template-columns: 1fr 1fr; }
+.re-card__body { display: grid; grid-template-columns: 1fr; }
 .re-card__sec { padding: 1.1rem 1.4rem 1.3rem; }
 .re-card__sec + .re-card__sec { border-left: 1px solid var(--line); }
 .re-card__sec h3 { margin: 0 0 .6rem; font-size: var(--fs-2); color: var(--hi); }

@@ -1,5 +1,5 @@
 import { html } from '../lib/html.mjs';
-import { layout, mark, breadcrumb, button, requestHref, verifyBox, url, photo, addrLink } from './layout.mjs';
+import { layout, breadcrumb, button, requestHref, verifyBox, url, photo, addrLink } from './layout.mjs';
 import { site } from '../data/site.mjs';
 import { gallerySets } from '../data/gallery.mjs';
 import { breadcrumbs, webPage } from '../lib/schema.mjs';
@@ -47,7 +47,7 @@ export function categoryPage(c) {
     <h2 class="h2" id="re-h">Find us on Autel Remote Expert</h2>
     <div class="re-card">
       <div class="re-card__head">
-        <span class="re-card__logo">${mark(64)}</span>
+        <span class="re-card__logo"><picture><source type="image/webp" srcset="/assets/img/remote-expert-logo-128.webp 1x, /assets/img/remote-expert-logo-256.webp 2x"><img src="/assets/img/remote-expert-logo-128.png" width="64" height="64" alt="Kaizen RemoteExpert logo" decoding="async"></picture></span>
         <strong class="re-card__name">${c.profile.name}</strong>
         <span class="re-card__fav"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#e8333a" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.5h2c.7-1.3 2.2-2.5 4.3-2.5 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><span>Favorite</span></span>
       </div>
