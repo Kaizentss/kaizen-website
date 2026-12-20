@@ -1299,3 +1299,10 @@ button.cat__link:focus-visible { outline: 2px solid var(--red-2); outline-offset
 .conn__tab-shell { fill: #1b2125; stroke: #3b454b; stroke-width: 3; filter: drop-shadow(0 16px 28px rgba(0,0,0,.7)); }
 .conn__tab-bumper { fill: #d61f28; }
 .conn__car { filter: brightness(.86) contrast(1.05); }
+
+/* Clickable photo tiles grow slightly on hover (Roy 2026-12-20): home wall + Our Work */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-lightbox].gallery > li { transition: scale .25s ease, box-shadow .25s ease; }
+  [data-lightbox].gallery > li:has(.gallery__open):hover { scale: 1.04; z-index: 2; position: relative; box-shadow: 0 14px 34px rgba(0,0,0,.28); }
+  [data-lightbox].gallery--work > li:has(.gallery__open):hover figure { box-shadow: 0 14px 34px rgba(0,0,0,.28); }
+}
