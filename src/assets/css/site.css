@@ -1344,3 +1344,7 @@ button.cat__link:focus-visible { outline: 2px solid var(--red-2); outline-offset
 @media (max-width: 960px) { .conn__stage { aspect-ratio: 1960 / 1160; } }
 .vhero--conn::after { background: linear-gradient(90deg, rgba(13,22,27,.7) 0%, rgba(13,22,27,.45) 30%, rgba(13,22,27,0) 50%), linear-gradient(180deg, rgba(13,22,27,0) 0%, rgba(13,22,27,0) 80%, rgba(13,22,27,.85) 100%); }
 .vhero--conn .vhero__inner > * { position: relative; }
+/* Roy 2026-12-20: small diagnostic-port callout right beside the port */
+.conn__lbl--sm { font-size: 10px; stroke-width: 4px; letter-spacing: .08em; }
+.conn__zoom .conn__zoom-ring { stroke-width: 6; }
+@media (max-width: 960px) { .conn__lbl--sm { font-size: 16px; } }

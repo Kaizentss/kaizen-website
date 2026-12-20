@@ -26,17 +26,21 @@ const X0 = -700;
 const KAIZEN = [-520, 108];
 const GLOBE = [300, 108];
 
-const ZOOM = [1110, 300];
 const VCI = [1000, 930];
 
 const carImg = (id) => {
   const cw = Math.round(carW[id] * CAR_H / 880);
   return `<image href="/assets/hero/car-${id}.webp" x="${CAR_CX - cw / 2}" y="${CAR_BOTTOM - CAR_H}" width="${cw}" height="${CAR_H}" class="conn__car" mask="url(#cCarMask)"/>`;
 };
-// Driver footwell (driver side = right side of a head-on photo), low behind the front wheel.
+// Roy 2026-12-20: the port is under the dash at the driver's footwell, seen from the viewer's side of each photo.
+// Tesla/GMC head-on: viewer's right, at the cowl behind the raised hood. BMW (front 3/4 from the driver side): lower A-pillar / front door.
+// Points are in each car photo's own pixels (880 px tall); dz = where the small callout sits relative to the port.
+const PORT = { tesla: [690, 245], gmc: [610, 345], bmw: [265, 410] };
+const DZ = { tesla: [84, -60], gmc: [84, -60], bmw: [-96, -60] };
 const footwell = (id) => {
-  const cw = Math.round(carW[id] * CAR_H / 880);
-  return [Math.round(CAR_CX + cw / 2 - 40), CAR_BOTTOM - 110];
+  const k = CAR_H / 880;
+  const cw = Math.round(carW[id] * k);
+  return [Math.round(CAR_CX - cw / 2 + PORT[id][0] * k), Math.round(CAR_BOTTOM - CAR_H + PORT[id][1] * k)];
 };
 
 // Diagnostic port close-up: 16-pin DLC with the VCI plugged in.
@@ -47,8 +51,8 @@ const pins = Array.from({ length: 16 }, (_, k) => {
 }).join('');
 // Zoom callout: 16-pin diagnostic port under the dash, with the scene's own plug in it.
 // enet = black DoIP/ENET plug with a small display and a yellow cable (Tesla); vci = grey OBD lead (Autel, ICOM).
-const zoom = (kind) => `
-<g class="conn__zoom" transform="translate(${ZOOM[0]} ${ZOOM[1]})">
+const zoom = (kind, [zx, zy]) => `
+<g class="conn__zoom" transform="translate(${zx} ${zy}) scale(.4)">
   <circle r="104" class="conn__zoom-bg"/>
   <g clip-path="url(#cZoomClip)">
     <path d="M -104 -104 H 104 V -40 C 40 -30 -40 -30 -104 -40 Z" class="conn__dash"/>
@@ -101,6 +105,7 @@ const setups = [
 
 const setup = (s) => {
   const port = footwell(s.car);
+  const z = [port[0] + DZ[s.car][0], port[1] + DZ[s.car][1]];
   const [ox, oy] = s.kitOut;
   const toKit = s.kitIn ? link(`M ${s.kitIn[0]} ${s.kitIn[1]} C ${s.kitIn[0]} 800 ${s.kitIn[2]} 800 ${s.kitIn[2]} ${s.kitIn[3]}`) : '';
   return `
@@ -108,12 +113,13 @@ const setup = (s) => {
   ${link(`M ${GLOBE[0] + 66} ${GLOBE[1] + 10} C 820 200 ${s.devNet[0] - 40} 330 ${s.devNet[0]} ${s.devNet[1]}`)}
   ${toKit}
   ${link(`M ${ox} ${oy} C ${ox - 60} ${oy + 40} ${port[0] + 30} ${port[1] + 80} ${port[0]} ${port[1]}`)}
-  <path d="M ${port[0] + 10} ${port[1] - 14} L ${ZOOM[0] - 60} ${ZOOM[1] + 86}" class="conn__leader"/>
+  <path d="M ${port[0]} ${port[1]} L ${z[0]} ${z[1]}" class="conn__leader"/>
   <circle cx="${port[0]}" cy="${port[1]}" r="9" class="conn__pin"/>
   <circle cx="${port[0]}" cy="${port[1]}" r="20" class="conn__ring conn__ring--pulse"/>
   ${s.device}
   ${s.kit || ''}
-  ${zoom(s.plug)}
+  ${zoom(s.plug, z)}
+  <text x="${z[0]}" y="${z[1] - 52}" text-anchor="middle" class="conn__lbl conn__lbl--sm">Diagnostic port</text>
   ${label(s.nameAt[0], s.nameAt[1] + 20, s.name)}
   ${s.kitName ? label(s.kitName[1], s.kitName[2], s.kitName[0]) : ''}
 </g>`;
@@ -148,7 +154,6 @@ const svg = `<svg class="conn__svg" viewBox="${X0} 0 ${W - X0} ${H}" preserveAsp
   <!-- Kaizen <-> internet -->
   ${link(`M ${KAIZEN[0] + 62} ${KAIZEN[1]} C -300 70 60 60 ${GLOBE[0] - 66} ${GLOBE[1]}`)}
   ${setups.map(setup).join('')}
-  ${label(ZOOM[0], ZOOM[1] - 122, 'Diagnostic port')}
 
   <circle cx="${GLOBE[0]}" cy="${GLOBE[1]}" r="66" class="conn__ring conn__ring--glow"/>
   <circle cx="${GLOBE[0]}" cy="${GLOBE[1]}" r="52" class="conn__sphere"/>
