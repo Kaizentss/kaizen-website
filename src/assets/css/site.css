@@ -1369,3 +1369,9 @@ button.cat__link:focus-visible { outline: 2px solid var(--red-2); outline-offset
 .site-footer__hours { font-size: var(--fs-0); line-height: 1.6; color: #c9d1d4; }
 .site-footer__hours strong { color: #fff; font-weight: 600; }
 .area__hours { font-size: var(--fs-0); line-height: 1.6; margin-top: .6rem; }
+/* Phone: text preferred, calls welcome (Roy 2026-12-20) */
+.btn--phone { padding-block: .45rem; }
+.btn__stack { display: flex; flex-direction: column; align-items: flex-start; gap: .15rem; line-height: 1.1; }
+.btn__stack small { font: 500 11px/1.2 var(--sans); letter-spacing: .02em; opacity: .75; white-space: nowrap; }
+.phone-note { font-size: var(--fs-0); color: var(--muted); }
+.site-footer .phone-note { color: #aeb8bc; }

@@ -24,10 +24,14 @@ export const REVIEW = process.env.KAIZEN_REVIEW === '1';
 export const assetVersion = { v: '1' };
 
 const telLink = (cls = '') => html`<a href="tel:${site.phone.e164}" class="${cls}" data-track="phone">${site.phone.display}</a>`;
+const smsLink = (cls = '', label = 'Text') => html`<a href="sms:${site.phone.e164}" class="${cls}" data-track="sms">${label}</a>`;
+/** Hero phone button (Roy 2026-12-20): text preferred, calls welcome. Opens a text; the note says calls are fine too. */
+const phoneButton = () => html`<a class="btn btn--ghost btn--phone" href="sms:${site.phone.e164}" data-track="sms" aria-label="Text ${site.phone.display} (text preferred, calls welcome)"><span class="btn__stack"><span>${site.phone.display}</span><small>${site.phone.note}</small></span></a>`;
+const phoneNote = () => html`<span class="phone-note">${site.phone.note}</span>`;
 const mailLink = (cls = '') => html`<a href="mailto:${site.email}" class="${cls}" data-track="email">${site.email}</a>`;
 const addrText = () => (site.address ? `${site.address.street}, ${site.address.suite}, ${site.address.locality}, ${site.address.region} ${site.address.postalCode}` : '');
 const addrLink = (cls = '', lines = false) => (site.address ? html`<a href="${site.mapUrl}" class="${cls}" target="_blank" rel="noopener" data-track="map">${lines ? html`${site.address.street}, ${site.address.suite}<br>${site.address.locality}, ${site.address.region} ${site.address.postalCode}` : addrText()}</a>` : '');
-export { telLink, mailLink, addrLink, addrText };
+export { telLink, smsLink, phoneButton, phoneNote, mailLink, addrLink, addrText };
 
 export const url = (slug) => `/${slug}.html`;
 
@@ -90,7 +94,7 @@ function header(current) {
         ${link('/about.html', 'About', 'about')}
       </ul>
       <div class="nav__actions">
-        ${telLink('nav__phone')}
+        <a href="tel:${site.phone.e164}" class="nav__phone" data-track="phone" title="${site.phone.note}">${site.phone.display}</a>
         ${button(site.requestUrl, 'Request Service / Ask for Estimate', 'primary', 'data-track="cta-header" data-pulse')}
       </div>
     </nav>
@@ -105,7 +109,7 @@ function footer() {
       <div class="site-footer__brand">
         <a class="brand brand--footer" href="/">${mark(56)}${brandWord()}</a>
         <p>Automotive programming, module cloning and diagnostics. Remote service nationwide. Local service across Washington State.</p>
-        <p class="site-footer__contact">${telLink()}<br>${mailLink()}</p>
+        <p class="site-footer__contact">${telLink()} · ${smsLink()}<br>${phoneNote()}<br>${mailLink()}</p>
         ${site.address ? html`<p class="site-footer__addr">${addrLink('', true)}</p>` : ''}
         ${site.hours ? html`<p class="site-footer__hours">${site.hours.map((h, i) => html`${i ? html`<br>` : ''}<strong>${h.label}</strong> ${h.text}`)}</p>` : ''}
         <p class="site-footer__est">Established ${site.foundingYear} in ${site.foundingCity}.</p>

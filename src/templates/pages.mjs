@@ -1,5 +1,5 @@
 import { html, raw, inline } from '../lib/html.mjs';
-import { photo, layout, breadcrumb, button, requestHref, telLink, mailLink, addrLink, serviceRows, verifyBox, ctaBand, url, makeLogo } from './layout.mjs';
+import { photo, layout, breadcrumb, button, requestHref, telLink, smsLink, phoneNote, mailLink, addrLink, serviceRows, verifyBox, ctaBand, url, makeLogo } from './layout.mjs';
 import { national, washington, services, requestTypes, serviceGroups } from '../data/services.mjs';
 import { makes } from '../data/makes.mjs';
 import { site } from '../data/site.mjs';
@@ -163,7 +163,7 @@ export function contactPage() {
 ${simpleHero({ crumbs, eyebrow: 'Contact', title: 'Contact Kaizen Automotive', lede: 'For a specific vehicle, Request service is fastest.' })}
 <section class="section section--tight"><div class="wrap contact">
   <dl class="spec spec--wide">
-    <div class="spec__row"><dt>Phone</dt><dd>${telLink('link-strong')}</dd></div>
+    <div class="spec__row"><dt>Phone</dt><dd>${telLink('link-strong')} · ${smsLink('link-strong', 'Text us')}<br>${phoneNote()}</dd></div>
     <div class="spec__row"><dt>Email</dt><dd>${mailLink('link-strong')}</dd></div>
     <div class="spec__row"><dt>Remote and mail-in</dt><dd>Nationwide</dd></div>
     <div class="spec__row"><dt>In-person service</dt><dd>${site.serviceArea.cities.join(', ')} and Greater Puget Sound</dd></div>
@@ -280,7 +280,7 @@ ${simpleHero({ crumbs, eyebrow: 'Request service', title: 'Request service or a 
   <aside class="request__aside">
     <div class="sticky">
       <p class="eyebrow">Prefer to call?</p>
-      <p class="request__phone">${telLink('link-strong')}</p>
+      <p class="request__phone">${telLink('link-strong')} · ${phoneNote()}</p>
       <p>${mailLink()}</p>
       <h2 class="h3">Have ready</h2>
       <ul class="ticks">

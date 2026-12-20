@@ -18,6 +18,8 @@ export const site = {
   phone: {
     display: '206-785-3414',
     e164: '+12067853414',
+    /** Roy 2026-12-20 */
+    note: 'Text preferred, calls welcome.',
   },
   email: 'info@kaizen-automotive.com',
 
