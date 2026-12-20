@@ -72,7 +72,7 @@ export function homePage({ articles }) {
   <div class="wrap">
     <h2 class="h2 sr-only" id="work-title">Our work</h2>
     <ul class="gallery" data-lightbox="Our work">${homeWall().map((g) => html`<li data-reveal><button type="button" class="gallery__open" data-full="/assets/photos/${g}-${manifest[g].large ? '1600' : '800'}.webp" data-alt="${photoAlt[g] || ''}" aria-label="Open photo: ${photoAlt[g] || 'Our work'}">${photo(g, { cls: 'gallery__img', sizes: '(max-width: 760px) 50vw, 33vw' })}</button></li>`)}</ul>
-    <p class="more-link"><a class="link-arrow" href="/work.html">All our work</a></p>
+    <p class="more-link"><a class="link-arrow" href="/work.html">More of our work</a></p>
   </div>
 </section>
 
