@@ -16,7 +16,7 @@ export const categories = [
     lede: 'Pre-scan, post-scan, programming and diagnostics. Remote, with OEM software.',
     hero: 'ford-cluster-after-programming',
     // Owner-stated ranking (Roy 2026-12-19).
-    badge: { logo: '/assets/img/autel-logo.svg', logoAlt: 'Autel', credit: 'Autel® and the Autel logo are trademarks of Autel Intelligent Technology Corp., Ltd. Remote Expert is an Autel platform.', big: '#1', text: 'Ranked number one in the United States on the Autel Remote Expert platform as an independent company.' },
+    badge: { logo: '/assets/img/autel-logo.svg', logoAlt: 'Autel', credit: 'Autel® and the Autel logo are trademarks of Autel Intelligent Technology Corp., Ltd. Remote Expert is an Autel platform.', text: 'Highly ranked in the United States on Autel Remote Expert Platform as an independent company.' },
     requestType: 'remote-programming',
     items: [
       { t: 'Pre-scan', d: 'Full-vehicle scan before the repair.', photo: 'proof-topix-modules-responded', gallery: 'pre-scan' },
