@@ -1055,3 +1055,5 @@ button.cat__link:focus-visible { outline: 2px solid var(--red-2); outline-offset
 
 .re-steps__btn { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; font: inherit; text-align: left; cursor: zoom-in; color: inherit; }
 .re-steps li:hover { border-color: var(--red); }
+.re-stars { color: #f5b301; letter-spacing: .08em; margin-right: .35rem; font-size: 1.1em; }
+.re-card__sec dd { display: inline-flex; align-items: center; }

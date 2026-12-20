@@ -52,7 +52,7 @@ export function categoryPage(c) {
         <strong class="re-card__name">${c.profile.name}</strong>
         <span class="re-card__fav"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#e8333a" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.5h2c.7-1.3 2.2-2.5 4.3-2.5 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><span>Favorite</span></span>
       </div>
-      <div class="re-card__body">${c.profile.sections.map((sec) => html`<div class="re-card__sec"><h3>${sec.h}</h3><dl>${sec.rows.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl></div>`)}</div>
+      <div class="re-card__body">${c.profile.sections.map((sec) => html`<div class="re-card__sec"><h3>${sec.h}</h3><dl>${sec.rows.map(([k, v, stars]) => html`<div><dt>${k}</dt><dd>${stars ? html`<span class="re-stars" role="img" aria-label="${stars} out of 5 stars">${'\u2605'.repeat(stars)}</span> ` : ''}${v}</dd></div>`)}</dl></div>`)}</div>
     </div>
     ${c.profile.code ? html`<div class="re-code">
       <h3>Designate us as your expert</h3>

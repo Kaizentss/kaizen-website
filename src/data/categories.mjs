@@ -22,7 +22,7 @@ export const categories = [
       name: 'Kaizen RemoteExpert',
       // Roy 2026-12-20: only provider name + rating; emerald logo is the one on the platform.
       sections: [
-        { h: 'Service provider', rows: [['Name', 'Kaizen Automotive'], ['Rating', '5.0']] },
+        { h: 'Service provider', rows: [['Name', 'Kaizen Automotive'], ['Rating', '5.0/5.0', 5]] },
       ],
       // Designated order code from Roy 2026-12-20 (case-sensitive). Steps rebuilt from Autel's how-to PDF.
       code: 'dGv6bT',
