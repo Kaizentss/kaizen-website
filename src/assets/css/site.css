@@ -1238,3 +1238,29 @@ button.cat__link:focus-visible { outline: 2px solid var(--red-2); outline-offset
   .vhero--conn::after { background: none; }
 }
 @media (min-width: 961px) { .vhero--conn .conn__tabs { position: absolute; z-index: 2; top: 1.5rem; right: 3%; margin: 0; } }
+
+/* Remote hero, photo version (Roy 2026-12-20): Tesla head-on in the right 65%, blended like the home map */
+.vhero--conn { background: #0d161b; }
+.conn__stage { position: absolute; z-index: -2; top: 0; right: 0; left: auto; bottom: 0; width: 65%; padding: 0; }
+.conn__stage .conn__svg { width: 100%; height: 100%; overflow: hidden; }
+.vhero--conn::after { background: linear-gradient(90deg, rgba(13,22,27,.96) 0%, rgba(13,22,27,.85) 33%, rgba(13,22,27,.25) 48%, rgba(13,22,27,0) 60%), linear-gradient(180deg, rgba(13,22,27,.55) 0%, rgba(13,22,27,0) 18%, rgba(13,22,27,0) 78%, rgba(13,22,27,.9) 100%); }
+.conn__stage[data-active="tab"] [data-setup="tab"], .conn__stage[data-active="pc"] [data-setup="pc"] { opacity: 1; visibility: visible; transition: opacity .8s ease; }
+.conn__photo { filter: brightness(.88) drop-shadow(0 18px 30px rgba(0,0,0,.6)); }
+.conn__line { fill: none; stroke: rgba(255,77,85,.55); stroke-width: 2.5; stroke-dasharray: 2 7; stroke-linecap: round; }
+.conn__flow { stroke-width: 4; }
+.conn__lead { fill: none; stroke: #1b1f22; stroke-width: 6; stroke-linecap: round; }
+.conn__lead--red { stroke: #c81e27; }
+.conn__node { fill: #1b2226; stroke: #c9cfd2; stroke-width: 2; }
+.conn__badge { fill: #f2f4f5; }
+.conn__pin { fill: #ff4d55; }
+.conn__ring { fill: none; stroke: #ff4d55; stroke-width: 2.5; opacity: .85; }
+.conn__ring--pulse { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) { .conn__ring--pulse { animation: conn-ping 3s ease-out infinite; } }
+@keyframes conn-ping { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.8); opacity: 0; } }
+.conn__lbl { font-size: 22px; stroke-width: 6px; }
+@media (min-width: 961px) { .vhero--conn .conn__tabs { position: static; margin-top: 1.5rem; } }
+@media (max-width: 960px) {
+  .conn__stage { position: relative; top: auto; right: auto; bottom: auto; width: 100%; aspect-ratio: 1260 / 1160; order: 2; }
+  .vhero--conn::after { background: none; }
+  .conn__lbl { font-size: 30px; stroke-width: 8px; }
+}

@@ -39,7 +39,7 @@ export const categories = [
     kit: {
       needs: [
         { or: 'Option 1', t: 'Autel tablet with Remote Expert', d: 'With its VCI and a USB cable.' },
-        { or: 'Option 2', t: 'Windows laptop + J2534 device', d: 'With a USB cable.' },
+        { or: 'Option 2', t: 'Windows laptop', d: 'With a J2534 device, an Ethernet (ENET) cable, or the OEM VCI.' },
         { t: 'Wired internet', d: 'USB-to-Ethernet adapter, plugged into your internet provider.' },
       ],
       // Roy 2026-12-20. MS906 Pro: supported once activated by the supplier or vendor.
