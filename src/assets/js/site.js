@@ -262,3 +262,14 @@
       .then(function () { submit.disabled = false; });
   });
 })();
+
+// Copy buttons (Remote Expert designated code).
+(function () {
+  document.querySelectorAll('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = b.getAttribute('data-copy');
+      var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(v).then(done, function () {}); 
+    });
+  });
+})();

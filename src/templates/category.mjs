@@ -45,6 +45,7 @@ export function categoryPage(c) {
 
   ${c.profile ? html`<section class="re-profile" aria-labelledby="re-h">
     <h2 class="h2" id="re-h">Find us on Autel Remote Expert</h2>
+    <div class="re-top">
     <div class="re-card">
       <div class="re-card__head">
         <span class="re-card__logo"><picture><source type="image/webp" srcset="/assets/img/remote-expert-logo-128.webp 1x, /assets/img/remote-expert-logo-256.webp 2x"><img src="/assets/img/remote-expert-logo-128.png" width="64" height="64" alt="Kaizen RemoteExpert logo" decoding="async"></picture></span>
@@ -53,6 +54,14 @@ export function categoryPage(c) {
       </div>
       <div class="re-card__body">${c.profile.sections.map((sec) => html`<div class="re-card__sec"><h3>${sec.h}</h3><dl>${sec.rows.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl></div>`)}</div>
     </div>
+    ${c.profile.code ? html`<div class="re-code">
+      <h3>Designate us as your expert</h3>
+      <p>Designated order code</p>
+      <div class="re-code__row"><code class="re-code__val">${c.profile.code}</code><button type="button" class="re-code__copy" data-copy="${c.profile.code}">Copy</button></div>
+      <p class="fineprint">Case-sensitive.</p>
+    </div>` : ''}
+    </div>
+    ${c.profile.steps ? html`<ol class="re-steps">${c.profile.steps.map((st, k) => html`<li><img src="${st.img}" width="700" height="525" alt="Autel Remote Expert tablet, step ${k + 1}: ${st.t}" loading="lazy" decoding="async"><span><b>${k + 1}</b> ${st.t}</span></li>`)}</ol>` : ''}
   </section>` : ''}
   ${c.badge?.credit ? html`<p class="fineprint cat__credit">${c.badge.credit}</p>` : ''}
   ${c.makesLink ? html`<p class="more-link"><a class="link-arrow" href="/manufacturers.html">See all of the makes we support</a></p>` : ''}

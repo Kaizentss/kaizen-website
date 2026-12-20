@@ -1034,3 +1034,21 @@ button.cat__link:focus-visible { outline: 2px solid var(--red-2); outline-offset
 .re-card__sec dt { color: var(--muted); }
 .re-card__sec dd { margin: 0; font-weight: 700; color: var(--hi); font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) { .re-card__body { grid-template-columns: 1fr; } .re-card__sec + .re-card__sec { border-left: 0; border-top: 1px solid var(--line); } }
+
+/* Designate-us prompt (Roy 2026-12-20) */
+.re-top { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 12px; align-items: stretch; }
+.re-top .re-card { max-width: none; }
+.re-code { background: #0f181d; color: #eceeef; border-radius: var(--radius); border-left: 3px solid var(--red); padding: 1.3rem 1.5rem; display: grid; align-content: center; gap: .5rem; }
+.re-code h3 { margin: 0; color: #fff; font-size: var(--fs-3, 1.35rem); font-stretch: 108%; }
+.re-code p { margin: 0; color: #b9c1c5; }
+.re-code__row { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.re-code__val { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: clamp(2rem, 1.5rem + 2vw, 2.8rem); font-weight: 700; letter-spacing: .12em; color: #fff; background: rgba(255,255,255,.07); border: 1px dashed rgba(255,255,255,.3); border-radius: 8px; padding: .2rem .8rem; }
+.re-code .fineprint { color: #8c979c; }
+.re-code__copy { font: inherit; font-weight: 700; color: #fff; background: var(--red); border: 0; border-radius: 8px; padding: .7rem 1.3rem; cursor: pointer; }
+.re-code__copy:hover { filter: brightness(1.1); }
+.re-steps { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.re-steps li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.re-steps img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.re-steps span { display: flex; gap: .6rem; align-items: baseline; padding: .8rem 1rem 1rem; color: var(--hi); font-weight: 600; line-height: 1.3; }
+.re-steps b { color: var(--red); font-size: 1.25rem; }
+@media (max-width: 900px) { .re-top { grid-template-columns: 1fr; } .re-steps { grid-template-columns: 1fr 1fr; } }

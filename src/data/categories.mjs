@@ -24,6 +24,14 @@ export const categories = [
       sections: [
         { h: 'Service provider', rows: [['Name', 'Kaizen Automotive'], ['Rating', '5.0']] },
       ],
+      // Designated order code from Roy 2026-12-20 (case-sensitive). Steps rebuilt from Autel's how-to PDF.
+      code: 'dGv6bT',
+      steps: [
+        { img: '/assets/img/designate-1.webp', t: 'Open Remote Expert' },
+        { img: '/assets/img/designate-2.webp', t: 'Tap Me' },
+        { img: '/assets/img/designate-3.webp', t: 'Tap Designated Expert' },
+        { img: '/assets/img/designate-4.webp', t: 'Tap Add, enter the code, tap OK' },
+      ],
     },
     requestType: 'remote-programming',
     items: [
