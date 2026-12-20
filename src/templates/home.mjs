@@ -36,7 +36,12 @@ function homeWall(n = 24, cols = 4) {
   const used = new Set([slots.washington, ...homeTiles.map((t) => t.photo || slots[t.slot]), ...Object.values(slots.service)]);
   const pick = (id) => (workGroups.find((g) => g.id === id)?.photos || []).filter((x) => manifest[x] && !used.has(x));
   const detail = /^(key-|tesla-service|.*cluster|ford-sync|.*battery-support)/;
-  const a = pick('bench'), b = pick('car').filter((x) => !detail.test(x)), out = [];
+  // Roy 2026-12-20: more ADAS on the wall; ADAS calibration shots alternate with hood-open vehicle shots
+  const adas = pick('adas').filter((x) => !/(cluster|warning|camera-view|360|road-test|collision)/.test(x));
+  const cars = pick('car').filter((x) => !detail.test(x));
+  const b = [];
+  while (adas.length || cars.length) { if (adas.length) b.push(adas.shift()); if (cars.length) b.push(cars.shift()); }
+  const a = pick('bench'), out = [];
   for (let i = 0; out.length < n && (a.length || b.length); i++) {
     const bench = (Math.floor(i / cols) + (i % cols)) % 2 === 0;
     out.push((bench ? a : b).shift() ?? (bench ? b : a).shift());
