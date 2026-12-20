@@ -107,6 +107,7 @@ function footer() {
         <p>Automotive programming, module cloning and diagnostics. Remote service nationwide. Local service across Washington State.</p>
         <p class="site-footer__contact">${telLink()}<br>${mailLink()}</p>
         ${site.address ? html`<p class="site-footer__addr">${addrLink('', true)}</p>` : ''}
+        ${site.hours ? html`<p class="site-footer__hours">${site.hours.map((h, i) => html`${i ? html`<br>` : ''}<strong>${h.label}</strong> ${h.text}`)}</p>` : ''}
         <p class="site-footer__est">Established ${site.foundingYear} in ${site.foundingCity}.</p>
       </div>
       <div class="site-footer__col">

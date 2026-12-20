@@ -1365,3 +1365,7 @@ button.cat__link:focus-visible { outline: 2px solid var(--red-2); outline-offset
   .cat__item, .cat__link { min-width: 0; }
   .cat__text, .cat__text strong, .cat__text span { overflow-wrap: anywhere; hyphens: auto; }
 }
+/* Hours (Roy 2026-12-20) */
+.site-footer__hours { font-size: var(--fs-0); line-height: 1.6; color: #c9d1d4; }
+.site-footer__hours strong { color: #fff; font-weight: 600; }
+.area__hours { font-size: var(--fs-0); line-height: 1.6; margin-top: .6rem; }

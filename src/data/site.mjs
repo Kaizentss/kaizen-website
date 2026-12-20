@@ -28,8 +28,13 @@ export const site = {
   address: { name: 'Calibration and Diagnostics Center', street: '2006 196th St SW', suite: 'Suite 108', locality: 'Lynnwood', region: 'WA', postalCode: '98036', country: 'US' },
   mapUrl: 'https://www.google.com/maps?q=2006+196th+St+SW+Suite+108+Lynnwood+WA+98036',
 
-  /** Hours. null until confirmed (VERIFY). Format: schema.org openingHours strings. */
-  openingHours: null,
+  /** Hours (Roy 2026-12-20). Remote = Pacific Time. openingHours = the Lynnwood shop (schema.org format). */
+  hours: [
+    { label: 'Remote services', text: 'Mon–Fri, 5 am – 6 pm Pacific' },
+    { label: 'Lynnwood shop', text: 'Tue–Fri, 8 am – 5:30 pm' },
+  ],
+  openingHours: ['Tu-Fr 08:00-17:30'],
+  remoteHours: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '05:00', closes: '18:00' },
 
   /** Established 2019 in Seattle, Washington (Roy 2026-12-19). */
   foundingYear: 2019,

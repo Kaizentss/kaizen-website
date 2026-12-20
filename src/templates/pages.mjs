@@ -111,6 +111,7 @@ ${servedMap()}
     <ul class="area__cities">${site.serviceArea.cities.map((c) => html`<li>${c}</li>`)}</ul>
     <p class="fineprint">Greater Puget Sound, Arlington to Olympia. Service areas, not office locations. Call to confirm availability for your location.</p>
     <p class="area__center"><strong>${site.address.name}</strong><br>${addrLink('link-strong')}</p>
+    ${site.hours ? html`<p class="area__hours">${site.hours.map((h, i) => html`${i ? html`<br>` : ''}<strong>${h.label}:</strong> ${h.text}`)}</p>` : ''}
   </div>
   <div>
     <h2 class="h2">Local services</h2>
@@ -167,11 +168,11 @@ ${simpleHero({ crumbs, eyebrow: 'Contact', title: 'Contact Kaizen Automotive', l
     <div class="spec__row"><dt>Remote and mail-in</dt><dd>Nationwide</dd></div>
     <div class="spec__row"><dt>In-person service</dt><dd>${site.serviceArea.cities.join(', ')} and Greater Puget Sound</dd></div>
     ${site.address ? html`<div class="spec__row"><dt>${site.address.name}</dt><dd>${addrLink('link-strong')}</dd></div>` : ''}
+    ${(site.hours || []).map((h) => html`<div class="spec__row"><dt>${h.label} hours</dt><dd>${h.text}</dd></div>`)}
   </dl>
   <div class="contact__choices">
     <a class="choice" href="${site.requestUrl}" data-track="cta-contact"><span>Request Service / Ask for Estimate</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
   </div>
-  ${verifyBox(['Add business hours once confirmed (site.openingHours).'])}
 </div></section>`;
   const title = 'Contact Kaizen Automotive | Remote Programming & Diagnostics';
   const description = `Contact Kaizen Automotive at ${site.phone.display} or ${site.email} for remote programming, module cloning, diagnostics and Washington local service.`;
