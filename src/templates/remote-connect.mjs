@@ -13,7 +13,7 @@ import { html, raw } from '../lib/html.mjs';
 const W = 1260;
 const H = 1160;
 
-const carW = { tesla: 1082, gmc: 841 };
+const carW = { tesla: 1082, gmc: 841, bmw: 1010 };
 const CAR_H = 520;
 const CAR_BOTTOM = 905;
 const CAR_CX = 580;
@@ -80,13 +80,19 @@ const tablet = `
   <image href="/assets/img/designate-4.webp" x="26" y="26" width="308" height="218" preserveAspectRatio="xMidYMid slice"/>
 </g>`;
 
-// Roy 2026-12-20: Tesla = Windows laptop + Ethernet cable; GMC = Autel tablet + VCI.
+// Roy 2026-12-20: Tesla = Windows laptop + Ethernet cable; BMW = Windows laptop + OEM VCI (ISTA screen); GMC = Autel tablet + VCI.
 const setups = [
   {
-    id: 'pc', tab: 'Windows laptop', car: 'tesla',
+    id: 'pc', tab: 'Laptop + Ethernet', car: 'tesla',
     device: `<image href="/assets/hero/laptop-toolbox.webp" x="880" y="440" width="380" height="312" class="conn__photo"/>`,
     devPort: [1000, 745], devNet: [900, 470],
     name: 'Windows laptop', cable: 'Ethernet cable', nameAt: [1055, 790],
+  },
+  {
+    id: 'oem', tab: 'Laptop + OEM VCI', car: 'bmw',
+    device: `<image href="/assets/hero/laptop-ista.webp" x="880" y="440" width="380" height="312" class="conn__photo"/>`,
+    devPort: [1000, 745], devNet: [900, 470],
+    name: 'Windows laptop', vciName: 'OEM VCI', nameAt: [1055, 790],
   },
   {
     id: 'tab', tab: 'Autel tablet', car: 'gmc',

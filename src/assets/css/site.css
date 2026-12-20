@@ -1309,3 +1309,4 @@ button.cat__link:focus-visible { outline: 2px solid var(--red-2); outline-offset
 
 /* No visible photo captions anywhere (Roy 2026-12-20): photos only; alt text stays */
 .lightbox__cap, .receipt figcaption, .gallery figcaption { display: none !important; }
+.conn__stage[data-active="oem"] [data-setup="oem"] { opacity: 1; visibility: visible; transition: opacity .8s ease; }
