@@ -1,5 +1,5 @@
 import { html } from '../lib/html.mjs';
-import { layout, button, requestHref, url, ctaBand, photo, makeLogo } from './layout.mjs';
+import { layout, button, requestHref, url, ctaBand, photo, makeLogo, phoneButton } from './layout.mjs';
 import { slots, workGroups, manifest, alt as photoAlt } from '../data/photos.mjs';
 import { washington } from '../data/services.mjs';
 import { makes } from '../data/makes.mjs';
@@ -30,23 +30,19 @@ export function tileGrid(tiles, { big = true } = {}) {
     </a></li>`)}</ul>`;
 }
 
-/** Home photo wall: bench/board-level and cars in the shop, alternating, skipping photos used elsewhere on home. */
-function homeWall(n = 24, cols = 4) {
-  // checkerboard rhythm: bench/board and vehicle alternate along each row and down each column (vehicles only from Mobile)
+// Roy 2026-12-20: hand-curated home wall. Opens on the lit-up board, then bench and vehicle shots alternate
+// (checkerboard on 4 columns), with greens, silvers and cars in the bay spread out so no two similar shots touch.
+const HOME_WALL = [
+  'fem-board-led', 'tesla-model-y-bay-programming', 'dme-bench-connectors', 'chevy-tahoe-bay',
+  'range-rover-velar-bay', 'fem-mcu-chip', 'adas-tacoma-calibration-frame', 'dme-install-this-one',
+  'fem-board-full', 'bmw-x5-bay', 'dme-label-used-replacement', 'adas-gti-target-stand',
+  'adas-windshield-camera-level', 'fem-eeprom-chip', 'tesla-frunk-open', 'dme-donor-jumpers',
+  'dme-connectors-mat', 'adas-corner-reflector-setup', 'bmw-ekpm-module', 'jeep-wrangler-bay',
+  'adas-camera-angle-gauge', 'dme-marked-ok', 'tesla-model-y', 'gm-tcm-in-hand',
+];
+function homeWall() {
   const used = new Set([slots.washington, ...homeTiles.map((t) => t.photo || slots[t.slot]), ...Object.values(slots.service)]);
-  const pick = (id) => (workGroups.find((g) => g.id === id)?.photos || []).filter((x) => manifest[x] && !used.has(x));
-  const detail = /^(key-|tesla-service|.*cluster|ford-sync|.*battery-support)/;
-  // Roy 2026-12-20: more ADAS on the wall; ADAS calibration shots alternate with hood-open vehicle shots
-  const adas = pick('adas').filter((x) => !/(cluster|warning|camera-view|360|road-test|collision)/.test(x));
-  const cars = pick('car').filter((x) => !detail.test(x));
-  const b = [];
-  while (adas.length || cars.length) { if (adas.length) b.push(adas.shift()); if (cars.length) b.push(cars.shift()); }
-  const a = pick('bench'), out = [];
-  for (let i = 0; out.length < n && (a.length || b.length); i++) {
-    const bench = (Math.floor(i / cols) + (i % cols)) % 2 === 0;
-    out.push((bench ? a : b).shift() ?? (bench ? b : a).shift());
-  }
-  return out;
+  return HOME_WALL.filter((x) => manifest[x] && !used.has(x));
 }
 
 export function homePage({ articles }) {
@@ -59,7 +55,7 @@ export function homePage({ articles }) {
     <p class="vhero__lede">For repair shops. The car stays in your bay.</p>
     <div class="hero__actions">
       ${button(requestHref(), 'Request Service / Ask for Estimate', 'primary', 'data-track="cta-hero" data-pulse')}
-      <a class="btn btn--ghost" href="tel:${site.phone.e164}" data-track="phone"><span>${site.phone.display}</span></a>
+      ${phoneButton()}
     </div>
     <ul class="vhero__stats">
       <li><strong>${served.clients.toLocaleString('en-US')}</strong><span>Client shops served</span></li>

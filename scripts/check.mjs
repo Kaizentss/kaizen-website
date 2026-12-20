@@ -42,7 +42,7 @@ for (const f of files) {
 
   for (const m of html.matchAll(/\s(?:href|src)="([^"]+)"/g)) {
     const h = m[1];
-    if (/^(https?:|mailto:|tel:|data:|#)/.test(h)) continue;
+    if (/^(https?:|mailto:|tel:|sms:|data:|#)/.test(h)) continue;
     if (!resolveHref(f, h)) errors.push(`${rel}: broken link ${h}`);
   }
   for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\salt=/.test(m[0])) errors.push(`${rel}: img without alt`);

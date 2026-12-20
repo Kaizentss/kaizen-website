@@ -38,6 +38,7 @@ export function organization() {
       email: site.email,
       areaServed: 'US',
       availableLanguage: 'en',
+      ...(site.remoteHours ? { hoursAvailable: { '@type': 'OpeningHoursSpecification', dayOfWeek: site.remoteHours.days, opens: site.remoteHours.opens, closes: site.remoteHours.closes } } : {}),
     }],
     areaServed: [{ '@type': 'Country', name: 'United States' }, ...waAreas()],
     knowsAbout: [

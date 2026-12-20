@@ -1,5 +1,5 @@
 import { html, inline, plain } from '../lib/html.mjs';
-import { layout, breadcrumb, button, requestHref, verifyBox, faqList, ctaBand, url, photo } from './layout.mjs';
+import { layout, breadcrumb, button, requestHref, verifyBox, faqList, ctaBand, url, photo, phoneButton } from './layout.mjs';
 import { slots } from '../data/photos.mjs';
 import { bySlug, services } from '../data/services.mjs';
 import { tileGrid } from './home.mjs';
@@ -43,7 +43,7 @@ export function servicePage(s, { articles = [] } = {}) {
     <p class="vhero__lede">${s.summary}</p>
     <div class="hero__actions">
       ${button(requestHref(s.requestType), ctaLabel, 'primary', `data-track="cta-${s.slug}"`)}
-      <a class="btn btn--ghost" href="tel:${site.phone.e164}" data-track="phone"><span>${site.phone.display}</span></a>
+      ${phoneButton()}
     </div>
   </div>
 </section>
