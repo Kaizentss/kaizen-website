@@ -3,7 +3,7 @@ import { layout, breadcrumb, button, requestHref, verifyBox, url, photo, addrLin
 import { site } from '../data/site.mjs';
 import { gallerySets } from '../data/gallery.mjs';
 import { breadcrumbs, webPage } from '../lib/schema.mjs';
-import { connDiagram } from './remote-connect.mjs';
+import { connSvg, connTabs } from './remote-connect.mjs';
 
 /** One service tab page: Remote, Mobile or Mail-in. */
 export function categoryPage(c) {
@@ -13,17 +13,18 @@ export function categoryPage(c) {
   const cols = n % 4 === 0 ? 4 : n % 5 === 0 ? 5 : 3;
   const body = html`
 <section class="vhero vhero--page${c.heroDiagram ? ' vhero--conn' : ''}">
-  ${c.heroDiagram ? '' : photo(c.hero, { cls: 'vhero__img', eager: true, label: c.name })}
+  ${c.heroDiagram ? connSvg() : photo(c.hero, { cls: 'vhero__img', eager: true, label: c.name })}
   <div class="wrap vhero__inner"><div class="vhero__copy">
     ${breadcrumb(crumbs)}
     <h1 class="vhero__title vhero__title--page">${c.title}</h1>
     <p class="vhero__lede">${c.lede}</p>
-    ${c.badge ? html`<p class="rank-badge">${c.badge.logo ? html`<span class="rank-badge__logo"><img src="${c.badge.logo}" alt="${c.badge.logoAlt}" width="120" height="18"></span>` : ''}${c.badge.big ? html`<span class="rank-badge__big">${c.badge.big}</span>` : ''}<span class="rank-badge__text">${c.badge.text}</span></p>` : ''}
+    ${c.badge ? html`<p class="rank-badge">${c.badge.logo ? html`<span class="rank-badge__brand"><span class="rank-badge__logo"><img src="${c.badge.logo}" alt="${c.badge.logoAlt}" width="120" height="18"></span>${c.badge.stars ? html`<span class="rank-badge__stars" role="img" aria-label="${c.badge.stars} out of 5 stars">${'\u2605'.repeat(c.badge.stars)}</span>` : ''}</span>` : ''}${c.badge.big ? html`<span class="rank-badge__big">${c.badge.big}</span>` : ''}<span class="rank-badge__text">${c.badge.text}</span></p>` : ''}
     <div class="hero__actions">
       ${button(requestHref(c.requestType), 'Request service', 'primary', `data-track="cta-${c.slug}"`)}
       <a class="btn btn--ghost" href="tel:${site.phone.e164}" data-track="phone"><span>${site.phone.display}</span></a>
     </div>
-  </div>${c.heroDiagram ? connDiagram() : ''}</div>
+    ${c.heroDiagram ? connTabs() : ''}
+  </div></div>
 </section>
 
 <div class="wrap svc cat">

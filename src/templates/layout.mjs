@@ -75,7 +75,6 @@ function header(current) {
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle><span class="sr-only">Menu</span><span class="nav-toggle__bars" aria-hidden="true"></span></button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <ul class="nav__root">
-        ${link('/work.html', 'Our Work', 'work')}
         <li class="nav__item nav__item--menu">
           <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="nav-services"${current === 'services' ? raw(' data-current') : ''}>Services<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
           <div class="nav__panel nav__panel--narrow" id="nav-services">
@@ -83,6 +82,7 @@ function header(current) {
             <a class="nav__all" href="/services.html">All services</a>
           </div>
         </li>
+        ${link('/work.html', 'Our Work', 'work')}
         ${link('/manufacturers.html', 'Makes', 'manufacturers')}
         ${link('/about.html', 'About', 'about')}
       </ul>

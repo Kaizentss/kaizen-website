@@ -277,21 +277,15 @@
 // Remote hero connection diagram: cycle setups until the visitor picks one.
 (function () {
   var root = document.querySelector('[data-conn]');
-  if (!root) return;
-  var stage = root.querySelector('.conn__stage');
+  var stage = document.querySelector('[data-conn-stage]');
+  if (!root || !stage) return;
   var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-conn-tab]'));
-  var note = root.querySelector('[data-conn-note]');
-  var notes = JSON.parse(root.querySelector('[data-conn-notes]').textContent);
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var svg = root.querySelector('svg');
-  if (reduce && svg && svg.pauseAnimations) svg.pauseAnimations();
   var i = 0, timer = null;
   function show(k) {
-    i = k; var id = tabs[k].getAttribute('data-conn-tab');
-    stage.setAttribute('data-active', id);
+    i = k; stage.setAttribute('data-active', tabs[k].getAttribute('data-conn-tab'));
     tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === k ? 'true' : 'false'); });
-    note.textContent = notes[id];
   }
   tabs.forEach(function (t, k) { t.addEventListener('click', function () { clearInterval(timer); show(k); }); });
-  if (!reduce) timer = setInterval(function () { show((i + 1) % tabs.length); }, 7000);
+  if (!reduce) timer = setInterval(function () { show((i + 1) % tabs.length); }, 9000);
 })();
