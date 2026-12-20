@@ -1348,3 +1348,20 @@ button.cat__link:focus-visible { outline: 2px solid var(--red-2); outline-offset
 .conn__lbl--sm { font-size: 10px; stroke-width: 4px; letter-spacing: .08em; }
 .conn__zoom .conn__zoom-ring { stroke-width: 6; }
 @media (max-width: 960px) { .conn__lbl--sm { font-size: 16px; } }
+/* Makes table on phones (Roy 2026-12-20, iPhone 16): logo left, make name over its factory software, nothing overlaps */
+@media (max-width: 640px) {
+  .mfr-table thead { display: none; }
+  .mfr-table, .mfr-table tbody { display: block; width: 100%; }
+  .mfr-table tr { display: grid; grid-template-columns: 88px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: .9rem; row-gap: .2rem; align-content: center; padding: .8rem 1rem; border-bottom: 1px solid var(--line); }
+  .mfr-table tr:last-child { border-bottom: 0; }
+  .mfr-table th[scope='row'], .mfr-table .mfr-make { display: contents; }
+  .mfr-table .mfr-logo { grid-column: 1; grid-row: 1 / span 2; align-self: center; }
+  .mfr-table .mfr-make > span { grid-column: 2; grid-row: 1; align-self: end; font-weight: 700; overflow-wrap: anywhere; }
+  .mfr-table td { grid-column: 2; grid-row: 2; align-self: start; padding: 0; border: 0; overflow-wrap: anywhere; color: var(--muted); }
+}
+/* Small phones (320-400px): long button labels wrap, card text never pushes the grid wider than the screen */
+@media (max-width: 420px) {
+  .btn { white-space: normal; line-height: 1.25; text-align: center; padding-block: .7rem; max-width: 100%; }
+  .cat__item, .cat__link { min-width: 0; }
+  .cat__text, .cat__text strong, .cat__text span { overflow-wrap: anywhere; hyphens: auto; }
+}
