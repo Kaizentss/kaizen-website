@@ -1213,3 +1213,28 @@ button.cat__link:focus-visible { outline: 2px solid var(--red-2); outline-offset
 .conn__mirror { fill: #1b2226; stroke: #8f9aa0; }
 .conn__glass { stroke: #3a4348; }
 .conn__stage { top: 11%; right: 1.5%; width: min(1000px, 58%); }
+/* Remote hero v4 (Roy 2026-12-20): luxury sedan, voltage maintainer, full-width blend */
+.conn__stage { top: auto; bottom: 4%; left: 0; right: 0; width: 100%; }
+.vhero--conn { min-height: min(92vh, 880px); }
+.vhero--conn::after { background: linear-gradient(90deg, rgba(13,22,27,.86) 0%, rgba(13,22,27,.62) 30%, rgba(13,22,27,.18) 52%, rgba(13,22,27,0) 66%), linear-gradient(180deg, rgba(13,22,27,.35) 0%, rgba(13,22,27,0) 30%, rgba(13,22,27,0) 80%, rgba(13,22,27,.7) 100%); }
+.vhero--conn .vhero__lede, .vhero--conn .crumbs { text-shadow: 0 1px 14px rgba(13,22,27,.95); }
+.conn__chrome { fill: none; stroke: #c9cfd2; stroke-width: 2; }
+.conn__rocker-hi { fill: none; stroke: rgba(255,255,255,.22); stroke-width: 1.2; }
+.conn__trunk-gap { stroke: #07090a; stroke-width: 2.5; }
+.conn__livery-k { font-size: 23px; letter-spacing: .26em; }
+.conn__taillight { stroke: #ff2a34; stroke-width: 4; stroke-linecap: round; fill: none; filter: drop-shadow(0 0 5px rgba(255,42,52,.9)); }
+.conn__floor-line { stroke: rgba(143,154,160,.25); stroke-width: 1; }
+.conn__lead { fill: none; stroke-width: 4; stroke-linecap: round; }
+.conn__lead--red { stroke: #d7262e; } .conn__lead--blk { stroke: #0b0f11; }
+.conn__clamp { fill: #1b2226; stroke: #8f9aa0; stroke-width: 1; } .conn__clamp--red { fill: #d7262e; }
+.conn__vm-body { fill: #1b2226; stroke: #c9cfd2; stroke-width: 2; }
+.conn__vm-screen { fill: #0a1a12; stroke: #2a3a32; }
+.conn__vm-v { fill: #3ddc84; font: 700 12px var(--mono); }
+.conn__vm-bars rect { fill: #3ddc84; animation: conn-blink 2.4s steps(2, jump-none) infinite; }
+.conn__vm-bars rect:nth-child(2) { animation-delay: .6s; } .conn__vm-bars rect:nth-child(3) { animation-delay: 1.2s; } .conn__vm-bars rect:nth-child(4) { animation-delay: 1.8s; }
+.conn__vm-strip { fill: #e0262e; opacity: .85; }
+@media (max-width: 960px) {
+  .conn__stage { position: relative; bottom: auto; }
+  .vhero--conn::after { background: none; }
+}
+@media (min-width: 961px) { .vhero--conn .conn__tabs { position: absolute; z-index: 2; top: 1.5rem; right: 3%; margin: 0; } }

@@ -9,31 +9,35 @@ import { html, raw } from '../lib/html.mjs';
  * The VCI / J2534 sits in the OBD port under the dash, driver footwell (zoom callout top left).
  */
 
+/*
+ * Layout (viewBox -620 0 1640 600). The car is drawn in its own coordinates and placed with CAR;
+ * devices, adapter and router are drawn in device coordinates and placed with DEV. Cables from the
+ * car to the device are in final coordinates.
+ */
+const CAR = 'translate(-231.2 -290) scale(1.6)';
+const DEV = 'translate(224 58) scale(.8)';
 const NET = ' L 940 180 L 940 134';
-const GROUND = 'M 334 452 C 334 505 356 532 404 532';
+const FOOT = 'M 313 481 C 313 530 330 556 380 556';
 const P = {
   906: {
-    vci: `${GROUND} L 462 532 C 498 532 496 170 580 170 C 680 170 735 190 768 190`,
-    tail: 'M 776 202 C 776 222 630 206 630 220',
+    vci: `${FOOT} L 584 556 C 620 556 606 172 690 172 C 770 172 812 210 838 210`,
+    tail: 'M 776 202 C 776 222 648 206 648 220',
     eth: 'M 852 190 L 890 196',
+    devNet: `M 648 220 C 648 206 776 222 776 202 L 852 190 L 890 196${NET}`,
   },
   909: {
-    vci: `${GROUND} L 462 532 C 498 532 496 186 560 186 C 596 186 616 198 616 220`,
-    tail: 'M 776 202 C 776 222 640 206 640 220',
+    vci: `${FOOT} L 584 556 C 620 556 606 186 680 186 C 712 186 733 204 733 232`,
+    tail: 'M 776 202 C 776 222 658 206 658 220',
     eth: 'M 852 190 L 890 196',
+    devNet: `M 658 220 C 658 206 776 222 776 202 L 852 190 L 890 196${NET}`,
   },
   pc: {
-    vci: `${GROUND} L 440 532 C 466 532 460 443 474 443`,
+    vci: `${FOOT} L 548 556 C 584 556 584 412 603 412`,
     tail: 'M 862 443 L 870 443 C 876 443 872 446 878 446',
     eth: 'M 962 446 C 990 446 970 300 952 216',
+    devNet: `M 862 443 L 878 446 L 962 446 C 990 446 970 300 952 216${NET}`,
   },
 };
-P[906].toDev = `${P[906].vci} L 776 202 C 776 222 630 206 630 220`;
-P[906].devNet = `M 630 220 C 630 206 776 222 776 202 L 852 190 L 890 196${NET}`;
-P[909].toDev = P[909].vci;
-P[909].devNet = `M 640 220 C 640 206 776 222 776 202 L 852 190 L 890 196${NET}`;
-P.pc.toDev = P.pc.vci;
-P.pc.devNet = `M 862 443 L 878 446 L 962 446 C 990 446 970 300 952 216${NET}`;
 
 const label = ([x, y, a = 'middle'], t) => `<text x="${x}" y="${y}" text-anchor="${a}" class="conn__lbl">${t}</text>`;
 
@@ -41,64 +45,77 @@ const cable = (d) => `<path d="${d}" class="conn__cable"/><path d="${d}" class="
 // Same pace as the home map: 4/56 dash moving 60 units per 6 s.
 const flow = (d, back = false) => `<path d="${d}" class="conn__flow${back ? ' conn__flow--back' : ''}"/>`;
 
-const wheel = (cx, cy = 474) => `
+const wheel = (cx, cy = 488) => `
   <g class="conn__wheel">
-    <circle cx="${cx}" cy="${cy}" r="47" class="conn__tire"/>
-    <circle cx="${cx}" cy="${cy}" r="43" class="conn__tire-wall"/>
-    <circle cx="${cx}" cy="${cy}" r="33" class="conn__rim"/>
-    <circle cx="${cx}" cy="${cy}" r="24" class="conn__disc"/>
-    <path d="M ${cx + 14} ${cy - 20} A 25 25 0 0 1 ${cx + 25} ${cy + 2} L ${cx + 17} ${cy + 2} A 17 17 0 0 0 ${cx + 9} ${cy - 13} Z" class="conn__caliper"/>
-    <g class="conn__spokes">${Array.from({ length: 10 }, (_, i) => `<path d="M ${cx - 2.2} ${cy - 8} L ${cx - 5.5} ${cy - 31} L ${cx + 5.5} ${cy - 31} L ${cx + 2.2} ${cy - 8} Z" transform="rotate(${i * 36} ${cx} ${cy})"/>`).join('')}</g>
-    <circle cx="${cx}" cy="${cy}" r="32.5" class="conn__rim-lip"/>
-    <circle cx="${cx}" cy="${cy}" r="9" class="conn__hubcap"/>
+    <circle cx="${cx}" cy="${cy}" r="35" class="conn__tire"/>
+    <circle cx="${cx}" cy="${cy}" r="31.5" class="conn__tire-wall"/>
+    <circle cx="${cx}" cy="${cy}" r="25" class="conn__rim"/>
+    <circle cx="${cx}" cy="${cy}" r="19" class="conn__disc"/>
+    <path d="M ${cx + 10} ${cy - 16} A 19 19 0 0 1 ${cx + 19} ${cy + 1} L ${cx + 13} ${cy + 1} A 13 13 0 0 0 ${cx + 7} ${cy - 10} Z" class="conn__caliper"/>
+    <g class="conn__spokes">${Array.from({ length: 7 }, (_, i) => `<path d="M ${cx - 1.6} ${cy - 6} C ${cx - 3} ${cy - 14} ${cx - 6} ${cy - 20} ${cx - 7.5} ${cy - 24} L ${cx - 1.2} ${cy - 24.5} Z M ${cx + 1.6} ${cy - 6} C ${cx + 3} ${cy - 14} ${cx + 4.5} ${cy - 20} ${cx + 5} ${cy - 24.5} L ${cx + 0.6} ${cy - 24.5} Z" transform="rotate(${i * 360 / 7} ${cx} ${cy})"/>`).join('')}</g>
+    <circle cx="${cx}" cy="${cy}" r="24.5" class="conn__rim-lip"/>
+    <circle cx="${cx}" cy="${cy}" r="6" class="conn__hubcap"/>
   </g>`;
 
-/* ---------- Vehicle: midsize SUV, facing right, level, metallic silver, KAIZEN livery ---------- */
-const BODY = 'M 44 490 C 36 490 32 484 32 474 L 31 410 C 31 382 33 352 38 334 C 41 322 46 314 56 311 L 78 307 L 296 306 C 308 306 316 309 324 316 L 370 352 C 376 357 384 359 394 360 L 466 366 C 484 368 494 376 498 390 L 501 450 C 501 474 496 490 480 490 L 446 490 A 57 57 0 0 0 338 490 L 182 490 A 57 57 0 0 0 74 490 Z';
+/* ---------- Vehicle: flagship luxury sedan (inspiration only, no badging), facing right, level ---------- */
+const BODY = 'M 46 502 C 38 502 34 496 34 488 L 33 462 C 33 452 34 444 37 438 L 42 432 C 46 429 52 428 60 428 L 104 426 C 132 412 168 392 212 388 L 290 386 C 318 386 340 398 362 418 L 380 432 C 386 435 394 436 404 437 L 470 442 C 486 443 495 450 498 460 L 502 482 C 503 494 499 502 490 502 L 440 502 A 38 38 0 0 0 364 502 L 166 502 A 38 38 0 0 0 90 502 Z';
 const car = `
 <g class="conn__car">
-  <ellipse cx="266" cy="523" rx="262" ry="11" fill="url(#cGround)"/>
+  <ellipse cx="268" cy="524" rx="268" ry="9" fill="url(#cGround)"/>
   <clipPath id="cBodyClip"><path d="${BODY}"/></clipPath>
   <path class="conn__body" d="${BODY}"/>
   <g clip-path="url(#cBodyClip)">
-    <rect x="20" y="300" width="500" height="64" fill="url(#cUpper)"/>
-    <path d="M 20 392 L 520 392 L 520 400 L 20 400 Z" fill="rgba(255,255,255,.18)"/>
-    <path d="M 20 400 L 520 400 L 520 430 L 20 430 Z" fill="rgba(0,0,0,.08)"/>
-    <rect x="20" y="452" width="500" height="40" fill="url(#cLower)"/>
-    <rect x="-200" y="290" width="120" height="210" fill="url(#cSheen)" class="conn__sheen"/>
+    <rect x="20" y="380" width="500" height="52" fill="url(#cUpper)"/>
+    <rect x="20" y="447" width="500" height="3" fill="rgba(255,255,255,.32)"/>
+    <rect x="20" y="450" width="500" height="16" fill="rgba(0,0,0,.18)"/>
+    <rect x="20" y="466" width="500" height="5" fill="rgba(255,255,255,.07)"/>
+    <rect x="20" y="484" width="500" height="20" fill="url(#cLower)"/>
+    <rect x="-200" y="380" width="110" height="130" fill="url(#cSheen)" class="conn__sheen"/>
   </g>
-  <path d="M 56 311 L 78 307 L 296 306 C 308 306 316 309 324 316 L 370 352 C 376 357 384 359 394 360 L 466 366 C 484 368 494 376 498 390" class="conn__body-hi"/>
-  <path d="M 84 302 L 288 301" class="conn__rail"/><path d="M 96 302 L 96 307 M 276 301 L 276 306" class="conn__rail-foot"/>
-  <path d="M 58 318 L 294 316 C 302 316 308 318 314 323 L 352 358 L 60 362 Z" class="conn__glass"/>
-  <path d="M 150 318 L 194 318 L 166 360 L 122 360 Z M 250 317 L 268 317 L 242 360 L 224 360 Z" class="conn__glass-hi"/>
-  <path d="M 58 318 L 108 318 L 104 362 L 60 362 Z" class="conn__pillar"/>
-  <rect x="214" y="316" width="11" height="46" class="conn__pillar"/>
-  <path d="M 60 362 L 352 358" class="conn__belt"/>
-  <path d="M 36 392 L 496 392" class="conn__shoulder"/>
-  <path d="M 116 364 L 118 452 C 120 462 126 470 136 474 M 225 362 L 226 474 M 344 362 C 350 392 352 426 344 470" class="conn__seam"/>
-  <rect x="186" y="378" width="24" height="5" rx="2.5" class="conn__handle"/><rect x="310" y="376" width="24" height="5" rx="2.5" class="conn__handle"/>
-  <path d="M 346 348 C 352 340 368 338 376 342 L 380 356 C 372 360 356 362 350 360 Z" class="conn__mirror"/>
-  <path d="M 452 370 L 490 376 C 495 378 496 384 492 386 L 456 383 Z" class="conn__headlight"/>
-  <path d="M 462 388 L 494 391" class="conn__drl"/>
-  <path d="M 452 460 L 498 456 L 498 470 L 456 472 Z" class="conn__grille"/>
-  <circle cx="486" cy="446" r="4" class="conn__fog"/>
-  <path d="M 32 352 L 46 348 L 46 382 L 31 384 Z" class="conn__taillight"/>
-  <path d="M 32 450 L 60 450" class="conn__reflector"/>
-  <path d="M 74 490 A 57 57 0 0 1 182 490 M 338 490 A 57 57 0 0 1 446 490" class="conn__arch"/>
-  <path d="M 182 487 L 338 487" class="conn__rocker"/>
-  <path d="M 34 486 L 72 486 M 448 486 L 492 486" class="conn__rocker"/>
-  <g class="conn__livery">
-    <text x="222" y="432" text-anchor="middle" class="conn__livery-k">KAIZEN</text>
-    <text x="222" y="448" text-anchor="middle" class="conn__livery-a">AUTOMOTIVE</text>
-  </g>
-  ${wheel(128)}${wheel(392)}
-  <circle cx="334" cy="448" r="16" class="conn__ring"/>
+  <path d="M 42 432 C 46 429 52 428 60 428 L 104 426 C 132 412 168 392 212 388 L 290 386 C 318 386 340 398 362 418 L 380 432 C 386 435 394 436 404 437 L 470 442 C 486 443 495 450 498 460" class="conn__body-hi"/>
+  <!-- glass with chrome surround -->
+  <path d="M 116 428 C 146 412 178 398 214 395 L 288 394 C 312 394 330 404 348 420 L 358 430 L 116 432 Z" class="conn__glass"/>
+  <path d="M 116 428 C 146 412 178 398 214 395 L 288 394 C 312 394 330 404 348 420 L 358 430 L 116 432 Z" class="conn__chrome"/>
+  <path d="M 176 402 L 212 398 L 196 428 L 160 429 Z M 290 397 L 306 398 L 286 429 L 270 429 Z" class="conn__glass-hi"/>
+  <rect x="244" y="394" width="8" height="38" class="conn__pillar"/>
+  <path d="M 116 428 C 124 423 132 419 140 415 L 144 432 L 116 432 Z" class="conn__pillar"/>
+  <path d="M 38 446 C 140 444 340 446 492 452" class="conn__shoulder"/>
+  <path d="M 150 482 C 230 480 300 480 372 480" class="conn__rocker-hi"/>
+  <path d="M 144 432 C 140 456 144 476 160 492 M 252 432 L 254 498 M 358 432 C 364 456 364 478 358 492" class="conn__seam"/>
+  <rect x="210" y="446" width="22" height="4" rx="2" class="conn__handle"/><rect x="324" y="446" width="22" height="4" rx="2" class="conn__handle"/>
+  <path d="M 352 420 C 358 412 372 411 380 414 L 382 426 C 374 430 362 431 356 430 Z" class="conn__mirror"/>
+  <path d="M 452 446 L 492 452 C 497 454 497 458 493 459 L 458 456 Z" class="conn__headlight"/>
+  <path d="M 476 462 L 496 470" class="conn__drl"/><path d="M 470 466 L 492 476" class="conn__drl"/>
+  <path d="M 488 470 L 501 476 L 502 494 L 490 497 Z" class="conn__grille"/>
+  <path d="M 34 440 L 62 438" class="conn__taillight"/>
+  <path d="M 36 482 L 64 482" class="conn__reflector"/>
+  <path d="M 90 502 A 38 38 0 0 1 166 502 M 364 502 A 38 38 0 0 1 440 502" class="conn__arch"/>
+  <path d="M 166 500 L 364 500" class="conn__rocker"/>
+  <text x="252" y="477" text-anchor="middle" class="conn__livery-k">KAIZEN</text>
+  ${wheel(128)}${wheel(402)}
+  <!-- trunk lid gap: maintainer leads go to the battery in the trunk -->
+  <path d="M 42 432 L 100 427" class="conn__trunk-gap"/>
+  <circle cx="340" cy="476" r="12" class="conn__ring"/>
+</g>`;
+
+// Voltage maintainer on the floor behind the car; leads go into the trunk (battery). Final coordinates.
+const maintainer = `
+<g class="conn__vm">
+  <path d="M -300 492 C -300 430 -210 386 -160 396" class="conn__lead conn__lead--red"/>
+  <path d="M -288 492 C -282 440 -170 388 -122 395" class="conn__lead conn__lead--blk"/>
+  <rect x="-166" y="390" width="12" height="13" rx="2" class="conn__clamp conn__clamp--red"/><rect x="-128" y="389" width="12" height="13" rx="2" class="conn__clamp"/>
+  <rect x="-380" y="490" width="104" height="58" rx="10" class="conn__vm-body"/>
+  <rect x="-370" y="499" width="54" height="24" rx="3" class="conn__vm-screen"/>
+  <text x="-343" y="516" text-anchor="middle" class="conn__vm-v">13.6V</text>
+  <g class="conn__vm-bars">${[0, 1, 2, 3].map((i) => `<rect x="${-308 + i * 6}" y="${516 - i * 4}" width="4" height="${6 + i * 4}" rx="1"/>`).join('')}</g>
+  <rect x="-370" y="530" width="84" height="8" rx="4" class="conn__vm-strip"/>
+  <text x="-328" y="576" text-anchor="middle" class="conn__lbl">Voltage maintainer</text>
 </g>`;
 
 /* ---------- Zoom callout: under the dash, driver footwell ---------- */
 const callout = (dev) => `
-<g class="conn__zoom">
-  <path d="M 372 226 L 337 432" class="conn__leader"/>
+<path d="M 470 212 L 318 470" class="conn__leader"/>
+<g class="conn__zoom" transform="translate(100 -6)">
   <circle cx="400" cy="132" r="92" class="conn__zoom-bg"/>
   <g clip-path="url(#cZoom)"><g transform="translate(400 132) scale(.885) translate(-186 -152)">
     <rect x="80" y="46" width="214" height="214" fill="url(#cZoomBg)"/>
@@ -213,16 +230,19 @@ const setup = (id, dev, zoomDev, adapterAt, adapterInput, b) => {
   const p = P[id];
   return `
 <g class="conn__setup" data-setup="${id}">
-  ${dev}
-  ${cable(p.vci)}${cable(p.tail)}${cable(p.eth)}
-  ${adapter(adapterAt[0], adapterAt[1], adapterInput)}
+  <g transform="${DEV}">
+    ${dev}
+    ${cable(p.tail)}${cable(p.eth)}
+    ${flow(p.tail)}${flow(p.tail, true)}${flow(p.devNet)}${flow(p.devNet, true)}
+  </g>
+  ${cable(p.vci)}${flow(p.vci)}${flow(p.vci, true)}
+  <g transform="${DEV}">${adapter(adapterAt[0], adapterAt[1], adapterInput)}</g>
   ${callout(zoomDev)}
-  ${flow(p.toDev)}${flow(p.toDev, true)}${flow(p.devNet)}${flow(p.devNet, true)}
   ${label(b.vci, id === 'pc' ? 'J2534' : 'VCI')}${label(b.usb, 'USB cable')}${label(b.ad, 'USB-to-Ethernet')}${label(b.dev, id === 'pc' ? 'Windows laptop' : 'Autel tablet')}${label(b.net, 'Internet')}
 </g>`;
 };
 
-const svg = `<svg class="conn__svg" viewBox="0 0 1000 560" role="img" aria-labelledby="conn-t">
+const svg = `<svg class="conn__svg" viewBox="-620 0 1640 600" preserveAspectRatio="xMaxYMid meet" role="img" aria-labelledby="conn-t">
   <title id="conn-t">How a remote job connects: VCI or J2534 device in the OBD port under the dash, USB cable, USB-to-Ethernet adapter, Autel tablet or Windows laptop, internet</title>
   <defs>
     <linearGradient id="cBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f7a80"/><stop offset=".3" stop-color="#3a4348"/><stop offset=".62" stop-color="#232a2e"/><stop offset="1" stop-color="#101417"/></linearGradient>
@@ -242,13 +262,19 @@ const svg = `<svg class="conn__svg" viewBox="0 0 1000 560" role="img" aria-label
     <linearGradient id="cLower" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
     <linearGradient id="cSheen" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
     <radialGradient id="cDisc" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#8f9aa0"/><stop offset=".8" stop-color="#5d686d"/><stop offset="1" stop-color="#3a4348"/></radialGradient>
+    <pattern id="cDots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="4.5" cy="4.5" r="1.1" fill="#8796a0"/></pattern>
+    <radialGradient id="cFadeG" cx=".62" cy=".62" r=".62"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".7" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <mask id="cFade"><rect x="-620" y="0" width="1640" height="600" fill="url(#cFadeG)"/></mask>
     <clipPath id="cZoom"><circle cx="400" cy="132" r="92"/></clipPath>
   </defs>
-  ${car}
-  ${router}
-  ${setup('906', tablet([630]), zoomVci, [768, 178], true, { vci: [318, 478, 'end'], usb: [560, 182], ad: [810, 168], dev: [660, 476], net: [882, 90, 'end'] })}
-  ${setup('909', tablet([616, 640]), zoomVci, [768, 178], false, { vci: [318, 478, 'end'], usb: [560, 182], ad: [810, 168], dev: [660, 476], net: [882, 90, 'end'] })}
-  ${setup('pc', laptop, zoomJ, [878, 434], false, { vci: [318, 478, 'end'], usb: [440, 552], ad: [920, 476], dev: [668, 486], net: [882, 90, 'end'] })}
+  <rect x="-620" y="0" width="1640" height="600" fill="url(#cDots)" mask="url(#cFade)"/>
+  <path d="M -620 546 L 1020 546" class="conn__floor-line"/>
+  <g transform="${CAR}">${car}</g>
+  ${maintainer}
+  ${setup('906', tablet([648]), zoomVci, [768, 178], true, { vci: [318, 588], usb: [660, 160], ad: [872, 190], dev: [752, 440], net: [928, 130, 'end'] })}
+  ${setup('909', tablet([636, 658]), zoomVci, [768, 178], false, { vci: [318, 588], usb: [660, 160], ad: [872, 190], dev: [752, 440], net: [928, 130, 'end'] })}
+  ${setup('pc', laptop, zoomJ, [878, 434], false, { vci: [318, 588], usb: [470, 588], ad: [960, 446], dev: [758, 450], net: [928, 130, 'end'] })}
+  <g transform="${DEV}">${router}</g>
 </svg>`;
 
 export const setups = [
