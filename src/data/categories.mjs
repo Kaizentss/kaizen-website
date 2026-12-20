@@ -80,7 +80,7 @@ export const categories = [
     items: [
       { t: 'ADAS systems and programming', d: 'Calibration and programming for camera and radar systems.', photo: 'adas-tacoma-calibration-frame', link: 'adas-calibration' },
       { t: 'Mechanical jobs', d: 'On site, or at our Calibration and Diagnostics Center in Lynnwood, WA.', photo: 'chevy-silverado-hd-bay' },
-      { t: 'Mobile A/C service', d: 'R-134a and R-1234yf.', photo: '' },
+      { t: 'Mobile A/C service', d: 'R-134a and R-1234yf.', photo: 'mobile-ac-service' },
       { t: 'Electrical and communication diagnostics', d: 'Mobile diagnostics, down to the circuit and the network.', photo: 'diag-backprobe-meter', link: 'electrical-diagnostics' },
       { t: 'SRS systems', d: 'Replacement and diagnostics for deployed systems.', photo: 'diag-autel-ford-system-scan' },
       { t: 'High-voltage shutoff', d: 'OEM software and procedures to make the vehicle safe before collision or other repair work.', photo: 'tesla-frunk-open' },

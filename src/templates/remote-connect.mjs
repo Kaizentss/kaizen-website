@@ -1,89 +1,153 @@
 import { html, raw } from '../lib/html.mjs';
 
 /*
- * Remote page hero (Roy 2026-12-20): a real photo in the background, like the home map.
- * Tesla Model Y head-on with the frunk up (Kaizen job photo, KAIZEN plate added), a voltage
- * maintainer on the car, and the remote equipment beside it. Real photos of the Autel tablet and
- * the Windows laptop swap with the tabs. Data runs both ways on every link at the home-map pace.
- * The VCI sits in the OBD port under the dash, driver footwell (driver side = right side of the photo).
- * Coordinates are in the photo's own space: 1260 x 1160.
+ * Remote page hero (Roy 2026-12-20): real photos in the background, like the home map.
+ * Four of Kaizen's own hood-up, head-on jobs (Tesla Model Y, Range Rover Velar, Silverado HD,
+ * GMC Sierra), cut out from their bays and cross-faded. Plates blurred at the source.
+ * Kaizen <-> internet <-> device <-> VCI <-> diagnostic port, data both ways at the home-map pace.
+ * Voltage maintainer on the car: red clamp +, black clamp -.
+ * Laptop screen = Tesla Toolbox "Routine Completed / Passed" from a Kaizen job (VIN blurred).
+ * Coordinates are in a 1260 x 1160 space; the stage is the right 65% of the hero.
  */
 
 const W = 1260;
 const H = 1160;
 
-const link = (d, cls = '') => `<path d="${d}" class="conn__line${cls}"/><path d="${d}" class="conn__flow"/><path d="${d}" class="conn__flow conn__flow--back"/>`;
+const cars = [
+  ['tesla', 1082],
+  ['velar', 949],
+  ['silverado', 926],
+  ['gmc', 841],
+];
+const CAR_H = 520;
+const CAR_BOTTOM = 905;
+const CAR_CX = 580;
+
+const link = (d) => `<path d="${d}" class="conn__line"/><path d="${d}" class="conn__flow"/><path d="${d}" class="conn__flow conn__flow--back"/>`;
 const label = (x, y, t, anchor = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}" class="conn__lbl">${t}</text>`;
 
-const OBD = [1004, 452];
-const ADAPTER = [1188, 470];
-const GLOBE = [1122, 176];
-const KAIZEN = [150, 150];
+const KAIZEN = [190, 150];
+const GLOBE = [700, 140];
+const PORT = [826, 680];
+const ZOOM = [1110, 300];
+const VCI = [1000, 930];
+
+const carImgs = cars.map(([id, w], i) => {
+  const cw = Math.round(w * CAR_H / 880);
+  return `<image href="/assets/hero/car-${id}.webp" x="${CAR_CX - cw / 2}" y="${CAR_BOTTOM - CAR_H}" width="${cw}" height="${CAR_H}" class="conn__car conn__car--${i}"/>`;
+}).join('');
+
+// Diagnostic port close-up: 16-pin DLC with the VCI plugged in.
+const pins = Array.from({ length: 16 }, (_, k) => {
+  const row = k < 8 ? 0 : 1;
+  const col = k % 8;
+  return `<rect x="${-56 + col * 14 + (row ? 4 : 0)}" y="${-30 + row * 20}" width="6" height="10" rx="1.5"/>`;
+}).join('');
+const zoom = `
+<g class="conn__zoom" transform="translate(${ZOOM[0]} ${ZOOM[1]})">
+  <circle r="104" class="conn__zoom-bg"/>
+  <path d="M -104 -20 H 104 V 104 H -104 Z" class="conn__dash" clip-path="url(#cZoomClip)"/>
+  <g transform="translate(0 -6)">
+    <path d="M -74 -44 H 74 L 64 22 H -64 Z" class="conn__dlc"/>
+    <g class="conn__dlc-pins">${pins}</g>
+    <path d="M -58 18 H 58 L 50 64 H -50 Z" class="conn__plug"/>
+    <rect x="-22" y="64" width="44" height="26" rx="6" class="conn__plug"/>
+    <path d="M 0 90 C 0 120 30 140 60 150" class="conn__plug-cable"/>
+    <circle cx="36" cy="40" r="4" class="conn__led"/>
+  </g>
+  <circle r="104" class="conn__zoom-ring"/>
+</g>`;
+
+// VCI box: black body, red corner bumpers, status LEDs.
+const vci = (name) => `
+<g transform="translate(${VCI[0]} ${VCI[1]})" class="conn__vci">
+  <rect x="-92" y="-40" width="184" height="80" rx="12" class="conn__vci-body"/>
+  <path d="M -92 -16 V -28 Q -92 -40 -80 -40 H -64 V -16 Z M 92 -16 V -28 Q 92 -40 80 -40 H 64 V -16 Z M -92 16 V 28 Q -92 40 -80 40 H -64 V 16 Z M 92 16 V 28 Q 92 40 80 40 H 64 V 16 Z" class="conn__vci-bumper"/>
+  <text x="0" y="-6" text-anchor="middle" class="conn__vci-t">${name}</text>
+  <circle cx="-22" cy="20" r="5" class="conn__vci-led conn__vci-led--pwr"/>
+  <circle cx="0" cy="20" r="5" class="conn__vci-led conn__blink"/>
+  <circle cx="22" cy="20" r="5" class="conn__vci-led conn__blink conn__blink--2"/>
+</g>`;
+
+const tablet = `
+<g class="conn__tablet" transform="translate(880 470)">
+  <rect x="0" y="0" width="360" height="270" rx="26" class="conn__tab-shell"/>
+  <path d="M 0 60 V 26 Q 0 0 26 0 H 60 V 18 H 18 V 60 Z M 360 60 V 26 Q 360 0 334 0 H 300 V 18 H 342 V 60 Z M 0 210 V 244 Q 0 270 26 270 H 60 V 252 H 18 V 210 Z M 360 210 V 244 Q 360 270 334 270 H 300 V 252 H 342 V 210 Z" class="conn__tab-bumper"/>
+  <rect x="104" y="-6" width="18" height="8" rx="2" class="conn__usb"/><rect x="128" y="-6" width="18" height="8" rx="2" class="conn__usb"/>
+  <image href="/assets/img/designate-4.webp" x="26" y="26" width="308" height="218" preserveAspectRatio="xMidYMid slice"/>
+</g>`;
 
 const setups = [
   {
-    id: 'tab',
-    tab: 'Autel tablet',
-    img: '/assets/hero/tablet.webp', x: 880, y: 640, w: 340, h: 340,
-    port: [1022, 670],
-    name: 'Autel tablet + VCI',
+    id: 'pc', tab: 'Windows laptop',
+    device: `<image href="/assets/hero/laptop-toolbox.webp" x="880" y="440" width="380" height="312" class="conn__photo"/>`,
+    devPort: [1000, 745], devNet: [900, 470],
+    name: 'Windows laptop', vciName: 'J2534 / OEM VCI', nameAt: [1055, 790],
   },
   {
-    id: 'pc',
-    tab: 'Windows laptop',
-    img: '/assets/hero/laptop.webp', x: 860, y: 680, w: 380, h: 312,
-    port: [1210, 800],
-    name: 'Windows laptop + J2534, ENET or OEM VCI',
+    id: 'tab', tab: 'Autel tablet',
+    device: tablet,
+    devPort: [1000, 742], devNet: [990, 466],
+    name: 'Autel tablet', vciName: 'AUTEL VCI', nameAt: [1060, 790],
   },
 ];
 
 const setup = (s) => `
 <g class="conn__setup" data-setup="${s.id}">
-  ${link(`M ${OBD[0]} ${OBD[1]} C ${OBD[0] + 10} 560 ${s.port[0] - 20} 600 ${s.port[0]} ${s.port[1]}`)}
-  ${link(`M ${s.port[0] + 24} ${s.port[1] - 4} C ${s.port[0] + 80} ${s.port[1] - 40} ${ADAPTER[0] + 10} 560 ${ADAPTER[0] + 10} ${ADAPTER[1] + 12}`)}
-  <image href="${s.img}" x="${s.x}" y="${s.y}" width="${s.w}" height="${s.h}" class="conn__photo"/>
-  ${label(1240, s.y + s.h + 34, s.name, 'end')}
+  ${link(`M ${GLOBE[0] + 66} ${GLOBE[1] + 10} C 820 200 ${s.devNet[0] - 40} 330 ${s.devNet[0]} ${s.devNet[1]}`)}
+  ${link(`M ${s.devPort[0]} ${s.devPort[1]} C ${s.devPort[0]} 800 ${VCI[0]} 850 ${VCI[0]} ${VCI[1] - 40}`)}
+  ${s.device}
+  ${vci(s.vciName)}
+  ${label(s.nameAt[0], s.nameAt[1] + 20, s.name)}
 </g>`;
 
 const svg = `<svg class="conn__svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMaxYMax slice" role="img" aria-labelledby="conn-t">
-  <title id="conn-t">How a remote job connects: VCI in the OBD port under the dash, Autel tablet or Windows laptop, USB-to-Ethernet adapter, internet, Kaizen. A voltage maintainer holds the battery during programming.</title>
+  <title id="conn-t">How a remote job connects: Kaizen, the internet, your Windows laptop or Autel tablet, the VCI in the vehicle's diagnostic port, and a voltage maintainer on the battery.</title>
   <defs>
-    <radialGradient id="cSphere" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#2c4a5a"/><stop offset="1" stop-color="#0d161b"/></radialGradient>
-    <radialGradient id="cPhotoFade" cx=".55" cy=".5" r=".62"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
-    <mask id="cPhotoMask"><rect width="${W}" height="${H}" fill="url(#cPhotoFade)"/></mask>
+    <radialGradient id="cSphere" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#3a1416"/><stop offset="1" stop-color="#0d161b"/></radialGradient>
+    <radialGradient id="cGround" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <radialGradient id="cGlow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#2a3d47" stop-opacity=".9"/><stop offset="1" stop-color="#0d161b" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cCarFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".14" stop-color="#fff"/></linearGradient>
+    <mask id="cCarMask" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="0" y="${CAR_BOTTOM - CAR_H}" width="${W}" height="${CAR_H + 60}" fill="url(#cCarFade)"/></mask>
+    <clipPath id="cZoomClip"><circle r="104"/></clipPath>
   </defs>
-  <image href="/assets/hero/tesla-front.webp" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice" mask="url(#cPhotoMask)"/>
+  <ellipse cx="${CAR_CX}" cy="560" rx="620" ry="460" fill="url(#cGlow)"/>
+  <ellipse cx="${CAR_CX}" cy="${CAR_BOTTOM - 6}" rx="420" ry="46" fill="url(#cGround)"/>
+  <g class="conn__cars" mask="url(#cCarMask)">${carImgs}</g>
 
-  <!-- voltage maintainer on the car: leads into the frunk -->
-  <path d="M 498 842 C 470 700 430 560 452 432" class="conn__lead conn__lead--red"/>
-  <path d="M 522 842 C 520 700 500 560 486 440" class="conn__lead"/>
-  <image href="/assets/hero/maintainer.webp" x="420" y="826" width="170" height="201" class="conn__photo"/>
-  ${label(505, 1062, 'Voltage maintainer')}
+  <!-- voltage maintainer: red +, black - -->
+  <path d="M 360 846 C 380 740 470 680 530 606" class="conn__lead conn__lead--red"/>
+  <path d="M 360 846 C 380 740 470 680 530 606" class="conn__amp"/>
+  <path d="M 388 846 C 420 750 560 700 650 612" class="conn__lead"/>
+  <g transform="translate(530 606)" class="conn__clamp conn__clamp--pos"><path d="M -14 -6 L 0 -22 L 14 -6 L 8 10 H -8 Z"/><circle cy="-40" r="15"/><text y="-34" text-anchor="middle">+</text></g>
+  <g transform="translate(650 612)" class="conn__clamp conn__clamp--neg"><path d="M -14 -6 L 0 -22 L 14 -6 L 8 10 H -8 Z"/><circle cy="-40" r="15"/><text y="-34" text-anchor="middle">&#8722;</text></g>
+  <image href="/assets/hero/maintainer.webp" x="300" y="826" width="150" height="178" class="conn__photo"/>
+  <circle cx="375" cy="900" r="8" class="conn__charge"/>
+  ${label(375, 1036, 'Voltage maintainer')}
 
-  <!-- adapter, internet, Kaizen -->
-  ${link(`M ${ADAPTER[0]} ${ADAPTER[1]} C ${ADAPTER[0] + 20} 380 ${GLOBE[0] + 40} 280 ${GLOBE[0]} ${GLOBE[1] + 60}`)}
-  ${link(`M ${GLOBE[0] - 64} ${GLOBE[1]} C 900 90 420 80 ${KAIZEN[0] + 60} ${KAIZEN[1]}`)}
+  <!-- Kaizen <-> internet -->
+  ${link(`M ${KAIZEN[0] + 62} ${KAIZEN[1]} C 360 90 520 90 ${GLOBE[0] - 66} ${GLOBE[1]}`)}
   ${setups.map(setup).join('')}
+  <!-- VCI <-> diagnostic port, and the zoom callout -->
+  ${link(`M ${VCI[0] - 92} ${VCI[1]} C 800 930 ${PORT[0] - 10} 760 ${PORT[0]} ${PORT[1]}`)}
+  <path d="M ${PORT[0] + 12} ${PORT[1] - 10} L ${ZOOM[0] - 74} ${ZOOM[1] + 74}" class="conn__leader"/>
+  ${zoom}
+  <circle cx="${PORT[0]}" cy="${PORT[1]}" r="9" class="conn__pin"/>
+  <circle cx="${PORT[0]}" cy="${PORT[1]}" r="20" class="conn__ring conn__ring--pulse"/>
+  ${label(ZOOM[0], ZOOM[1] - 122, 'Diagnostic port')}
 
-  <rect x="${ADAPTER[0] - 30}" y="${ADAPTER[1] - 10}" width="60" height="22" rx="5" class="conn__node"/>
-  ${label(ADAPTER[0] + 30, ADAPTER[1] + 44, 'USB-to-Ethernet', 'end')}
-
-  <circle cx="${GLOBE[0]}" cy="${GLOBE[1]}" r="66" class="conn__ring"/>
+  <circle cx="${GLOBE[0]}" cy="${GLOBE[1]}" r="66" class="conn__ring conn__ring--glow"/>
   <circle cx="${GLOBE[0]}" cy="${GLOBE[1]}" r="52" class="conn__sphere"/>
   <ellipse cx="${GLOBE[0]}" cy="${GLOBE[1]}" rx="22" ry="52" class="conn__mer"/>
   <path d="M ${GLOBE[0] - 52} ${GLOBE[1]} H ${GLOBE[0] + 52} M ${GLOBE[0] - 45} ${GLOBE[1] - 26} H ${GLOBE[0] + 45} M ${GLOBE[0] - 45} ${GLOBE[1] + 26} H ${GLOBE[0] + 45}" class="conn__mer"/>
   ${label(GLOBE[0], GLOBE[1] + 100, 'Internet')}
 
-  <circle cx="${KAIZEN[0]}" cy="${KAIZEN[1]}" r="62" class="conn__ring"/>
+  <circle cx="${KAIZEN[0]}" cy="${KAIZEN[1]}" r="62" class="conn__ring conn__ring--glow"/>
   <circle cx="${KAIZEN[0]}" cy="${KAIZEN[1]}" r="50" class="conn__badge"/>
   <image href="/assets/img/kaizen-mark-192.webp" x="${KAIZEN[0] - 34}" y="${KAIZEN[1] - 34}" width="68" height="68"/>
   ${label(KAIZEN[0], KAIZEN[1] + 96, 'Kaizen')}
-
-  <circle cx="${OBD[0]}" cy="${OBD[1]}" r="9" class="conn__pin"/>
-  <circle cx="${OBD[0]}" cy="${OBD[1]}" r="20" class="conn__ring conn__ring--pulse"/>
-  ${label(OBD[0] - 26, OBD[1] + 8, 'OBD port · driver footwell', 'end')}
 </svg>`;
 
-export const connSvg = () => raw(`<div class="conn__stage" data-conn-stage data-active="tab">${svg}</div>`);
+export const connSvg = () => raw(`<div class="conn__stage" data-conn-stage data-active="pc">${svg}</div>`);
 
 export const connTabs = () => html`<div class="conn__tabs" role="tablist" aria-label="Connection setups" data-conn>${setups.map((s, i) => html`<button type="button" role="tab" class="conn__tab" data-conn-tab="${s.id}" aria-selected="${i === 0 ? 'true' : 'false'}">${s.tab}</button>`)}</div>`;

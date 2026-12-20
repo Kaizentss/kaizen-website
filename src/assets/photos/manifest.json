@@ -536,6 +536,11 @@
   "large": true,
   "w": 1440
  },
+ "mobile-ac-service": {
+  "h": 1440,
+  "large": true,
+  "w": 1440
+ },
  "nissan-pathfinder-bay": {
   "h": 4032,
   "large": true,

@@ -73,6 +73,7 @@ export const alt = {
   'adas-windshield-camera-level': 'Windshield camera checked for level with a digital angle gauge',
   'adas-360-camera-view': 'Surround view camera image on the screen after calibration',
   'diag-harness-repair-splice': 'Damaged wiring at a connector, traced and ready to repair',
+  'mobile-ac-service': 'A/C recovery machine hooked up to a truck with the hood up',
   'tesla-model-y': 'Tesla Model Y in for programming',
   'tesla-frunk-open': 'Tesla Model Y with the frunk open for service access',
   'tesla-model-y-bay-programming': 'Tesla Model Y in the bay with power support connected for programming',
