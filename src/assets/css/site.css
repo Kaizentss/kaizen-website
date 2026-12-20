@@ -1306,3 +1306,6 @@ button.cat__link:focus-visible { outline: 2px solid var(--red-2); outline-offset
   [data-lightbox].gallery > li:has(.gallery__open):hover { scale: 1.04; z-index: 2; position: relative; box-shadow: 0 14px 34px rgba(0,0,0,.28); }
   [data-lightbox].gallery--work > li:has(.gallery__open):hover figure { box-shadow: 0 14px 34px rgba(0,0,0,.28); }
 }
+
+/* No visible photo captions anywhere (Roy 2026-12-20): photos only; alt text stays */
+.lightbox__cap, .receipt figcaption, .gallery figcaption { display: none !important; }

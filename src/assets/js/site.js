@@ -88,7 +88,7 @@
       var b = items[idx];
       lbImg.src = b.getAttribute('data-full');
       lbImg.alt = b.getAttribute('data-alt') || '';
-      lbCap.textContent = b.getAttribute('data-alt') || '';
+      lbCap.textContent = '';
       lbCount.textContent = (idx + 1) + ' / ' + items.length;
       [items[idx + 1], items[idx - 1]].forEach(function (n) { if (n) { var im = new Image(); im.src = n.getAttribute('data-full'); } });
     };
