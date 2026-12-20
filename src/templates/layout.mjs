@@ -15,7 +15,10 @@ export function makeLogo(name, cls = 'make-logo') {
   return html`<img class="${cls}" src="/assets/logos/${slug}.webp" width="${sz[0]}" height="${sz[1]}" alt="" loading="lazy" decoding="async">`;
 }
 
+// PREVIEW = noindex only (preview host). REVIEW = review boxes, banner, photo labels and drafts;
+// off by default since Roy approved the site for launch (2026-12-20). KAIZEN_REVIEW=1 brings them back.
 export const PREVIEW = process.env.KAIZEN_PREVIEW === '1';
+export const REVIEW = process.env.KAIZEN_REVIEW === '1';
 
 /** Cache-busting version for CSS/JS, set by the build. */
 export const assetVersion = { v: '1' };
@@ -30,7 +33,7 @@ export const url = (slug) => `/${slug}.html`;
 
 /** Review-only placeholder. Never rendered in production builds. */
 export function verifyBox(notes, title = 'Needs confirmation before launch') {
-  if (!PREVIEW || !notes || !notes.length) return '';
+  if (!REVIEW || !notes || !notes.length) return '';
   return html`<aside class="verify" role="note"><p class="verify__title">${title}</p><ul>${notes.map((n) => html`<li>${n}</li>`)}</ul></aside>`;
 }
 
@@ -51,7 +54,7 @@ export function photo(name, { cls = '', sizes = '100vw', eager = false, label = 
     return html`<picture class="${cls}"><source type="image/webp" srcset="/assets/photos/${name}-sq.webp"><img src="/assets/photos/${name}-sq.jpg" width="600" height="600" alt="${photoAlt[name] || ''}" loading="lazy" decoding="async"></picture>`;
   }
   if (!m) {
-    return html`<div class="ph ${cls}" role="presentation">${PREVIEW && label ? html`<span class="ph__label">Photo: ${label}</span>` : ''}</div>`;
+    return html`<div class="ph ${cls}" role="presentation">${REVIEW && label ? html`<span class="ph__label">Photo: ${label}</span>` : ''}</div>`;
   }
   const base = `/assets/photos/${name}`;
   const w800 = Math.min(800, m.w);
@@ -191,7 +194,7 @@ ${tracking()}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-${PREVIEW ? '<div class="preview-bar" role="note">Preview build. Highlighted boxes mark content waiting for confirmation and are removed from the production build.</div>' : ''}
+${REVIEW ? '<div class="preview-bar" role="note">Preview build. Highlighted boxes mark content waiting for confirmation and are removed from the production build.</div>' : ''}
 ${header(current)}
 <main id="main">
 ${body}

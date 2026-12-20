@@ -1,5 +1,5 @@
 import { html, raw } from '../lib/html.mjs';
-import { layout, breadcrumb, verifyBox, ctaBand, url, PREVIEW } from './layout.mjs';
+import { layout, breadcrumb, verifyBox, ctaBand, url, REVIEW } from './layout.mjs';
 import { bySlug } from '../data/services.mjs';
 import { breadcrumbs, webPage, article as articleLd } from '../lib/schema.mjs';
 
@@ -70,7 +70,7 @@ export function articlePage(a) {
       ${a.headings.length > 2 ? html`<nav class="toc toc--inline" aria-label="Contents"><p class="toc__title">Contents</p><ol>${a.headings.map((h) => html`<li><a href="#${h.id}">${h.text}</a></li>`)}</ol></nav>` : ''}
     </aside>
     <div class="prose prose--article">
-      ${a.draft && PREVIEW ? verifyBox(['Draft article: not included in the production build.']) : ''}
+      ${a.draft && REVIEW ? verifyBox(['Draft article: not included in the production build.']) : ''}
       ${raw(a.html)}
       ${services.length ? html`<aside class="article__services"><p class="eyebrow">Related services</p><ul>${services.map((s) => html`<li><a href="${url(s.slug)}">${s.name}</a></li>`)}</ul></aside>` : ''}
     </div>

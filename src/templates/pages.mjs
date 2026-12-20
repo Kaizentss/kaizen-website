@@ -149,7 +149,7 @@ ${servedMap()}
   <p class="fineprint">${site.legalName} · ${telLink()} · ${mailLink()} · ${addrLink()}</p>
 </div></section>`;
   const title = 'About Kaizen Automotive | OEM Programming, Diagnostics & ADAS';
-  const description = 'Kaizen Automotive is a Washington-based automotive technology specialist: OEM module programming, advanced electrical diagnostics and ADAS calibration for repair and collision facilities, locally and nationwide.';
+  const description = 'Kaizen Automotive, est. 2019 in Seattle: OEM module programming, electrical diagnostics and ADAS calibration for repair and collision shops in Washington and nationwide.';
   const founder = { '@context': 'https://schema.org', '@type': 'Person', name: site.founder.name, jobTitle: site.founder.jobTitle, hasCredential: site.founder.credentials.map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c })), worksFor: { '@type': 'AutoRepair', name: site.legalName, url: site.url } };
   return layout({ path, title, description, body, current: 'about', schema: [webPage({ path, title, description, type: 'AboutPage' }), breadcrumbs(crumbs), founder] });
 }

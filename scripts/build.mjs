@@ -3,7 +3,7 @@
  * Static site build. Zero dependencies; Node 18+.
  *
  *   npm run build     production build into dist/
- *   npm run preview   preview build (noindex + review placeholders) into dist/
+ *   npm run preview   preview build (noindex; KAIZEN_REVIEW=1 adds review boxes) into dist/
  *
  * Output keeps the original site's URLs (index.html, electrical-diagnostics.html,
  * key-programming.html, module-cloning.html, remote-diagnostics.html).
@@ -25,7 +25,7 @@ export const RETIRED = {
   'remote-diagnostics': '/remote.html', 'mail-in-module-programming': '/mail-in.html',
 };
 import { parseFrontMatter, markdown } from '../src/lib/markdown.mjs';
-import { assetVersion, PREVIEW } from '../src/templates/layout.mjs';
+import { assetVersion, PREVIEW, REVIEW } from '../src/templates/layout.mjs';
 import { homePage } from '../src/templates/home.mjs';
 import { servicePage } from '../src/templates/service.mjs';
 import { servicesPage, manufacturersPage, aboutPage, workPage, contactPage, requestPage, privacyPage, notFoundPage } from '../src/templates/pages.mjs';
@@ -62,7 +62,7 @@ const articles = readdirSync(kcDir).filter((f) => f.endsWith('.md')).map((f) => 
   for (const req of ['title', 'description', 'type', 'date']) if (!data[req]) throw new Error(`${f}: missing front matter "${req}"`);
   if (!TYPE_LABELS[data.type]) throw new Error(`${f}: unknown type "${data.type}"`);
   return { ...data, slug, path: `/knowledge/${slug}.html`, html, headings, typeLabel: TYPE_LABELS[data.type], services: [].concat(data.services || []), makes: [].concat(data.makes || []), modules: [].concat(data.modules || []) };
-}).filter((a) => PREVIEW || !a.draft).sort((a, b) => (b.updated || b.date).localeCompare(a.updated || a.date));
+}).filter((a) => REVIEW || !a.draft).sort((a, b) => (b.updated || b.date).localeCompare(a.updated || a.date));
 
 // Pages
 add('/index.html', homePage({ articles }), { priority: 1.0 });
@@ -174,4 +174,4 @@ writeFileSync(join(out, '_redirects'), redirects);
 if (existsSync(join(root, 'vercel.json'))) cpSync(join(root, 'vercel.json'), join(out, 'vercel.json'));
 
 const verifyCount = pages.reduce((n, p) => n + (p.html.match(/class="verify"/g) || []).length, 0);
-console.log(`Built ${pages.length} pages into dist/ (${PREVIEW ? 'PREVIEW' : 'production'})${PREVIEW ? `, ${verifyCount} review boxes` : ''}.`);
+console.log(`Built ${pages.length} pages into dist/ (${PREVIEW ? 'PREVIEW' : 'production'})${REVIEW ? `, ${verifyCount} review boxes` : ''}.`);
