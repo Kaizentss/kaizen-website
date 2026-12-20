@@ -87,8 +87,8 @@ const setups = [
     id: 'oem', tab: 'Laptop + OEM VCI', car: 'bmw', plug: 'vci',
     device: `<image href="/assets/hero/laptop-ista.webp" x="880" y="440" width="380" height="312" class="conn__photo"/>`,
     devNet: [900, 470], nameAt: [1070, 790], name: 'Windows laptop',
-    kit: `<image href="/assets/hero/hw-icom.webp" x="900" y="860" width="300" height="167" class="conn__photo"/>`,
-    kitIn: [1040, 750, 1100, 890], kitOut: [930, 930], kitName: ['BMW ICOM Next', 1050, 1060],
+    kit: `<image href="/assets/hero/hw-icom.webp" x="905" y="808" width="230" height="254" class="conn__photo"/>`,
+    kitIn: [1040, 750, 1062, 820], kitOut: [911, 930], kitName: ['BMW ICOM Next', 1050, 1060],
   },
   {
     id: 'tab', tab: 'Autel tablet', car: 'gmc', plug: 'vci',
