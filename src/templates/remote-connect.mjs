@@ -2,8 +2,8 @@ import { html, raw } from '../lib/html.mjs';
 
 /*
  * Remote page hero (Roy 2026-12-20): real photos in the background, like the home map.
- * Four of Kaizen's own hood-up, head-on jobs (Tesla Model Y, Range Rover Velar, Silverado HD,
- * GMC Sierra), cut out from their bays and cross-faded. Plates blurred at the source.
+ * Two Kaizen jobs, cut out from their bays (Roy 2026-12-20): Tesla Model Y with a Windows laptop
+ * on an Ethernet cable, GMC Sierra with an Autel tablet and VCI. They swap with the tabs. Plates blurred at the source.
  * Kaizen <-> internet <-> device <-> VCI <-> diagnostic port, data both ways at the home-map pace.
  * Voltage maintainer on the car: red clamp +, black clamp -.
  * Laptop screen = Tesla Toolbox "Routine Completed / Passed" from a Kaizen job (VIN blurred).
@@ -13,12 +13,7 @@ import { html, raw } from '../lib/html.mjs';
 const W = 1260;
 const H = 1160;
 
-const cars = [
-  ['tesla', 1082],
-  ['velar', 949],
-  ['silverado', 926],
-  ['gmc', 841],
-];
+const carW = { tesla: 1082, gmc: 841 };
 const CAR_H = 520;
 const CAR_BOTTOM = 905;
 const CAR_CX = 580;
@@ -28,14 +23,19 @@ const label = (x, y, t, anchor = 'middle') => `<text x="${x}" y="${y}" text-anch
 
 const KAIZEN = [190, 150];
 const GLOBE = [700, 140];
-const PORT = [826, 680];
+
 const ZOOM = [1110, 300];
 const VCI = [1000, 930];
 
-const carImgs = cars.map(([id, w], i) => {
-  const cw = Math.round(w * CAR_H / 880);
-  return `<image href="/assets/hero/car-${id}.webp" x="${CAR_CX - cw / 2}" y="${CAR_BOTTOM - CAR_H}" width="${cw}" height="${CAR_H}" class="conn__car conn__car--${i}"/>`;
-}).join('');
+const carImg = (id) => {
+  const cw = Math.round(carW[id] * CAR_H / 880);
+  return `<image href="/assets/hero/car-${id}.webp" x="${CAR_CX - cw / 2}" y="${CAR_BOTTOM - CAR_H}" width="${cw}" height="${CAR_H}" class="conn__car" mask="url(#cCarMask)"/>`;
+};
+// Driver footwell (driver side = right side of a head-on photo), low behind the front wheel.
+const footwell = (id) => {
+  const cw = Math.round(carW[id] * CAR_H / 880);
+  return [Math.round(CAR_CX + cw / 2 - 40), CAR_BOTTOM - 110];
+};
 
 // Diagnostic port close-up: 16-pin DLC with the VCI plugged in.
 const pins = Array.from({ length: 16 }, (_, k) => {
@@ -46,7 +46,10 @@ const pins = Array.from({ length: 16 }, (_, k) => {
 const zoom = `
 <g class="conn__zoom" transform="translate(${ZOOM[0]} ${ZOOM[1]})">
   <circle r="104" class="conn__zoom-bg"/>
-  <path d="M -104 -20 H 104 V 104 H -104 Z" class="conn__dash" clip-path="url(#cZoomClip)"/>
+  <g clip-path="url(#cZoomClip)">
+    <path d="M -104 -104 H 104 V -40 C 40 -30 -40 -30 -104 -40 Z" class="conn__dash"/>
+    <circle cx="-70" cy="-96" r="56" class="conn__wheel"/>
+  </g>
   <g transform="translate(0 -6)">
     <path d="M -74 -44 H 74 L 64 22 H -64 Z" class="conn__dlc"/>
     <g class="conn__dlc-pins">${pins}</g>
@@ -77,29 +80,42 @@ const tablet = `
   <image href="/assets/img/designate-4.webp" x="26" y="26" width="308" height="218" preserveAspectRatio="xMidYMid slice"/>
 </g>`;
 
+// Roy 2026-12-20: Tesla = Windows laptop + Ethernet cable; GMC = Autel tablet + VCI.
 const setups = [
   {
-    id: 'pc', tab: 'Windows laptop',
+    id: 'pc', tab: 'Windows laptop', car: 'tesla',
     device: `<image href="/assets/hero/laptop-toolbox.webp" x="880" y="440" width="380" height="312" class="conn__photo"/>`,
     devPort: [1000, 745], devNet: [900, 470],
-    name: 'Windows laptop', vciName: 'J2534 / OEM VCI', nameAt: [1055, 790],
+    name: 'Windows laptop', cable: 'Ethernet cable', nameAt: [1055, 790],
   },
   {
-    id: 'tab', tab: 'Autel tablet',
+    id: 'tab', tab: 'Autel tablet', car: 'gmc',
     device: tablet,
     devPort: [1000, 742], devNet: [990, 466],
     name: 'Autel tablet', vciName: 'AUTEL VCI', nameAt: [1060, 790],
   },
 ];
 
-const setup = (s) => `
+const setup = (s) => {
+  const port = footwell(s.car);
+  const toCar = s.vciName
+    ? `${link(`M ${s.devPort[0]} ${s.devPort[1]} C ${s.devPort[0]} 800 ${VCI[0]} 850 ${VCI[0]} ${VCI[1] - 40}`)}
+  ${link(`M ${VCI[0] - 92} ${VCI[1]} C ${port[0] + 40} ${VCI[1]} ${port[0] + 20} ${port[1] + 60} ${port[0]} ${port[1]}`)}`
+    : `<path d="M ${s.devPort[0]} ${s.devPort[1]} C ${s.devPort[0]} 900 ${port[0] + 50} 900 ${port[0]} ${port[1]}" class="conn__eth"/>
+  ${link(`M ${s.devPort[0]} ${s.devPort[1]} C ${s.devPort[0]} 900 ${port[0] + 50} 900 ${port[0]} ${port[1]}`)}
+  ${label(s.devPort[0] + 30, 900, s.cable)}`;
+  return `
 <g class="conn__setup" data-setup="${s.id}">
   ${link(`M ${GLOBE[0] + 66} ${GLOBE[1] + 10} C 820 200 ${s.devNet[0] - 40} 330 ${s.devNet[0]} ${s.devNet[1]}`)}
-  ${link(`M ${s.devPort[0]} ${s.devPort[1]} C ${s.devPort[0]} 800 ${VCI[0]} 850 ${VCI[0]} ${VCI[1] - 40}`)}
+  ${toCar}
+  <path d="M ${port[0] + 10} ${port[1] - 14} L ${ZOOM[0] - 60} ${ZOOM[1] + 86}" class="conn__leader"/>
+  <circle cx="${port[0]}" cy="${port[1]}" r="9" class="conn__pin"/>
+  <circle cx="${port[0]}" cy="${port[1]}" r="20" class="conn__ring conn__ring--pulse"/>
   ${s.device}
-  ${vci(s.vciName)}
+  ${s.vciName ? vci(s.vciName) : ''}
   ${label(s.nameAt[0], s.nameAt[1] + 20, s.name)}
 </g>`;
+};
 
 const svg = `<svg class="conn__svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMaxYMax slice" role="img" aria-labelledby="conn-t">
   <title id="conn-t">How a remote job connects: Kaizen, the internet, your Windows laptop or Autel tablet, the VCI in the vehicle's diagnostic port, and a voltage maintainer on the battery.</title>
@@ -113,7 +129,8 @@ const svg = `<svg class="conn__svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio=
   </defs>
   <ellipse cx="${CAR_CX}" cy="560" rx="620" ry="460" fill="url(#cGlow)"/>
   <ellipse cx="${CAR_CX}" cy="${CAR_BOTTOM - 6}" rx="420" ry="46" fill="url(#cGround)"/>
-  <g class="conn__cars" mask="url(#cCarMask)">${carImgs}</g>
+
+  ${setups.map((s) => `<g class="conn__setup" data-setup="${s.id}">${carImg(s.car)}</g>`).join('')}
 
   <!-- voltage maintainer: red +, black - -->
   <path d="M 360 846 C 380 740 470 680 530 606" class="conn__lead conn__lead--red"/>
@@ -128,12 +145,7 @@ const svg = `<svg class="conn__svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio=
   <!-- Kaizen <-> internet -->
   ${link(`M ${KAIZEN[0] + 62} ${KAIZEN[1]} C 360 90 520 90 ${GLOBE[0] - 66} ${GLOBE[1]}`)}
   ${setups.map(setup).join('')}
-  <!-- VCI <-> diagnostic port, and the zoom callout -->
-  ${link(`M ${VCI[0] - 92} ${VCI[1]} C 800 930 ${PORT[0] - 10} 760 ${PORT[0]} ${PORT[1]}`)}
-  <path d="M ${PORT[0] + 12} ${PORT[1] - 10} L ${ZOOM[0] - 74} ${ZOOM[1] + 74}" class="conn__leader"/>
   ${zoom}
-  <circle cx="${PORT[0]}" cy="${PORT[1]}" r="9" class="conn__pin"/>
-  <circle cx="${PORT[0]}" cy="${PORT[1]}" r="20" class="conn__ring conn__ring--pulse"/>
   ${label(ZOOM[0], ZOOM[1] - 122, 'Diagnostic port')}
 
   <circle cx="${GLOBE[0]}" cy="${GLOBE[1]}" r="66" class="conn__ring conn__ring--glow"/>
