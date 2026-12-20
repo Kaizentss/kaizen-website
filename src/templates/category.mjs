@@ -20,7 +20,7 @@ export function categoryPage(c) {
     <p class="vhero__lede">${c.lede}</p>
     ${c.badge ? html`<p class="rank-badge">${c.badge.logo ? html`<span class="rank-badge__brand"><span class="rank-badge__logo"><img src="${c.badge.logo}" alt="${c.badge.logoAlt}" width="120" height="18"></span>${c.badge.stars ? html`<span class="rank-badge__stars" role="img" aria-label="${c.badge.stars} out of 5 stars">${'\u2605'.repeat(c.badge.stars)}</span>` : ''}</span>` : ''}${c.badge.big ? html`<span class="rank-badge__big">${c.badge.big}</span>` : ''}<span class="rank-badge__text">${c.badge.text}</span></p>` : ''}
     <div class="hero__actions">
-      ${button(requestHref(c.requestType), 'Request service', 'primary', `data-track="cta-${c.slug}"`)}
+      ${button(requestHref(c.requestType), 'Request Service / Ask for Estimate', 'primary', `data-track="cta-${c.slug}" data-pulse`)}
       <a class="btn btn--ghost" href="tel:${site.phone.e164}" data-track="phone"><span>${site.phone.display}</span></a>
     </div>
     ${c.heroDiagram ? connTabs() : ''}

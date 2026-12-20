@@ -1310,3 +1310,15 @@ button.cat__link:focus-visible { outline: 2px solid var(--red-2); outline-offset
 /* No visible photo captions anywhere (Roy 2026-12-20): photos only; alt text stays */
 .lightbox__cap, .receipt figcaption, .gallery figcaption { display: none !important; }
 .conn__stage[data-active="oem"] [data-setup="oem"] { opacity: 1; visibility: visible; transition: opacity .8s ease; }
+
+/* Request Service / Ask for Estimate: very slow heartbeat (Roy 2026-12-20) */
+@media (prefers-reduced-motion: no-preference) {
+  [data-pulse] { animation: cta-beat 4.2s ease-in-out infinite; }
+}
+@keyframes cta-beat {
+  0%, 62%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(214,31,40,0); }
+  70% { transform: scale(1.035); box-shadow: 0 0 0 6px rgba(214,31,40,.28); }
+  78% { transform: scale(1); box-shadow: 0 0 0 12px rgba(214,31,40,0); }
+  84% { transform: scale(1.02); }
+  90% { transform: scale(1); }
+}

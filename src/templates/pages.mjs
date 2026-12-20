@@ -169,7 +169,7 @@ ${simpleHero({ crumbs, eyebrow: 'Contact', title: 'Contact Kaizen Automotive', l
     ${site.address ? html`<div class="spec__row"><dt>${site.address.name}</dt><dd>${addrLink('link-strong')}</dd></div>` : ''}
   </dl>
   <div class="contact__choices">
-    <a class="choice" href="${site.requestUrl}" data-track="cta-contact"><span>Request service</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    <a class="choice" href="${site.requestUrl}" data-track="cta-contact"><span>Request Service / Ask for Estimate</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
   </div>
   ${verifyBox(['Add business hours once confirmed (site.openingHours).'])}
 </div></section>`;
@@ -330,7 +330,7 @@ export function notFoundPage() {
     <li><a href="/remote.html">Remote</a></li>
     <li><a href="/module-cloning.html">Module cloning</a></li>
     <li><a href="/services.html">All services</a></li>
-    <li><a href="${site.requestUrl}">Request service</a></li>
+    <li><a href="${site.requestUrl}">Request Service / Ask for Estimate</a></li>
     <li><a href="/">Home</a></li>
   </ul>
 </div></section>`;

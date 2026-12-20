@@ -58,7 +58,7 @@ export function homePage({ articles }) {
     <h1 class="vhero__title" id="hero-title">OEM Programming, Module Cloning <span class="hero__amp">&amp;</span> Diagnostics</h1>
     <p class="vhero__lede">For repair shops. The car stays in your bay.</p>
     <div class="hero__actions">
-      ${button(requestHref(), 'Request service', 'primary', 'data-track="cta-hero"')}
+      ${button(requestHref(), 'Request Service / Ask for Estimate', 'primary', 'data-track="cta-hero" data-pulse')}
       <a class="btn btn--ghost" href="tel:${site.phone.e164}" data-track="phone"><span>${site.phone.display}</span></a>
     </div>
     <ul class="vhero__stats">
