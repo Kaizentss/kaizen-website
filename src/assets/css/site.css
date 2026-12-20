@@ -1183,3 +1183,33 @@ button.cat__link:focus-visible { outline: 2px solid var(--red-2); outline-offset
 .conn__stage { top: 8%; right: -1%; width: min(1100px, 64%); }
 .conn__stage { right: 1.5%; width: min(1060px, 62%); }
 @media (max-width: 960px) { .conn__lbl { font-size: 22px; stroke-width: 6px; } .conn__stage { padding: .5rem 0 1.5rem; } }
+/* Remote hero car v3 (Roy 2026-12-20): level SUV, KAIZEN livery */
+.conn__body { fill: url(#cBody); stroke: #e1e6e8; stroke-width: 1.2; }
+.conn__belt { stroke: #c9cfd2; stroke-width: 2; fill: none; opacity: .7; }
+.conn__shoulder { stroke: rgba(255,255,255,.55); stroke-width: 1.5; fill: none; }
+.conn__seam { stroke: rgba(25,31,35,.6); stroke-width: 1.4; fill: none; }
+.conn__rail-foot { stroke: #1c2327; stroke-width: 3; }
+.conn__tire-wall { fill: none; stroke: #20282c; stroke-width: 2; }
+.conn__rim { fill: url(#cRim); }
+.conn__disc { fill: url(#cDisc); }
+.conn__caliper { fill: #e0262e; }
+.conn__spokes path { fill: url(#cRim); stroke: #3a4348; stroke-width: .8; }
+.conn__rim-lip { fill: none; stroke: #e6eaec; stroke-width: 1.5; opacity: .8; }
+.conn__fog { fill: #f4fbff; opacity: .85; }
+.conn__reflector { stroke: #e0262e; stroke-width: 3; stroke-linecap: round; opacity: .8; }
+.conn__arch { fill: none; stroke: #161c20; stroke-width: 10; }
+.conn__livery-k { font: 800 34px 'Archivo', system-ui, sans-serif; font-stretch: 125%; letter-spacing: .2em; fill: #fff; }
+.conn__livery-a { font: 700 9.5px 'Archivo', system-ui, sans-serif; font-stretch: 125%; letter-spacing: .62em; fill: #e0262e; }
+.conn__ring { fill: none; stroke: #ff4d55; stroke-width: 2; stroke-dasharray: 4 3; }
+.conn__ferrule { fill: #c9cfd2; }
+.conn__plug { fill: #1b2226; stroke: #8f9aa0; stroke-width: 1.5; }
+@media (prefers-reduced-motion: no-preference) { .conn__sheen { animation: conn-sheen 9s ease-in-out infinite; } }
+@keyframes conn-sheen { 0% { transform: translateX(0); } 60%, 100% { transform: translateX(780px); } }
+.conn__body { stroke: #8f9aa0; }
+.conn__body-hi { stroke: rgba(255,255,255,.5); }
+.conn__shoulder { stroke: rgba(255,255,255,.28); }
+.conn__seam { stroke: rgba(0,0,0,.55); }
+.conn__handle { fill: #8f9aa0; }
+.conn__mirror { fill: #1b2226; stroke: #8f9aa0; }
+.conn__glass { stroke: #3a4348; }
+.conn__stage { top: 11%; right: 1.5%; width: min(1000px, 58%); }
