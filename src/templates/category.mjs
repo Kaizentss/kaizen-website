@@ -61,7 +61,7 @@ export function categoryPage(c) {
       <p class="fineprint">Case-sensitive.</p>
     </div>` : ''}
     </div>
-    ${c.profile.steps ? html`<ol class="re-steps">${c.profile.steps.map((st, k) => html`<li><img src="${st.img}" width="700" height="525" alt="Autel Remote Expert tablet, step ${k + 1}: ${st.t}" loading="lazy" decoding="async"><span><b>${k + 1}</b> ${st.t}</span></li>`)}</ol>` : ''}
+    ${c.profile.steps ? html`<ol class="re-steps" data-lightbox="Designate us on Autel Remote Expert">${c.profile.steps.map((st, k) => html`<li><button type="button" class="gallery__open re-steps__btn" data-full="${st.img}" data-alt="Step ${k + 1}: ${st.t}${k === c.profile.steps.length - 1 && c.profile.code ? ` (code ${c.profile.code})` : ''}" aria-label="View step ${k + 1}: ${st.t}"><img src="${st.img}" width="700" height="525" alt="Autel Remote Expert tablet, step ${k + 1}: ${st.t}" loading="lazy" decoding="async"><span><b>${k + 1}</b> ${st.t}</span></button></li>`)}</ol>` : ''}
   </section>` : ''}
   ${c.badge?.credit ? html`<p class="fineprint cat__credit">${c.badge.credit}</p>` : ''}
   ${c.makesLink ? html`<p class="more-link"><a class="link-arrow" href="/manufacturers.html">See all of the makes we support</a></p>` : ''}
