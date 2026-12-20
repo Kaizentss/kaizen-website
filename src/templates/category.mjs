@@ -3,6 +3,7 @@ import { layout, breadcrumb, button, requestHref, verifyBox, url, photo, addrLin
 import { site } from '../data/site.mjs';
 import { gallerySets } from '../data/gallery.mjs';
 import { breadcrumbs, webPage } from '../lib/schema.mjs';
+import { connDiagram } from './remote-connect.mjs';
 
 /** One service tab page: Remote, Mobile or Mail-in. */
 export function categoryPage(c) {
@@ -11,9 +12,9 @@ export function categoryPage(c) {
   const n = c.items.length;
   const cols = n % 4 === 0 ? 4 : n % 5 === 0 ? 5 : 3;
   const body = html`
-<section class="vhero vhero--page">
-  ${photo(c.hero, { cls: 'vhero__img', eager: true, label: c.name })}
-  <div class="wrap vhero__inner">
+<section class="vhero vhero--page${c.heroDiagram ? ' vhero--conn' : ''}">
+  ${c.heroDiagram ? '' : photo(c.hero, { cls: 'vhero__img', eager: true, label: c.name })}
+  <div class="wrap vhero__inner"><div class="vhero__copy">
     ${breadcrumb(crumbs)}
     <h1 class="vhero__title vhero__title--page">${c.title}</h1>
     <p class="vhero__lede">${c.lede}</p>
@@ -22,7 +23,7 @@ export function categoryPage(c) {
       ${button(requestHref(c.requestType), 'Request service', 'primary', `data-track="cta-${c.slug}"`)}
       <a class="btn btn--ghost" href="tel:${site.phone.e164}" data-track="phone"><span>${site.phone.display}</span></a>
     </div>
-  </div>
+  </div>${c.heroDiagram ? connDiagram() : ''}</div>
 </section>
 
 <div class="wrap svc cat">
@@ -62,6 +63,12 @@ export function categoryPage(c) {
     </div>` : ''}
     </div>
     ${c.profile.steps ? html`<ol class="re-steps" data-lightbox="Designate us on Autel Remote Expert">${c.profile.steps.map((st, k) => html`<li><button type="button" class="gallery__open re-steps__btn" data-full="${st.img}" data-alt="Step ${k + 1}: ${st.t}${k === c.profile.steps.length - 1 && c.profile.code ? ` (code ${c.profile.code})` : ''}" aria-label="View step ${k + 1}: ${st.t}"><img src="${st.img}" width="700" height="525" alt="Autel Remote Expert tablet, step ${k + 1}: ${st.t}" loading="lazy" decoding="async"><span><b>${k + 1}</b> ${st.t}</span></button></li>`)}</ol>` : ''}
+  </section>` : ''}
+  ${c.kit ? html`<section class="kit" aria-labelledby="kit-h">
+    <h2 class="h2" id="kit-h">What you need</h2>
+    <ul class="kit__grid">${c.kit.needs.map((k) => html`<li>${k.or ? html`<span class="kit__or">${k.or}</span>` : ''}<strong>${k.t}</strong><span>${k.d}</span></li>`)}</ul>
+    <h3 class="kit__h">Autel devices with Remote Expert</h3>
+    <table class="kit__table"><thead><tr><th scope="col">Autel device</th><th scope="col">Interface</th></tr></thead><tbody>${c.kit.devices.map((d) => html`<tr><td>${d.device}${d.note ? html`<small>${d.note}</small>` : ''}</td><td>${d.iface}</td></tr>`)}</tbody></table>
   </section>` : ''}
   ${c.badge?.credit ? html`<p class="fineprint cat__credit">${c.badge.credit}</p>` : ''}
   ${c.makesLink ? html`<p class="more-link"><a class="link-arrow" href="/manufacturers.html">See all of the makes we support</a></p>` : ''}

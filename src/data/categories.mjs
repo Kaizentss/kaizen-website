@@ -1,3 +1,4 @@
+import { served } from './served.mjs';
 /**
  * The three service tabs (Roy 2026-12-19): Remote, Mobile, Mail-in.
  * Each renders one page via src/templates/category.mjs. Copy is Roy's own
@@ -22,7 +23,7 @@ export const categories = [
       name: 'Kaizen RemoteExpert',
       // Roy 2026-12-20: only provider name + rating; emerald logo is the one on the platform.
       sections: [
-        { h: 'Service provider', rows: [['Name', 'Kaizen Automotive'], ['Rating', '5.0/5.0', 5]] },
+        { h: 'Service provider', rows: [['Name', 'Kaizen Automotive'], ['Rating', '5.0/5.0', 5], ['Client shops served', served.clients.toLocaleString('en-US')], ['Remote jobs completed', served.total.toLocaleString('en-US')]] },
       ],
       // Designated order code from Roy 2026-12-20 (case-sensitive). Steps rebuilt from Autel's how-to PDF.
       code: 'dGv6bT',
@@ -31,6 +32,27 @@ export const categories = [
         { img: '/assets/img/designate-2.webp', t: 'Tap Me' },
         { img: '/assets/img/designate-3.webp', t: 'Tap Designated Expert' },
         { img: '/assets/img/designate-4.webp', t: 'Tap Add, enter the code, tap OK' },
+      ],
+    },
+    // Hero = animated connection diagram (Roy 2026-12-20), replaces the cluster photo.
+    heroDiagram: true,
+    kit: {
+      needs: [
+        { or: 'Option 1', t: 'Autel tablet with Remote Expert', d: 'With its VCI and a USB cable.' },
+        { or: 'Option 2', t: 'Windows laptop + J2534 device', d: 'With a USB cable.' },
+        { t: 'Wired internet', d: 'USB-to-Ethernet adapter, plugged into your internet provider.' },
+      ],
+      // Roy 2026-12-20. MS906 Pro: supported once activated by the supplier or vendor.
+      devices: [
+        { device: 'Autel MaxiSYS Ultra', iface: 'MaxiFlash VCMI' },
+        { device: 'Autel MaxiSYS Ultra EV', iface: 'MaxiFlash VCMI' },
+        { device: 'Autel MaxiSYS MS919', iface: 'MaxiFlash VCMI' },
+        { device: 'Autel MaxiSYS MS909', iface: 'MaxiFlash VCI' },
+        { device: 'Autel MaxiSYS MS909 EV', iface: 'MaxiFlash VCI' },
+        { device: 'Autel MaxiSYS MS906 Pro MAX', iface: 'MaxiVCI V200' },
+        { device: 'Autel MaxiSYS MS906 Pro2-TS', iface: 'MaxiVCI V200' },
+        { device: 'Autel MaxiSYS MS906 Pro', iface: 'MaxiVCI V200', note: 'Remote Expert must be activated by your supplier or vendor.' },
+        { device: 'Autel MaxiFlash XLink', iface: 'Integrated XLink VCI' },
       ],
     },
     requestType: 'remote-programming',
