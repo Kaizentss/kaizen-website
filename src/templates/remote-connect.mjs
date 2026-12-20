@@ -43,7 +43,9 @@ const pins = Array.from({ length: 16 }, (_, k) => {
   const col = k % 8;
   return `<rect x="${-56 + col * 14 + (row ? 4 : 0)}" y="${-30 + row * 20}" width="6" height="10" rx="1.5"/>`;
 }).join('');
-const zoom = `
+// Zoom callout: 16-pin diagnostic port under the dash, with the scene's own plug in it.
+// enet = black DoIP/ENET plug with a small display and a yellow cable (Tesla); vci = grey OBD lead (Autel, ICOM).
+const zoom = (kind) => `
 <g class="conn__zoom" transform="translate(${ZOOM[0]} ${ZOOM[1]})">
   <circle r="104" class="conn__zoom-bg"/>
   <g clip-path="url(#cZoomClip)">
@@ -53,31 +55,47 @@ const zoom = `
   <g transform="translate(0 -6)">
     <path d="M -74 -44 H 74 L 64 22 H -64 Z" class="conn__dlc"/>
     <g class="conn__dlc-pins">${pins}</g>
-    <path d="M -58 18 H 58 L 50 64 H -50 Z" class="conn__plug"/>
+    ${kind === 'enet'
+      ? `<path d="M -60 18 H 60 L 52 70 H -52 Z" class="conn__plug conn__plug--enet"/>
+    <rect x="-26" y="30" width="52" height="22" rx="3" class="conn__plug-lcd"/><text x="0" y="47" text-anchor="middle" class="conn__plug-lcd-t">8.8.8</text>
+    <rect x="-16" y="70" width="32" height="22" rx="5" class="conn__plug conn__plug--enet"/>
+    <path d="M 0 92 C 0 122 30 142 64 152" class="conn__plug-cable conn__plug-cable--enet"/>`
+      : `<path d="M -58 18 H 58 L 50 64 H -50 Z" class="conn__plug"/>
     <rect x="-22" y="64" width="44" height="26" rx="6" class="conn__plug"/>
     <path d="M 0 90 C 0 120 30 140 60 150" class="conn__plug-cable"/>
-    <circle cx="36" cy="40" r="4" class="conn__led"/>
+    <circle cx="36" cy="40" r="4" class="conn__led"/>`}
   </g>
   <circle r="104" class="conn__zoom-ring"/>
 </g>`;
 
-// VCI box: black body, red corner bumpers, status LEDs.
-const vci = (name) => `
+// Autel MaxiFlash VCI (after Roy's reference photo): dark navy body, black end caps, red AUTEL.
+const autelVci = `
 <g transform="translate(${VCI[0]} ${VCI[1]})" class="conn__vci">
-  <rect x="-92" y="-40" width="184" height="80" rx="12" class="conn__vci-body"/>
-  <path d="M -92 -16 V -28 Q -92 -40 -80 -40 H -64 V -16 Z M 92 -16 V -28 Q 92 -40 80 -40 H 64 V -16 Z M -92 16 V 28 Q -92 40 -80 40 H -64 V 16 Z M 92 16 V 28 Q 92 40 80 40 H 64 V 16 Z" class="conn__vci-bumper"/>
-  <text x="0" y="-6" text-anchor="middle" class="conn__vci-t">${name}</text>
-  <circle cx="-22" cy="20" r="5" class="conn__vci-led conn__vci-led--pwr"/>
-  <circle cx="0" cy="20" r="5" class="conn__vci-led conn__blink"/>
-  <circle cx="22" cy="20" r="5" class="conn__vci-led conn__blink conn__blink--2"/>
+  <rect x="-48" y="-78" width="96" height="156" rx="10" class="conn__avci-body"/>
+  <path d="M -48 -50 V -68 Q -48 -78 -38 -78 H 38 Q 48 -78 48 -68 V -50 Z M -48 50 V 68 Q -48 78 -38 78 H 38 Q 48 78 48 68 V 50 Z" class="conn__avci-cap"/>
+  <text x="0" y="-26" text-anchor="middle" class="conn__avci-brand">AUTEL</text>
+  <text x="0" y="-8" text-anchor="middle" class="conn__avci-t">MaxiFlash VCI</text>
+  <circle cx="-18" cy="34" r="4" class="conn__vci-led conn__blink"/><circle cx="0" cy="34" r="4" class="conn__vci-led conn__blink conn__blink--2"/><circle cx="18" cy="34" r="4" class="conn__vci-led conn__vci-led--pwr"/>
 </g>`;
 
+// BMW ICOM Next (after Roy's reference photo): brushed aluminium body, black end caps, light strip.
+const icom = `
+<g transform="translate(${VCI[0]} ${VCI[1]})" class="conn__vci">
+  <rect x="-96" y="-42" width="192" height="84" rx="10" class="conn__icom-body"/>
+  <path d="M -96 -32 Q -96 -42 -86 -42 H -62 V 42 H -86 Q -96 42 -96 32 Z M 96 -32 Q 96 -42 86 -42 H 62 V 42 H 86 Q 96 42 96 32 Z" class="conn__icom-cap"/>
+  <path d="M -62 -10 H 62" class="conn__icom-strip"/>
+  <text x="0" y="22" text-anchor="middle" class="conn__icom-t">ICOM NEXT</text>
+  <circle cx="-74" cy="-22" r="4" class="conn__vci-led conn__blink"/><circle cx="74" cy="-22" r="4" class="conn__vci-led conn__vci-led--pwr"/>
+</g>`;
+
+// Autel MaxiSYS tablet (after Roy's reference photo): black rugged rubber corners, red AUTEL on the bottom bezel.
 const tablet = `
 <g class="conn__tablet" transform="translate(880 470)">
-  <rect x="0" y="0" width="360" height="270" rx="26" class="conn__tab-shell"/>
-  <path d="M 0 60 V 26 Q 0 0 26 0 H 60 V 18 H 18 V 60 Z M 360 60 V 26 Q 360 0 334 0 H 300 V 18 H 342 V 60 Z M 0 210 V 244 Q 0 270 26 270 H 60 V 252 H 18 V 210 Z M 360 210 V 244 Q 360 270 334 270 H 300 V 252 H 342 V 210 Z" class="conn__tab-bumper"/>
+  <rect x="0" y="0" width="360" height="270" rx="30" class="conn__tab-shell"/>
+  <path d="M 0 70 V 30 Q 0 0 30 0 H 70 V 16 H 34 Q 16 16 16 34 V 70 Z M 360 70 V 30 Q 360 0 330 0 H 290 V 16 H 326 Q 344 16 344 34 V 70 Z M 0 200 V 240 Q 0 270 30 270 H 70 V 254 H 34 Q 16 254 16 236 V 200 Z M 360 200 V 240 Q 360 270 330 270 H 290 V 254 H 326 Q 344 254 344 236 V 200 Z" class="conn__tab-bumper"/>
   <rect x="104" y="-6" width="18" height="8" rx="2" class="conn__usb"/><rect x="128" y="-6" width="18" height="8" rx="2" class="conn__usb"/>
-  <image href="/assets/img/designate-4.webp" x="26" y="26" width="308" height="218" preserveAspectRatio="xMidYMid slice"/>
+  <image href="/assets/img/designate-4.webp" x="30" y="24" width="300" height="206" preserveAspectRatio="xMidYMid slice"/>
+  <text x="180" y="252" text-anchor="middle" class="conn__tab-brand">AUTEL</text>
 </g>`;
 
 // Roy 2026-12-20: Tesla = Windows laptop + Ethernet cable; BMW = Windows laptop + OEM VCI (ISTA screen); GMC = Autel tablet + VCI.
@@ -86,27 +104,28 @@ const setups = [
     id: 'pc', tab: 'Laptop + Ethernet', car: 'tesla',
     device: `<image href="/assets/hero/laptop-toolbox.webp" x="880" y="440" width="380" height="312" class="conn__photo"/>`,
     devPort: [1000, 745], devNet: [900, 470],
-    name: 'Windows laptop', cable: 'Ethernet cable', nameAt: [1055, 790],
+    name: 'Windows laptop', cable: 'Ethernet cable', plug: 'enet', nameAt: [1055, 790],
   },
   {
     id: 'oem', tab: 'Laptop + OEM VCI', car: 'bmw',
     device: `<image href="/assets/hero/laptop-ista.webp" x="880" y="440" width="380" height="312" class="conn__photo"/>`,
     devPort: [1000, 745], devNet: [900, 470],
-    name: 'Windows laptop', vciName: 'OEM VCI', nameAt: [1055, 790],
+    name: 'Windows laptop', vci: icom, vciName: 'BMW ICOM Next', plug: 'vci', nameAt: [1055, 790],
   },
   {
     id: 'tab', tab: 'Autel tablet', car: 'gmc',
     device: tablet,
     devPort: [1000, 742], devNet: [990, 466],
-    name: 'Autel tablet', vciName: 'AUTEL VCI', nameAt: [1060, 790],
+    name: 'Autel tablet', vci: autelVci, vciName: 'Autel VCI', plug: 'vci', nameAt: [1060, 790],
   },
 ];
 
 const setup = (s) => {
   const port = footwell(s.car);
-  const toCar = s.vciName
-    ? `${link(`M ${s.devPort[0]} ${s.devPort[1]} C ${s.devPort[0]} 800 ${VCI[0]} 850 ${VCI[0]} ${VCI[1] - 40}`)}
-  ${link(`M ${VCI[0] - 92} ${VCI[1]} C ${port[0] + 40} ${VCI[1]} ${port[0] + 20} ${port[1] + 60} ${port[0]} ${port[1]}`)}`
+  const top = s.vci === autelVci ? 78 : 42, side = s.vci === autelVci ? 48 : 96;
+  const toCar = s.vci
+    ? `${link(`M ${s.devPort[0]} ${s.devPort[1]} C ${s.devPort[0]} 800 ${VCI[0]} 820 ${VCI[0]} ${VCI[1] - top}`)}
+  ${link(`M ${VCI[0] - side} ${VCI[1]} C ${port[0] + 40} ${VCI[1]} ${port[0] + 20} ${port[1] + 60} ${port[0]} ${port[1]}`)}`
     : `<path d="M ${s.devPort[0]} ${s.devPort[1]} C ${s.devPort[0]} 900 ${port[0] + 50} 900 ${port[0]} ${port[1]}" class="conn__eth"/>
   ${link(`M ${s.devPort[0]} ${s.devPort[1]} C ${s.devPort[0]} 900 ${port[0] + 50} 900 ${port[0]} ${port[1]}`)}
   ${label(s.devPort[0] + 30, 900, s.cable)}`;
@@ -118,7 +137,8 @@ const setup = (s) => {
   <circle cx="${port[0]}" cy="${port[1]}" r="9" class="conn__pin"/>
   <circle cx="${port[0]}" cy="${port[1]}" r="20" class="conn__ring conn__ring--pulse"/>
   ${s.device}
-  ${s.vciName ? vci(s.vciName) : ''}
+  ${s.vci || ''}
+  ${zoom(s.plug)}
   ${label(s.nameAt[0], s.nameAt[1] + 20, s.name)}
 </g>`;
 };
@@ -131,6 +151,7 @@ const svg = `<svg class="conn__svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio=
     <radialGradient id="cGlow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#2a3d47" stop-opacity=".9"/><stop offset="1" stop-color="#0d161b" stop-opacity="0"/></radialGradient>
     <linearGradient id="cCarFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset=".14" stop-color="#fff"/></linearGradient>
     <mask id="cCarMask" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect x="0" y="${CAR_BOTTOM - CAR_H}" width="${W}" height="${CAR_H + 60}" fill="url(#cCarFade)"/></mask>
+    <linearGradient id="cAlu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9edef"/><stop offset=".5" stop-color="#b9c1c5"/><stop offset="1" stop-color="#8f999e"/></linearGradient>
     <clipPath id="cZoomClip"><circle r="104"/></clipPath>
   </defs>
   <ellipse cx="${CAR_CX}" cy="560" rx="620" ry="460" fill="url(#cGlow)"/>
@@ -151,7 +172,6 @@ const svg = `<svg class="conn__svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio=
   <!-- Kaizen <-> internet -->
   ${link(`M ${KAIZEN[0] + 62} ${KAIZEN[1]} C 360 90 520 90 ${GLOBE[0] - 66} ${GLOBE[1]}`)}
   ${setups.map(setup).join('')}
-  ${zoom}
   ${label(ZOOM[0], ZOOM[1] - 122, 'Diagnostic port')}
 
   <circle cx="${GLOBE[0]}" cy="${GLOBE[1]}" r="66" class="conn__ring conn__ring--glow"/>

@@ -1322,3 +1322,20 @@ button.cat__link:focus-visible { outline: 2px solid var(--red-2); outline-offset
   84% { transform: scale(1.02); }
   90% { transform: scale(1); }
 }
+/* Real-hardware look (Roy's reference photos 2026-12-20) */
+.conn__tab-shell { fill: #24272a; stroke: #3a3f43; }
+.conn__tab-bumper { fill: #111315; }
+.conn__tab-brand { fill: #d61f28; font: 800 13px 'Archivo', system-ui, sans-serif; letter-spacing: .14em; }
+.conn__avci-body { fill: #1d2433; stroke: #2e3747; stroke-width: 2; filter: drop-shadow(0 12px 22px rgba(0,0,0,.7)); }
+.conn__avci-cap { fill: #0e1013; }
+.conn__avci-brand { fill: #e0262e; font: 800 15px 'Archivo', system-ui, sans-serif; letter-spacing: .12em; }
+.conn__avci-t { fill: #e4e9eb; font: 700 10px 'Archivo', system-ui, sans-serif; }
+.conn__icom-body { fill: url(#cAlu); stroke: #8f9aa0; stroke-width: 1.5; filter: drop-shadow(0 12px 22px rgba(0,0,0,.7)); }
+.conn__icom-cap { fill: #121417; }
+.conn__icom-strip { stroke: #f4f8fb; stroke-width: 4; stroke-linecap: round; opacity: .85; }
+.conn__icom-t { fill: #2a3136; font: 800 11px 'Archivo', system-ui, sans-serif; letter-spacing: .14em; }
+.conn__eth { stroke: #f2c230; stroke-width: 8; opacity: 1; filter: drop-shadow(0 4px 6px rgba(0,0,0,.5)); }
+.conn__plug--enet { fill: #141618; stroke: #3a3f43; }
+.conn__plug-lcd { fill: #0a0a0a; stroke: #2a2d30; }
+.conn__plug-lcd-t { fill: #ff3b3b; font: 700 14px 'IBM Plex Mono', monospace; letter-spacing: .08em; }
+.conn__plug-cable--enet { stroke: #f2c230; }
