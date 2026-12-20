@@ -1016,3 +1016,21 @@ button.cat__link:focus-visible { outline: 2px solid var(--red-2); outline-offset
 .cat__count { position: absolute; top: .75rem; right: .75rem; padding: .35rem .6rem; border-radius: 999px; background: rgba(15, 24, 29, .82); color: #fff; font: 600 var(--fs-0)/1 var(--sans); letter-spacing: .02em; pointer-events: none; }
 .lightbox__img[src*="/assets/gallery/"] { background: #fff; border-radius: 8px; }
 .gallery__open[hidden] { display: none !important; }
+
+/* Autel Remote Expert profile card (Roy 2026-12-20) */
+.re-profile { margin: 3rem 0 0; }
+.re-card { max-width: 760px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.re-card__head { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.4rem; border-bottom: 1px solid var(--line); }
+.re-card__logo { flex: none; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #0f181d; overflow: hidden; }
+.re-card__logo img { width: 52px; height: 52px; display: block; }
+.re-card__name { font-size: var(--fs-3, 1.35rem); font-stretch: 108%; color: var(--hi); flex: 1; line-height: 1.2; }
+.re-card__fav { display: grid; justify-items: center; gap: .15rem; font-size: var(--fs-0, .85rem); color: var(--muted); }
+.re-card__body { display: grid; grid-template-columns: 1fr 1fr; }
+.re-card__sec { padding: 1.1rem 1.4rem 1.3rem; }
+.re-card__sec + .re-card__sec { border-left: 1px solid var(--line); }
+.re-card__sec h3 { margin: 0 0 .6rem; font-size: var(--fs-2); color: var(--hi); }
+.re-card__sec dl { margin: 0; display: grid; gap: .45rem; }
+.re-card__sec dl div { display: flex; justify-content: space-between; gap: 1rem; }
+.re-card__sec dt { color: var(--muted); }
+.re-card__sec dd { margin: 0; font-weight: 700; color: var(--hi); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .re-card__body { grid-template-columns: 1fr; } .re-card__sec + .re-card__sec { border-left: 0; border-top: 1px solid var(--line); } }

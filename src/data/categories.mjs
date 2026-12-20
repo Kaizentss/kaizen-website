@@ -17,6 +17,14 @@ export const categories = [
     hero: 'ford-cluster-after-programming',
     // Owner-stated ranking (Roy 2026-12-19).
     badge: { logo: '/assets/img/autel-logo.svg', logoAlt: 'Autel', credit: 'Autel® and the Autel logo are trademarks of Autel Intelligent Technology Corp., Ltd. Remote Expert is an Autel platform.', text: 'Highly ranked in the United States on Autel Remote Expert Platform as an independent company.' },
+    // Autel Remote Expert profile, from Roy's screenshot 2026-12-20 (region line left out).
+    profile: {
+      name: 'Kaizen RemoteExpert',
+      sections: [
+        { h: 'Service provider', rows: [['Name', 'Kaizen Automotive'], ['Total orders', '21,705'], ['Rating', '5.0']] },
+        { h: 'Expert information', rows: [['Total orders', '4,641'], ['Rating', '5.0']] },
+      ],
+    },
     requestType: 'remote-programming',
     items: [
       { t: 'Pre-scan', d: 'Full-vehicle scan before the repair.', photo: 'proof-topix-modules-responded', gallery: 'pre-scan' },

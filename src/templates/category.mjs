@@ -1,5 +1,5 @@
 import { html } from '../lib/html.mjs';
-import { layout, breadcrumb, button, requestHref, verifyBox, url, photo, addrLink } from './layout.mjs';
+import { layout, mark, breadcrumb, button, requestHref, verifyBox, url, photo, addrLink } from './layout.mjs';
 import { site } from '../data/site.mjs';
 import { gallerySets } from '../data/gallery.mjs';
 import { breadcrumbs, webPage } from '../lib/schema.mjs';
@@ -43,6 +43,17 @@ export function categoryPage(c) {
     return html`<li class="cat__item">${it.link ? html`<a class="cat__link" href="${url(it.link)}">${inner}</a>` : html`<div class="cat__link">${inner}</div>`}</li>`;
   })}</ul>
 
+  ${c.profile ? html`<section class="re-profile" aria-labelledby="re-h">
+    <h2 class="h2" id="re-h">Find us on Autel Remote Expert</h2>
+    <div class="re-card">
+      <div class="re-card__head">
+        <span class="re-card__logo">${mark(64)}</span>
+        <strong class="re-card__name">${c.profile.name}</strong>
+        <span class="re-card__fav"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="#e8333a" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.5h2c.7-1.3 2.2-2.5 4.3-2.5 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><span>Favorite</span></span>
+      </div>
+      <div class="re-card__body">${c.profile.sections.map((sec) => html`<div class="re-card__sec"><h3>${sec.h}</h3><dl>${sec.rows.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl></div>`)}</div>
+    </div>
+  </section>` : ''}
   ${c.badge?.credit ? html`<p class="fineprint cat__credit">${c.badge.credit}</p>` : ''}
   ${c.makesLink ? html`<p class="more-link"><a class="link-arrow" href="/manufacturers.html">See all of the makes we support</a></p>` : ''}
 
