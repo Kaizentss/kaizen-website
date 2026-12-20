@@ -50,6 +50,18 @@ export const makes = [
   m('Jaguar', 'European', ['TOPiX', 'SDD'], 'JLR'),
   m('Fiat', 'European', ['wiTECH 2.0'], 'Stellantis'),
   m('Alfa Romeo', 'European', ['wiTECH 2.0'], 'Stellantis'),
+  // Legacy and smaller makes (Roy 2026-12-20, fills the logo wall to 48)
+  m('Pontiac', 'Domestic', ['GDS2', 'Tech2 (legacy)'], 'GM'),
+  m('Saturn', 'Domestic', ['GDS2', 'Tech2 (legacy)'], 'GM'),
+  m('Hummer', 'Domestic', ['GDS2', 'Tech2 (legacy)'], 'GM'),
+  m('Oldsmobile', 'Domestic', ['Tech2 (legacy)'], 'GM'),
+  m('Mercury', 'Domestic', ['IDS (legacy)'], 'Ford'),
+  m('Plymouth', 'Domestic', ['DRBIII (legacy)'], 'Stellantis'),
+  m('Scion', 'Asian', ['Techstream'], 'Toyota'),
+  m('Suzuki', 'Asian', ['SDT-II']),
+  m('Daewoo', 'Asian', ['Tech2 (legacy)']),
+  m('Saab', 'European', ['Tech2', 'GDS2']),
+  m('Smart', 'European', ['XENTRY'], 'Mercedes-Benz'),
 ].sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
 
 export const makeNames = makes.map((x) => x.name);
