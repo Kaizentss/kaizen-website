@@ -1,0 +1,129 @@
+import { html } from '../lib/html.mjs';
+import { layout, button, requestHref, url, ctaBand, photo, makeLogo } from './layout.mjs';
+import { slots, workGroups, manifest, alt as photoAlt } from '../data/photos.mjs';
+import { washington } from '../data/services.mjs';
+import { makes } from '../data/makes.mjs';
+import { site } from '../data/site.mjs';
+import { webPage, faqPage } from '../lib/schema.mjs';
+import { served } from '../data/served.mjs';
+
+const homeFaqs = [
+  { q: 'Who offers remote automotive programming nationwide?', a: 'Kaizen Automotive provides remote OEM programming to repair shops across the United States. Your technician connects a J2534 pass-thru interface or a supported Autel tool to the vehicle, and Kaizen runs the manufacturer\'s programming software remotely.' },
+  { q: 'Can a used ECU, BCM or TCM be made to work in my vehicle?', a: 'Often, yes. Many used modules can be cloned from the vehicle\'s original module, which transfers its VIN, security and configuration data. Some can be reprogrammed instead. Kaizen confirms which approach fits the part before you buy or ship anything.' },
+  { q: 'Does Kaizen provide local service in Washington State?', a: 'Yes. Kaizen provides in-person OEM programming, advanced electrical and network diagnostics, ADAS calibration and key programming across Greater Puget Sound from Arlington to Olympia, including Marysville, Everett, Lynnwood, Seattle, Bellevue, Renton, Kent, Federal Way, Tacoma, Puyallup and Lacey.' },
+  { q: 'What do I need for a remote programming session?', a: 'A J2534-compliant interface or supported Autel tool, a Windows laptop with stable internet at the vehicle, a programming power supply, and the vehicle\'s VIN.' },
+];
+
+/** The three service tabs, as photo tiles (home and services page). */
+export const serviceTiles = [
+  { slug: 'remote', slot: 'remote', name: 'Remote', tag: 'Pre-scan, post-scan, programming, diagnostics.' },
+  { slug: 'mobile', photo: 'programming-lightning-bay', name: 'Mobile', tag: 'On site across Washington.' },
+  { slug: 'mail-in', slot: 'mailin', name: 'Mail-in', tag: 'Ship the module to us.' },
+];
+export const homeTiles = serviceTiles;
+
+export function tileGrid(tiles, { big = true } = {}) {
+  return html`<ul class="tiles${big ? ' tiles--big' : ''}">${tiles.map((t, i) => html`<li class="tile" data-reveal>
+    <a href="${url(t.slug)}" class="tile__link">
+      ${photo(t.photo || slots[t.slot] || slots.service[t.slug], { cls: 'tile__img', sizes: '(max-width: 760px) 100vw, 33vw', label: t.name })}
+      <span class="tile__text"><span class="tile__name">${t.name}</span><span class="tile__tag">${t.tag}</span></span>
+    </a></li>`)}</ul>`;
+}
+
+/** Home photo wall: bench/board-level and cars in the shop, alternating, skipping photos used elsewhere on home. */
+function homeWall(n = 24, cols = 4) {
+  // checkerboard rhythm: bench/board and vehicle alternate along each row and down each column (vehicles only from Mobile)
+  const used = new Set([slots.washington, ...homeTiles.map((t) => t.photo || slots[t.slot]), ...Object.values(slots.service)]);
+  const pick = (id) => (workGroups.find((g) => g.id === id)?.photos || []).filter((x) => manifest[x] && !used.has(x));
+  const detail = /^(key-|tesla-service|.*cluster|ford-sync|.*battery-support)/;
+  // Roy 2026-12-20: more ADAS on the wall; ADAS calibration shots alternate with hood-open vehicle shots
+  const adas = pick('adas').filter((x) => !/(cluster|warning|camera-view|360|road-test|collision)/.test(x));
+  const cars = pick('car').filter((x) => !detail.test(x));
+  const b = [];
+  while (adas.length || cars.length) { if (adas.length) b.push(adas.shift()); if (cars.length) b.push(cars.shift()); }
+  const a = pick('bench'), out = [];
+  for (let i = 0; out.length < n && (a.length || b.length); i++) {
+    const bench = (Math.floor(i / cols) + (i % cols)) % 2 === 0;
+    out.push((bench ? a : b).shift() ?? (bench ? b : a).shift());
+  }
+  return out;
+}
+
+export function homePage({ articles }) {
+  const body = html`
+<section class="vhero vhero--map" aria-labelledby="hero-title">
+  <img class="vhero__map" src="/assets/img/served-map.svg" width="1000" height="600" alt="" fetchpriority="high" decoding="async">
+  <div class="wrap vhero__inner">
+    <p class="eyebrow">Remote nationwide · In person in Washington</p>
+    <h1 class="vhero__title" id="hero-title">OEM Programming, Module Cloning <span class="hero__amp">&amp;</span> Diagnostics</h1>
+    <p class="vhero__lede">For repair shops. The car stays in your bay.</p>
+    <div class="hero__actions">
+      ${button(requestHref(), 'Request Service / Ask for Estimate', 'primary', 'data-track="cta-hero" data-pulse')}
+      <a class="btn btn--ghost" href="tel:${site.phone.e164}" data-track="phone"><span>${site.phone.display}</span></a>
+    </div>
+    <ul class="vhero__stats">
+      <li><strong>${served.clients.toLocaleString('en-US')}</strong><span>Client shops served</span></li>
+      <li><strong>${served.total.toLocaleString('en-US')}</strong><span>Remote jobs completed</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--flush" aria-labelledby="work-title">
+  <div class="wrap">
+    <h2 class="h2 sr-only" id="work-title">Our work</h2>
+    <ul class="gallery" data-lightbox="Our work">${homeWall().map((g) => html`<li data-reveal><button type="button" class="gallery__open" data-full="/assets/photos/${g}-${manifest[g].large ? '1600' : '800'}.webp" data-alt="${photoAlt[g] || ''}" aria-label="Open photo: ${photoAlt[g] || 'Our work'}">${photo(g, { cls: 'gallery__img', sizes: '(max-width: 760px) 50vw, 33vw' })}</button></li>`)}</ul>
+    <p class="more-link"><a class="link-arrow" href="/work.html">More of our work</a></p>
+  </div>
+</section>
+
+<section class="section section--flush" aria-labelledby="svc-title">
+  <div class="wrap">
+    <p class="eyebrow">Services</p>
+    <h2 class="h2 sr-only" id="svc-title">Services</h2>
+    ${tileGrid(homeTiles, { big: false })}
+    <p class="more-link"><a class="link-arrow" href="/services.html">All services</a></p>
+  </div>
+</section>
+
+<section class="section section--light" aria-labelledby="makes-title">
+  <div class="wrap">
+    <p class="eyebrow">Makes we work on</p>
+    <h2 class="h2 sr-only" id="makes-title">Makes we work on</h2>
+    <ul class="logo-wall">${makes.map((m) => html`<li>${makeLogo(m.name)}<span>${m.name}</span></li>`)}</ul>
+    <a class="link-arrow link-arrow--dark" href="/manufacturers.html">Check your vehicle</a>
+  </div>
+</section>
+
+<section class="badges" aria-label="Capabilities">
+  <ul class="wrap badges__list">
+    ${site.credentials.nastf ? html`<li>NASTF licensed</li>` : ''}
+    <li>OEM software</li><li>J2534 pass-thru</li><li>Autel Remote Expert</li><li>Bench &amp; board-level</li>
+  </ul>
+</section>
+
+<section class="split" aria-labelledby="wa-title">
+  ${photo(slots.washington, { cls: 'split__img', sizes: '(max-width: 900px) 100vw, 50vw', label: 'Washington: on-site job' })}
+  <div class="split__body">
+    <p class="eyebrow">Pacific Northwest</p>
+    <h2 class="h2" id="wa-title">Local in Washington. Nationwide by remote.</h2>
+    <ul class="chips">${site.serviceArea.cities.map((c) => html`<li>${c}</li>`)}</ul>
+    <ul class="mini-links">${washington.map((s) => html`<li><a href="${url(s.slug)}">${s.navTitle || s.name}</a></li>`)}</ul>
+    <p class="more-link"><a class="link-arrow" href="/about.html">About Kaizen</a></p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="faq-title">
+  <div class="wrap home-faq">
+    <h2 class="h2" id="faq-title">Quick answers</h2>
+    <div class="faq">${homeFaqs.map((f) => html`<details class="faq__item"><summary><h3 class="faq__q">${f.q}</h3><span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__a"><p>${f.a}</p></div></details>`)}</div>
+  </div>
+</section>
+
+`;
+
+  const title = 'Remote OEM Programming & Module Cloning | Kaizen Automotive';
+  const description = 'Nationwide remote OEM programming, ECU, BCM and TCM programming and module cloning for shops, plus local diagnostics and ADAS calibration in Washington.';
+  return layout({ path: '/index.html', title, description, body, schema: [webPage({ path: '/', title, description }), faqPage(homeFaqs)] });
+}
+
+

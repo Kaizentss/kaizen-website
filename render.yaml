@@ -1,0 +1,107 @@
+# Render Blueprint for the Kaizen Automotive static site.
+#
+# The live site is an existing Render static site. Applying this file as a
+# Blueprint is optional: the same settings can be entered in the Render
+# Dashboard on the existing service (Settings > Build & Deploy, and
+# Redirects/Rewrites, and Headers). If you do sync it as a Blueprint, set
+# `name` to the existing service's name first so Render updates that service
+# instead of creating a new one.
+services:
+  - type: web
+    runtime: static
+    name: kaizen-website
+    branch: main
+    buildCommand: npm run build
+    staticPublishPath: dist
+    pullRequestPreviewsEnabled: true
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Frame-Options
+        value: SAMEORIGIN
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+    routes:
+      # Short aliases (same list as redirects.txt). No catch-all rewrite:
+      # a rewrite to /404.html would answer 200 and create soft 404s.
+      - type: redirect
+        source: /remote-oem-programming.html
+        destination: /remote.html
+      - type: redirect
+        source: /remote-oem-programming
+        destination: /remote.html
+      - type: redirect
+        source: /remote-ecu-programming.html
+        destination: /remote.html
+      - type: redirect
+        source: /remote-ecu-programming
+        destination: /remote.html
+      - type: redirect
+        source: /remote-bcm-programming.html
+        destination: /remote.html
+      - type: redirect
+        source: /remote-bcm-programming
+        destination: /remote.html
+      - type: redirect
+        source: /remote-tcm-programming.html
+        destination: /remote.html
+      - type: redirect
+        source: /remote-tcm-programming
+        destination: /remote.html
+      - type: redirect
+        source: /autel-remote-expert.html
+        destination: /remote.html
+      - type: redirect
+        source: /autel-remote-expert
+        destination: /remote.html
+      - type: redirect
+        source: /j2534-remote-programming.html
+        destination: /remote.html
+      - type: redirect
+        source: /j2534-remote-programming
+        destination: /remote.html
+      - type: redirect
+        source: /remote-diagnostics.html
+        destination: /remote.html
+      - type: redirect
+        source: /remote-diagnostics
+        destination: /remote.html
+      - type: redirect
+        source: /mail-in-module-programming.html
+        destination: /mail-in.html
+      - type: redirect
+        source: /mail-in-module-programming
+        destination: /mail-in.html
+      - type: redirect
+        source: /washington-service-area.html
+        destination: /about.html
+      - type: redirect
+        source: /washington-service-area
+        destination: /about.html
+      - type: redirect
+        source: /remote-programming
+        destination: /remote.html
+      - type: redirect
+        source: /ecu-cloning
+        destination: /module-cloning.html
+      - type: redirect
+        source: /module-programming
+        destination: /services.html
+      - type: redirect
+        source: /request
+        destination: https://reggiepay.app/r/1fc1f358263346ea914d3e67fe32b1f0
+      - type: redirect
+        source: /request-service
+        destination: https://reggiepay.app/r/1fc1f358263346ea914d3e67fe32b1f0
+      - type: redirect
+        source: /request-service.html
+        destination: https://reggiepay.app/r/1fc1f358263346ea914d3e67fe32b1f0

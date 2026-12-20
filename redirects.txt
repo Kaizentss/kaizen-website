@@ -1,0 +1,29 @@
+# Permanent redirects (Netlify / Cloudflare Pages _redirects format).
+# These are short aliases that people or other sites may type or link to.
+/remote-programming        /remote.html                   301
+/ecu-cloning               /module-cloning.html           301
+/module-programming        /services.html                 301
+/request                   https://reggiepay.app/r/1fc1f358263346ea914d3e67fe32b1f0 301
+/request-service           https://reggiepay.app/r/1fc1f358263346ea914d3e67fe32b1f0 301
+/request-service.html      https://reggiepay.app/r/1fc1f358263346ea914d3e67fe32b1f0 301
+/knowledge                 /knowledge/                    301
+/washington-service-area.html /about.html 301
+/washington-service-area /about.html 301
+
+# Service pages folded into Remote / Mail-in (2026-12-19)
+/remote-oem-programming.html /remote.html 301
+/remote-oem-programming /remote.html 301
+/remote-ecu-programming.html /remote.html 301
+/remote-ecu-programming /remote.html 301
+/remote-bcm-programming.html /remote.html 301
+/remote-bcm-programming /remote.html 301
+/remote-tcm-programming.html /remote.html 301
+/remote-tcm-programming /remote.html 301
+/autel-remote-expert.html /remote.html 301
+/autel-remote-expert /remote.html 301
+/j2534-remote-programming.html /remote.html 301
+/j2534-remote-programming /remote.html 301
+/remote-diagnostics.html /remote.html 301
+/remote-diagnostics /remote.html 301
+/mail-in-module-programming.html /mail-in.html 301
+/mail-in-module-programming /mail-in.html 301

@@ -1,0 +1,775 @@
+{
+ "acura-rdx-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "adas-360-camera-view": {
+  "h": 3840,
+  "large": true,
+  "w": 2160
+ },
+ "adas-bmw-rear-camera-view": {
+  "h": 1286,
+  "large": true,
+  "w": 1440
+ },
+ "adas-bsm-radar-angle": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "adas-bsm-radar-sensor": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "adas-camera-angle-gauge": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "adas-camera-mounted": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "adas-clean-bay-4runner": {
+  "h": 1080,
+  "large": true,
+  "w": 1920
+ },
+ "adas-cluster-lane-display": {
+  "h": 1440,
+  "large": true,
+  "w": 1920
+ },
+ "adas-collision-repair-rear": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "adas-corner-reflector-setup": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "adas-cruise-warning": {
+  "h": 1080,
+  "large": true,
+  "w": 1920
+ },
+ "adas-crv-collision-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "adas-floor-measurement": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "adas-front-radar-after": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "adas-front-radar-before": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "adas-gti-target-stand": {
+  "h": 1440,
+  "large": true,
+  "w": 1920
+ },
+ "adas-presense-warning": {
+  "h": 1080,
+  "large": true,
+  "w": 1920
+ },
+ "adas-rear-radar-bracket": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "adas-rear-radar-repair": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "adas-road-test-crv": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "adas-tacoma-calibration-frame": {
+  "h": 5120,
+  "large": true,
+  "w": 3840
+ },
+ "adas-windshield-camera-level": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "audi-q7-battery-support": {
+  "h": 1080,
+  "large": true,
+  "w": 1920
+ },
+ "audi-q7-hood-open": {
+  "h": 5712,
+  "large": true,
+  "w": 4284
+ },
+ "battery-support-13v": {
+  "h": 1920,
+  "large": true,
+  "w": 1080
+ },
+ "bench-ecu-harness": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "bench-ecu-probe-ab": {
+  "h": 3024,
+  "large": true,
+  "w": 4032
+ },
+ "bench-ecu-wired-on-mat": {
+  "h": 3024,
+  "large": true,
+  "w": 4032
+ },
+ "bmw-cluster": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "bmw-ekpm-module": {
+  "h": 1536,
+  "large": true,
+  "w": 1440
+ },
+ "bmw-x1-hood-battery-support": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "bmw-x5-bay": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "chafed-wire-found": {
+  "h": 3000,
+  "large": true,
+  "w": 2250
+ },
+ "chevy-silverado-hd-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "chevy-tahoe-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "corroded-pcm-in-hand": {
+  "h": 1440,
+  "large": true,
+  "w": 1920
+ },
+ "damaged-harness-found": {
+  "h": 3000,
+  "large": true,
+  "w": 2250
+ },
+ "diag-autel-ford-system-scan": {
+  "h": 757,
+  "large": true,
+  "w": 1275,
+  "sq": true
+ },
+ "diag-backprobe-green-connector": {
+  "h": 1440,
+  "large": true,
+  "w": 1920
+ },
+ "diag-backprobe-meter": {
+  "h": 2112,
+  "large": true,
+  "w": 1188
+ },
+ "diag-breakout-box-acura": {
+  "h": 3024,
+  "large": true,
+  "w": 4032
+ },
+ "diag-breakout-lead-kit": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "diag-connector-in-hand": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "diag-connector-pins-orange": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "diag-connector-terminals": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "diag-connector-wires": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "diag-fdrs-coolant-learn": {
+  "h": 982,
+  "large": true,
+  "w": 1920
+ },
+ "diag-fjds-bcm-codes": {
+  "h": 1028,
+  "large": true,
+  "w": 1889,
+  "sq": true
+ },
+ "diag-fluke-resistance": {
+  "h": 2048,
+  "large": true,
+  "w": 1536
+ },
+ "diag-fuse-box": {
+  "h": 200,
+  "large": false,
+  "w": 200
+ },
+ "diag-fuse-box-probe": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "diag-gm-tech2-dtc": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "diag-harness-colors": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "diag-harness-floor-repair": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "diag-harness-repair-splice": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "diag-meter-battery": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "diag-meter-battery-voltage": {
+  "h": 2048,
+  "large": true,
+  "w": 1536
+ },
+ "diag-meter-door-module": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "diag-meter-engine-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "diag-obd-connector": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "diag-probe-terminal": {
+  "h": 3840,
+  "large": true,
+  "w": 2160
+ },
+ "diag-probe-under-dash": {
+  "h": 2048,
+  "large": true,
+  "w": 1536
+ },
+ "diag-relay-probe": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "diag-scan-tablet": {
+  "h": 1920,
+  "large": true,
+  "w": 1080
+ },
+ "diag-test-light-fuse-box": {
+  "h": 3000,
+  "large": true,
+  "w": 2250
+ },
+ "dme-bench-connectors": {
+  "h": 768,
+  "large": true,
+  "w": 1280
+ },
+ "dme-connector-pins": {
+  "h": 768,
+  "large": false,
+  "w": 577
+ },
+ "dme-connectors-mat": {
+  "h": 1024,
+  "large": false,
+  "w": 768
+ },
+ "dme-donor-jumpers": {
+  "h": 576,
+  "large": false,
+  "w": 768
+ },
+ "dme-donor-on-bench": {
+  "h": 960,
+  "large": true,
+  "w": 1280
+ },
+ "dme-install-this-one": {
+  "h": 769,
+  "large": true,
+  "w": 1024
+ },
+ "dme-label-used-replacement": {
+  "h": 576,
+  "large": false,
+  "w": 768
+ },
+ "dme-marked-ok": {
+  "h": 1080,
+  "large": true,
+  "w": 1920
+ },
+ "dme-on-bench-mat": {
+  "h": 769,
+  "large": true,
+  "w": 1024
+ },
+ "dme-original-in-hand": {
+  "h": 576,
+  "large": false,
+  "w": 768
+ },
+ "fem-board-full": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "fem-board-led": {
+  "h": 3024,
+  "large": true,
+  "w": 4032
+ },
+ "fem-board-open": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "fem-eeprom-chip": {
+  "h": 3024,
+  "large": true,
+  "w": 4032
+ },
+ "fem-mcu-chip": {
+  "h": 3024,
+  "large": true,
+  "w": 4032
+ },
+ "fem-mcu-eeprom": {
+  "h": 3024,
+  "large": true,
+  "w": 4032
+ },
+ "fem-module-housing": {
+  "h": 3024,
+  "large": true,
+  "w": 3024
+ },
+ "fluke-terminal-kit": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "ford-cluster-after-programming": {
+  "h": 2250,
+  "large": true,
+  "w": 3000
+ },
+ "ford-escape-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "ford-f150-grille-off": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "ford-sync-update": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "fuse-box-circuit-test": {
+  "h": 3000,
+  "large": true,
+  "w": 2250
+ },
+ "fuse-panel-meter": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "fuse-panel-voltage-test": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "gm-cluster-after-tcm": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "gm-cluster-programmed": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "gm-ecm-in-truck": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "gm-module-in-hand": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "gm-tcm-in-hand": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "gmc-duramax-onsite": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "gmc-yukon-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "harness-connector-repair": {
+  "h": 3000,
+  "large": true,
+  "w": 2250
+ },
+ "hyundai-azera-kaizen-bay": {
+  "h": 1080,
+  "large": true,
+  "w": 1920
+ },
+ "jeep-battery-support": {
+  "h": 1920,
+  "large": true,
+  "w": 1152
+ },
+ "jeep-wrangler-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "key-acura-flip": {
+  "h": 2112,
+  "large": true,
+  "w": 1188
+ },
+ "key-lexus-smart-fob": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "key-programmer-frequency": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "key-smart-fob": {
+  "h": 1920,
+  "large": true,
+  "w": 1080
+ },
+ "lexus-ls-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "mobile-ac-service": {
+  "h": 1440,
+  "large": true,
+  "w": 1440
+ },
+ "nissan-pathfinder-bay": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "programming-crv-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "programming-lightning-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "programming-sentra-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "proof-autel-gm-key-learning": {
+  "h": 1440,
+  "large": true,
+  "w": 1920,
+  "sq": true
+ },
+ "proof-autel-kia-network-scan": {
+  "h": 877,
+  "large": true,
+  "w": 1491,
+  "sq": true
+ },
+ "proof-autel-smart-key-added": {
+  "h": 723,
+  "large": true,
+  "w": 1483,
+  "sq": true
+ },
+ "proof-consult-calibration-saved": {
+  "h": 768,
+  "large": true,
+  "w": 1024,
+  "sq": true
+ },
+ "proof-consult-vehicle-condition": {
+  "h": 768,
+  "large": true,
+  "w": 1024,
+  "sq": true
+ },
+ "proof-consult-write-configuration": {
+  "h": 766,
+  "large": true,
+  "w": 1032,
+  "sq": true
+ },
+ "proof-fdrs-lin-init-complete": {
+  "h": 381,
+  "large": true,
+  "w": 1411,
+  "sq": true
+ },
+ "proof-fjds-transmission-characterization": {
+  "h": 713,
+  "large": true,
+  "w": 1327,
+  "sq": true
+ },
+ "proof-hyundai-gds-learning": {
+  "h": 1344,
+  "large": true,
+  "w": 873
+ },
+ "proof-ista-control-unit-tree": {
+  "h": 1080,
+  "large": true,
+  "w": 1766
+ },
+ "proof-odis-calibration-complete": {
+  "h": 420,
+  "large": false,
+  "w": 793,
+  "sq": true
+ },
+ "proof-odis-initialization-complete": {
+  "h": 572,
+  "large": false,
+  "w": 601,
+  "sq": true
+ },
+ "proof-piwis-acc-calibrated": {
+  "h": 710,
+  "large": true,
+  "w": 1255,
+  "sq": true
+ },
+ "proof-piwis-coding-complete": {
+  "h": 1032,
+  "large": true,
+  "w": 1882,
+  "sq": true
+ },
+ "proof-piwis-component-protection": {
+  "h": 908,
+  "large": true,
+  "w": 1749,
+  "sq": true
+ },
+ "proof-piwis-front-radar-calibrated": {
+  "h": 1048,
+  "large": true,
+  "w": 1891,
+  "sq": true
+ },
+ "proof-piwis-radar-programming-campaign": {
+  "h": 1005,
+  "large": true,
+  "w": 1753,
+  "sq": true
+ },
+ "proof-piwis-rear-radar-calibrated": {
+  "h": 1028,
+  "large": true,
+  "w": 1888,
+  "sq": true
+ },
+ "proof-techline-sps-complete": {
+  "h": 970,
+  "large": true,
+  "w": 1717,
+  "sq": true
+ },
+ "proof-techstream-beam-axis-complete": {
+  "h": 454,
+  "large": false,
+  "w": 576,
+  "sq": true
+ },
+ "proof-topix-modules-responded": {
+  "h": 930,
+  "large": true,
+  "w": 1892,
+  "sq": true
+ },
+ "proof-witech-network-topology": {
+  "h": 1080,
+  "large": true,
+  "w": 1920,
+  "sq": true
+ },
+ "proof-witech-pcm-no-codes": {
+  "h": 1080,
+  "large": true,
+  "w": 1920,
+  "sq": true
+ },
+ "radar-connector": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "ram-1500-onsite": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "ram-cluster-after-programming": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "range-rover-cluster": {
+  "h": 1440,
+  "large": true,
+  "w": 1920
+ },
+ "range-rover-velar-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "rav4-bay": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "sienna-hood-open-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "silverado-hood-bay": {
+  "h": 1920,
+  "large": true,
+  "w": 1267
+ },
+ "tesla-frunk-open": {
+  "h": 3024,
+  "large": true,
+  "w": 4032
+ },
+ "tesla-model-y": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "tesla-model-y-bay-programming": {
+  "h": 3024,
+  "large": true,
+  "w": 4032
+ },
+ "tesla-service-alerts": {
+  "h": 4032,
+  "large": true,
+  "w": 3024
+ },
+ "tesla-service-mode": {
+  "h": 3024,
+  "large": true,
+  "w": 4032
+ },
+ "transit-van-lift": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "transmission-valve-body-code": {
+  "h": 1200,
+  "large": true,
+  "w": 1600
+ }
+}
