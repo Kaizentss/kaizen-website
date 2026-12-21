@@ -3,6 +3,7 @@ import { layout, button, requestHref, url, ctaBand, photo, makeLogo, phoneButton
 import { slots, workGroups, manifest, alt as photoAlt } from '../data/photos.mjs';
 import { washington } from '../data/services.mjs';
 import { makes } from '../data/makes.mjs';
+import { makePages, makeHref } from '../data/make-pages.mjs';
 import { site } from '../data/site.mjs';
 import { webPage, faqPage } from '../lib/schema.mjs';
 import { served } from '../data/served.mjs';
@@ -85,7 +86,9 @@ export function homePage({ articles }) {
   <div class="wrap">
     <p class="eyebrow">Makes we work on</p>
     <h2 class="h2 sr-only" id="makes-title">Makes we work on</h2>
-    <ul class="logo-wall">${makes.map((m) => html`<li>${makeLogo(m.name)}<span>${m.name}</span></li>`)}</ul>
+    <ul class="logo-wall">${makes.map((m) => makePages[m.slug]
+      ? html`<li class="logo-wall__item--link"><a href="${makeHref(m.slug)}">${makeLogo(m.name)}<span>${m.name}</span></a></li>`
+      : html`<li>${makeLogo(m.name)}<span>${m.name}</span></li>`)}</ul>
     <a class="link-arrow link-arrow--dark" href="/manufacturers.html">Check your vehicle</a>
   </div>
 </section>
