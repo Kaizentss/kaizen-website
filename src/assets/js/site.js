@@ -94,6 +94,9 @@
     var p = { event_label: track, link_url: href };
     if (leadSource.first) { p.first_source = leadSource.first.src; p.first_landing_page = leadSource.first.lp; }
     if (leadSource.last) { p.lead_source = leadSource.last.src; p.landing_page = leadSource.last.lp; }
+    // Off production the GA4 config's debug_mode is not carried onto events, so mark each one
+    // (shows in DebugView; the GA4 property also drops preview/localhost hostnames).
+    if (window.kzProd === false) p.debug_mode = true;
     window.gtag('event', track === 'phone' ? 'click_to_call' : 'cta_click', p);
     if (track === 'sms') window.gtag('event', 'click_to_text', p);
     if (href.indexOf('reggiepay.app/') !== -1) window.gtag('event', 'request_service_click', p);
