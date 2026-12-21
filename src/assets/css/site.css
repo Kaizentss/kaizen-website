@@ -1412,12 +1412,13 @@ a.mfr-make--link:hover span, a.mfr-make--link:focus-visible span { text-decorati
 .mk-no { color: var(--line-2); }
 @media (max-width: 560px) { .mk-table th, .mk-table td { padding: 0.65rem 0.5rem; } .mk-table .mk-table__ch { width: 4.2rem; } .mk-table thead th { font-size: 10px; } }
 
-.mk-modules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 1.5rem 0 0; }
-.mk-modules > div { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 1.1rem; }
+/* Flex so a short last row stretches to full width (no partial rows, Roy 2026-12-18) */
+.mk-modules { display: flex; flex-wrap: wrap; gap: 10px; margin: 1.5rem 0 0; }
+.mk-modules > div { flex: 1 1 calc((100% - 20px) / 3); min-width: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 0.9rem 1.1rem; }
 .mk-modules dt { font-weight: 750; color: var(--hi); }
 .mk-modules dd { margin: 0.2rem 0 0; font-size: var(--fs-1); color: var(--muted); }
-@media (max-width: 900px) { .mk-modules { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 520px) { .mk-modules { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .mk-modules > div { flex-basis: calc((100% - 10px) / 2); } }
+@media (max-width: 520px) { .mk-modules > div { flex-basis: 100%; } }
 
 .mk-avail { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
 .mk-avail a { display: flex; flex-direction: column; gap: 0.35rem; height: 100%; padding: 1.2rem 1.3rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: var(--text); }

@@ -13,37 +13,37 @@ knowledge (programming requirements + Knowledge Center articles), FAQs, and Requ
 Structured data: WebPage, BreadcrumbList, Service (with an OfferCatalog of the listed services)
 and FAQPage. Each page is in sitemap.xml with its own `updated` date and listed in llms.txt.
 
-## Published (17)
+## Published (48, Roy 2026-12-21: "Make one for every make")
 
-Acura, Audi, BMW, Chevrolet, Ford, GMC, Honda, Hyundai, Jeep, Land Rover, Lexus,
-Mercedes-Benz, Nissan, Porsche, Ram, Tesla, Toyota.
+Every make in `makes.mjs` has a page. 17 have Kaizen job photos or OEM screens under
+Our work (Acura, Audi, BMW, Chevrolet, Ford, GMC, Honda, Hyundai, Jeep, Land Rover, Lexus,
+Mercedes-Benz, Nissan, Porsche, Ram, Tesla, Toyota). Dodge, Kia, Mitsubishi and Volkswagen have
+one or two screens. The other 27 have no Our work section until photos are added.
 
-Rule used: a make gets a page only when Kaizen has its own job photos or OEM software
-screens for it on the site, plus confirmed factory software. Services listed per make:
+Services listed per make:
 
-- All published makes: OEM programming, coding, software updates, module replacement and
+- Current makes: OEM programming, coding, software updates, module replacement and
   initialization, failed programming recovery, pre/post-repair scans, electrical and network
   diagnostics, ADAS calibration (Washington). These are already claimed site-wide.
-- Cloning, used-module programming and bench/board-level: only makes on the live Module
-  Cloning page list (GM, Ford, Stellantis, Toyota, Honda, Nissan, Hyundai/Kia, BMW,
-  Mercedes-Benz, VW/Audi). Porsche, Land Rover and Tesla are left without them.
+- Cloning, used-module programming and bench/board-level: only makes in the groups on the live
+  Module Cloning page (GM, Ford, Stellantis, Toyota, Honda, Nissan, Hyundai/Kia, BMW,
+  Mercedes-Benz, VW/Audi), which also covers Buick, Cadillac, Lincoln, Mercury, Chrysler, Dodge,
+  Plymouth, Fiat, Alfa Romeo, Kia, Genesis, Infiniti, Scion, legacy GM makes, MINI, Smart,
+  Volkswagen and Bentley. Left off Porsche, Land Rover, Jaguar, Tesla, Mazda, Subaru,
+  Mitsubishi, Volvo, Polestar, Rolls-Royce, Isuzu. Daewoo and Saab list cloning as their main
+  service (confirm).
+- Legacy makes (Pontiac, Saturn, Hummer, Oldsmobile, Mercury, Plymouth, Scion, Daewoo, Saab,
+  Smart): no ADAS; focus on programming where possible plus used-module cloning.
 - Keys (Washington): Toyota, Lexus, Ford, Chevrolet, GMC, Ram, Jeep, Honda, Acura, Nissan,
-  Hyundai. Left off BMW, Mercedes-Benz, Porsche, Land Rover, Audi and Tesla until confirmed.
+  Hyundai only. Left off every other make until confirmed.
 - Tesla: no ADAS, cloning or keys until confirmed.
-
-## Waiting for a page (31)
-
-Alfa Romeo, Bentley, Buick, Cadillac, Chrysler, Daewoo, Dodge, Fiat, Genesis, Hummer,
-Infiniti, Isuzu, Jaguar, Kia, Lincoln, Mazda, Mercury, MINI, Mitsubishi, Oldsmobile,
-Plymouth, Polestar, Pontiac, Rolls-Royce, Saab, Saturn, Scion, Smart, Subaru, Volkswagen, Volvo.
-
-These stay on the Makes page without a link. Closest to ready (some Kaizen screens on file):
-Dodge (wiTECH Durango topology + PCM scan), Kia (Autel network scan), Volkswagen (GTI ADAS
-bay + ODIS screens), Mitsubishi (MUT-III configuration screen). Each needs 2 to 4 more job
-photos from ShopMonkey and a quick confirmation of services.
 
 ## Needs management review
 
+- **31 makes added without Kaizen photos.** Their content is factory software, module names and
+  requirements. Each entry's `review` list (shown with KAIZEN_REVIEW=1) names what to confirm.
+  Biggest asks: keys per make, cloning on Daewoo/Saab, Plymouth (DRBIII) method, Isuzu truck scope,
+  Cadillac Super Cruise wording, Fiat 124 Spider and Scion FR-S software.
 - **Captions.** The request asked for captions; the site-wide rule (2026-12-20) is no visible
   captions. Make pages show a small caption under each photo (`.mk-work__cap`). One CSS line
   hides them if preferred.
