@@ -13,7 +13,7 @@ import { html, raw } from '../lib/html.mjs';
 const W = 1260;
 const H = 1160;
 
-const carW = { tesla: 1082, gmc: 841, bmw: 1010 };
+const carW = { tesla: 1143, gmc: 841, bmw: 1010 };
 const CAR_H = 520;
 const CAR_BOTTOM = 905;
 const CAR_CX = 580;
@@ -35,7 +35,7 @@ const carImg = (id) => {
 // Roy 2026-12-20: the port is under the dash at the driver's footwell, seen from the viewer's side of each photo.
 // Tesla/GMC head-on: viewer's right, at the cowl behind the raised hood. BMW (front 3/4 from the driver side): lower A-pillar / front door.
 // Points are in each car photo's own pixels (880 px tall); dz = where the small callout sits relative to the port.
-const PORT = { tesla: [690, 245], gmc: [610, 345], bmw: [265, 410] };
+const PORT = { tesla: [755, 301], gmc: [610, 345], bmw: [265, 410] };
 const DZ = { tesla: [84, -60], gmc: [84, -60], bmw: [-96, -60] };
 const footwell = (id) => {
   const k = CAR_H / 880;
