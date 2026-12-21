@@ -5,6 +5,7 @@
  *   npm run seo                      check the build in dist/ (runs in every `npm run build`)
  *   npm run seo:live                 check https://kaizen-automotive.com as crawlers see it
  *   node scripts/seo-health.mjs --live https://example.com --report seo-report.md --json seo-report.json
+ *   add --wait-for-deploy [seconds] to first wait until the live site serves this build (CI after a push)
  *
  * Each check prints PASS, WARN or FAIL. Exit code 1 if anything FAILs
  * (use --no-fail to always exit 0). Live mode needs network access.
@@ -217,7 +218,26 @@ async function get(url, ua = BROWSER_UA) {
   }
 }
 
+/** After a push: wait until the live site serves this build (dist/build.txt = commit SHA).
+ *  Sitemap/robots alone can't tell: a CSS, JS or photo-only push leaves them unchanged.
+ *  If the commit never shows up, the check fails rather than test the previous deploy. */
+async function waitForDeploy(seconds) {
+  section = 'Deploy';
+  const want = existsSync(join(dist, 'build.txt')) ? readFileSync(join(dist, 'build.txt'), 'utf8').trim() : '';
+  if (!want || want === 'unknown') return fail('dist/build.txt has no commit SHA; cannot tell which deploy is live');
+  const deadline = Date.now() + seconds * 1000;
+  let seen = '';
+  while (Date.now() < deadline) {
+    const r = await get(`${origin}/build.txt`);
+    seen = r.status === 200 ? r.body.trim() : `HTTP ${r.status}`;
+    if (seen === want) return pass(`live site serves this build (build.txt = ${want.slice(0, 7)})`);
+    await new Promise((res) => setTimeout(res, 20000));
+  }
+  fail(`live site not serving commit ${want.slice(0, 7)} after ${seconds}s (build.txt: ${seen.slice(0, 12)}); a newer push may have superseded it, or the Render deploy failed`);
+}
+
 async function liveChecks() {
+  if (opt('--wait-for-deploy')) await waitForDeploy(Number(opt('--wait-for-deploy')) || 900);
   section = 'Live robots.txt';
   const rb = await get(`${origin}/robots.txt`);
   if (rb.status !== 200) fail(`robots.txt answered ${rb.status}`);
@@ -231,7 +251,11 @@ async function liveChecks() {
   const probe = `${origin}/remote.html`;
   const uaFor = (b) => `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ${b}/1.0; +https://example.com/bot)`;
   const probes = await pool(SEARCH_BOTS, 4, async (b) => ({ b, r: await get(probe, uaFor(b.ua)) }));
-  check('search and AI-answer crawler user agents are not blocked at the edge', probes.filter((x) => x.r.status !== 200).map((x) => `${x.b.ua} (${x.b.use}) gets HTTP ${x.r.status}`));
+  check('search and AI-answer crawler user agents are not blocked at the edge', probes.filter((x) => x.r.status !== 200 && !x.b.edgeAllowedByIpOnly).map((x) => `${x.b.ua} (${x.b.use}) gets HTTP ${x.r.status}`));
+  for (const x of probes.filter((p) => p.b.edgeAllowedByIpOnly)) {
+    if (x.r.status === 200) pass(`${x.b.ua} answers 200`);
+    else warn(`${x.b.ua} gets HTTP ${x.r.status} from this IP; Cloudflare only lets it through from the crawler's published IPs (custom rule), so this probe cannot confirm it`);
+  }
   const tprobes = await pool(TRAINING_BOTS, 4, async (b) => ({ b, r: await get(probe, uaFor(b)) }));
   const blockedTrain = tprobes.filter((x) => x.r.status === 403).map((x) => x.b);
   pass(`training crawlers blocked at the edge: ${blockedTrain.join(', ') || 'none'} (expected ${site.crawlers.allowAiTraining ? 'none' : 'some or all'})`);

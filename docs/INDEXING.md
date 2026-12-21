@@ -29,10 +29,15 @@ node scripts/indexnow.mjs --all --dry-run                                   # li
 
 Manual full IndexNow submission (one-off, e.g. after a relaunch): GitHub > Actions > "SEO health and IndexNow" > Run workflow > tick `submit_all`.
 
+Resend chosen URLs (e.g. a submission that failed): same Run workflow form, put the full URLs, space-separated, in `urls`.
+
+After a push the live check first waits (up to 15 min) until https://kaizen-automotive.com/build.txt shows the pushed commit SHA. If it never does, the run fails: the Render deploy failed or a newer push replaced it.
+
 ## Monitoring (monthly, 15 minutes)
 
 1. Google Search Console > Pages: "Discovered/Crawled - currently not indexed" and "Duplicate, Google chose different canonical". Inspect any priority page listed.
 2. Search Console > Sitemaps: status Success, discovered count matches the sitemap.
 3. Bing Webmaster Tools > Sitemaps, IndexNow (submitted URLs), AI Performance (Copilot citations).
-4. Cloudflare > AI Crawl Control: search / answer crawlers (Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot, Applebot, DuckDuckBot) show allowed traffic, not blocked.
-5. Latest "SEO health and IndexNow" run is green.
+4. Cloudflare > Security rules: custom rule "Allow PerplexityBot (search indexer) from Perplexity IPs" lists the IPs in https://www.perplexity.ai/perplexitybot.json; update it if that file changes (Cloudflare's training-crawler block otherwise stops PerplexityBot).
+5. Cloudflare > AI Crawl Control: search / answer crawlers (Googlebot, Bingbot, OAI-SearchBot, Claude-SearchBot, PerplexityBot, Applebot, DuckDuckBot) show allowed traffic, not blocked.
+6. Latest "SEO health and IndexNow" run is green.

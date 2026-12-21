@@ -27,7 +27,10 @@ export const SEARCH_BOTS = [
   { ua: 'ChatGPT-User', owner: 'OpenAI', use: 'pages a ChatGPT user asks about' },
   { ua: 'Claude-SearchBot', owner: 'Anthropic', use: 'Claude search index' },
   { ua: 'Claude-User', owner: 'Anthropic', use: 'pages a Claude user asks about' },
-  { ua: 'PerplexityBot', owner: 'Perplexity', use: 'Perplexity search index' },
+  // Cloudflare's training-crawler rule blocks PerplexityBot; a Cloudflare custom rule
+  // ("Allow PerplexityBot (search indexer) from Perplexity IPs") skips it for the IPs in
+  // https://www.perplexity.ai/perplexitybot.json. Update that rule if Perplexity's list changes.
+  { ua: 'PerplexityBot', owner: 'Perplexity', use: 'Perplexity search index', edgeAllowedByIpOnly: true },
   { ua: 'Perplexity-User', owner: 'Perplexity', use: 'pages a Perplexity user asks about' },
   { ua: 'Applebot', owner: 'Apple', use: 'Siri, Spotlight and Safari suggestions' },
   { ua: 'DuckDuckBot', owner: 'DuckDuckGo', use: 'DuckDuckGo results' },
