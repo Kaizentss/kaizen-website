@@ -77,8 +77,10 @@ export const site = {
   tracking: {
     /** Existing Google Ads tag. Preserved from the original site. */
     googleAdsId: 'AW-18041370833',
-    /** Optional GA4 measurement ID (G-XXXXXXX). Add when available. */
-    ga4Id: null,
+    /** GA4 property "kaizen-automotive.com" (account Kaizen Automotive, created 2026-12-20 under gino.roy@).
+     *  On any host other than site.url (preview, localhost) it runs in debug_mode, which GA4's
+     *  developer-traffic filter keeps out of reports. */
+    ga4Id: 'G-26JZZB97K2',
   },
 
   /**

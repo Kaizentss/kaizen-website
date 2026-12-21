@@ -151,7 +151,8 @@ function tracking() {
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-${ids.map((id) => `  gtag('config', '${id}');`).join('\n')}
+  var kzProd = location.hostname === '${new URL(site.url).hostname}';
+${ids.map((id) => id.startsWith('G-') ? `  gtag('config', '${id}', kzProd ? {} : { debug_mode: true });` : `  gtag('config', '${id}');`).join('\n')}
 </script>`);
 }
 
