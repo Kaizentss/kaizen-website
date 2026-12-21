@@ -13,8 +13,8 @@ foundation that makes Kaizen eligible and keeps improving it.
 | Area | Implementation |
 |---|---|
 | Crawlability | Every page is static HTML. No content depends on JavaScript. |
-| robots.txt | Explicit allow for Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, DuckAssistBot, Applebot and others. Training crawlers (GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, CCBot, ...) are in a separate group controlled by `site.crawlers.allowAiTraining`. |
-| Sitemap | `sitemap.xml` generated on every build with lastmod. |
+| robots.txt | Explicit allow for Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User, DuckAssistBot, Applebot and others (`src/data/crawlers.mjs`). Training crawlers and Google-Extended are separate groups set by `site.crawlers`, kept in line with Cloudflare's managed robots.txt. See docs/INDEXING.md. |
+| Sitemap | `sitemap.xml` generated on every build; lastmod changes only when page content changes (`src/data/lastmod.json`). |
 | llms.txt | Plain-language summary of services, coverage and key URLs at `/llms.txt`. |
 | Structured data | Organization (LocalBusiness only once an address is confirmed), WebSite, WebPage, BreadcrumbList, Service (with areaServed: US for remote, WA cities for local), FAQPage, Article/TechArticle, ItemList. All generated from the same data as the visible text. |
 | Metadata | Unique title (≤ 65 chars) and description (70–160 chars) per page, canonical, Open Graph, Twitter card, theme colour, manifest. Enforced by `npm run check`. |
@@ -22,7 +22,7 @@ foundation that makes Kaizen eligible and keeps improving it.
 | Performance | One CSS file (~40 KB, ~9 KB gzipped), one 8 KB JS file, self-hosted variable font, no frameworks, no third-party scripts except the existing Google tag. |
 | Accessibility | Semantic landmarks, skip link, one h1 per page, labelled form fields with inline errors, visible focus, reduced-motion support. |
 | Errors | Custom 404 page with links to top pages. |
-| Indexing | IndexNow key file and `npm run indexnow` submitter. |
+| Indexing | IndexNow sends only changed URLs after each deploy (GitHub Actions); SEO health check on every build and weekly on the live site. |
 
 ## 2. Content architecture
 

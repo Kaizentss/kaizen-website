@@ -96,7 +96,7 @@ export const services = [
     summary: 'Off-vehicle programming on a controlled bench setup.',
     overview: [
       'Bench programming means powering and communicating with a module on the bench rather than in the vehicle. It gives a stable, controlled environment for programming, and it allows work on modules whose vehicle is far away, not running, or not able to communicate.',
-      'Bench work is how we handle most [mail-in](/mail-in-module-programming.html) jobs and many [cloning](/module-cloning.html) and [recovery](/failed-module-recovery.html) jobs.',
+      'Bench work is how we handle most [mail-in](/mail-in.html) jobs and many [cloning](/module-cloning.html) and [recovery](/failed-module-recovery.html) jobs.',
     ],
     audience: ['Shops sending modules by mail', 'Transmission specialists', 'Shops with a vehicle that cannot power or communicate', 'Fleet operators'],
     problems: [
@@ -260,7 +260,7 @@ export const services = [
     summary: 'In-person OEM programming across Greater Puget Sound.',
     overview: [
       'Some jobs are better done in person: vehicles that also need hands-on diagnosis, shops without a pass-thru setup, security procedures, or programming tied to other repairs. For Washington customers, Kaizen provides OEM programming locally with our own equipment.',
-      'If your shop has its own interface and a stable connection, [remote OEM programming](/remote-oem-programming.html) is also available and is often faster to schedule.',
+      'If your shop has its own interface and a stable connection, [remote OEM programming](/remote.html) is also available and is often faster to schedule.',
     ],
     audience: ['Independent shops in Greater Puget Sound', 'Collision repair facilities', 'Dealerships needing other-brand programming', 'Fleet operators', 'Vehicle owners'],
     problems: [
@@ -318,7 +318,7 @@ export const services = [
       { label: 'Vehicle history', detail: 'When the fault happens, what has been replaced or tested, and any recent repairs.' },
       { label: 'Vehicle details', detail: 'Year, make, model and VIN.' },
     ],
-    availability: 'In person across Greater Puget Sound. Remote diagnostic support for shops nationwide through [remote diagnostics](/remote-diagnostics.html).',
+    availability: 'In person across Greater Puget Sound. Remote diagnostic support for shops nationwide through [remote diagnostics](/remote.html).',
     steps: [
       { t: 'Describe the fault', d: 'Send the symptoms, codes and history.' },
       { t: 'Diagnose', d: 'Scan, review wiring and circuit operation, and test until the cause is proven.' },
@@ -364,7 +364,7 @@ export const services = [
       { label: 'Vehicle details', detail: 'Year, make, model, VIN and a full code scan if available.' },
       { label: 'History', detail: 'Recent repairs, accidents or water exposure.' },
     ],
-    availability: 'In person across Greater Puget Sound. Remote support nationwide through [remote diagnostics](/remote-diagnostics.html).',
+    availability: 'In person across Greater Puget Sound. Remote support nationwide through [remote diagnostics](/remote.html).',
     steps: [
       { t: 'Scan', d: 'Map which modules communicate and which do not.' },
       { t: 'Measure', d: 'Test network resistance, voltages and signals at the right points.' },

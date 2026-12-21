@@ -4,13 +4,17 @@
   "private": true,
   "description": "Kaizen Automotive website: static build, no runtime dependencies.",
   "type": "module",
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "node scripts/build.mjs && node scripts/seo-health.mjs",
     "preview": "KAIZEN_PREVIEW=1 node scripts/build.mjs",
     "photos": "python3 scripts/photos.py && python3 scripts/receipt-squares.py && python3 scripts/gallery-squares.py",
     "check": "node scripts/check.mjs",
     "serve": "node scripts/serve.mjs",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "seo": "node scripts/seo-health.mjs",
+    "seo:live": "node scripts/seo-health.mjs --live"
   }
 }
