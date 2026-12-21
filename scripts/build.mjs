@@ -12,6 +12,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, ex
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { execSync } from 'node:child_process';
 
 import { site } from '../src/data/site.mjs';
 import { services } from '../src/data/services.mjs';
@@ -167,6 +168,12 @@ Allow: /
 Sitemap: ${site.url}/sitemap.xml
 `;
 writeFileSync(join(out, 'robots.txt'), robots);
+
+// build.txt: the commit this build came from, so CI can tell when Render serves it
+// (RENDER_GIT_COMMIT on Render, GITHUB_SHA in Actions, else the local checkout).
+let buildSha = process.env.RENDER_GIT_COMMIT || process.env.GITHUB_SHA || '';
+if (!buildSha) { try { buildSha = execSync('git rev-parse HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { buildSha = 'unknown'; } }
+writeFileSync(join(out, 'build.txt'), `${buildSha}\n`);
 
 // llms.txt (plain-language index for AI assistants)
 const svcLine = (s) => `- [${s.name}](${site.url}/${s.slug}.html): ${s.summary} ${s.scope === 'national' ? 'Nationwide.' : 'Washington State.'}`;

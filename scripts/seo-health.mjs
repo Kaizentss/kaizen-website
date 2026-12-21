@@ -218,18 +218,22 @@ async function get(url, ua = BROWSER_UA) {
   }
 }
 
-/** After a push: wait until the live site serves this build's sitemap.xml and robots.txt. */
+/** After a push: wait until the live site serves this build (dist/build.txt = commit SHA).
+ *  Sitemap/robots alone can't tell: a CSS, JS or photo-only push leaves them unchanged.
+ *  If the commit never shows up, the check fails rather than test the previous deploy. */
 async function waitForDeploy(seconds) {
   section = 'Deploy';
-  const sm = readFileSync(join(dist, 'sitemap.xml'), 'utf8').trim();
-  const rb = readFileSync(join(dist, 'robots.txt'), 'utf8').trim();
+  const want = existsSync(join(dist, 'build.txt')) ? readFileSync(join(dist, 'build.txt'), 'utf8').trim() : '';
+  if (!want || want === 'unknown') return fail('dist/build.txt has no commit SHA; cannot tell which deploy is live');
   const deadline = Date.now() + seconds * 1000;
+  let seen = '';
   while (Date.now() < deadline) {
-    const [a, b] = await Promise.all([get(`${origin}/sitemap.xml`), get(`${origin}/robots.txt`)]);
-    if (a.body.trim() === sm && b.body.trim().endsWith(rb)) return pass('live site serves this build (sitemap.xml and robots.txt match)');
-    await new Promise((r) => setTimeout(r, 20000));
+    const r = await get(`${origin}/build.txt`);
+    seen = r.status === 200 ? r.body.trim() : `HTTP ${r.status}`;
+    if (seen === want) return pass(`live site serves this build (build.txt = ${want.slice(0, 7)})`);
+    await new Promise((res) => setTimeout(res, 20000));
   }
-  warn(`live site still not serving this build after ${seconds}s; results below may describe the previous deploy`);
+  fail(`live site not serving commit ${want.slice(0, 7)} after ${seconds}s (build.txt: ${seen.slice(0, 12)}); a newer push may have superseded it, or the Render deploy failed`);
 }
 
 async function liveChecks() {

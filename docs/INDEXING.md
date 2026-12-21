@@ -29,6 +29,10 @@ node scripts/indexnow.mjs --all --dry-run                                   # li
 
 Manual full IndexNow submission (one-off, e.g. after a relaunch): GitHub > Actions > "SEO health and IndexNow" > Run workflow > tick `submit_all`.
 
+Resend chosen URLs (e.g. a submission that failed): same Run workflow form, put the full URLs, space-separated, in `urls`.
+
+After a push the live check first waits (up to 15 min) until https://kaizen-automotive.com/build.txt shows the pushed commit SHA. If it never does, the run fails: the Render deploy failed or a newer push replaced it.
+
 ## Monitoring (monthly, 15 minutes)
 
 1. Google Search Console > Pages: "Discovered/Crawled - currently not indexed" and "Duplicate, Google chose different canonical". Inspect any priority page listed.
