@@ -247,7 +247,11 @@ async function liveChecks() {
   const probe = `${origin}/remote.html`;
   const uaFor = (b) => `Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; ${b}/1.0; +https://example.com/bot)`;
   const probes = await pool(SEARCH_BOTS, 4, async (b) => ({ b, r: await get(probe, uaFor(b.ua)) }));
-  check('search and AI-answer crawler user agents are not blocked at the edge', probes.filter((x) => x.r.status !== 200).map((x) => `${x.b.ua} (${x.b.use}) gets HTTP ${x.r.status}`));
+  check('search and AI-answer crawler user agents are not blocked at the edge', probes.filter((x) => x.r.status !== 200 && !x.b.edgeAllowedByIpOnly).map((x) => `${x.b.ua} (${x.b.use}) gets HTTP ${x.r.status}`));
+  for (const x of probes.filter((p) => p.b.edgeAllowedByIpOnly)) {
+    if (x.r.status === 200) pass(`${x.b.ua} answers 200`);
+    else warn(`${x.b.ua} gets HTTP ${x.r.status} from this IP; Cloudflare only lets it through from the crawler's published IPs (custom rule), so this probe cannot confirm it`);
+  }
   const tprobes = await pool(TRAINING_BOTS, 4, async (b) => ({ b, r: await get(probe, uaFor(b)) }));
   const blockedTrain = tprobes.filter((x) => x.r.status === 403).map((x) => x.b);
   pass(`training crawlers blocked at the edge: ${blockedTrain.join(', ') || 'none'} (expected ${site.crawlers.allowAiTraining ? 'none' : 'some or all'})`);
