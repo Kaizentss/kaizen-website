@@ -1,8 +1,8 @@
 import { html } from '../lib/html.mjs';
-import { layout, breadcrumb, button, requestHref, verifyBox, url, photo, addrLink, phoneButton } from './layout.mjs';
+import { layout, breadcrumb, button, requestHref, verifyBox, faqList, url, photo, addrLink, phoneButton } from './layout.mjs';
 import { site } from '../data/site.mjs';
 import { gallerySets } from '../data/gallery.mjs';
-import { breadcrumbs, webPage } from '../lib/schema.mjs';
+import { breadcrumbs, webPage, service as serviceLd, faqPage } from '../lib/schema.mjs';
 import { connSvg, connTabs } from './remote-connect.mjs';
 
 /** One service tab page: Remote, Mobile or Mail-in. */
@@ -78,6 +78,16 @@ export function categoryPage(c) {
     <h2 class="h2" id="steps-h">How mail-in works</h2>
     <ol class="big-steps big-steps--4">${c.steps.map((st, i) => html`<li><span class="big-steps__n">${String(i + 1).padStart(2, '0')}</span><strong>${st.t}</strong><span>${st.d}</span></li>`)}</ol>
   </section>` : ''}
+
+  ${c.faqs?.length ? html`<section class="svc__block cat__faq" aria-labelledby="faq-h">
+    <h2 class="h2" id="faq-h">Questions</h2>
+    ${faqList(c.faqs, 'faq', { openFirst: false })}
+  </section>` : ''}
 </div>`;
-  return layout({ path, title: c.metaTitle, description: c.metaDescription, body, current: 'services', schema: [webPage({ path, title: c.metaTitle, description: c.metaDescription }), breadcrumbs(crumbs)] });
+  return layout({ path, title: c.metaTitle, description: c.metaDescription, body, current: 'services', schema: [
+    webPage({ path, title: c.metaTitle, description: c.metaDescription }),
+    breadcrumbs(crumbs),
+    ...(c.service ? [serviceLd({ slug: c.slug, name: c.service.name, lede: c.metaDescription, scope: c.service.scope, audience: c.service.audience })] : []),
+    ...(c.faqs?.length ? [faqPage(c.faqs)] : []),
+  ] });
 }
