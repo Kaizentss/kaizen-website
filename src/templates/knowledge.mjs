@@ -11,6 +11,8 @@ export const TYPE_LABELS = {
   faq: 'FAQ',
 };
 
+const TYPE_PLURALS = { requirements: 'Programming requirements' };
+
 const fmtDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
 export function knowledgeIndex(articles) {
@@ -22,12 +24,12 @@ export function knowledgeIndex(articles) {
   ${breadcrumb(crumbs)}
   <p class="eyebrow">Kaizen Technical Knowledge Center</p>
   <h1 class="h1">Programming, cloning and diagnostics, explained.</h1>
-  <p class="lede">Technical guides, programming requirements and anonymized case studies from Kaizen's work on modern vehicles. Written for technicians and shop owners.</p>
+  <p class="lede">Technical guides and programming requirements for modern vehicles. Written for technicians and shop owners.</p>
 </div></section>
 <section class="section section--tight"><div class="wrap">
-  ${verifyBox(['Case studies are the highest-value content for search and AI citation. Add real, anonymized cases (no full VINs, no customer names) using docs/CONTENT-GUIDE.md. None have been invented.'], 'Case studies')}
+  ${verifyBox(['On hold (management directive 2026-12-20): no new articles and no case studies without explicit management approval.'], 'Knowledge Center')}
   ${types.map((t) => html`<div class="kc-group">
-    <h2 class="h2">${TYPE_LABELS[t]}s</h2>
+    <h2 class="h2">${TYPE_PLURALS[t] || TYPE_LABELS[t] + 's'}</h2>
     <ul class="article-cards">${articles.filter((a) => a.type === t).map((a) => html`<li><a href="${a.path}">
       <span class="article-cards__type">${a.typeLabel}${a.makes?.length ? html` · ${a.makes.join(', ')}` : ''}</span>
       <h3 class="article-cards__title">${a.title}</h3>
@@ -37,7 +39,7 @@ export function knowledgeIndex(articles) {
   </div>`)}
 </div></section>`;
   const title = 'Technical Knowledge Center | Kaizen Automotive';
-  const description = 'Technical guides, OEM programming requirements, module compatibility notes and anonymized case studies on remote programming, module cloning and electrical diagnostics.';
+  const description = 'Technical guides and OEM programming requirements on remote programming, module cloning and electrical diagnostics.';
   return layout({
     path, title, description, body, current: 'knowledge',
     schema: [webPage({ path, title, description, type: 'CollectionPage' }), breadcrumbs(crumbs), {

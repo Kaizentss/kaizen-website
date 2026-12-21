@@ -313,8 +313,15 @@
   if (!root || !stage) return;
   var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-conn-tab]'));
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var i = 0, timer = null;
+  var i = 0, timer = null, loaded = false;
+  // Hidden setups' photos wait for window load so the first scene and the heading paint first.
+  function loadAll() {
+    if (loaded) return; loaded = true;
+    Array.prototype.forEach.call(stage.querySelectorAll('image[data-href]'), function (img) { img.setAttribute('href', img.getAttribute('data-href')); img.removeAttribute('data-href'); });
+  }
+  if (document.readyState === 'complete') loadAll(); else window.addEventListener('load', loadAll);
   function show(k) {
+    loadAll();
     i = k; stage.setAttribute('data-active', tabs[k].getAttribute('data-conn-tab'));
     tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === k ? 'true' : 'false'); });
   }
