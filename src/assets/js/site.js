@@ -63,11 +63,43 @@
     Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) tio.observe(el); });
   }
 
+  /* ---------- Lead source (first and latest visit source, kept in this browser only) ----------
+     Source = utm_source, else "google-ads" (gclid) / "microsoft-ads" (msclkid), else the referring
+     site's host, else "direct". Sent with every tracked click so GA4 can report Request Service,
+     call and text clicks by AI assistant, search engine, ad or referral. Nothing leaves the page
+     except as GA4 event parameters; the ReggiePay link is not changed. */
+  var leadSource = (function () {
+    var first = null, last = null;
+    try {
+      var q = new URLSearchParams(location.search);
+      var ref = '';
+      try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch (err) { ref = ''; }
+      if (ref === location.hostname.replace(/^www\./, '')) ref = '';
+      var src = q.get('utm_source') || (q.get('gclid') ? 'google-ads' : '') || (q.get('msclkid') ? 'microsoft-ads' : '') || ref;
+      var now = { src: (src || 'direct').toLowerCase().slice(0, 100), lp: location.pathname.slice(0, 100) };
+      first = JSON.parse(localStorage.getItem('kz_first') || 'null');
+      if (!first) { first = now; localStorage.setItem('kz_first', JSON.stringify(first)); }
+      last = JSON.parse(sessionStorage.getItem('kz_last') || 'null');
+      if (!last || src) { last = now; sessionStorage.setItem('kz_last', JSON.stringify(last)); }
+    } catch (err) { /* storage blocked: send nothing extra */ }
+    return { first: first, last: last };
+  })();
+
   /* ---------- Conversion events (Google Ads / GA4) ---------- */
   document.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('[data-track]');
     if (!el || typeof window.gtag !== 'function') return;
-    window.gtag('event', el.getAttribute('data-track') === 'phone' ? 'click_to_call' : 'cta_click', { event_label: el.getAttribute('data-track'), link_url: el.href || '' });
+    var track = el.getAttribute('data-track');
+    var href = el.href || '';
+    var p = { event_label: track, link_url: href };
+    if (leadSource.first) { p.first_source = leadSource.first.src; p.first_landing_page = leadSource.first.lp; }
+    if (leadSource.last) { p.lead_source = leadSource.last.src; p.landing_page = leadSource.last.lp; }
+    // Off production the GA4 config's debug_mode is not carried onto events, so mark each one
+    // (shows in DebugView; the GA4 property also drops preview/localhost hostnames).
+    if (window.kzProd === false) p.debug_mode = true;
+    window.gtag('event', track === 'phone' ? 'click_to_call' : 'cta_click', p);
+    if (track === 'sms') window.gtag('event', 'click_to_text', p);
+    if (href.indexOf('reggiepay.app/') !== -1) window.gtag('event', 'request_service_click', p);
   });
 
   /* ---------- Photo lightbox (Our Work): opens at the clicked photo, left/right within its section ---------- */
