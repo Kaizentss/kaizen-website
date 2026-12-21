@@ -1,0 +1,85 @@
+# SEO health check + IndexNow.
+#  - pull requests: build, then check the build (fails the PR on SEO failures)
+#  - push to main:  wait for Render to publish, send only added/changed/removed URLs
+#                   to IndexNow, then check the live site
+#  - every Monday:  live check (a failure emails the repo owner)
+#  - manual run:    live check; tick "submit_all" to send every sitemap URL once
+name: SEO health and IndexNow
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 15 * * 1'
+  workflow_dispatch:
+    inputs:
+      submit_all:
+        description: Send every sitemap URL to IndexNow (one-off, e.g. after a relaunch)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/build.mjs
+      - run: node scripts/check.mjs
+      - run: node scripts/seo-health.mjs --report seo-build.md
+      - if: always()
+        run: cat seo-build.md >> "$GITHUB_STEP_SUMMARY" || true
+
+  live:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Build this commit
+        run: node scripts/build.mjs && node scripts/seo-health.mjs --report seo-build.md --no-fail
+      - name: Build the previous commit (to find what changed)
+        if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
+        run: |
+          git worktree add --detach /tmp/prev "${{ github.event.before }}"
+          (cd /tmp/prev && node scripts/build.mjs)
+      - name: IndexNow, changed URLs only
+        if: github.event_name == 'push'
+        run: node scripts/indexnow.mjs --diff /tmp/prev/dist dist --wait --log indexnow-log.json
+      - name: IndexNow, every sitemap URL (manual)
+        if: github.event_name == 'workflow_dispatch' && inputs.submit_all
+        run: node scripts/indexnow.mjs --all --log indexnow-log.json
+      - name: Live SEO health check
+        if: always()
+        run: node scripts/seo-health.mjs --live --report seo-live.md --json seo-live.json
+      - name: Report
+        if: always()
+        run: |
+          { [ -f indexnow-log.json ] && { echo '## IndexNow'; echo '```json'; cat indexnow-log.json; echo '```'; }; cat seo-live.md seo-build.md 2>/dev/null; } >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-report-${{ github.run_id }}
+          path: |
+            seo-live.md
+            seo-live.json
+            seo-build.md
+            indexnow-log.json
+          if-no-files-found: ignore
+          retention-days: 90

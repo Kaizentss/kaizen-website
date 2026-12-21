@@ -97,13 +97,16 @@ export const site = {
   indexNowKey: 'b6f1c3e2a4d84f0e9a7c5b2d1e3f4a6c',
 
   /**
-   * Crawler policy. Search and user-triggered AI fetchers are always allowed.
-   * allowAiTraining controls model-training crawlers (GPTBot, ClaudeBot,
-   * Google-Extended, Applebot-Extended, CCBot, etc.). Default true because
-   * being present in model knowledge supports brand recognition in AI answers.
+   * Crawler policy (bot lists in src/data/crawlers.mjs). Search engines and AI
+   * search / answer crawlers are always allowed.
+   * allowAiTraining: model-training crawlers (GPTBot, ClaudeBot, CCBot, ...).
+   * allowGoogleExtended: Gemini training + grounding outside Google Search.
+   * Both false to match Cloudflare (AI Crawl Control blocks training crawlers at
+   * the edge and its managed robots.txt disallows them). Change both places together.
    */
   crawlers: {
-    allowAiTraining: true,
+    allowAiTraining: false,
+    allowGoogleExtended: false,
   },
 };
 

@@ -33,6 +33,8 @@ import { knowledgeIndex, articlePage, TYPE_LABELS } from '../src/templates/knowl
 import { makePage } from '../src/templates/make.mjs';
 import { makePages, makeHref } from '../src/data/make-pages.mjs';
 import { makes } from '../src/data/makes.mjs';
+import { SEARCH_BOTS, TRAINING_BOTS, GOOGLE_EXTENDED } from '../src/data/crawlers.mjs';
+import { contentHash } from './lib/seo.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = join(root, 'src');
@@ -72,10 +74,13 @@ add('/index.html', homePage({ articles }), { priority: 1.0 });
 add('/services.html', servicesPage(), { priority: 0.9 });
 for (const c of categories) add(`/${c.slug}.html`, categoryPage(c), { priority: 0.9 });
 // Retired service pages: real 301s are in render.yaml (live) and redirects.txt.
-// These stubs also forward visitors on hosts without redirect rules (the preview).
+// Render serves a file that exists before it applies a redirect rule, so the
+// production build must NOT contain these files, or /old-page.html answers 200
+// with a meta refresh instead of a 301. Only the preview (no redirect rules)
+// gets forwarding stubs.
 // Request Service now lives on Reggie (Roy 2026-12-19); keep the old URL forwarding there.
 RETIRED['request-service'] = site.requestUrl;
-for (const [from, to] of Object.entries(RETIRED)) {
+if (PREVIEW) for (const [from, to] of Object.entries(RETIRED)) {
   writeFileSync(join(out, `${from}.html`), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="${/^https?:/.test(to) ? to : site.url + to}"><meta http-equiv="refresh" content="0; url=${to}"></head><body><p><a href="${to}">This page has moved.</a></p></body></html>`);
 }
 for (const s of services) {
@@ -94,10 +99,32 @@ add('/contact.html', contactPage(), { priority: 0.5 });
 add('/privacy.html', privacyPage(), { priority: 0.2 });
 add('/knowledge/', knowledgeIndex(articles), { priority: 0.7 });
 for (const a of articles) add(a.path, articlePage(a), { lastmod: a.updated || a.date, priority: 0.6 });
-// /makes/ itself has no page: forward to the Makes directory (301 in redirects.txt / render dashboard).
-mkdirSync(join(out, 'makes'), { recursive: true });
-writeFileSync(join(out, 'makes/index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Makes</title><meta name="robots" content="noindex"><link rel="canonical" href="${site.url}/manufacturers.html"><meta http-equiv="refresh" content="0; url=/manufacturers.html"></head><body><p><a href="/manufacturers.html">Supported makes</a></p></body></html>`);
+// /makes/ itself has no page: forward to the Makes directory (301 in render.yaml / redirects.txt).
+// Stub only on the preview, for the same reason as the retired pages above.
+if (PREVIEW) mkdirSync(join(out, 'makes'), { recursive: true });
+if (PREVIEW) writeFileSync(join(out, 'makes/index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Makes</title><meta name="robots" content="noindex"><link rel="canonical" href="${site.url}/manufacturers.html"><meta http-equiv="refresh" content="0; url=/manufacturers.html"></head><body><p><a href="/manufacturers.html">Supported makes</a></p></body></html>`);
 add('/404.html', notFoundPage(), { sitemap: false });
+
+// <lastmod> = the day a page's content last changed (scripts/lib/seo.mjs contentHash),
+// recorded in src/data/lastmod.json. A deploy that only changes CSS, JS or the
+// template chrome leaves every date alone. Local builds update the file (commit it
+// with the change); builds on Render or CI never write it and use today's date for
+// a page whose content changed without the file being updated (the health check warns).
+const lastmodFile = join(src, 'data/lastmod.json');
+const lastmodDb = existsSync(lastmodFile) ? JSON.parse(readFileSync(lastmodFile, 'utf8')) : {};
+const nextDb = {};
+let lastmodChanged = 0;
+for (const p of pages.filter((x) => x.sitemap)) {
+  const hash = contentHash(p.html);
+  const prev = lastmodDb[p.path];
+  if (prev && prev.hash === hash) p.lastmod = prev.lastmod;
+  else if (prev) { lastmodChanged++; p.lastmod = today; } // content changed
+  else lastmodChanged++; // new page: its own date (article/make `updated`) or today
+  nextDb[p.path] = { hash, lastmod: p.lastmod };
+}
+const canWrite = !process.env.RENDER && !process.env.CI && !PREVIEW && !REVIEW;
+if (canWrite && JSON.stringify(nextDb) !== JSON.stringify(lastmodDb)) writeFileSync(lastmodFile, JSON.stringify(nextDb, null, 1) + '\n');
+else if (lastmodChanged && !canWrite && !PREVIEW && !REVIEW) console.warn(`lastmod: ${lastmodChanged} page(s) changed but src/data/lastmod.json is not updated (run npm run build locally and commit it).`);
 
 for (const p of pages) {
   const dest = join(out, p.file);
@@ -113,19 +140,26 @@ ${pages.filter((p) => p.sitemap).map((p) => `  <url><loc>${loc(p.path)}</loc><la
 </urlset>
 `);
 
-// robots.txt
-const searchBots = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'DuckDuckBot', 'DuckAssistBot', 'Applebot', 'Amzn-SearchBot', 'MistralAI-User', 'meta-webindexer'];
-const trainingBots = ['GPTBot', 'ClaudeBot', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'meta-externalagent', 'Amazonbot', 'MistralAI-Training'];
+// robots.txt: policy in src/data/crawlers.mjs + site.crawlers. Cloudflare's managed
+// robots.txt (Bot Preference Sync) is prepended in front of this file at the edge; the
+// training rules here must say the same thing as Cloudflare's, or crawlers get both
+// Allow and Disallow for the same bot (the SEO health check fails on that).
+const allowTrain = site.crawlers.allowAiTraining;
+const allowGx = site.crawlers.allowGoogleExtended;
 const robots = PREVIEW
   ? 'User-agent: *\nDisallow: /\n'
   : `# Kaizen Automotive robots.txt
 # Search engines and AI search / answer crawlers: full access.
-${searchBots.map((b) => `User-agent: ${b}`).join('\n')}
+${SEARCH_BOTS.map((b) => `User-agent: ${b.ua}`).join('\n')}
 Allow: /
 
-# AI model-training crawlers: ${site.crawlers.allowAiTraining ? 'allowed' : 'not allowed'} (policy set in src/data/site.mjs).
-${trainingBots.map((b) => `User-agent: ${b}`).join('\n')}
-${site.crawlers.allowAiTraining ? 'Allow: /' : 'Disallow: /'}
+# AI model training: ${allowTrain ? 'allowed' : 'not allowed'}. Does not affect search or AI answers.
+${TRAINING_BOTS.map((b) => `User-agent: ${b}`).join('\n')}
+${allowTrain ? 'Allow: /' : 'Disallow: /'}
+
+# Google-Extended: Gemini training and grounding outside Google Search (not Search or AI Overviews).
+User-agent: ${GOOGLE_EXTENDED}
+${allowGx ? 'Allow: /' : 'Disallow: /'}
 
 User-agent: *
 Allow: /
