@@ -2,6 +2,7 @@ import { html, raw, inline } from '../lib/html.mjs';
 import { photo, layout, breadcrumb, button, requestHref, telLink, smsLink, phoneNote, mailLink, addrLink, serviceRows, verifyBox, ctaBand, url, makeLogo } from './layout.mjs';
 import { national, washington, services, requestTypes, serviceGroups } from '../data/services.mjs';
 import { makes } from '../data/makes.mjs';
+import { makePages, makeHref } from '../data/make-pages.mjs';
 import { site } from '../data/site.mjs';
 import { breadcrumbs, webPage, faqPage } from '../lib/schema.mjs';
 import { tileGrid, serviceTiles } from './home.mjs';
@@ -66,7 +67,9 @@ ${simpleHero({ crumbs, eyebrow: 'Manufacturer directory', title: 'Supported vehi
     <div class="table-wrap"><table class="mfr-table">
       <thead><tr><th scope="col">Make</th><th scope="col">Factory software</th></tr></thead>
       <tbody>${makes.filter((m) => m.origin === o).map((m) => html`<tr>
-        <th scope="row"><span class="mfr-make">${makeLogo(m.name, 'mfr-logo')}<span>${m.full}</span></span></th>
+        <th scope="row">${makePages[m.slug]
+          ? html`<a class="mfr-make mfr-make--link" href="${makeHref(m.slug)}">${makeLogo(m.name, 'mfr-logo')}<span>${m.full}</span></a>`
+          : html`<span class="mfr-make">${makeLogo(m.name, 'mfr-logo')}<span>${m.full}</span></span>`}</th>
         <td>${m.platforms.join(', ')}</td>
       </tr>`)}</tbody>
     </table></div>

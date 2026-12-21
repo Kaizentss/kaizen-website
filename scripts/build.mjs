@@ -30,6 +30,9 @@ import { homePage } from '../src/templates/home.mjs';
 import { servicePage } from '../src/templates/service.mjs';
 import { servicesPage, manufacturersPage, aboutPage, workPage, contactPage, requestPage, privacyPage, notFoundPage } from '../src/templates/pages.mjs';
 import { knowledgeIndex, articlePage, TYPE_LABELS } from '../src/templates/knowledge.mjs';
+import { makePage } from '../src/templates/make.mjs';
+import { makePages, makeHref } from '../src/data/make-pages.mjs';
+import { makes } from '../src/data/makes.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = join(root, 'src');
@@ -80,12 +83,20 @@ for (const s of services) {
   add(`/${s.slug}.html`, servicePage(s, { articles: rel }), { priority: s.scope === 'national' ? 0.9 : 0.8 });
 }
 add('/manufacturers.html', manufacturersPage(), { priority: 0.7 });
+// Manufacturer pages (/makes/<slug>/). lastmod = the page's own `updated` date, not the build date.
+for (const m of makes.filter((x) => makePages[x.slug])) {
+  const p = makePages[m.slug];
+  add(makeHref(m.slug), makePage(m.slug, { articles }), { lastmod: [p.updated, ...articles.filter((a) => a.makes.includes(m.slug)).map((a) => a.updated || a.date)].sort().pop(), priority: 0.8 });
+}
 add('/about.html', aboutPage(), { priority: 0.5 });
 add('/work.html', workPage(), { priority: 0.7 });
 add('/contact.html', contactPage(), { priority: 0.5 });
 add('/privacy.html', privacyPage(), { priority: 0.2 });
 add('/knowledge/', knowledgeIndex(articles), { priority: 0.7 });
 for (const a of articles) add(a.path, articlePage(a), { lastmod: a.updated || a.date, priority: 0.6 });
+// /makes/ itself has no page: forward to the Makes directory (301 in redirects.txt / render dashboard).
+mkdirSync(join(out, 'makes'), { recursive: true });
+writeFileSync(join(out, 'makes/index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Makes</title><meta name="robots" content="noindex"><link rel="canonical" href="${site.url}/manufacturers.html"><meta http-equiv="refresh" content="0; url=/manufacturers.html"></head><body><p><a href="/manufacturers.html">Supported makes</a></p></body></html>`);
 add('/404.html', notFoundPage(), { sitemap: false });
 
 for (const p of pages) {
@@ -140,6 +151,9 @@ ${services.filter((s) => s.scope === 'national').map(svcLine).join('\n')}
 
 ## Washington State services
 ${services.filter((s) => s.scope === 'wa').map(svcLine).join('\n')}
+
+## Manufacturer pages
+${makes.filter((m) => makePages[m.slug]).map((m) => `- [${m.name}](${site.url}${makeHref(m.slug)}): ${makePages[m.slug].metaDescription}`).join('\n')}
 
 ## Reference
 - [All services](${site.url}/services.html)

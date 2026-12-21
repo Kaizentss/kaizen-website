@@ -4,10 +4,11 @@
  * them, and do not mention unsupported makes anywhere on the site).
  *
  * `platforms` names each manufacturer's own service software as publicly
- * documented by the OEM. `kaizenVerified` can hold job-level capabilities
- * once Kaizen wants a dedicated page per make.
+ * documented by the OEM. Makes with a dedicated page (/makes/<slug>/) are
+ * defined in src/data/make-pages.mjs.
  */
-const m = (name, origin, platforms, group = '') => ({ name, full: group ? `${name} (${group})` : name, origin, platforms, kaizenVerified: [] });
+export const makeSlug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const m = (name, origin, platforms, group = '') => ({ name, slug: makeSlug(name), full: group ? `${name} (${group})` : name, origin, platforms, kaizenVerified: [] });
 
 export const makes = [
   // Domestic
@@ -15,8 +16,8 @@ export const makes = [
   m('GMC', 'Domestic', ['Techline Connect', 'GDS2', 'SPS2'], 'GM'),
   m('Buick', 'Domestic', ['Techline Connect', 'GDS2', 'SPS2'], 'GM'),
   m('Cadillac', 'Domestic', ['Techline Connect', 'GDS2', 'SPS2'], 'GM'),
-  m('Ford', 'Domestic', ['FDRS', 'IDS (legacy)']),
-  m('Lincoln', 'Domestic', ['FDRS', 'IDS (legacy)'], 'Ford'),
+  m('Ford', 'Domestic', ['FDRS', 'FJDS', 'IDS (legacy)']),
+  m('Lincoln', 'Domestic', ['FDRS', 'FJDS', 'IDS (legacy)'], 'Ford'),
   m('Chrysler', 'Domestic', ['wiTECH 2.0'], 'Stellantis'),
   m('Dodge', 'Domestic', ['wiTECH 2.0'], 'Stellantis'),
   m('Jeep', 'Domestic', ['wiTECH 2.0'], 'Stellantis'),
@@ -65,3 +66,4 @@ export const makes = [
 ].sort((a, b) => a.name.localeCompare(b.name, "en", { sensitivity: "base" }));
 
 export const makeNames = makes.map((x) => x.name);
+export const makeBySlug = Object.fromEntries(makes.map((x) => [x.slug, x]));
