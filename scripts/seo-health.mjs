@@ -5,6 +5,7 @@
  *   npm run seo                      check the build in dist/ (runs in every `npm run build`)
  *   npm run seo:live                 check https://kaizen-automotive.com as crawlers see it
  *   node scripts/seo-health.mjs --live https://example.com --report seo-report.md --json seo-report.json
+ *   add --wait-for-deploy [seconds] to first wait until the live site serves this build (CI after a push)
  *
  * Each check prints PASS, WARN or FAIL. Exit code 1 if anything FAILs
  * (use --no-fail to always exit 0). Live mode needs network access.
@@ -217,7 +218,22 @@ async function get(url, ua = BROWSER_UA) {
   }
 }
 
+/** After a push: wait until the live site serves this build's sitemap.xml and robots.txt. */
+async function waitForDeploy(seconds) {
+  section = 'Deploy';
+  const sm = readFileSync(join(dist, 'sitemap.xml'), 'utf8').trim();
+  const rb = readFileSync(join(dist, 'robots.txt'), 'utf8').trim();
+  const deadline = Date.now() + seconds * 1000;
+  while (Date.now() < deadline) {
+    const [a, b] = await Promise.all([get(`${origin}/sitemap.xml`), get(`${origin}/robots.txt`)]);
+    if (a.body.trim() === sm && b.body.trim().endsWith(rb)) return pass('live site serves this build (sitemap.xml and robots.txt match)');
+    await new Promise((r) => setTimeout(r, 20000));
+  }
+  warn(`live site still not serving this build after ${seconds}s; results below may describe the previous deploy`);
+}
+
 async function liveChecks() {
+  if (opt('--wait-for-deploy')) await waitForDeploy(Number(opt('--wait-for-deploy')) || 900);
   section = 'Live robots.txt';
   const rb = await get(`${origin}/robots.txt`);
   if (rb.status !== 200) fail(`robots.txt answered ${rb.status}`);

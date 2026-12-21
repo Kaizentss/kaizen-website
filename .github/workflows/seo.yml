@@ -67,7 +67,7 @@ jobs:
         run: node scripts/indexnow.mjs --all --log indexnow-log.json
       - name: Live SEO health check
         if: always()
-        run: node scripts/seo-health.mjs --live --report seo-live.md --json seo-live.json
+        run: node scripts/seo-health.mjs --live ${{ github.event_name == 'push' && '--wait-for-deploy 900' || '' }} --report seo-live.md --json seo-live.json
       - name: Report
         if: always()
         run: |
