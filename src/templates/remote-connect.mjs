@@ -81,7 +81,7 @@ const zoom = (kind, [zx, zy]) => `
 const setups = [
   {
     id: 'pc', tab: 'Laptop + Ethernet', car: 'tesla', plug: 'enet',
-    device: `<image href="/assets/hero/laptop-toolbox.webp" x="880" y="440" width="380" height="312" class="conn__photo"/>`,
+    device: `<image href="/assets/hero/laptop-toolbox.webp" x="860" y="440" width="410" height="301" class="conn__photo"/>`,
     devNet: [900, 470], nameAt: [1070, 790], name: 'Windows laptop',
     // real ENET cable (Roy's photo): OBD plug end toward the car
     kit: `<image href="/assets/hero/hw-enet.webp" x="905" y="830" width="190" height="192" class="conn__photo"/>`,
@@ -89,7 +89,7 @@ const setups = [
   },
   {
     id: 'oem', tab: 'Laptop + OEM VCI', car: 'bmw', plug: 'vci',
-    device: `<image href="/assets/hero/laptop-ista.webp" x="880" y="440" width="380" height="312" class="conn__photo"/>`,
+    device: `<image href="/assets/hero/laptop-ista.webp" x="860" y="440" width="410" height="301" class="conn__photo"/>`,
     devNet: [900, 470], nameAt: [1070, 790], name: 'Windows laptop',
     kit: `<image href="/assets/hero/hw-icom.webp" x="905" y="808" width="230" height="254" class="conn__photo"/>`,
     kitIn: [1040, 750, 1062, 820], kitOut: [911, 930], kitName: ['BMW ICOM Next', 1050, 1060],
