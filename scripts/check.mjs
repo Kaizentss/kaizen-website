@@ -20,7 +20,7 @@ const warns = [];
 const walk = (d) => readdirSync(d).flatMap((f) => { const p = join(d, f); return statSync(p).isDirectory() ? walk(p) : [p]; });
 const files = walk(dist).filter((f) => f.endsWith('.html'));
 
-const LEGACY = ['index.html', 'electrical-diagnostics.html', 'key-programming.html', 'module-cloning.html', 'remote-diagnostics.html'];
+const LEGACY = ['index.html', 'electrical-diagnostics.html', 'key-programming.html', 'module-cloning.html']; // remote-diagnostics.html is a 301 (render.yaml)
 for (const l of LEGACY) if (!existsSync(join(dist, l))) errors.push(`legacy URL missing: /${l}`);
 
 const resolveHref = (from, href) => {

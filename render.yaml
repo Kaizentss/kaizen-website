@@ -105,3 +105,10 @@ services:
       - type: redirect
         source: /request-service.html
         destination: https://reggiepay.app/r/1fc1f358263346ea914d3e67fe32b1f0
+      # /makes has no page of its own (Makes directory is /manufacturers.html).
+      - type: redirect
+        source: /makes
+        destination: /manufacturers.html
+      - type: redirect
+        source: /makes/
+        destination: /manufacturers.html
