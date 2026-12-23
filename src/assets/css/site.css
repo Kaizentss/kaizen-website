@@ -1481,6 +1481,8 @@ a.mfr-make--link:hover span, a.mfr-make--link:focus-visible span { text-decorati
 ul.price-list > li { position: relative; }
 .price__anchor { position: absolute; top: 0; scroll-margin-top: calc(var(--header-h) + 16px); }
 .price__from .price__plus { display: block; text-align: right; }
+p.price-exclusive { margin: 1.25rem 0 1.75rem; max-width: 62ch; line-height: 1.5; color: var(--text); }
+.price-exclusive strong { color: var(--hi); }
 .price-need { margin: 0 0 1.5rem; padding: .9rem 1.15rem; background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--red); border-radius: var(--radius); font-weight: 600; line-height: 1.45; color: var(--hi); }
 .price-hero { color: var(--red); font-weight: 750; }
 .price-cols + .svc__block { margin-top: clamp(2.5rem, 2rem + 3vw, 4.5rem); }
