@@ -36,6 +36,8 @@ export const categories = [
     },
     // Hero = animated connection diagram (Roy 2026-12-20), replaces the cluster photo.
     heroDiagram: true,
+    // Under the connection tabs; opens /remote-pricing.html (Roy 2026-12-23).
+    pricingTab: 'Programming Pricing',
     kit: {
       needs: [
         { or: 'Option 1', t: 'Autel tablet with Remote Expert', d: 'With its VCI and a USB cable.' },

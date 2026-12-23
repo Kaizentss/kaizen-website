@@ -1443,3 +1443,53 @@ a.mfr-make--link:hover span, a.mfr-make--link:focus-visible span { text-decorati
 .mk .h3 { margin-top: 1.6rem; }
 .mk-cta .mk-contact { margin-top: 1rem; }
 .mk-more { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 1rem; }
+
+/* Programming Pricing (Roy 2026-12-23): tab under the Remote connection tabs, and /remote-pricing.html */
+.conn__tab--price { display: inline-flex; align-items: center; gap: .55rem; margin-top: .6rem; padding: .7rem 1.15rem; color: #14262d; background: #fff; border-color: #fff; text-decoration: none; }
+.conn__tab--price svg { width: 14px; height: 14px; transition: transform .3s var(--ease); }
+.conn__tab--price:hover svg { transform: translateX(3px); }
+
+.price-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.price-list { list-style: none; display: grid; gap: 12px; }
+.price { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.price[open] { border-color: var(--red); }
+.price__head { display: grid; grid-template-columns: minmax(0, 1fr) auto 14px; align-items: center; gap: .35rem 1rem; padding: 1rem 1.15rem; cursor: pointer; list-style: none; }
+.price__head::-webkit-details-marker { display: none; }
+.price__logos { grid-column: 1; display: flex; flex-wrap: wrap; gap: .35rem .8rem; }
+.price__logo { width: 50px; height: 32px; object-fit: contain; }
+.price__name { grid-column: 1; font-size: var(--fs-1); font-weight: 650; line-height: 1.35; color: var(--hi); }
+.price__from { grid-column: 2; grid-row: 1 / span 2; font-size: var(--fs-3); font-weight: 750; color: var(--hi); white-space: nowrap; }
+.price__from small { font-size: var(--fs-0); font-weight: 500; color: var(--muted); }
+.price__head .faq__icon { grid-column: 3; grid-row: 1 / span 2; }
+.price[open] .faq__icon::after { transform: rotate(0); }
+.price__body { padding: 0 1.15rem 1.25rem; }
+.price__body .btn { width: 100%; justify-content: center; margin-top: 1rem; }
+.price__rows { list-style: none; }
+.price__rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 1.25rem; padding: .8rem 0; border-top: 1px solid var(--line); }
+.price__what { min-width: 0; line-height: 1.4; }
+.price__what strong { display: block; color: var(--hi); }
+.price__what > span { font-size: var(--fs-1); }
+.price__rows small { display: block; font-size: var(--fs-0); font-weight: 400; color: var(--muted); }
+.price__amt { flex: none; max-width: 45%; text-align: right; font-size: var(--fs-3); font-weight: 750; line-height: 1.25; color: var(--hi); }
+.price__rows--card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: .25rem 1.15rem; }
+.price__rows--card li:first-child { border-top: 0; }
+.price-policy__h { max-width: none; }
+.price-policy { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 2.5rem; margin: 1.5rem 0 0; }
+.price-policy dt { font-weight: 700; color: var(--hi); }
+.price-policy dd { margin: .25rem 0 0; font-size: var(--fs-1); color: var(--muted); line-height: 1.5; }
+.price-end { margin: 3rem 0 1.5rem; }
+ul.price-list > li { position: relative; }
+.price__anchor { position: absolute; top: 0; scroll-margin-top: calc(var(--header-h) + 16px); }
+.price__from .price__plus { display: block; text-align: right; }
+.price-hero { color: var(--red); font-weight: 750; }
+.price-cols + .svc__block { margin-top: clamp(2.5rem, 2rem + 3vw, 4.5rem); }
+.mk-price { margin-top: 1.25rem; font-weight: 650; }
+/* The header button is inside the menu on small screens, so keep one on screen while prices scroll. */
+.price-bar { display: none; }
+@media (max-width: 1120px) {
+  .price-bar { display: block; position: sticky; bottom: 0; z-index: 50; padding: .7rem var(--gutter) calc(.7rem + env(safe-area-inset-bottom)); background: var(--chrome); }
+  .price-bar .btn { width: 100%; justify-content: center; }
+}
+@media (max-width: 760px) {
+  .price-cols, .price-policy { grid-template-columns: minmax(0, 1fr); }
+}
