@@ -1,6 +1,7 @@
 import { html, raw, inline } from '../lib/html.mjs';
 import { site, year } from '../data/site.mjs';
 import { national, washington, bySlug } from '../data/services.mjs';
+import { collision, COLLISION_PATH } from '../data/collision.mjs';
 import { categories } from '../data/categories.mjs';
 import { abs, graph, organization, website } from '../lib/schema.mjs';
 import { manifest, alt as photoAlt } from '../data/photos.mjs';
@@ -85,7 +86,7 @@ function header(current) {
         <li class="nav__item nav__item--menu">
           <button class="nav__trigger" type="button" aria-expanded="false" aria-controls="nav-services"${current === 'services' ? raw(' data-current') : ''}>Services<svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
           <div class="nav__panel nav__panel--narrow" id="nav-services">
-            <ul class="nav__list nav__list--one">${categories.map((c) => html`<li><a href="${url(c.slug)}"><span class="nav__name">${c.name}</span><span class="nav__sum">${c.navSum}</span></a></li>`)}</ul>
+            <ul class="nav__list nav__list--one">${categories.map((c) => html`<li><a href="${url(c.slug)}"><span class="nav__name">${c.name}</span><span class="nav__sum">${c.navSum}</span></a></li>${c.id === 'mobile' ? html`<li><a href="${COLLISION_PATH}"><span class="nav__name">${collision.navName}</span><span class="nav__sum">${collision.navSum}</span></a></li>` : ''}`)}</ul>
             <a class="nav__all" href="/services.html">All services</a>
           </div>
         </li>
@@ -122,7 +123,7 @@ function footer() {
       </div>
       <div class="site-footer__col">
         <h2 class="site-footer__h">Washington State</h2>
-        <ul>${washington.map((s) => html`<li><a href="${url(s.slug)}">${s.navTitle || s.name}</a></li>`)}</ul>
+        <ul><li><a href="${COLLISION_PATH}">${collision.navName}</a></li>${washington.map((s) => html`<li><a href="${url(s.slug)}">${s.navTitle || s.name}</a></li>`)}</ul>
         <h2 class="site-footer__h site-footer__h--gap">Company</h2>
         <ul>
           <li><a href="/about.html">About Kaizen</a></li>

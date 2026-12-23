@@ -1499,3 +1499,28 @@ p.price-exclusive { margin: 1.25rem 0 1.75rem; max-width: 62ch; line-height: 1.5
 @media (max-width: 760px) {
   .price-cols, .price-policy { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Collision sublet (Roy 2026-12-23): link band + /collision-sublet-services.html */
+.cband { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); margin: 12px 0 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; text-decoration: none; color: inherit; }
+.cband:hover { border-color: var(--red); }
+.cat > .cband { margin: 0 0 2rem; }
+.svc > .svc__block > .cband { margin-top: 0; }
+.cband__img { display: block; position: relative; min-height: 220px; overflow: hidden; }
+.cband__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+.cband__text { display: grid; align-content: center; justify-items: start; gap: .6rem; padding: clamp(1.25rem, 1rem + 1.5vw, 2.5rem); }
+.cband__text strong { font-size: var(--fs-4, 1.75rem); font-stretch: 112%; line-height: 1.1; color: var(--hi); }
+.cband__text > span { color: var(--muted); line-height: 1.5; max-width: 46ch; }
+.cband__text > .cband__go { color: var(--hi); font-weight: 650; border-bottom: 2px solid var(--red); }
+.cat__note { margin: .9rem 0 0; line-height: 1.5; color: var(--muted); }
+.cat__end { margin-top: 2rem; }
+.cat__items + .svc__block { margin-top: clamp(2.5rem, 2rem + 3vw, 4.5rem); }
+.regions { margin: 1.5rem 0 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+.regions > div { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: .25rem 1.5rem; padding: .95rem 1.25rem; border-top: 1px solid var(--line); }
+.regions > div:first-child { border-top: 0; }
+.regions dt { font-weight: 700; color: var(--hi); }
+.regions dd { margin: 0; color: var(--text); }
+@media (max-width: 760px) {
+  .cband { grid-template-columns: minmax(0, 1fr); }
+  .cband__img { min-height: 0; aspect-ratio: 16 / 10; }
+  .regions > div { grid-template-columns: minmax(0, 1fr); }
+}

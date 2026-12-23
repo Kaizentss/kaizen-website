@@ -58,10 +58,10 @@ const D = '2026-12-21';
 
 export const makePages = {
   bmw: {
-    updated: D,
-    metaTitle: 'BMW Module Programming, Coding & DME/FEM Cloning | Kaizen',
+    updated: '2026-12-23',
+    metaTitle: 'BMW ISTA Programming, Coding & DME/FEM Cloning | Kaizen',
     metaDescription: 'BMW programming and coding with ISTA, DME and FEM/BDC cloning, board-level work and ADAS calibration. Remote nationwide, mobile in Washington, mail-in.',
-    h1: 'BMW programming, coding and module cloning',
+    h1: 'BMW ISTA programming, coding and module cloning',
     lede: 'ISTA programming and coding, DME and FEM work on the bench, and BMW calibrations.',
     overview: [
       'Kaizen programs, codes and initializes BMW control units with BMW\'s own ISTA software, the same diagnosis and programming platform BMW dealers use. Most jobs start with a full vehicle test and the vehicle order (FA), so the replacement unit is programmed and coded to the car it is going into.',
@@ -116,10 +116,10 @@ export const makePages = {
   },
 
   'mercedes-benz': {
-    updated: D,
-    metaTitle: 'Mercedes-Benz Programming, SCN Coding & Module Cloning | Kaizen',
+    updated: '2026-12-23',
+    metaTitle: 'Mercedes-Benz XENTRY Programming & SCN Coding | Kaizen',
     metaDescription: 'Mercedes-Benz programming, SCN coding and diagnostics with XENTRY and DAS, module cloning and pre/post-repair scans. Remote nationwide, mobile in Washington.',
-    h1: 'Mercedes-Benz programming, coding and diagnostics',
+    h1: 'Mercedes-Benz XENTRY programming, coding and diagnostics',
     lede: 'XENTRY and DAS programming, SCN coding, quick tests and module cloning.',
     overview: [
       'Kaizen diagnoses, programs and codes Mercedes-Benz control units with XENTRY Diagnosis, and with DAS for older models. Every job starts with a quick test of all control units, which also serves as the pre-repair scan.',
@@ -163,10 +163,10 @@ export const makePages = {
   },
 
   toyota: {
-    updated: D,
-    metaTitle: 'Toyota Programming, Techstream & ADAS Calibration | Kaizen',
+    updated: '2026-12-23',
+    metaTitle: 'Toyota Techstream Programming & ADAS Calibration | Kaizen',
     metaDescription: 'Toyota ECU programming, calibration updates and Toyota Safety Sense calibrations with Techstream and GTS+, plus module cloning. Remote nationwide, mobile in WA.',
-    h1: 'Toyota programming, calibration and diagnostics',
+    h1: 'Toyota Techstream programming, calibration and diagnostics',
     lede: 'Techstream and GTS+ programming, Toyota Safety Sense calibrations and diagnostics.',
     overview: [
       'Kaizen programs, updates and diagnoses Toyota vehicles with Techstream and GTS+, Toyota\'s own service software. Kaizen\'s founder is a Toyota Master Diagnostic Technician.',
@@ -209,10 +209,10 @@ export const makePages = {
   },
 
   lexus: {
-    updated: D,
-    metaTitle: 'Lexus Programming, Smart Keys & ADAS Calibration | Kaizen',
+    updated: '2026-12-23',
+    metaTitle: 'Lexus Techstream Programming, Smart Keys & ADAS | Kaizen',
     metaDescription: 'Lexus ECU programming, smart key registration and Lexus Safety System+ calibrations with Techstream and GTS+. Remote nationwide, mobile in Washington.',
-    h1: 'Lexus programming, keys and calibration',
+    h1: 'Lexus Techstream programming, keys and calibration',
     lede: 'Techstream programming, smart keys and Lexus Safety System+ calibrations.',
     overview: [
       'Kaizen programs and diagnoses Lexus vehicles with Techstream and GTS+, the same Toyota software Lexus dealers use. Lexus uses Toyota control unit architecture, so calibration updates, module replacement and network diagnostics follow Toyota procedures.',
@@ -308,10 +308,10 @@ export const makePages = {
   },
 
   chevrolet: {
-    updated: D,
-    metaTitle: 'Chevrolet ECM, TCM & BCM Programming with SPS2 | Kaizen',
+    updated: '2026-12-23',
+    metaTitle: 'Chevrolet Programming with SPS2 & Techline Connect | Kaizen',
     metaDescription: 'Chevrolet Silverado, Tahoe and passenger car module programming with GM Techline Connect, SPS2 and GDS2, plus module cloning. Remote nationwide, mobile in WA.',
-    h1: 'Chevrolet module programming and diagnostics',
+    h1: 'Chevrolet module programming with GM SPS2',
     lede: 'Techline Connect and SPS2 programming, GDS2 diagnostics and module cloning.',
     overview: [
       'Kaizen programs and sets up Chevrolet control modules with GM Techline Connect and SPS2, and diagnoses them with GDS2 (Tech 2 on older models). That covers ECM, TCM, BCM, brake, steering and body modules on Silverado and Tahoe trucks as well as cars and crossovers.',
@@ -354,10 +354,10 @@ export const makePages = {
   },
 
   gmc: {
-    updated: D,
-    metaTitle: 'GMC Sierra, Yukon & Duramax Module Programming | Kaizen',
+    updated: '2026-12-23',
+    metaTitle: 'GMC Sierra, Yukon & Duramax Programming, SPS2 | Kaizen',
     metaDescription: 'GMC Sierra, Yukon and Duramax ECM and TCM programming with GM Techline Connect and SPS2, GDS2 diagnostics and keys. Remote nationwide, mobile in Washington.',
-    h1: 'GMC module programming and diagnostics',
+    h1: 'GMC module programming with GM SPS2',
     lede: 'Sierra, Yukon and Duramax programming with GM Techline Connect and SPS2.',
     overview: [
       'Kaizen programs GMC trucks and SUVs with GM Techline Connect and SPS2 and diagnoses them with GDS2. Duramax ECM and TCM work, transmission programming and body module replacement are common jobs, done remotely or on site in Washington.',
@@ -395,10 +395,10 @@ export const makePages = {
   },
 
   ram: {
-    updated: D,
+    updated: '2026-12-23',
     metaTitle: 'Ram 1500, HD & ProMaster Programming with wiTECH | Kaizen',
     metaDescription: 'Ram 1500, heavy duty and ProMaster module programming, configuration and scans with Stellantis wiTECH 2.0, plus module cloning. Remote nationwide, mobile in WA.',
-    h1: 'Ram programming, configuration and scans',
+    h1: 'Ram wiTECH programming, configuration and scans',
     lede: 'wiTECH 2.0 programming, vehicle configuration and scan reports for Ram trucks and vans.',
     overview: [
       'Kaizen programs, configures and scans Ram trucks and ProMaster vans with Stellantis wiTECH 2.0. That covers flash updates, replacement module programming, proxi (vehicle configuration) alignment and network topology checks.',
@@ -436,10 +436,10 @@ export const makePages = {
   },
 
   jeep: {
-    updated: D,
+    updated: '2026-12-23',
     metaTitle: 'Jeep Module Programming & wiTECH Scans | Kaizen Automotive',
     metaDescription: 'Jeep Wrangler, Grand Cherokee and Renegade module programming, configuration and scan reports with Stellantis wiTECH 2.0. Remote nationwide, mobile in Washington.',
-    h1: 'Jeep programming, configuration and scans',
+    h1: 'Jeep wiTECH programming, configuration and scans',
     lede: 'wiTECH 2.0 programming, configuration and scan reports for Jeep vehicles.',
     overview: [
       'Kaizen programs and configures Jeep control modules with Stellantis wiTECH 2.0, from Wrangler body modules to Renegade powertrain updates. Every job can include a wiTECH vehicle scan report before and after the work.',
@@ -476,10 +476,10 @@ export const makePages = {
   },
 
   honda: {
-    updated: D,
-    metaTitle: 'Honda Programming & Honda Sensing Calibration | Kaizen',
+    updated: '2026-12-23',
+    metaTitle: 'Honda i-HDS Programming & Honda Sensing Calibration | Kaizen',
     metaDescription: 'Honda PCM programming and updates with i-HDS, module replacement, Honda Sensing camera and radar calibration and cloning. Remote nationwide, mobile in WA.',
-    h1: 'Honda programming and Honda Sensing calibration',
+    h1: 'Honda i-HDS programming and Honda Sensing calibration',
     lede: 'i-HDS programming, module setup and Honda Sensing calibrations.',
     overview: [
       'Kaizen programs and diagnoses Honda vehicles with i-HDS, Honda\'s own diagnostic system. That covers PCM updates, replacement module setup, immobilizer registration steps and network diagnostics.',
@@ -516,10 +516,10 @@ export const makePages = {
   },
 
   acura: {
-    updated: D,
-    metaTitle: 'Acura Programming, Keys & AcuraWatch Calibration | Kaizen',
+    updated: '2026-12-23',
+    metaTitle: 'Acura i-HDS Programming, Keys & AcuraWatch | Kaizen',
     metaDescription: 'Acura module programming and diagnostics with i-HDS, key programming, AcuraWatch camera and radar calibration and circuit testing. Remote nationwide, mobile in WA.',
-    h1: 'Acura programming, keys and diagnostics',
+    h1: 'Acura i-HDS programming, keys and diagnostics',
     lede: 'i-HDS programming, key programming and circuit-level diagnostics for Acura.',
     overview: [
       'Kaizen programs and diagnoses Acura vehicles with i-HDS, the Honda system Acura dealers use. Acura shares Honda control unit architecture, so PCM updates, module setup and immobilizer steps follow Honda procedures.',
@@ -554,10 +554,10 @@ export const makePages = {
   },
 
   nissan: {
-    updated: D,
+    updated: '2026-12-23',
     metaTitle: 'Nissan ECM & CVT Programming with CONSULT | Kaizen',
     metaDescription: 'Nissan ECM and TCM reprogramming, CVT calibration data and BCM configuration with CONSULT-III plus and CONSULT 4, plus module cloning. Remote nationwide, mobile WA.',
-    h1: 'Nissan programming and configuration',
+    h1: 'Nissan CONSULT programming and configuration',
     lede: 'CONSULT reprogramming, CVT calibration data and module configuration.',
     overview: [
       'Kaizen reprograms and configures Nissan control units with CONSULT-III plus and CONSULT 4, Nissan\'s own software. Common jobs are ECM reprogramming, transmission control module replacement with its calibration data, and BCM configuration after a body module is replaced.',
@@ -635,10 +635,10 @@ export const makePages = {
   },
 
   audi: {
-    updated: D,
-    metaTitle: 'Audi Programming, Coding & Component Protection | Kaizen',
+    updated: '2026-12-23',
+    metaTitle: 'Audi ODIS Programming, Coding & Component Protection | Kaizen',
     metaDescription: 'Audi programming, coding, basic settings and driver assistance calibration with ODIS, plus module cloning and DTC scans. Remote nationwide, mobile in Washington.',
-    h1: 'Audi programming, coding and calibration',
+    h1: 'Audi ODIS programming, coding and calibration',
     lede: 'ODIS programming, coding, basic settings and driver assistance calibration.',
     overview: [
       'Kaizen programs, codes and diagnoses Audi vehicles with ODIS, the Volkswagen Group\'s own service software. That covers software updates, control module replacement and coding, guided functions, basic settings and radar and camera calibrations.',
@@ -676,10 +676,10 @@ export const makePages = {
   },
 
   porsche: {
-    updated: D,
+    updated: '2026-12-23',
     metaTitle: 'Porsche PIWIS Programming, Coding & Radar Calibration | Kaizen',
     metaDescription: 'Porsche programming, control unit coding, component protection and radar and ACC calibration with PIWIS, Taycan included. Remote nationwide, mobile in WA.',
-    h1: 'Porsche programming, coding and calibration',
+    h1: 'Porsche PIWIS programming, coding and calibration',
     lede: 'PIWIS programming, coding, component protection and radar calibration.',
     overview: [
       'Kaizen programs, codes and calibrates Porsche vehicles with PIWIS, Porsche\'s own diagnostic system. Work on file includes control unit programming campaigns, coding, component protection commissioning, ACC distance sensor calibration and lane change radar calibration, including Taycan.',
@@ -974,10 +974,10 @@ export const makePages = {
   },
 
   chrysler: {
-    updated: D,
+    updated: '2026-12-23',
     metaTitle: 'Chrysler Pacifica & 300 Programming with wiTECH 2.0 | Kaizen',
     metaDescription: 'Chrysler Pacifica, Voyager and 300 module programming, configuration and scan reports with Stellantis wiTECH 2.0, plus cloning. Remote nationwide, mobile in WA.',
-    h1: 'Chrysler programming, configuration and scans',
+    h1: 'Chrysler wiTECH programming, configuration and scans',
     lede: 'wiTECH 2.0 programming, vehicle configuration and scan reports for Chrysler.',
     overview: [
       'Kaizen programs, configures and scans Chrysler vehicles with Stellantis wiTECH 2.0. That covers Pacifica and Voyager minivans and the 300, from flash updates and replacement module programming to proxi (vehicle configuration) alignment.',
@@ -1013,10 +1013,10 @@ export const makePages = {
   },
 
   dodge: {
-    updated: D,
+    updated: '2026-12-23',
     metaTitle: 'Dodge Durango, Charger & Challenger Programming | wiTECH | Kaizen',
     metaDescription: 'Dodge Durango, Charger and Challenger module programming, configuration and network topology scans with Stellantis wiTECH 2.0, plus cloning. Remote nationwide.',
-    h1: 'Dodge programming, configuration and scans',
+    h1: 'Dodge wiTECH programming, configuration and scans',
     lede: 'wiTECH 2.0 programming, configuration and network topology for Dodge.',
     overview: [
       'Kaizen programs, configures and scans Dodge vehicles with Stellantis wiTECH 2.0, including Durango, Charger and Challenger. A wiTECH session maps every module on the network, so communication faults show up before any programming starts.',
@@ -1733,10 +1733,10 @@ export const makePages = {
   },
 
   volkswagen: {
-    updated: D,
-    metaTitle: 'Volkswagen Programming, Coding & ADAS Calibration | ODIS | Kaizen',
+    updated: '2026-12-23',
+    metaTitle: 'Volkswagen ODIS Programming, Coding & Calibration | Kaizen',
     metaDescription: 'Volkswagen Golf, GTI, Jetta, Tiguan, Atlas and ID.4 programming, coding, basic settings and ADAS calibration with ODIS, plus cloning. Remote nationwide, mobile in WA.',
-    h1: 'Volkswagen programming, coding and calibration',
+    h1: 'Volkswagen ODIS programming, coding and calibration',
     lede: 'ODIS programming, coding, basic settings and driver assistance calibration.',
     overview: [
       'Kaizen programs, codes and diagnoses Volkswagen vehicles with ODIS, the Volkswagen Group\'s own service software. That covers Golf, GTI, Jetta, Tiguan, Atlas and ID.4 models: software updates, control module replacement and coding, guided functions and basic settings.',
