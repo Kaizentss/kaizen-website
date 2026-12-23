@@ -386,15 +386,30 @@ export const services = [
   {
     slug: 'adas-calibration',
     scope: 'wa',
-    collision: true, // links to /collision-sublet-services.html
+    page: 'adas', // own layout: src/templates/adas.mjs (mobile sublets for body shops, Roy 2026-12-23)
     group: 'Washington services',
     name: 'ADAS Calibration',
-    h1: 'Static & Dynamic ADAS Calibration',
-    metaTitle: 'ADAS Calibration for Collision Shops | Seattle Area | Kaizen',
-    metaDescription: 'Static and dynamic ADAS calibration for collision shops and dealers in Greater Puget Sound: front camera, radar, blind-spot and surround view. Mobile or in Lynnwood.',
+    h1: 'Mobile ADAS calibration for body shops',
+    metaTitle: 'Mobile ADAS Calibration for Body Shops, Seattle Area | Kaizen',
+    metaDescription: 'Sublet ADAS calibration for body shops and dealers from Everett and Seattle to Tacoma: front camera, radar, blind-spot and surround view. Mobile or in Lynnwood, WA.',
     eyebrow: 'Washington · Local',
     lede: 'Camera and radar calibrations after windshield replacement, collision repair, alignment or suspension work, following the manufacturer\'s procedure for each vehicle.',
     summary: 'Static, dynamic, camera and radar calibrations.',
+    pageLede: 'Sublet your camera and radar calibrations. We come to your shop, or you bring the vehicle to our Lynnwood center.',
+    partners: ['Collision repair centers', 'Dealership body shops', 'Glass shops', 'Used-car reconditioning'],
+    /** Keep a multiple of 4 (full rows). `offer` is the plain name used in structured data. */
+    systems: [
+      { t: 'Front camera', offer: 'Front camera calibration', d: 'After windshield replacement or front-end work.', photo: 'adas-camera-mounted' },
+      { t: 'Front radar', offer: 'Front radar calibration', d: 'After bumper, grille or bracket work.', photo: 'adas-front-radar-after' },
+      { t: 'Blind-spot radar', offer: 'Blind-spot radar calibration', d: 'After quarter panel or rear bumper repair.', photo: 'adas-bsm-radar-sensor' },
+      { t: 'Surround view', offer: 'Surround-view camera calibration', d: 'After mirror, grille, door or tailgate work.', photo: 'adas-bmw-rear-camera-view' },
+    ],
+    triggers: ['Windshield', 'Bumper or grille', 'Quarter panel', 'Mirror or door', 'Wheel alignment', 'New sensor'],
+    docs: {
+      title: 'For the repair order',
+      text: 'Scan reports and calibration results for your repair order and estimate.',
+      photos: ['proof-piwis-front-radar-calibrated', 'proof-piwis-rear-radar-calibrated', 'proof-techstream-beam-axis-complete', 'proof-piwis-acc-calibrated'],
+    },
     overview: [
       'Advanced driver-assistance systems such as lane keeping, adaptive cruise, automatic emergency braking and blind spot monitoring rely on cameras and radar sensors aimed precisely. After a windshield replacement, a collision repair, a wheel alignment or suspension work, those sensors often need to be recalibrated.',
       'Manufacturers specify one of two methods, or both, depending on the system.',
@@ -425,10 +440,13 @@ export const services = [
       { t: 'Verify and document', d: 'Post-scan and record the result.' },
     ],
     faqs: [
-      { q: 'Do I need ADAS calibration after a windshield replacement?', a: 'If the vehicle has a forward-facing camera mounted on the windshield, the manufacturer almost always requires calibration after replacement.' },
+      { q: 'Can a body shop sublet ADAS calibration to you?', a: 'Yes. We calibrate for collision centers, dealerships and glass shops, at your shop where the space allows or at our Lynnwood center.' },
+      { q: 'Do you offer mobile ADAS calibration in Seattle, Everett and Tacoma?', a: 'Yes. We are mobile from Arlington to Olympia, including Everett, Seattle, Bellevue, Kent and Tacoma. Our one location is in Lynnwood.' },
+      { q: 'Can you do the calibration, programming and scans together?', a: 'Often, yes. Send the VIN and the repair estimate, and we will tell you what the vehicle needs and what can be done together. See [collision sublet services](/collision-sublet-services.html).' },
       { q: 'What is the difference between static and dynamic calibration?', a: 'Static calibration uses targets with the vehicle stationary. Dynamic calibration is done by driving the vehicle under specified conditions. Some vehicles require both.' },
-      { q: 'Can a body shop sublet ADAS calibration to you?', a: 'Yes. We calibrate for collision centers and dealerships, at your shop where the space allows or at our Lynnwood center. See [collision sublet services](/collision-sublet-services.html).' },
+      { q: 'Do I need ADAS calibration after a windshield replacement?', a: 'If the vehicle has a forward-facing camera mounted on the windshield, the manufacturer almost always requires calibration after replacement.' },
       { q: 'Does an alignment affect ADAS?', a: 'Yes. Many manufacturers require camera or radar calibration after an alignment, because the sensors are aimed relative to the vehicle\'s thrust line.' },
+      { q: 'What do you need to schedule a vehicle?', a: 'The VIN, the repair estimate or a list of what was replaced, your shop location, and when the vehicle will be ready.' },
     ],
     related: ['pre-post-repair-scanning', 'electrical-diagnostics', 'can-bus-network-diagnostics', 'local-oem-programming'],
     requestType: 'adas-calibration',
