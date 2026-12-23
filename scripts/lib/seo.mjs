@@ -13,8 +13,22 @@ export const decode = (s = '') => s
 
 const attr = (tag, name) => (tag.match(new RegExp(`\\s${name}\\s*=\\s*"([^"]*)"`, 'i')) || [])[1];
 
+/**
+ * Undo Cloudflare Email Address Obfuscation. The edge swaps every address for
+ * "[email protected]" plus a hex string (first byte = XOR key), so without this
+ * a live page with an email in <main> never matches the build that produced it.
+ */
+export const undoCfEmail = (html) => html.replace(
+  /<(span|a)\b[^>]*\sdata-cfemail="([0-9a-f]+)"[^>]*>[\s\S]*?<\/\1>/gi,
+  (_, tag, hex) => {
+    const [key, ...bytes] = Buffer.from(hex, 'hex');
+    return Buffer.from(bytes.map((b) => b ^ key)).toString('utf8');
+  },
+);
+
 /** Pull the SEO-relevant parts out of one HTML document. */
-export function parseHtml(html) {
+export function parseHtml(source) {
+  const html = undoCfEmail(source);
   const metaTags = html.match(/<meta\b[^>]*>/gi) || [];
   const meta = (name) => {
     const t = metaTags.find((m) => (attr(m, 'name') || '').toLowerCase() === name);
