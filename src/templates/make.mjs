@@ -108,6 +108,7 @@ export function makePage(slug, { articles = [] } = {}) {
       ${usedCh.includes('mailin') ? html`<li><a href="/mail-in.html"><h3 class="h3">Mail-in module services</h3><span class="mk-avail__where">Nationwide</span><span>Ship the module. It comes back ready to install.</span></a></li>` : ''}
     </ul>
     <p class="mk-qual">Availability for a specific job depends on the VIN, model year, module, hardware compatibility and ${name} requirements. Send the VIN and the module, and Kaizen confirms before you commit.</p>
+    <p class="mk-qual"><a class="link-arrow" href="/collision-sublet-services.html">${name} collision sublets in Washington</a></p>
   </section>
 
   ${work.length ? html`<section class="svc__block" aria-labelledby="work-h">

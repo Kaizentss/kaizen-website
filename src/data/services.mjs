@@ -250,11 +250,12 @@ export const services = [
   {
     slug: 'local-oem-programming',
     scope: 'wa',
+    collision: true, // links to /collision-sublet-services.html
     group: 'Washington services',
     name: 'Local OEM Programming',
     h1: 'OEM Programming in Washington State',
-    metaTitle: 'OEM Programming in Seattle & Puget Sound | Kaizen Automotive',
-    metaDescription: 'Local OEM module programming for shops and vehicle owners across Seattle, Bellevue, Everett, Tacoma and Greater Puget Sound.',
+    metaTitle: 'Mobile OEM Programming, Seattle & Puget Sound | Kaizen Automotive',
+    metaDescription: 'Mobile OEM module programming for collision centers, dealerships and repair shops across Seattle, Bellevue, Everett, Tacoma and Greater Puget Sound.',
     eyebrow: 'Washington · Local',
     lede: 'Manufacturer-software programming in person for shops, collision centers and vehicle owners across Greater Puget Sound.',
     summary: 'In-person OEM programming across Greater Puget Sound.',
@@ -262,7 +263,7 @@ export const services = [
       'Some jobs are better done in person: vehicles that also need hands-on diagnosis, shops without a pass-thru setup, security procedures, or programming tied to other repairs. For Washington customers, Kaizen provides OEM programming locally with our own equipment.',
       'If your shop has its own interface and a stable connection, [remote OEM programming](/remote.html) is also available and is often faster to schedule.',
     ],
-    audience: ['Independent shops in Greater Puget Sound', 'Collision repair facilities', 'Dealerships needing other-brand programming', 'Fleet operators', 'Vehicle owners'],
+    audience: ['Collision repair facilities', 'Dealerships needing other-brand programming', 'Independent shops in Greater Puget Sound', 'Fleet operators', 'Vehicle owners'],
     problems: [
       'Module replacement programming and setup',
       'Software updates and service bulletin programming',
@@ -281,7 +282,7 @@ export const services = [
       { t: 'Program and verify', d: 'We perform the programming and confirm the vehicle is operating correctly.' },
     ],
     faqs: [
-      { q: 'Do you come to our shop?', a: 'Contact us with your location and the job. We will confirm how and where the work can be done.' },
+      { q: 'Do you come to our shop?', a: 'Yes. We come to collision centers, dealerships, repair shops and lots from Arlington to Olympia. You can also bring the vehicle to our Lynnwood center.' },
       { q: 'Which areas do you cover?', a: 'Greater Puget Sound from Arlington to Olympia, including Marysville, Everett, Lynnwood, Seattle, Bellevue, Renton, Kent, Federal Way, Tacoma, Puyallup and Lacey. See [service area](/about.html#washington).' },
     ],
     related: ['electrical-diagnostics', 'key-programming', 'adas-calibration'],
@@ -291,6 +292,7 @@ export const services = [
   {
     slug: 'electrical-diagnostics',
     scope: 'wa',
+    collision: true, // links to /collision-sublet-services.html
     group: 'Washington services',
     name: 'Advanced Electrical Diagnostics',
     h1: 'Advanced Automotive Electrical Diagnostics',
@@ -339,11 +341,12 @@ export const services = [
   {
     slug: 'can-bus-network-diagnostics',
     scope: 'wa',
+    collision: true, // links to /collision-sublet-services.html
     group: 'Washington services',
     name: 'CAN Bus & Network Diagnostics',
     h1: 'CAN Bus & Vehicle Network Diagnostics',
     metaTitle: 'CAN Bus & Network Diagnostics in Washington | Kaizen',
-    metaDescription: 'U-codes and lost-communication faults diagnosed at the network level. CAN, LIN and gateway diagnostics in Puget Sound, remote support nationwide.',
+    metaDescription: 'Lost communication and U-codes after a collision or repair, diagnosed at the network level. Mobile CAN bus diagnostics in Puget Sound, remote support nationwide.',
     eyebrow: 'Washington · Local · Remote support nationwide',
     lede: 'Lost-communication codes, modules dropping offline and network faults diagnosed at the network level, not by swapping modules.',
     summary: 'U-codes and communication faults diagnosed at the network level.',
@@ -373,6 +376,7 @@ export const services = [
     ],
     faqs: [
       { q: 'What is a U-code?', a: 'A U-code is a network communication trouble code. It means a module lost communication with another module, or received invalid data. The module that set the code is often not the one at fault.' },
+      { q: 'Can you find a communication fault after a collision repair?', a: 'Yes. Harness damage, unplugged connectors and unprogrammed replacement modules are common after a collision. We come to the body shop and find the cause.' },
       { q: 'What is CAN bus?', a: 'Controller Area Network is the main communication network modules use to share information in most modern vehicles.' },
     ],
     related: ['electrical-diagnostics', 'pre-post-repair-scanning', 'local-oem-programming'],
@@ -382,11 +386,12 @@ export const services = [
   {
     slug: 'adas-calibration',
     scope: 'wa',
+    collision: true, // links to /collision-sublet-services.html
     group: 'Washington services',
     name: 'ADAS Calibration',
     h1: 'Static & Dynamic ADAS Calibration',
-    metaTitle: 'Static & Dynamic ADAS Calibration | Puget Sound | Kaizen',
-    metaDescription: 'Static and dynamic ADAS calibration for cameras and radar after windshield, collision, alignment or suspension work in Greater Puget Sound.',
+    metaTitle: 'ADAS Calibration for Collision Shops | Seattle Area | Kaizen',
+    metaDescription: 'Static and dynamic ADAS calibration for collision shops and dealers in Greater Puget Sound: front camera, radar, blind-spot and surround view. Mobile or in Lynnwood.',
     eyebrow: 'Washington · Local',
     lede: 'Camera and radar calibrations after windshield replacement, collision repair, alignment or suspension work, following the manufacturer\'s procedure for each vehicle.',
     summary: 'Static, dynamic, camera and radar calibrations.',
@@ -412,7 +417,7 @@ export const services = [
       { label: 'Repair details', detail: 'What was replaced or repaired, and whether an alignment was performed.' },
       { label: 'Vehicle details', detail: 'Year, make, model and VIN.' },
     ],
-    availability: 'Greater Puget Sound.',
+    availability: 'Mobile across Greater Puget Sound from Arlington to Olympia, or at our Calibration and Diagnostics Center in Lynnwood.',
     steps: [
       { t: 'Pre-scan', d: 'Check for faults and identify which systems need calibration.' },
       { t: 'Prepare', d: 'Confirm tire pressure, ride height and alignment requirements.' },
@@ -422,6 +427,7 @@ export const services = [
     faqs: [
       { q: 'Do I need ADAS calibration after a windshield replacement?', a: 'If the vehicle has a forward-facing camera mounted on the windshield, the manufacturer almost always requires calibration after replacement.' },
       { q: 'What is the difference between static and dynamic calibration?', a: 'Static calibration uses targets with the vehicle stationary. Dynamic calibration is done by driving the vehicle under specified conditions. Some vehicles require both.' },
+      { q: 'Can a body shop sublet ADAS calibration to you?', a: 'Yes. We calibrate for collision centers and dealerships, at your shop where the space allows or at our Lynnwood center. See [collision sublet services](/collision-sublet-services.html).' },
       { q: 'Does an alignment affect ADAS?', a: 'Yes. Many manufacturers require camera or radar calibration after an alignment, because the sensors are aimed relative to the vehicle\'s thrust line.' },
     ],
     related: ['pre-post-repair-scanning', 'electrical-diagnostics', 'can-bus-network-diagnostics', 'local-oem-programming'],
@@ -477,11 +483,12 @@ export const services = [
   {
     slug: 'pre-post-repair-scanning',
     scope: 'wa',
+    collision: true, // links to /collision-sublet-services.html
     group: 'Washington services',
     name: 'Pre- & Post-Repair Scanning',
     h1: 'Pre-Repair & Post-Repair Scanning',
-    metaTitle: 'Pre- and Post-Repair Scans | Puget Sound | Kaizen Automotive',
-    metaDescription: 'Documented pre-repair and post-repair diagnostic scans for collision and mechanical repairs across Greater Puget Sound.',
+    metaTitle: 'Pre- & Post-Repair Scans for Collision Shops, WA | Kaizen',
+    metaDescription: 'Documented pre-repair and post-repair scans with factory software for collision shops and dealerships across Greater Puget Sound. Mobile or remote.',
     eyebrow: 'Washington · Local',
     lede: 'Documented scans before and after repairs, so existing faults are recorded and every system is confirmed working before the vehicle goes back to its owner.',
     summary: 'Documented scans before and after collision repairs.',
@@ -498,7 +505,7 @@ export const services = [
     ],
     vehicles: 'Domestic, Asian and European vehicles.',
     requirements: [{ label: 'Vehicle details', detail: 'Year, make, model and VIN, plus the repair estimate if available.' }],
-    availability: 'Greater Puget Sound.',
+    availability: 'Mobile across Greater Puget Sound from Arlington to Olympia. Remote scans nationwide through [remote services](/remote.html).',
     steps: [
       { t: 'Pre-scan', d: 'Full system scan and report before repairs begin.' },
       { t: 'Repair', d: 'Your shop completes the repair. We advise on programming and calibration needs.' },
@@ -506,6 +513,8 @@ export const services = [
     ],
     faqs: [
       { q: 'Why are pre- and post-repair scans required?', a: 'Modern vehicles can store faults with no warning light. Scans document the vehicle\'s condition and confirm the repair is complete, which many manufacturers require after collision repair.' },
+      { q: 'Can we attach the scan report to the repair order?', a: 'Yes. You get the scan reports for your repair order and estimate.' },
+      { q: 'Can you scan the vehicle without coming to the shop?', a: 'Yes, if you have a supported Autel tablet, or a Windows laptop with a vehicle interface. See [remote services](/remote.html).' },
     ],
     receiptsTitle: 'The scan report: factory software',
     receipts: [

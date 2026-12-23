@@ -42,6 +42,7 @@ foundation that makes Kaizen eligible and keeps improving it.
 | Failure recovery | bricked ECU after flash; recover failed ECM programming; module no communication after update | failed-module-recovery, knowledge/interrupted-flash-recovery |
 | Board-level | ECU board-level repair; read EEPROM from dead module | board-level-programming |
 | Manufacturer-specific | BMW module programming remote; Ford PCM programming service; Mercedes SCN coding remote | manufacturers (and future per-make pages once capabilities are verified) |
+| Collision sublet (WA) | sublet ADAS calibration for body shops; collision sublet programming Washington; who does pre and post-repair scans for collision shops; mobile programming for dealerships | collision-sublet-services, mobile |
 | Local WA | ADAS calibration near Seattle; automotive electrical diagnostics Seattle; CAN bus diagnostics Washington; dealer-level programming Washington | adas-calibration, electrical-diagnostics, can-bus-network-diagnostics, local-oem-programming, washington-service-area |
 | Problem-specific | U-code lost communication diagnosis; parasitic draw specialist; no start security light after BCM replacement | knowledge/diagnosing-u-codes, electrical-diagnostics, key-programming |
 

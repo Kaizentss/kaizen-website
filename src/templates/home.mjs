@@ -4,6 +4,7 @@ import { slots, workGroups, manifest, alt as photoAlt } from '../data/photos.mjs
 import { washington } from '../data/services.mjs';
 import { makes } from '../data/makes.mjs';
 import { makePages, makeHref } from '../data/make-pages.mjs';
+import { collisionBanner } from './collision.mjs';
 import { site } from '../data/site.mjs';
 import { webPage, faqPage } from '../lib/schema.mjs';
 import { served } from '../data/served.mjs';
@@ -12,6 +13,7 @@ const homeFaqs = [
   { q: 'Who offers remote automotive programming nationwide?', a: 'Kaizen Automotive provides remote OEM programming to repair shops across the United States. Your technician connects a J2534 pass-thru interface or a supported Autel tool to the vehicle, and Kaizen runs the manufacturer\'s programming software remotely.' },
   { q: 'Can a used ECU, BCM or TCM be made to work in my vehicle?', a: 'Often, yes. Many used modules can be cloned from the vehicle\'s original module, which transfers its VIN, security and configuration data. Some can be reprogrammed instead. Kaizen confirms which approach fits the part before you buy or ship anything.' },
   { q: 'Does Kaizen provide local service in Washington State?', a: 'Yes. Kaizen provides in-person OEM programming, advanced electrical and network diagnostics, ADAS calibration and key programming across Greater Puget Sound from Arlington to Olympia, including Marysville, Everett, Lynnwood, Seattle, Bellevue, Renton, Kent, Federal Way, Tacoma, Puyallup and Lacey.' },
+  { q: 'Do you take sublet work from collision shops and dealerships?', a: 'Yes. In Washington, Kaizen handles OEM programming, ADAS calibration, pre-repair and post-repair scans, SRS and electrical diagnostics as sublet work for collision centers and dealerships, at your shop or at the Lynnwood center. Remote programming and scans are available nationwide.' },
   { q: 'What do I need for a remote programming session?', a: 'A J2534-compliant interface or supported Autel tool, a Windows laptop with stable internet at the vehicle, a programming power supply, and the vehicle\'s VIN.' },
 ];
 
@@ -78,6 +80,7 @@ export function homePage({ articles }) {
     <p class="eyebrow">Services</p>
     <h2 class="h2 sr-only" id="svc-title">Services</h2>
     ${tileGrid(homeTiles, { big: false })}
+    ${collisionBanner({ track: 'home' })}
     <p class="more-link"><a class="link-arrow" href="/services.html">All services</a></p>
   </div>
 </section>
