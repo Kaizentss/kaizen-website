@@ -123,6 +123,12 @@ export const fees = [
 // Roy's wording, verbatim (2026-12-23). Line 1 of his price list, so it sits above the prices.
 export const required = 'Windows laptop 10 or 11 + OEM VCI or J2534 VCI or ENET OBD / Autel Tablet with Remote Expert Capabilities REQUIRED.';
 
+/** Roy 2026-12-23: these prices are for direct requests only, not other platforms. */
+export const exclusive = {
+  title: 'Exclusive pricing, only here.',
+  text: 'These prices apply only when you request service directly from us on this site. They cannot be referenced or used on any other platform.',
+};
+
 /** Policy for parts not bought new from the manufacturer or an authorized dealership. */
 export const partsPolicy = {
   title: 'Used, customer-supplied, aftermarket or non-OEM refurbished parts',

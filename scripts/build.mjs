@@ -19,7 +19,7 @@ import { services } from '../src/data/services.mjs';
 import { categories } from '../src/data/categories.mjs';
 import { categoryPage } from '../src/templates/category.mjs';
 import { pricingPage } from '../src/templates/pricing.mjs';
-import { pricing, money } from '../src/data/pricing.mjs';
+import { pricing, money, exclusive } from '../src/data/pricing.mjs';
 
 /** Service pages folded into the three tabs (Roy 2026-12-19). slug -> new path */
 export const RETIRED = {
@@ -192,6 +192,8 @@ ${categories.map((c) => `- [${c.title}](${site.url}/${c.slug}.html): ${c.lede}`)
 - [Remote programming pricing](${site.url}/remote-pricing.html): Prices by make and model year.
 
 ## Remote programming prices (USD)
+${exclusive.title} ${exclusive.text}
+
 ${pricing.map((g) => `- ${g.makes.join(', ')}: ${g.rows.map((r) => `${r.price == null ? 'price on request' : money(r.price)}${r.plus ? ` + ${r.plus}` : ''} (${r.years}, ${r.what}${r.note ? `, ${r.note.toLowerCase()}` : ''})`).join('; ')}`).join('\n')}
 
 ## Module services

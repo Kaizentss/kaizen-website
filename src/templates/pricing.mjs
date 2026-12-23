@@ -2,7 +2,7 @@ import { html } from '../lib/html.mjs';
 import { layout, breadcrumb, faqList, button, requestHref, phoneButton, makeLogo } from './layout.mjs';
 import { breadcrumbs, webPage, faqPage, service, abs } from '../lib/schema.mjs';
 import { makeSlug } from '../data/makes.mjs';
-import { pricing, fees, required, partsPolicy, money, fromRow, startingPrice, pricingFaqs } from '../data/pricing.mjs';
+import { pricing, fees, required, exclusive, partsPolicy, money, fromRow, startingPrice, pricingFaqs } from '../data/pricing.mjs';
 
 const PATH = '/remote-pricing.html';
 /** Link to one make's prices; site.js opens that make on arrival. */
@@ -34,6 +34,7 @@ const group = (g) => {
 const offers = {
   '@type': 'OfferCatalog',
   name: 'Remote programming prices',
+  description: `${exclusive.title} ${exclusive.text}`,
   itemListElement: pricing.flatMap((g) => g.rows.filter((r) => r.price != null).map((r) => ({
     '@type': 'Offer',
     name: `${g.makes.join(', ')} ${r.years}: ${r.what}`,
@@ -56,6 +57,7 @@ export function pricingPage() {
   ${breadcrumb(crumbs)}
   <h1 class="h1">Remote programming pricing</h1>
   <p class="lede"><strong class="price-hero">From ${startingPrice}.</strong> Tap your make.</p>
+  <p class="price-exclusive"><strong>${exclusive.title}</strong> ${exclusive.text}</p>
   <div class="hero__actions">
     ${cta('hero')}
     ${phoneButton()}
