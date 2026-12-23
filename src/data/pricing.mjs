@@ -153,8 +153,28 @@ const lowest = Math.min(...pricing.map(fromRow).filter(Boolean).map((r) => r.pri
 const lowestMakes = pricing.filter((g) => fromRow(g)?.price === lowest).flatMap((g) => g.makes);
 export const startingPrice = money(lowest);
 
+/** ADAS and collision-related modules (Roy 2026-12-23). WHAT we program only: no procedures, no make-specific claims. */
+const adasModules = [
+  'Forward-facing camera (FFC)', 'Front radar / Adaptive Cruise Control (ACC)', 'Forward Collision Warning (FCW)', 'Automatic Emergency Braking (AEB)',
+  'Lane Keep Assist (LKA)', 'Lane Departure Warning (LDW)', 'Blind Spot Monitoring (BSM)', 'Side Object Detection (SOD)',
+  'Rear Cross Traffic Alert (RCTA)', 'Corner radar', 'Rear View Camera (RVC)', 'Surround View Camera (SVC)',
+  'Parking Assist Module (PAM)', 'Park Distance Control (PDC)', 'Driver Monitoring System (DMS)', 'Head-Up Display (HUD)',
+  'Night vision camera', 'Steering Angle Sensor (SAS)',
+];
+const collisionModules = [
+  'Headlamp Control Module (HCM)', 'LED headlight modules', 'Adaptive Front-lighting System (AFS)', 'Adaptive Driving Beam (ADB)',
+  'Automatic High Beam (AHB)', 'LED tail light modules', 'Electric Power Steering (EPS) racks', 'Power Steering Control Module (PSCM)',
+  'Airbag module (SRS / ACM / RCM / SDM)', 'Occupant Classification System (OCS)', 'Anti-lock Brake System (ABS)', 'Electronic Stability Control (ESC)',
+  'Electronic Brake Control Module (EBCM)', 'Electric Parking Brake (EPB)', 'Body Control Module (BCM)', 'Door Control Module (DCM)',
+  'Power liftgate module', 'Power and memory seat modules', 'Gateway Module (GWM)', 'Instrument Cluster (IC)',
+  'Tire Pressure Monitoring System (TPMS)', 'Air suspension control module', 'Active Grille Shutter (AGS)', 'Rain and light sensor (RLS)',
+];
+
 /** Shown on the page and in FAQ structured data. Facts from the list above only; no comparisons with other companies. */
 export const pricingFaqs = [
+  { q: 'Can you program ADAS modules?', a: 'Yes. We program, code and adapt ADAS modules remotely, including:', list: adasModules, after: 'Availability depends on the make, model year and module.' },
+  { q: 'Do you program headlight, steering and other collision-related modules?', a: 'Yes. When a collision repair replaces a module that needs programming, coding or an adaptation, we can do it, including:', list: collisionModules, after: 'Not on the list? Request service or ask for an estimate.' },
+  { q: 'Can you start an ADAS calibration if my scan tool cannot?', a: 'Yes. If your scan tool or equipment does not have the function, we can help initiate the calibration remotely.' },
   { q: 'How much does remote module programming cost?', a: `Remote programming starts at ${startingPrice} for ${lowestMakes.slice(0, -1).join(', ')} and ${lowestMakes.at(-1)}. The price depends on the make, the model year and whether the module is security-related. Some makes add an OE subscription fee.` },
   { q: 'Why does security-related programming cost more?', a: 'It covers modules tied to vehicle security, such as the PCM and BCM. Each make above shows its own price.' },
   { q: 'Is there an OE subscription fee?', a: `Yes, ${money(fees[0].price)}, only where it is marked in the prices.` },
