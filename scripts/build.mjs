@@ -18,6 +18,8 @@ import { site } from '../src/data/site.mjs';
 import { services } from '../src/data/services.mjs';
 import { categories } from '../src/data/categories.mjs';
 import { categoryPage } from '../src/templates/category.mjs';
+import { pricingPage } from '../src/templates/pricing.mjs';
+import { pricing, money } from '../src/data/pricing.mjs';
 
 /** Service pages folded into the three tabs (Roy 2026-12-19). slug -> new path */
 export const RETIRED = {
@@ -74,6 +76,7 @@ const articles = readdirSync(kcDir).filter((f) => f.endsWith('.md')).map((f) => 
 add('/index.html', homePage({ articles }), { priority: 1.0 });
 add('/services.html', servicesPage(), { priority: 0.9 });
 for (const c of categories) add(`/${c.slug}.html`, categoryPage(c), { priority: 0.9 });
+add('/remote-pricing.html', pricingPage(), { priority: 0.9 });
 // Retired service pages: real 301s are in render.yaml (live) and redirects.txt.
 // Render serves a file that exists before it applies a redirect rule, so the
 // production build must NOT contain these files, or /old-page.html answers 200
@@ -186,6 +189,10 @@ Service model: remote sessions through the shop's J2534 pass-thru or Autel inter
 
 ## Services
 ${categories.map((c) => `- [${c.title}](${site.url}/${c.slug}.html): ${c.lede}`).join('\n')}
+- [Remote programming pricing](${site.url}/remote-pricing.html): Prices by make and model year.
+
+## Remote programming prices (USD)
+${pricing.map((g) => `- ${g.makes.join(', ')}: ${g.rows.map((r) => `${r.price == null ? 'price on request' : money(r.price)}${r.plus ? ` + ${r.plus}` : ''} (${r.years}, ${r.what}${r.note ? `, ${r.note.toLowerCase()}` : ''})`).join('; ')}`).join('\n')}
 
 ## Module services
 ${services.filter((s) => s.scope === 'national').map(svcLine).join('\n')}

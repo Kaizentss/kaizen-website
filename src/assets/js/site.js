@@ -36,6 +36,14 @@
   }
   if (toggle && nav) toggle.addEventListener('click', function () { setNav(!nav.classList.contains('is-open')); });
 
+  /* ---------- Pricing page: /remote-pricing.html#toyota opens that make ---------- */
+  function openPrice() {
+    var a = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (a && a.className === 'price__anchor') a.parentNode.querySelector('details').open = true;
+  }
+  openPrice();
+  window.addEventListener('hashchange', openPrice);
+
   /* ---------- Reveal on scroll ---------- */
   var reveal = document.querySelectorAll('[data-reveal]');
   if ('IntersectionObserver' in window && reveal.length) {
