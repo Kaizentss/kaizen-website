@@ -65,6 +65,18 @@ export const categories = [
       { t: 'Diagnostics', d: 'Diagnostics assisted by OEM software.', photo: 'diag-fjds-bcm-codes', gallery: 'diagnostics' },
     ],
     makesLink: true,
+    // Service schema (audit 2026-12-21). Nationwide, for repair businesses.
+    service: { name: 'Remote OEM programming and diagnostics', scope: 'national', audience: ['Independent repair shops', 'Collision repair centers', 'Dealerships', 'Fleets'] },
+    // FAQ (audit 2026-12-21, pending Roy's approval): states WHAT and WHERE only, never HOW.
+    faqs: [
+      { q: 'Can you program modules remotely anywhere in the US?', a: 'Yes. We run remote sessions for repair shops anywhere in the United States, Monday to Friday, 5 am to 6 pm Pacific.' },
+      { q: 'What does my shop need for a remote session?', a: 'An Autel tablet with Remote Expert and its VCI, or a Windows laptop with a J2534 device, an Ethernet (ENET) cable or the OEM VCI. Plus a wired internet connection.' },
+      { q: 'Which makes do you support?', a: 'Domestic, Asian and European makes, with factory software for each. See [all of the makes we support](/manufacturers.html).' },
+      { q: 'Can you program a 2026 Subaru Outback with Subaru SSM5?', a: 'Yes. Your shop needs a Windows laptop on site and one of these pass-thru devices: CarDAQ 3, CarDAQ 4, AEZ Flasher 3 or Snap-on Pass Thru 4.' },
+      { q: 'Can I send the job through Autel Remote Expert?', a: 'Yes. Designate Kaizen as your expert with the designated order code dGv6bT (case-sensitive), then send the order from your tablet.' },
+      { q: 'Do you do pre-repair and post-repair scans for collision shops?', a: 'Yes. Full-vehicle pre-scans and post-scans, remote, with OEM software.' },
+      { q: 'Can this replace a trip to the dealer for programming?', a: 'For programming, coding and setup, often yes. The work is done at your shop with OEM software, so the vehicle stays in your bay.' },
+    ],
   },
   {
     id: 'mobile',

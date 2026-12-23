@@ -28,9 +28,9 @@ const GLOBE = [300, 108];
 
 const VCI = [1000, 930];
 
-const carImg = (id) => {
+const carImg = (id, lazy) => {
   const cw = Math.round(carW[id] * CAR_H / 880);
-  return `<image href="/assets/hero/car-${id}.webp" x="${CAR_CX - cw / 2}" y="${CAR_BOTTOM - CAR_H}" width="${cw}" height="${CAR_H}" class="conn__car" mask="url(#cCarMask)"/>`;
+  return `<image ${lazy ? 'data-' : ''}href="/assets/hero/car-${id}.webp" x="${CAR_CX - cw / 2}" y="${CAR_BOTTOM - CAR_H}" width="${cw}" height="${CAR_H}" class="conn__car" mask="url(#cCarMask)"/>`;
 };
 // Roy 2026-12-20: the port is under the dash at the driver's footwell, seen from the viewer's side of each photo.
 // Tesla/GMC head-on: viewer's right, at the cowl behind the raised hood. BMW (front 3/4 from the driver side): lower A-pillar / front door.
@@ -103,7 +103,11 @@ const setups = [
   },
 ];
 
-const setup = (s) => {
+// Photos of the setups that start hidden get data-href; site.js sets href after window load (audit 2026-12-21: remote LCP).
+const lazyHref = (img, lazy) => (lazy ? img.replace('<image href=', '<image data-href=') : img);
+
+const setup = (s, i) => {
+  const lazy = i > 0;
   const port = footwell(s.car);
   const z = [port[0] + DZ[s.car][0], port[1] + DZ[s.car][1]];
   const [ox, oy] = s.kitOut;
@@ -116,8 +120,8 @@ const setup = (s) => {
   <path d="M ${port[0]} ${port[1]} L ${z[0]} ${z[1]}" class="conn__leader"/>
   <circle cx="${port[0]}" cy="${port[1]}" r="9" class="conn__pin"/>
   <circle cx="${port[0]}" cy="${port[1]}" r="20" class="conn__ring conn__ring--pulse"/>
-  ${s.device}
-  ${s.kit || ''}
+  ${lazyHref(s.device, lazy)}
+  ${lazyHref(s.kit || '', lazy)}
   ${zoom(s.plug, z)}
   <text x="${z[0]}" y="${z[1] - 52}" text-anchor="middle" class="conn__lbl conn__lbl--sm">Diagnostic port</text>
   ${label(s.nameAt[0], s.nameAt[1] + 20, s.name)}
@@ -139,7 +143,7 @@ const svg = `<svg class="conn__svg" viewBox="${X0} 0 ${W - X0} ${H}" preserveAsp
   <ellipse cx="${CAR_CX}" cy="560" rx="620" ry="460" fill="url(#cGlow)"/>
   <ellipse cx="${CAR_CX}" cy="${CAR_BOTTOM - 6}" rx="420" ry="46" fill="url(#cGround)"/>
 
-  ${setups.map((s) => `<g class="conn__setup" data-setup="${s.id}">${carImg(s.car)}</g>`).join('')}
+  ${setups.map((s, i) => `<g class="conn__setup" data-setup="${s.id}">${carImg(s.car, i > 0)}</g>`).join('')}
 
   <!-- voltage maintainer: red +, black - -->
   <path d="M 360 846 C 380 740 470 680 530 606" class="conn__lead conn__lead--red"/>
@@ -153,7 +157,7 @@ const svg = `<svg class="conn__svg" viewBox="${X0} 0 ${W - X0} ${H}" preserveAsp
 
   <!-- Kaizen <-> internet -->
   ${link(`M ${KAIZEN[0] + 62} ${KAIZEN[1]} C -300 70 60 60 ${GLOBE[0] - 66} ${GLOBE[1]}`)}
-  ${setups.map(setup).join('')}
+  ${setups.map((s, i) => setup(s, i)).join('')}
 
   <circle cx="${GLOBE[0]}" cy="${GLOBE[1]}" r="66" class="conn__ring conn__ring--glow"/>
   <circle cx="${GLOBE[0]}" cy="${GLOBE[1]}" r="52" class="conn__sphere"/>
