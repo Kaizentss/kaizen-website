@@ -63,17 +63,13 @@ export function pricingPage() {
 </div></section>
 
 <div class="wrap svc pricing">
+  <p class="price-need">${required}</p>
   <h2 class="sr-only">Prices by make</h2>
   <div class="price-cols">${[pricing.slice(0, half), pricing.slice(half)].map((col) => html`<ul class="price-list">${col.map(group)}</ul>`)}</div>
 
   <section class="svc__block" aria-labelledby="fees-h">
     <h2 class="h2" id="fees-h">Other fees</h2>
     <ul class="price__rows price__rows--card">${fees.map((f) => html`<li><span class="price__what"><strong>${f.what}</strong><small>${f.note}</small></span><span class="price__amt">${money(f.price)}</span></li>`)}</ul>
-  </section>
-
-  <section class="svc__block" aria-labelledby="need-h">
-    <h2 class="h2" id="need-h">Required</h2>
-    <p>${required}</p>
   </section>
 
   <section class="svc__block" aria-labelledby="parts-h">
