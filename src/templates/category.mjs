@@ -3,6 +3,7 @@ import { layout, breadcrumb, button, requestHref, verifyBox, faqList, url, photo
 import { site } from '../data/site.mjs';
 import { gallerySets } from '../data/gallery.mjs';
 import { breadcrumbs, webPage, service as serviceLd, faqPage } from '../lib/schema.mjs';
+import { collisionBanner } from './collision.mjs';
 import { connSvg, connTabs } from './remote-connect.mjs';
 
 /** One service tab page: Remote, Mobile or Mail-in. */
@@ -30,6 +31,7 @@ export function categoryPage(c) {
 
 <div class="wrap svc cat">
   ${verifyBox(c.verify)}
+  ${c.collision ? collisionBanner({ track: c.slug }) : ''}
   ${c.partners ? html`<ul class="chips chips--big cat__partners" aria-label="Who we partner with">${c.partners.map((p) => html`<li>${p}</li>`)}</ul>` : ''}
 
   ${c.showAddress && site.address ? html`<p class="cat__center"><strong>${site.address.name}</strong> ${addrLink('link-strong')}</p>` : ''}

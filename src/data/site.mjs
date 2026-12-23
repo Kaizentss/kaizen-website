@@ -52,6 +52,14 @@ export const site = {
     summary: 'Greater Puget Sound',
     // North to south along I-5, Arlington to Olympia (Roy 2026-12-19). Keep an even count (2-col grid).
     cities: ['Arlington', 'Marysville', 'Lake Stevens', 'Everett', 'Mukilteo', 'Mill Creek', 'Lynnwood', 'Bothell', 'Shoreline', 'Seattle', 'Bellevue', 'Renton', 'Kent', 'Auburn', 'Federal Way', 'Tacoma', 'Puyallup', 'Lakewood', 'Lacey', 'Olympia'],
+    // The same 20 cities by region (Roy 2026-12-23). Keep in step with `cities`.
+    regions: [
+      { name: 'Snohomish County', cities: ['Arlington', 'Marysville', 'Lake Stevens', 'Everett', 'Mukilteo', 'Mill Creek', 'Lynnwood'] },
+      { name: 'Seattle', cities: ['Seattle', 'Shoreline'] },
+      { name: 'Eastside', cities: ['Bellevue', 'Bothell'] },
+      { name: 'South King County', cities: ['Renton', 'Kent', 'Auburn', 'Federal Way'] },
+      { name: 'South Sound', cities: ['Tacoma', 'Puyallup', 'Lakewood', 'Lacey', 'Olympia'] },
+    ],
   },
 
   /** Credentials stated on the previous site by the owner. VERIFY exact wording. */

@@ -4,6 +4,7 @@ import { slots } from '../data/photos.mjs';
 import { bySlug, services } from '../data/services.mjs';
 import { tileGrid } from './home.mjs';
 import { breadcrumbs, service as serviceLd, faqPage, webPage } from '../lib/schema.mjs';
+import { collisionBanner } from './collision.mjs';
 import { site } from '../data/site.mjs';
 
 const scopeLabel = { national: 'Mail-in', wa: 'Mobile' };
@@ -60,6 +61,8 @@ export function servicePage(s, { articles = [] } = {}) {
     <h2 class="h2" id="receipts-h">${s.receiptsTitle || 'The report'}</h2>
     <div class="receipts">${s.receipts.map((r) => html`<figure class="receipt" data-reveal>${photo(r.photo, { cls: 'receipt__img', sizes: '(max-width: 960px) 100vw, 1100px' })}<figcaption><strong>${r.tool}</strong> ${r.caption}</figcaption></figure>`)}</div>
   </section>` : ''}
+
+  ${s.collision ? html`<div class="svc__block">${collisionBanner({ track: s.slug })}</div>` : ''}
 
   <section class="svc__block" aria-labelledby="process-h">
     <h2 class="h2" id="process-h">How it works</h2>

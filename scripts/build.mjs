@@ -18,6 +18,8 @@ import { site } from '../src/data/site.mjs';
 import { services } from '../src/data/services.mjs';
 import { categories } from '../src/data/categories.mjs';
 import { categoryPage } from '../src/templates/category.mjs';
+import { collisionPage } from '../src/templates/collision.mjs';
+import { collision, COLLISION_PATH } from '../src/data/collision.mjs';
 import { pricingPage } from '../src/templates/pricing.mjs';
 import { pricing, money, exclusive } from '../src/data/pricing.mjs';
 
@@ -76,6 +78,7 @@ const articles = readdirSync(kcDir).filter((f) => f.endsWith('.md')).map((f) => 
 add('/index.html', homePage({ articles }), { priority: 1.0 });
 add('/services.html', servicesPage(), { priority: 0.9 });
 for (const c of categories) add(`/${c.slug}.html`, categoryPage(c), { priority: 0.9 });
+add(COLLISION_PATH, collisionPage(), { priority: 0.9 });
 add('/remote-pricing.html', pricingPage(), { priority: 0.9 });
 // Retired service pages: real 301s are in render.yaml (live) and redirects.txt.
 // Render serves a file that exists before it applies a redirect rule, so the
@@ -189,6 +192,7 @@ Service model: remote sessions through the shop's J2534 pass-thru or Autel inter
 
 ## Services
 ${categories.map((c) => `- [${c.title}](${site.url}/${c.slug}.html): ${c.lede}`).join('\n')}
+- [Collision sublet services in Washington](${site.url}${COLLISION_PATH}): ${collision.metaDescription}
 - [Remote programming pricing](${site.url}/remote-pricing.html): Prices by make and model year.
 
 ## Remote programming prices (USD)

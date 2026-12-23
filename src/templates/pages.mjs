@@ -6,6 +6,7 @@ import { makePages, makeHref } from '../data/make-pages.mjs';
 import { site } from '../data/site.mjs';
 import { breadcrumbs, webPage, faqPage } from '../lib/schema.mjs';
 import { tileGrid, serviceTiles } from './home.mjs';
+import { collisionBanner } from './collision.mjs';
 import { categories } from '../data/categories.mjs';
 import { servedMap } from './served.mjs';
 import { slots, manifest, alt as photoAlt, workGroups } from '../data/photos.mjs';
@@ -42,6 +43,7 @@ export function servicesPage() {
 ${simpleHero({ crumbs, eyebrow: '', title: 'Remote, mobile or mail-in', img: 'gm-cluster-after-tcm' })}
 <section class="section section--tight"><div class="wrap">
   ${tileGrid(serviceTiles, { big: false })}
+  ${collisionBanner({ track: 'services' })}
 </div></section>`;
   const title = 'Remote, Mobile and Mail-In Services | Kaizen Automotive';
   const description = 'Remote OEM programming and diagnostics nationwide, mobile service across Washington, and mail-in module cloning, VIN correction and recovery.';
