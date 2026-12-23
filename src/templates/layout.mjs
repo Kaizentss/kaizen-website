@@ -116,7 +116,7 @@ function footer() {
       </div>
       <div class="site-footer__col">
         <h2 class="site-footer__h">Services</h2>
-        <ul>${categories.map((c) => html`<li><a href="${url(c.slug)}">${c.name}</a></li>`)}</ul>
+        <ul>${categories.map((c) => html`<li><a href="${url(c.slug)}">${c.name}</a></li>`)}<li><a href="/remote-pricing.html">Programming Pricing</a></li></ul>
         <h2 class="site-footer__h site-footer__h--gap">Modules</h2>
         <ul>${national.map((s) => html`<li><a href="${url(s.slug)}">${s.navTitle || s.name}</a></li>`)}</ul>
       </div>
