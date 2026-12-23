@@ -4,6 +4,8 @@
  * software from src/data/makes.mjs. Everything renders as static HTML: no
  * section depends on JavaScript (the photo viewer is an enhancement).
  */
+import { pricingFor, fromRow, money } from '../data/pricing.mjs';
+import { pricingHref } from './pricing.mjs';
 import { html, inline } from '../lib/html.mjs';
 import { layout, breadcrumb, button, requestHref, phoneButton, telLink, smsLink, mailLink, phoneNote, verifyBox, faqList, photo, makeLogo } from './layout.mjs';
 import { makeBySlug } from '../data/makes.mjs';
@@ -48,6 +50,8 @@ export function makePage(slug, { articles = [] } = {}) {
   const makeArticles = articles.filter((a) => a.makes.includes(slug));
   const cases = makeArticles.filter((a) => a.type === 'case-study');
   const guides = [...makeArticles.filter((a) => a.type !== 'case-study'), ...articles.filter((a) => !a.makes.length && a.type !== 'case-study')];
+  const priceGroup = pricingFor(name);
+  const from = priceGroup && fromRow(priceGroup);
   const siblings = (p.siblings || []).filter((s) => makePages[s]);
 
   const body = html`
@@ -61,6 +65,7 @@ export function makePage(slug, { articles = [] } = {}) {
       ${button(requestHref(), 'Request Service / Ask for Estimate', 'primary', `data-track="cta-make-${slug}" data-pulse`)}
       ${phoneButton()}
     </div>
+    ${priceGroup ? html`<p class="mk-price"><a class="link-arrow" href="${pricingHref(name)}" data-track="pricing-make-${slug}">${from ? `Remote programming from ${money(from.price)}${from.plus ? ` + ${from.plus}` : ''}` : 'Remote programming pricing'}</a></p>` : ''}
   </div>
   <div class="mk-hero__logo">${makeLogo(name, 'mk-hero__img')}</div>
 </div></section>

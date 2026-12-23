@@ -24,6 +24,7 @@ export function categoryPage(c) {
       ${phoneButton()}
     </div>
     ${c.heroDiagram ? connTabs() : ''}
+    ${c.pricingTab ? html`<a class="conn__tab conn__tab--price" href="${url('remote-pricing')}" data-track="pricing-tab">${c.pricingTab}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>` : ''}
   </div></div>
 </section>
 
