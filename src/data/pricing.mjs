@@ -120,7 +120,8 @@ export const fees = [
   { price: 220.5, what: 'Calibration check, no flash required', note: 'BMW, MINI and Rolls-Royce I-Level' },
 ];
 
-export const required = 'Windows 10 or 11 laptop with an OEM or J2534 VCI, or an Autel tablet with Remote Expert.';
+// Roy's wording, verbatim (2026-12-23). Line 1 of his price list, so it sits above the prices.
+export const required = 'Windows laptop 10 or 11 + OEM VCI or J2534 VCI or ENET OBD / Autel Tablet with Remote Expert Capabilities REQUIRED.';
 
 /** Policy for parts not bought new from the manufacturer or an authorized dealership. */
 export const partsPolicy = {
