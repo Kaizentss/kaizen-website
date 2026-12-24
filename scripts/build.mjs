@@ -73,7 +73,8 @@ const articles = readdirSync(kcDir).filter((f) => f.endsWith('.md')).map((f) => 
   const { html, headings } = markdown(body);
   for (const req of ['title', 'description', 'type', 'date']) if (!data[req]) throw new Error(`${f}: missing front matter "${req}"`);
   if (!TYPE_LABELS[data.type]) throw new Error(`${f}: unknown type "${data.type}"`);
-  return { ...data, slug, path: `/knowledge/${slug}.html`, html, headings, typeLabel: TYPE_LABELS[data.type], services: [].concat(data.services || []), makes: [].concat(data.makes || []), modules: [].concat(data.modules || []) };
+  return { ...data, slug, path: `/knowledge/${slug}.html`, html, headings, typeLabel: TYPE_LABELS[data.type], services: [].concat(data.services || []), makes: [].concat(data.makes || []), modules: [].concat(data.modules || []),
+    photos: [].concat(data.photos || []).map((x) => { const [name, alt] = x.split(' | '); return { name, alt }; }) };
 }).filter((a) => REVIEW || !a.draft).sort((a, b) => (b.updated || b.date).localeCompare(a.updated || a.date));
 
 // Pages

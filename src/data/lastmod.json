@@ -28,12 +28,12 @@
   "lastmod": "2026-12-24"
  },
  "/module-cloning.html": {
-  "hash": "2bae2f7474c6b641",
-  "lastmod": "2026-12-20"
+  "hash": "ba4ed8ee4452c12a",
+  "lastmod": "2026-12-24"
  },
  "/bench-programming.html": {
-  "hash": "49a0aa83b7a7dd87",
-  "lastmod": "2026-12-20"
+  "hash": "213439343031fa12",
+  "lastmod": "2026-12-24"
  },
  "/board-level-programming.html": {
   "hash": "c2f2b2eb2e95daa0",
@@ -44,39 +44,39 @@
   "lastmod": "2026-12-24"
  },
  "/module-coding-configuration.html": {
-  "hash": "8783390b1ecbeac4",
+  "hash": "8a243634170c7317",
   "lastmod": "2026-12-24"
  },
  "/local-oem-programming.html": {
-  "hash": "b3c45be43e4b0c35",
-  "lastmod": "2026-12-23"
+  "hash": "821895e1e2739d8f",
+  "lastmod": "2026-12-24"
  },
  "/electrical-diagnostics.html": {
-  "hash": "1867cb25dac6d7ac",
-  "lastmod": "2026-12-23"
+  "hash": "bf24219ce24a9bf3",
+  "lastmod": "2026-12-24"
  },
  "/can-bus-network-diagnostics.html": {
-  "hash": "f5ed07c9056b0632",
-  "lastmod": "2026-12-23"
+  "hash": "d675f66700ff0ba5",
+  "lastmod": "2026-12-24"
  },
  "/adas-calibration.html": {
   "hash": "a369ea2a9bd48a3d",
   "lastmod": "2026-12-23"
  },
  "/key-programming.html": {
-  "hash": "f552cdb2f48acf61",
-  "lastmod": "2026-12-20"
+  "hash": "0b3ff2e0f7d8f2e8",
+  "lastmod": "2026-12-24"
  },
  "/pre-post-repair-scanning.html": {
-  "hash": "70f75e0e5a60dbe6",
-  "lastmod": "2026-12-23"
+  "hash": "2ab4479c30486d78",
+  "lastmod": "2026-12-24"
  },
  "/manufacturers.html": {
   "hash": "0ba7ba77007ace0c",
   "lastmod": "2026-12-21"
  },
  "/makes/acura/": {
-  "hash": "546202da20e23635",
+  "hash": "b78033e40aa0f868",
   "lastmod": "2026-12-24"
  },
  "/makes/alfa-romeo/": {
@@ -84,7 +84,7 @@
   "lastmod": "2026-12-24"
  },
  "/makes/audi/": {
-  "hash": "f59a03f8b2b2e478",
+  "hash": "66f945b1400164c0",
   "lastmod": "2026-12-24"
  },
  "/makes/bentley/": {
@@ -92,7 +92,7 @@
   "lastmod": "2026-12-24"
  },
  "/makes/bmw/": {
-  "hash": "b08a7b1bd863599c",
+  "hash": "5221084e75cbd81d",
   "lastmod": "2026-12-24"
  },
  "/makes/buick/": {
@@ -124,7 +124,7 @@
   "lastmod": "2026-12-24"
  },
  "/makes/ford/": {
-  "hash": "eeeccfb10c69b345",
+  "hash": "f76b2889fb95388e",
   "lastmod": "2026-12-24"
  },
  "/makes/genesis/": {
@@ -136,7 +136,7 @@
   "lastmod": "2026-12-24"
  },
  "/makes/honda/": {
-  "hash": "ee9d289bf92d2f03",
+  "hash": "15b4331c05d58f77",
   "lastmod": "2026-12-24"
  },
  "/makes/hummer/": {
@@ -168,15 +168,15 @@
   "lastmod": "2026-12-24"
  },
  "/makes/land-rover/": {
-  "hash": "52d56023b85ea28f",
+  "hash": "268567d18353aa46",
   "lastmod": "2026-12-24"
  },
  "/makes/lexus/": {
-  "hash": "776b0be377956bd4",
+  "hash": "a5e84620cdee10a7",
   "lastmod": "2026-12-24"
  },
  "/makes/lincoln/": {
-  "hash": "fa7fb8f37407ddf2",
+  "hash": "5a2efd29762b272f",
   "lastmod": "2026-12-24"
  },
  "/makes/mazda/": {
@@ -224,7 +224,7 @@
   "lastmod": "2026-12-24"
  },
  "/makes/ram/": {
-  "hash": "6f2f5307b182cbcc",
+  "hash": "2e858fe7d77c057b",
   "lastmod": "2026-12-24"
  },
  "/makes/rolls-royce/": {
@@ -252,7 +252,7 @@
   "lastmod": "2026-12-24"
  },
  "/makes/tesla/": {
-  "hash": "8b4aeef9286c496c",
+  "hash": "8eb0dd989afacd73",
   "lastmod": "2026-12-24"
  },
  "/makes/toyota/": {
@@ -284,8 +284,56 @@
   "lastmod": "2026-12-20"
  },
  "/knowledge/": {
-  "hash": "4e217486526a9f17",
-  "lastmod": "2026-12-23"
+  "hash": "80ffd1b496f07949",
+  "lastmod": "2026-12-24"
+ },
+ "/knowledge/acura-mdx-no-start-after-collision.html": {
+  "hash": "193085d104cdd5ec",
+  "lastmod": "2026-12-24"
+ },
+ "/knowledge/audi-s4-rear-window-reverses-auto-up.html": {
+  "hash": "24cf099bf303468f",
+  "lastmod": "2026-12-24"
+ },
+ "/knowledge/bmw-650i-used-transmission-tcm-cloning.html": {
+  "hash": "4b3aba7be22ca00d",
+  "lastmod": "2026-12-24"
+ },
+ "/knowledge/ford-f-150-multiple-warnings-after-collision.html": {
+  "hash": "d82339c730a0308c",
+  "lastmod": "2026-12-24"
+ },
+ "/knowledge/honda-accord-turn-signals-adaptive-cruise-u0401.html": {
+  "hash": "52944376074dc3bc",
+  "lastmod": "2026-12-24"
+ },
+ "/knowledge/honda-cr-v-hybrid-no-start-after-collision.html": {
+  "hash": "14e7e6840777ed23",
+  "lastmod": "2026-12-24"
+ },
+ "/knowledge/lexus-gs300-wont-start-b2799.html": {
+  "hash": "37de2c2ac7d07f43",
+  "lastmod": "2026-12-24"
+ },
+ "/knowledge/lincoln-navigator-no-crank-after-battery-replacement.html": {
+  "hash": "aee33470f0b68a09",
+  "lastmod": "2026-12-24"
+ },
+ "/knowledge/ram-1500-blind-spot-module-no-communication.html": {
+  "hash": "90fd9e7c281913b8",
+  "lastmod": "2026-12-24"
+ },
+ "/knowledge/ram-1500-p0456-evap-leak.html": {
+  "hash": "337b6c8e025f29a3",
+  "lastmod": "2026-12-24"
+ },
+ "/knowledge/range-rover-velar-airbag-light-b00a0-87.html": {
+  "hash": "d88f581798753f38",
+  "lastmod": "2026-12-24"
+ },
+ "/knowledge/tesla-model-x-park-assist-unavailable.html": {
+  "hash": "494e3896829f8b14",
+  "lastmod": "2026-12-24"
  },
  "/knowledge/remote-programming-checklist.html": {
   "hash": "59279aad2464eb41",

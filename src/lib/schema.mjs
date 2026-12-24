@@ -138,6 +138,7 @@ export function article(a) {
     author: { '@id': ORG_ID },
     publisher: { '@id': ORG_ID },
     mainEntityOfPage: abs(a.path),
+    ...(a.photos?.length ? { image: a.photos.map((p) => abs(`/assets/cases/${p.name}.jpg`)) } : {}),
     ...(a.about?.length ? { about: a.about.map((x) => ({ '@type': 'Thing', name: x })) } : {}),
   };
 }
