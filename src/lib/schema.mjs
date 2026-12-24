@@ -19,6 +19,19 @@ const waAreas = () => [
   ...site.serviceArea.cities.map((c) => ({ '@type': 'City', name: `${c}, WA` })),
 ];
 
+/** Founder, from site.founder (Roy's own wording). Same @id on every page. */
+export function person() {
+  return {
+    '@type': 'Person',
+    '@id': `${site.url}/about.html#founder`,
+    name: site.founder.name,
+    jobTitle: site.founder.jobTitle,
+    url: abs('/about.html'),
+    hasCredential: site.founder.credentials.map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c })),
+    worksFor: { '@id': ORG_ID },
+  };
+}
+
 export function organization() {
   const node = {
     '@type': site.address ? ['Organization', 'AutoRepair'] : 'Organization',
@@ -51,6 +64,7 @@ export function organization() {
   };
   if (site.foundingYear) node.foundingDate = String(site.foundingYear);
   if (site.foundingCity) node.foundingLocation = { '@type': 'Place', name: site.foundingCity };
+  if (site.founder) node.founder = person();
   if (site.sameAs.length) node.sameAs = site.sameAs;
   if (site.address) {
     node.address = {
@@ -61,6 +75,7 @@ export function organization() {
       postalCode: site.address.postalCode,
       addressCountry: site.address.country,
     };
+    node.location = { '@type': 'Place', name: `${site.name} ${site.address.name}`, address: node.address };
     if (site.mapUrl) node.hasMap = site.mapUrl;
     if (site.openingHours) node.openingHours = site.openingHours;
   }

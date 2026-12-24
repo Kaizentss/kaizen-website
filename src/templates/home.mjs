@@ -14,7 +14,7 @@ const homeFaqs = [
   { q: 'Can a used ECU, BCM or TCM be made to work in my vehicle?', a: 'Often, yes. Many used modules can be cloned from the vehicle\'s original module, which transfers its VIN, security and configuration data. Some can be reprogrammed instead. Kaizen confirms which approach fits the part before you buy or ship anything.' },
   { q: 'Does Kaizen provide local service in Washington State?', a: 'Yes. Kaizen provides in-person OEM programming, advanced electrical and network diagnostics, ADAS calibration and key programming across Greater Puget Sound from Arlington to Olympia, including Marysville, Everett, Lynnwood, Seattle, Bellevue, Renton, Kent, Federal Way, Tacoma, Puyallup and Lacey.' },
   { q: 'Do you take sublet work from collision shops and dealerships?', a: 'Yes. In Washington, Kaizen handles OEM programming, ADAS calibration, pre-repair and post-repair scans, SRS and electrical diagnostics as sublet work for collision centers and dealerships, at your shop or at the Lynnwood center. Remote programming and scans are available nationwide.' },
-  { q: 'What do I need for a remote programming session?', a: 'A J2534-compliant interface or supported Autel tool, a Windows laptop with stable internet at the vehicle, a programming power supply, and the vehicle\'s VIN.' },
+  { q: 'What do I need for a remote programming session?', a: 'An Autel tablet with Remote Expert, or a Windows laptop with a J2534 device, an Ethernet (ENET) cable or the OEM interface. Plus wired internet, a programming power supply and the vehicle\'s VIN.' },
 ];
 
 /** The three service tabs, as photo tiles (home and services page). */
@@ -60,6 +60,10 @@ export function homePage({ articles }) {
       ${button(requestHref(), 'Request Service / Ask for Estimate', 'primary', 'data-track="cta-hero" data-pulse')}
       ${phoneButton()}
     </div>
+    <ul class="vhero__paths">
+      <li><a class="link-arrow" href="/remote.html" data-track="hero-path-remote">US shops: remote programming</a></li>
+      <li><a class="link-arrow" href="/collision-sublet-services.html" data-track="hero-path-collision">WA body shops: collision sublets</a></li>
+    </ul>
     <ul class="vhero__stats">
       <li><strong>${served.clients.toLocaleString('en-US')}</strong><span>Client shops served</span></li>
       <li><strong>${served.total.toLocaleString('en-US')}</strong><span>Remote jobs completed</span></li>

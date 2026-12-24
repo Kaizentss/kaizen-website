@@ -14,7 +14,7 @@ export const collision = {
   navSum: 'Programming, ADAS, scans, SRS and electrical for body shops.',
   title: 'Collision sublet services in Washington',
   metaTitle: 'Collision Sublet Services in Washington | Kaizen Automotive',
-  metaDescription: 'Sublet OEM programming, ADAS calibration, pre and post-repair scans, SRS and electrical diagnostics to one partner. Mobile to body shops from Arlington to Olympia.',
+  metaDescription: 'One sublet for OEM programming, ADAS calibration, scans, SRS and electrical. Mobile to body shops in Everett, Seattle, Bellevue, Kent, Tacoma and Puget Sound.',
   lede: 'One sublet for programming, calibrations, scans, SRS and electrical. At your shop, or at our Lynnwood center.',
   hero: 'adas-gti-target-stand',
   partners: ['Collision repair centers', 'Dealership body shops', 'Used-car retailers and reconditioning', 'Fleets'],
@@ -29,6 +29,15 @@ export const collision = {
     { t: 'Pre-repair and post-repair scans', offer: 'Pre-repair and post-repair scanning', d: 'Full-vehicle scans, before and after the repair.', photo: 'proof-witech-network-topology', link: 'pre-post-repair-scanning' },
     { t: 'High-voltage shutoff', offer: 'High-voltage shutoff for hybrid and electric vehicles', d: 'Hybrids and EVs made safe before the repair starts.', photo: 'tesla-frunk-open' },
   ],
+  /** Why one sublet. Roy's own goals from the About page; no numbers or time claims. */
+  why: {
+    title: 'One sublet, not several',
+    items: [
+      { t: 'Fewer tow-outs', d: 'The vehicle stays at your shop for mobile and remote work.' },
+      { t: 'Less waiting on the dealer', d: 'Programming, coding and scans with factory software.' },
+      { t: 'One company to schedule', d: 'Modules, calibrations, scans, SRS and wiring.' },
+    ],
+  },
   ways: [
     { t: 'Mobile', where: 'At your shop or lot', d: 'We come to you, Arlington to Olympia.', href: '/mobile.html' },
     { t: 'Lynnwood center', where: 'Bring it to us', d: 'Tue–Fri, 8 am – 5:30 pm.', map: true },
@@ -44,6 +53,9 @@ export const collision = {
     { q: 'Who does collision sublet programming and ADAS calibration in Washington?', a: 'Kaizen Automotive does. We take OEM programming, ADAS calibration, pre-repair and post-repair scans, SRS diagnostics and electrical diagnostics as sublet work for collision centers and dealerships from Arlington to Olympia.' },
     { q: 'Do you come to our body shop?', a: 'Yes. We are mobile across Greater Puget Sound. You can also bring the vehicle to our Calibration and Diagnostics Center in Lynnwood.' },
     { q: 'Can one visit cover programming, calibration and scans?', a: 'Often, yes. Send the VIN and the repair estimate, and we will tell you what the vehicle needs and what can be done together.' },
+    { q: 'Do you cover Everett, Bellevue, Kent and Tacoma?', a: 'Yes. All four are in our mobile service area, along with Seattle, Lynnwood, Renton, Auburn, Federal Way, Puyallup and Olympia. We come to your shop. Our one location is in Lynnwood.' },
+    { q: 'Which modules need programming after a collision repair?', a: 'It depends on the vehicle and what was replaced. Common ones are airbag, ABS and brake, power steering, headlight, camera, radar, blind-spot, body control and door modules. Send the VIN and the list of replaced parts, and we will confirm what needs programming.' },
+    { q: 'Can the programming be done remotely instead?', a: 'Often, yes, if your shop has a supported Autel tablet, or a Windows laptop with a vehicle interface. See [remote programming](/remote.html). Calibrations that need targets are done in person.' },
     { q: 'Do you work with dealerships and used-car reconditioning centers?', a: 'Yes. We work with dealerships, their body shops, and used-car retailers and reconditioning lots, on any of the [makes we support](/manufacturers.html).' },
     { q: 'What paperwork do we get?', a: 'Scan reports and completion results for the work performed, for your repair order and estimate.' },
     { q: 'Do we still need the dealer for programming?', a: 'Often not. We use factory software for each make. Some jobs depend on the module and on what the manufacturer allows, so we confirm against the VIN first.' },
