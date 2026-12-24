@@ -26,6 +26,10 @@ export function knowledgeIndex(articles) {
   const path = '/knowledge/';
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Knowledge Center', path }];
   const types = Object.keys(TYPE_LABELS).filter((t) => articles.some((a) => a.type === t));
+  // Case studies run A-Z by make, with a make picker that jumps to the first card of each make.
+  const cases = articles.filter((a) => a.type === 'case-study').sort((a, b) => makeName(a.makes[0]).localeCompare(makeName(b.makes[0])) || a.title.localeCompare(b.title));
+  const firstOfMake = new Map();
+  for (const a of cases) if (!firstOfMake.has(a.makes[0])) firstOfMake.set(a.makes[0], a);
   const body = html`
 <section class="page-hero page-hero--simple"><div class="wrap">
   ${breadcrumb(crumbs)}
@@ -36,7 +40,8 @@ export function knowledgeIndex(articles) {
 <section class="section section--tight"><div class="wrap">
   ${types.map((t) => html`<div class="kc-group">
     <h2 class="h2">${TYPE_PLURALS[t] || TYPE_LABELS[t] + 's'}</h2>
-    <ul class="article-cards${t === 'case-study' ? ' article-cards--cases' : ''}">${articles.filter((a) => a.type === t).map((a) => html`<li><a href="${a.path}">
+    ${t === 'case-study' && firstOfMake.size > 6 ? html`<nav aria-label="Case studies by make"><ul class="case-makes">${[...firstOfMake.keys()].map((m) => html`<li><a href="#${m}">${makeName(m)}</a></li>`)}</ul></nav>` : ''}
+    <ul class="article-cards${t === 'case-study' ? ' article-cards--cases' : ''}">${(t === 'case-study' ? cases : articles.filter((a) => a.type === t)).map((a) => html`<li${firstOfMake.get(a.makes[0]) === a ? html` id="${a.makes[0]}"` : ''}><a href="${a.path}">
       ${a.type !== 'case-study' ? '' : a.photos.length ? casePhoto(a.photos[0], 'article-cards__img') : html`<span class="article-cards__img article-cards__img--logo">${makeLogo(makeName(a.makes[0]))}</span>`}
       <span class="article-cards__type">${a.type === 'case-study' && a.makes.length ? a.makes.map(makeName).join(', ') : html`${a.typeLabel}${a.makes?.length ? html` · ${a.makes.map(makeName).join(', ')}` : ''}`}</span>
       <h3 class="article-cards__title">${a.title}</h3>
