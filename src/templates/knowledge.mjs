@@ -1,6 +1,8 @@
 import { html, raw } from '../lib/html.mjs';
-import { layout, breadcrumb, verifyBox, ctaBand, url, REVIEW } from './layout.mjs';
+import { layout, breadcrumb, verifyBox, ctaBand, url, makeLogo, REVIEW } from './layout.mjs';
 import { bySlug } from '../data/services.mjs';
+import { makeBySlug } from '../data/makes.mjs';
+import { makePages, makeHref } from '../data/make-pages.mjs';
 import { breadcrumbs, webPage, article as articleLd } from '../lib/schema.mjs';
 
 export const TYPE_LABELS = {
@@ -11,7 +13,12 @@ export const TYPE_LABELS = {
   faq: 'FAQ',
 };
 
-const TYPE_PLURALS = { requirements: 'Programming requirements' };
+const TYPE_PLURALS = { 'case-study': 'Case studies', requirements: 'Programming requirements' };
+
+const makeName = (slug) => makeBySlug[slug]?.name || slug;
+
+/** Case study photos: src/assets/cases/<name>.webp + .jpg, made by scripts/case-photos.py. */
+const casePhoto = (p, cls) => html`<picture class="${cls}"><source type="image/webp" srcset="/assets/cases/${p.name}.webp"><img src="/assets/cases/${p.name}.jpg" width="800" height="600" alt="${p.alt}" loading="lazy" decoding="async"></picture>`;
 
 const fmtDate = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
@@ -19,19 +26,24 @@ export function knowledgeIndex(articles) {
   const path = '/knowledge/';
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Knowledge Center', path }];
   const types = Object.keys(TYPE_LABELS).filter((t) => articles.some((a) => a.type === t));
+  // Case studies run A-Z by make, with a make picker that jumps to the first card of each make.
+  const cases = articles.filter((a) => a.type === 'case-study').sort((a, b) => makeName(a.makes[0]).localeCompare(makeName(b.makes[0])) || a.title.localeCompare(b.title));
+  const firstOfMake = new Map();
+  for (const a of cases) if (!firstOfMake.has(a.makes[0])) firstOfMake.set(a.makes[0], a);
   const body = html`
 <section class="page-hero page-hero--simple"><div class="wrap">
   ${breadcrumb(crumbs)}
   <p class="eyebrow">Kaizen Technical Knowledge Center</p>
   <h1 class="h1">Programming, cloning and diagnostics, explained.</h1>
-  <p class="lede">Technical guides and programming requirements for modern vehicles. Written for technicians and shop owners.</p>
+  <p class="lede">Case studies, technical guides and programming requirements for modern vehicles. Written for technicians and shop owners.</p>
 </div></section>
 <section class="section section--tight"><div class="wrap">
-  ${verifyBox(['On hold (management directive 2026-12-20): no new articles and no case studies without explicit management approval.'], 'Knowledge Center')}
   ${types.map((t) => html`<div class="kc-group">
     <h2 class="h2">${TYPE_PLURALS[t] || TYPE_LABELS[t] + 's'}</h2>
-    <ul class="article-cards">${articles.filter((a) => a.type === t).map((a) => html`<li><a href="${a.path}">
-      <span class="article-cards__type">${a.typeLabel}${a.makes?.length ? html` · ${a.makes.join(', ')}` : ''}</span>
+    ${t === 'case-study' && firstOfMake.size > 6 ? html`<nav aria-label="Case studies by make"><ul class="case-makes">${[...firstOfMake.keys()].map((m) => html`<li><a href="#${m}">${makeName(m)}</a></li>`)}</ul></nav>` : ''}
+    <ul class="article-cards${t === 'case-study' ? ' article-cards--cases' : ''}">${(t === 'case-study' ? cases : articles.filter((a) => a.type === t)).map((a) => html`<li${firstOfMake.get(a.makes[0]) === a ? html` id="${a.makes[0]}"` : ''}><a href="${a.path}">
+      ${a.type !== 'case-study' ? '' : a.photos.length ? casePhoto(a.photos[0], 'article-cards__img') : html`<span class="article-cards__img article-cards__img--logo">${makeLogo(makeName(a.makes[0]))}</span>`}
+      <span class="article-cards__type">${a.type === 'case-study' && a.makes.length ? a.makes.map(makeName).join(', ') : html`${a.typeLabel}${a.makes?.length ? html` · ${a.makes.map(makeName).join(', ')}` : ''}`}</span>
       <h3 class="article-cards__title">${a.title}</h3>
       <p>${a.description}</p>
       <time datetime="${a.date}">${fmtDate(a.date)}</time>
@@ -39,7 +51,7 @@ export function knowledgeIndex(articles) {
   </div>`)}
 </div></section>`;
   const title = 'Technical Knowledge Center | Kaizen Automotive';
-  const description = 'Technical guides and OEM programming requirements on remote programming, module cloning and electrical diagnostics.';
+  const description = 'Case studies by vehicle and symptom, technical guides and OEM programming requirements on remote programming, module cloning and electrical diagnostics.';
   return layout({
     path, title, description, body, current: 'knowledge',
     schema: [webPage({ path, title, description, type: 'CollectionPage' }), breadcrumbs(crumbs), {
@@ -52,9 +64,10 @@ export function knowledgeIndex(articles) {
 export function articlePage(a) {
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Knowledge Center', path: '/knowledge/' }, { name: a.title, path: a.path }];
   const services = (a.services || []).map((s) => bySlug[s]).filter(Boolean);
+  const makeLinks = a.type === 'case-study' ? a.makes.filter((m) => makePages[m]) : [];
   const facts = [
-    ['Vehicle', a.vehicle], ['Module', a.module], ['Complaint', a.symptom],
-    ['Applies to', (a.makes || []).join(', ')], ['Modules', (a.modules || []).join(', ')],
+    ['Vehicle', a.vehicle], ['Module', a.module], ['Complaint', a.symptom], ['Codes', a.codes],
+    ['Applies to', a.type === 'case-study' ? '' : (a.makes || []).map(makeName).join(', ')], ['Modules', (a.modules || []).join(', ')],
   ].filter(([, v]) => v);
 
   const body = html`
@@ -69,17 +82,18 @@ export function articlePage(a) {
   <div class="wrap article__layout">
     <aside class="article__aside">
       ${facts.length ? html`<dl class="spec spec--compact">${facts.map(([k, v]) => html`<div class="spec__row"><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>` : ''}
-      ${a.headings.length > 2 ? html`<nav class="toc toc--inline" aria-label="Contents"><p class="toc__title">Contents</p><ol>${a.headings.map((h) => html`<li><a href="#${h.id}">${h.text}</a></li>`)}</ol></nav>` : ''}
+      ${a.type !== 'case-study' && a.headings.length > 2 ? html`<nav class="toc toc--inline" aria-label="Contents"><p class="toc__title">Contents</p><ol>${a.headings.map((h) => html`<li><a href="#${h.id}">${h.text}</a></li>`)}</ol></nav>` : ''}
     </aside>
     <div class="prose prose--article">
       ${a.draft && REVIEW ? verifyBox(['Draft article: not included in the production build.']) : ''}
+      ${a.photos.length ? html`<ul class="case-photos case-photos--${a.photos.length}" data-lightbox="${a.vehicle || a.title}">${a.photos.map((p) => html`<li><button type="button" class="gallery__open" data-full="/assets/cases/${p.name}.webp" data-alt="${p.alt}" aria-label="Open photo: ${p.alt}">${casePhoto(p, 'case-photos__img')}</button></li>`)}</ul>` : ''}
       ${raw(a.html)}
-      ${services.length ? html`<aside class="article__services"><p class="eyebrow">Related services</p><ul>${services.map((s) => html`<li><a href="${url(s.slug)}">${s.name}</a></li>`)}</ul></aside>` : ''}
+      ${services.length || makeLinks.length ? html`<aside class="article__services"><p class="eyebrow">Related services</p><ul>${services.map((s) => html`<li><a href="${url(s.slug)}">${s.name}</a></li>`)}${makeLinks.map((m) => html`<li><a href="${makeHref(m)}">${makeName(m)} programming and diagnostics</a></li>`)}</ul></aside>` : ''}
     </div>
   </div>
 </article>`;
   return layout({
     path: a.path, title: (a.seoTitle || a.title).length > 50 ? (a.seoTitle || a.title) : `${a.seoTitle || a.title} | Kaizen Automotive`, description: a.description, body, current: 'knowledge', ogType: 'article',
-    schema: [webPage({ path: a.path, title: a.title, description: a.description }), breadcrumbs(crumbs), articleLd({ ...a, about: [...(a.makes || []), ...(a.modules || [])] })],
+    schema: [webPage({ path: a.path, title: a.title, description: a.description }), breadcrumbs(crumbs), articleLd({ ...a, about: [...(a.makes || []).map(makeName), ...(a.modules || []), ...(a.type === 'case-study' ? [a.vehicle, a.module, a.symptom, a.codes].filter(Boolean) : [])] })],
   });
 }

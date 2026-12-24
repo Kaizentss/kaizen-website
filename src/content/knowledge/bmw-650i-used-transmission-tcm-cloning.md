@@ -1,0 +1,35 @@
+---
+title: "2013 BMW 650i: used transmission installed, TCM cloned"
+seoTitle: "BMW 650i Used Transmission: TCM Cloning Case Study"
+description: A 2013 BMW 650i needed a used transmission matched to the car. We cloned the original transmission control module data to the donor unit.
+type: case-study
+date: 2026-12-24
+vehicle: 2013 BMW 650i
+module: Transmission control module (TCM)
+symptom: Used transmission needs to match the car
+makes:
+  - bmw
+services:
+  - module-cloning
+  - bench-programming
+photos:
+  - bmw-650i-bay | Black BMW 650i with the hood open for transmission module work
+  - bmw-650i-transmission-case | Transmission case from a BMW 650i on the shop floor
+  - bmw-650i-cluster | BMW 650i instrument cluster in Park
+---
+
+## Customer concern
+
+A transmission shop was installing a **used transmission** in a 2013 BMW 650i. The control module inside a donor transmission carries the data of the car it came from.
+
+## What we found
+
+The donor unit needed the original control module data from this car before it could be used.
+
+## What we did
+
+We cloned the original transmission control module data to the donor unit.
+
+## Result
+
+The car shifts in and out of gear, with no transmission fault codes remaining.
