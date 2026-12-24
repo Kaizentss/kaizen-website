@@ -1446,9 +1446,11 @@ a.mfr-make--link:hover span, a.mfr-make--link:focus-visible span { text-decorati
 .mk-more { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 1rem; }
 
 /* Programming Pricing (Roy 2026-12-23): tab under the Remote connection tabs, and /remote-pricing.html */
-.conn__tab--price { display: inline-flex; align-items: center; gap: .55rem; margin-top: .6rem; padding: .7rem 1.15rem; color: #14262d; background: #fff; border-color: #fff; text-decoration: none; }
-.conn__tab--price svg { width: 14px; height: 14px; transition: transform .3s var(--ease); }
-.conn__tab--price:hover svg { transform: translateX(3px); }
+/* Same pill as the tabs above it, on its own line, with an arrow that nudges right (Roy 2026-12-23). */
+.conn__tab--price { display: flex; align-items: center; gap: .65rem; width: max-content; margin-top: 1.5rem; color: #14262d; background: #fff; border-color: #fff; text-decoration: none; }
+.conn__tab--price svg { flex: none; width: 24px; height: 13px; color: var(--red); animation: price-nudge 1.8s ease-in-out infinite; }
+@keyframes price-nudge { 0%, 55%, 100% { transform: none; } 75% { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) { .conn__tab--price svg { animation: none; } }
 
 .price-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
 .price-list { list-style: none; display: grid; gap: 12px; }
