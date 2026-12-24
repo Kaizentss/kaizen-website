@@ -93,7 +93,7 @@ export const makePages = {
       ['Headlight modules', 'LED and adaptive headlight driver modules'],
     ],
     requirements: [
-      'BMW programming runs from a Windows laptop with ISTA. F- and G-series vehicles connect through an ENET cable or BMW ICOM interface; older chassis need the ICOM.',
+      'BMW programming runs from a Windows laptop with ISTA. F- and G-series vehicles connect through an ENET OBD cable or BMW ICOM interface; older chassis need the ICOM.',
       'A programming power supply is required. BMW sessions often run long and the battery voltage must stay steady for the whole flash.',
       'A replacement DME must match the vehicle\'s ISN with the CAS, FEM or BDC. A used DME usually needs cloning or an ISN transfer before it will start the engine.',
       'Coding uses the vehicle order (FA). Retrofits and changed equipment have to be added to the FA before coding.',
@@ -106,7 +106,7 @@ export const makePages = {
       'adas-bmw-rear-camera-view'],
     frames: ['pre-ista', 'post-ista', 'prog-ista-final'],
     faqs: [
-      { q: 'Can Kaizen program a replacement BMW module remotely?', a: 'In many cases, yes. Kaizen connects to the car through your ENET cable, ICOM or a supported Autel tablet and programs and codes the new unit with ISTA. Whether a specific module can be done remotely depends on the chassis, the module and the interface, so send the VIN and the module first.' },
+      { q: 'Can Kaizen program a replacement BMW module remotely?', a: 'In many cases, yes. Kaizen connects to the car through your ENET OBD cable, ICOM or a supported Autel tablet and programs and codes the new unit with ISTA. Whether a specific module can be done remotely depends on the chassis, the module and the interface, so send the VIN and the module first.' },
       { q: 'Can a used BMW DME be cloned?', a: 'Often, yes. A used DME carries another car\'s VIN and ISN. Kaizen can clone the original DME\'s data into the used unit on the bench so it matches your car. If the original DME is damaged beyond reading, other options depend on the DME type.' },
       { q: 'Do you repair or clone BMW FEM and BDC modules?', a: 'Kaizen clones and programs FEM and BDC units, including board-level reads when the module will not communicate. Send the module part number and what happened to it for a quote.' },
       { q: 'Do I need a dealer to code a BMW replacement part?', a: 'No. Coding with ISTA uses the car\'s vehicle order, and Kaizen does it remotely or on site in Washington.' },
@@ -299,7 +299,7 @@ export const makePages = {
       'diag-autel-ford-system-scan'],
     frames: ['prog-fdrs', 'pre-fdrs-mache', 'post-fdrs-mache'],
     faqs: [
-      { q: 'What equipment is required for remote Ford FDRS programming?', a: 'A Windows laptop at the vehicle with a Ford-supported interface (a Ford VCM or a J2534 device Ford supports), stable wired internet and a programming power supply. A supported Autel tablet with Remote Expert also works for many Ford jobs. Send the VIN and module to confirm which setup the job needs.' },
+      { q: 'What equipment is required for remote Ford FDRS programming?', a: 'A Windows laptop at the vehicle with a Ford-supported interface (a Ford VCM or a J2534 device Ford supports), stable wired internet and a programming power supply. A supported Autel tablet with Remote Expert also works for many Ford jobs. All equipment is verified case by case. Send the VIN and module to confirm which setup the job needs.' },
       { q: 'Can Kaizen program a used Ford PCM or BCM?', a: 'Often, yes. Depending on the module, Kaizen either programs it as a new installation with FDRS or clones the original module\'s data into it. Kaizen confirms which before you buy or ship anything.' },
       { q: 'Does a replacement Ford transmission or TCM need programming?', a: 'Usually, yes. Ford transmissions such as the 10R80 need their characterization data loaded into the TCM, and the TCM needs the correct strategy. Kaizen handles both remotely.' },
       { q: 'Can Kaizen update SYNC?', a: 'Yes. APIM (SYNC) software updates and reprogramming are done with Ford\'s software, remotely or on site in Washington.' },
@@ -777,7 +777,7 @@ export const makePages = {
       'Collision repair facilities in Washington use Kaizen to make the vehicle safe before work, using Tesla\'s high-voltage shutoff procedures, and to clear alerts and reinstall software after the repair. Independent shops use Kaizen for diagnostics and software work without a service center appointment.',
     ],
     platforms: [{ name: 'Toolbox 3', d: 'Tesla service software: diagnostics, software reinstall, routines and service mode.' }],
-    services: ['oem-programming', 'software-updates', 'replacement-init', 'scans', 'electrical', 'network', 'recovery'],
+    services: ['oem-programming', 'software-updates', 'replacement-init', 'scans', 'electrical', 'network'], // no failed programming recovery on Tesla (Roy 2026-12-23)
     notes: {
       'software-updates': 'Software reinstall and redeploy.',
       'replacement-init': 'Setup routines after a controller is replaced.',
@@ -797,14 +797,14 @@ export const makePages = {
       ['ESP', 'Stability control'],
     ],
     requirements: [
-      'Toolbox 3 needs a laptop with stable internet connected to the vehicle by Tesla\'s supported connection.',
+      'Toolbox 3 needs a laptop with stable internet connected to the vehicle with an ENET OBD cable.',
       'The 12 V or low-voltage battery must be supported during software work.',
       'During a software reinstall the vehicle must not be driven or powered down until Toolbox reports it complete.',
     ],
     photos: ['tesla-model-y-bay-programming', 'tesla-service-mode', 'tesla-frunk-open', 'tesla-service-alerts', 'tesla-model-y'],
     frames: ['prog-tesla'],
     faqs: [
-      { q: 'What does my shop need for remote Tesla programming?', a: 'A Windows laptop and an Ethernet (ENET) cable. Kaizen then runs Tesla Toolbox 3 remotely for module setup and software work on 2017 and newer vehicles. The low-voltage battery must be supported for the whole session.' },
+      { q: 'What does my shop need for remote Tesla programming?', a: 'A Windows laptop and an ENET OBD cable. All equipment is verified case by case. Kaizen then runs Tesla Toolbox 3 remotely for module setup and software work on 2017 and newer vehicles. The low-voltage battery must be supported for the whole session.' },
       { q: 'Can Kaizen reinstall software on a Tesla?', a: 'Yes. Kaizen runs software reinstalls with Tesla Toolbox 3, for example after a controller is replaced. A reinstall typically takes several minutes and the vehicle must not be driven during it.' },
       { q: 'Can Kaizen make a Tesla safe for collision repair?', a: 'Yes, in Washington State. Kaizen uses Tesla\'s procedures and software to shut off the high-voltage system before collision or other repair work.' },
     ],
@@ -1364,7 +1364,7 @@ export const makePages = {
     ],
     photos: [], frames: [],
     faqs: [
-      { q: 'Can you program a 2026 Subaru Outback with SSM5?', a: 'Yes. Your shop needs a Windows laptop on site and one of these pass-thru devices: CarDAQ 3, CarDAQ 4, AEZ Flasher 3 or Snap-on Pass Thru 4.' },
+      { q: 'Can you program a 2026 Subaru Outback with SSM5?', a: 'Yes. Your shop needs a Windows laptop on site and one of these pass-thru devices: CarDAQ 3, CarDAQ 4, AEZ Flasher 3 or Snap-on Pass Thru 4. All equipment is verified case by case.' },
       { q: 'Does a Subaru need EyeSight calibration after a windshield replacement?', a: 'Yes. Subaru calls for EyeSight calibration after windshield replacement. Kaizen does it in Washington.' },
       { q: 'Can Kaizen reprogram a Subaru ECM remotely?', a: 'Yes, for most models, with Subaru\'s software through a supported interface. Send the VIN to confirm.' },
     ],
@@ -1845,7 +1845,7 @@ export const makePages = {
       ['ACSM', 'Advanced crash safety module'],
     ],
     requirements: [
-      'F-series MINIs connect through an ENET cable or ICOM; R-series need an ICOM.',
+      'F-series MINIs connect through an ENET OBD cable or ICOM; R-series need an ICOM.',
       'A replacement DME must match the vehicle\'s immobilizer data (ISN) in the CAS or BDC.',
       'A programming power supply is required.',
     ],
@@ -1886,7 +1886,7 @@ export const makePages = {
       ['Rear entertainment', 'Rear-seat displays'],
     ],
     requirements: [
-      'ISTA programming connects through an ENET cable or BMW ICOM, depending on the model.',
+      'ISTA programming connects through an ENET OBD cable or BMW ICOM, depending on the model.',
       'Sessions can be long and program many modules; a programming power supply is required.',
       'Coding uses the vehicle order (FA).',
     ],

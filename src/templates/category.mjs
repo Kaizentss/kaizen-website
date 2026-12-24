@@ -1,6 +1,6 @@
 import { html } from '../lib/html.mjs';
 import { layout, breadcrumb, button, requestHref, verifyBox, faqList, url, photo, addrLink, phoneButton } from './layout.mjs';
-import { site } from '../data/site.mjs';
+import { site, equipmentNote } from '../data/site.mjs';
 import { gallerySets } from '../data/gallery.mjs';
 import { breadcrumbs, webPage, service as serviceLd, faqPage } from '../lib/schema.mjs';
 import { collisionBanner } from './collision.mjs';
@@ -71,6 +71,7 @@ export function categoryPage(c) {
   ${c.kit ? html`<section class="kit" aria-labelledby="kit-h">
     <h2 class="h2" id="kit-h">What you need</h2>
     <ul class="kit__grid">${c.kit.needs.map((k) => html`<li>${k.or ? html`<span class="kit__or">${k.or}</span>` : ''}<strong>${k.t}</strong><span>${k.d}</span></li>`)}</ul>
+    <p class="cat__note"><strong>${equipmentNote}</strong></p>
     <h3 class="kit__h">Autel devices with Remote Expert</h3>
     <table class="kit__table"><thead><tr><th scope="col">Autel device</th><th scope="col">Interface</th></tr></thead><tbody>${c.kit.devices.map((d) => html`<tr><td>${d.device}${d.note ? html`<small>${d.note}</small>` : ''}</td><td>${d.iface}</td></tr>`)}</tbody></table>
   </section>` : ''}

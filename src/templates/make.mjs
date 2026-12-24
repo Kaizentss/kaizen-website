@@ -12,7 +12,7 @@ import { makeBySlug } from '../data/makes.mjs';
 import { makePages, SERVICES, CHANNELS, makeHref } from '../data/make-pages.mjs';
 import { manifest, alt as photoAlt } from '../data/photos.mjs';
 import { gallerySets } from '../data/gallery.mjs';
-import { site } from '../data/site.mjs';
+import { site, equipmentNote } from '../data/site.mjs';
 import { abs, breadcrumbs, webPage, faqPage } from '../lib/schema.mjs';
 
 // Alt text for Remote gallery frames, from the Remote page photo sets.
@@ -54,8 +54,9 @@ export function makePage(slug, { articles = [] } = {}) {
   const svc = p.services.map((k) => ({ key: k, ...SERVICES[k], note: p.notes?.[k] }));
   const usedCh = Object.keys(CHANNELS).filter((c) => svc.some((s) => s.ch.includes(c)));
   const makeArticles = articles.filter((a) => a.makes.includes(slug));
+  const offersRecovery = p.services.includes('recovery');
   const cases = makeArticles.filter((a) => a.type === 'case-study');
-  const guides = [...makeArticles.filter((a) => a.type !== 'case-study'), ...articles.filter((a) => !a.makes.length && a.type !== 'case-study')];
+  const guides = [...makeArticles.filter((a) => a.type !== 'case-study'), ...articles.filter((a) => !a.makes.length && a.type !== 'case-study' && (offersRecovery || a.slug !== 'interrupted-flash-recovery'))];
   const priceGroup = pricingFor(name);
   const from = priceGroup && fromRow(priceGroup);
   const siblings = (p.siblings || []).filter((s) => makePages[s]);
@@ -128,7 +129,7 @@ export function makePage(slug, { articles = [] } = {}) {
   <section class="svc__block" aria-labelledby="tech-h">
     <h2 class="h2" id="tech-h">${name} technical knowledge</h2>
     <h3 class="h3">Programming requirements</h3>
-    <ul class="mk-req">${p.requirements.map((r) => html`<li>${inline(r)}</li>`)}</ul>
+    <ul class="mk-req">${p.requirements.map((r) => html`<li>${inline(r)}</li>`)}<li>${equipmentNote}</li></ul>
     ${cases.length ? html`<h3 class="h3">Case studies</h3>
     <ul class="article-list">${cases.map((a) => html`<li><a href="${a.path}"><span class="article-list__type">${a.typeLabel}</span><span class="article-list__title">${a.title}</span></a></li>`)}</ul>` : ''}
     ${guides.length ? html`<h3 class="h3">Guides</h3>

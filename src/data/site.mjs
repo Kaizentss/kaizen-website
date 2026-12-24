@@ -8,6 +8,9 @@
  * Anything marked VERIFY needs confirmation from Kaizen before launch.
  * See docs/OPEN-QUESTIONS.md.
  */
+/** Shown wherever remote session equipment is listed (Roy 2026-12-23). */
+export const equipmentNote = 'All equipment is verified case by case before the session.';
+
 export const site = {
   name: 'Kaizen Automotive',
   legalName: 'Kaizen Automotive LLC',
