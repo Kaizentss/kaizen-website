@@ -17,6 +17,8 @@ services:
 photos:
   - porsche-panamera-immobilizer-commissioned | Porsche PIWIS screen: the immobiliser was commissioned successfully
   - porsche-panamera-coding-complete | Porsche PIWIS screen: rear-end electronics coding completed successfully
+remoteOption: remote
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -34,3 +36,20 @@ We coded the module and commissioned the immobilizer and keys with Porsche facto
 ## Result
 
 Coding completed, and Porsche software confirmed that **the immobilizer was commissioned successfully**.
+
+## What does a Porsche need after a rear electronics module is replaced?
+
+Every vehicle is different. These are common reasons the repair is not finished yet:
+
+- The module has no coding for the car
+- The immobilizer has not been matched to the new module
+- The keys have not been commissioned
+- A used module that still belongs to another car
+
+## Is programming or calibration needed?
+
+Yes. On this Panamera, the module needed coding and the immobilizer and keys had to be commissioned with it.
+
+## How Kaizen can help
+
+We code the module and commission the immobilizer with Porsche factory software.

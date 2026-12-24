@@ -15,6 +15,8 @@ services:
   - module-coding-configuration
 photos:
   - infiniti-qx50-data-written | INFINITI CONSULT screen: data writing completed successfully
+remoteOption: remote
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -32,3 +34,20 @@ We programmed the new control module, then wrote the calibration data for the fi
 ## Result
 
 The factory software confirmed that the **data writing completed successfully**.
+
+## What does an INFINITI CVT or TCM replacement need?
+
+Every vehicle is different. These are common reasons the repair is not finished yet:
+
+- The new control module has no software for this car
+- The calibration data of the new transmission has not been written
+- A learning step that will not complete because of a fault in the replacement unit
+- A speed sensor, wiring or connector fault
+
+## Is programming or calibration needed?
+
+Yes. The control module needs programming, and the calibration data has to match the transmission that is fitted.
+
+## How Kaizen can help
+
+We program the module, write the calibration data and tell the shop when a replacement unit will not pass.

@@ -17,6 +17,8 @@ photos:
   - tesla-model-x-connector-pins | Tesla Model X front bumper connector held up to show its terminals
   - tesla-model-x-harness-in-hand | Wire side of the Tesla Model X front bumper harness connector
   - tesla-model-x-bumper-junction | Front bumper junction connector on a Tesla Model X
+remoteOption: hands
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -34,3 +36,20 @@ We corrected the terminal fit, secured the connector and road tested the vehicle
 ## Result
 
 All front bumper systems worked again. The follow-up scan showed no related codes, and the cluster warning was gone.
+
+## What can cause “park assist unavailable” on a Tesla?
+
+The same problem on another vehicle can have a different cause. Common ones:
+
+- A loose or damaged connector behind the front bumper
+- Several sensors losing the same power or ground
+- A failed or damaged parking sensor
+- Sensors blocked by dirt, ice or a repaired bumper
+
+## Is programming or calibration needed?
+
+Not on this car. A connector was the cause. When several front systems fail together, check the wiring they share first.
+
+## How Kaizen can help
+
+We trace the shared circuit, repair it and confirm with a follow-up scan.

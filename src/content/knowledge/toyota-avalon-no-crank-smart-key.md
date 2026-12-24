@@ -14,6 +14,8 @@ services:
   - key-programming
   - electrical-diagnostics
   - local-oem-programming
+remoteOption: keys
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -31,3 +33,21 @@ We replaced the smart key computer and programmed the keys.
 ## Result
 
 All key functions are **fully working again**.
+
+## What can stop a Toyota from recognizing its smart keys?
+
+The same problem on another vehicle can have a different cause. Common ones:
+
+- A weak key battery or car battery
+- A failed interior antenna
+- A failed smart key computer
+- A wiring or power supply fault
+- Signal interference near the car
+
+## Is programming or calibration needed?
+
+If the smart key computer is replaced, yes. The keys have to be programmed to the new one.
+
+## How Kaizen can help
+
+We narrow the fault to the failed part, then replace it and program the keys.

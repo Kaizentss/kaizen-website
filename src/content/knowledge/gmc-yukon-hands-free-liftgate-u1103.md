@@ -13,6 +13,8 @@ makes:
 services:
   - pre-post-repair-scanning
   - module-coding-configuration
+remoteOption: program
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -30,3 +32,20 @@ We cleared the codes with GM factory software and checked operation.
 ## Result
 
 The codes cleared, and the **operation check was completed**.
+
+## Why do codes remain after a hands-free liftgate module is replaced?
+
+The same problem on another vehicle can have a different cause. Common ones:
+
+- Codes stored while the old module was failing or unplugged
+- The new module has not been configured
+- A connector or wiring fault at the module
+- A replacement part that does not match the vehicle
+
+## Is programming or calibration needed?
+
+It depends on the module. This one did not need a learn procedure, but others need configuration before they work.
+
+## How Kaizen can help
+
+We check whether the module needs setup, complete it if so, then clear and verify the codes.

@@ -14,6 +14,8 @@ makes:
 services:
   - electrical-diagnostics
   - pre-post-repair-scanning
+remoteOption: hands
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -31,3 +33,20 @@ We corrected the pin fit, secured the connector and road tested the vehicle.
 ## Result
 
 The blind spot system worked properly, and the follow-up scan showed **no codes**.
+
+## What can cause code B118D13 on a Volvo?
+
+The same problem on another vehicle can have a different cause. Common ones:
+
+- A loose pin at the indicator lamp connector
+- A failed indicator lamp
+- A broken wire in the door harness
+- A fault in the blind spot module
+
+## Is programming or calibration needed?
+
+Not on this XC60. A pin was loose in the door. A replaced blind spot radar would need software and calibration.
+
+## How Kaizen can help
+
+We follow the code to the circuit it describes and confirm the repair on the road.

@@ -18,6 +18,8 @@ services:
 photos:
   - mercedes-c300-front | White 2019 Mercedes-Benz C300 in for blind spot diagnosis
   - mercedes-c300-rear | Rear of a white Mercedes-Benz C300 with a new bumper
+remoteOption: adas
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -35,3 +37,21 @@ We replaced the right rear blind spot radar, programmed it and reset its learned
 ## Result
 
 On the road test, the **left and right blind spot systems both worked properly**.
+
+## What can cause false blind spot warnings after bumper repair?
+
+The same problem on another vehicle can have a different cause. Common ones:
+
+- An aftermarket or repaired bumper in front of the radar
+- Too much paint or filler over the sensor area
+- A bent bracket or a sensor out of position
+- A radar damaged in the collision
+- A calibration that was not done or did not complete
+
+## Is programming or calibration needed?
+
+Yes, in most cases. A replaced radar needs programming and calibration, and calibration only works with the right bumper and brackets.
+
+## How Kaizen can help
+
+We check the parts and mounting first, then program and calibrate the radar and confirm it on the road.
