@@ -75,7 +75,7 @@ const articles = readdirSync(kcDir).filter((f) => f.endsWith('.md')).map((f) => 
   if (!TYPE_LABELS[data.type]) throw new Error(`${f}: unknown type "${data.type}"`);
   return { ...data, slug, path: `/knowledge/${slug}.html`, html, headings, typeLabel: TYPE_LABELS[data.type], services: [].concat(data.services || []), makes: [].concat(data.makes || []), modules: [].concat(data.modules || []),
     photos: [].concat(data.photos || []).map((x) => { const [name, alt] = x.split(' | '); return { name, alt }; }) };
-}).filter((a) => REVIEW || !a.draft).sort((a, b) => (b.updated || b.date).localeCompare(a.updated || a.date));
+}).filter((a) => PREVIEW || REVIEW || !a.draft).sort((a, b) => (b.updated || b.date).localeCompare(a.updated || a.date));
 
 // Pages
 add('/index.html', homePage({ articles }), { priority: 1.0 });

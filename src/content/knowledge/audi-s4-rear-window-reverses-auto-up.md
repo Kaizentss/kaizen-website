@@ -3,6 +3,7 @@ title: "2023 Audi S4: rear window reverses and stops halfway"
 seoTitle: "Audi S4 Window Reverses on Auto-Up: Cause and Fix"
 description: The driver-side rear window on a 2023 Audi S4 reversed on auto-up and stopped halfway. Recoding the door module with factory software fixed it.
 type: case-study
+draft: true
 date: 2026-12-24
 vehicle: 2023 Audi S4
 module: Rear door control module
