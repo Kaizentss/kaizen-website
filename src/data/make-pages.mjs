@@ -1432,7 +1432,7 @@ export const makePages = {
       ['Immobilizer', 'Key and immobilizer, where equipped'],
     ],
     requirements: [
-      'IDSS runs on a Windows laptop with a supported Isuzu interface.',
+      'IDSS runs on a Windows laptop with a supported interface.',
       'Forced DPD regeneration needs the truck parked safely with the exhaust clear, under the conditions IDSS sets.',
       'A programming power supply is required.',
     ],
