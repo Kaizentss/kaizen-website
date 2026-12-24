@@ -5,13 +5,14 @@ description: A 2026 Porsche Cayenne Coupe needed its passenger-side rear power w
 type: case-study
 date: 2026-12-24
 vehicle: 2026 Porsche Cayenne Coupe
+delivery: remote
+software: PIWIS
 module: Passenger rear door module
 symptom: Rear power window not initialized
 makes:
   - porsche
 services:
   - module-coding-configuration
-  - local-oem-programming
 photos:
   - porsche-cayenne-window-taught | Porsche PIWIS screen: power window standardization run successful
 ---

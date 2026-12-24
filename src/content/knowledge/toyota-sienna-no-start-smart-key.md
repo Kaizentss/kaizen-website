@@ -5,6 +5,7 @@ description: A 2011 Toyota Sienna would not start and its smart keys did not wor
 type: case-study
 date: 2026-12-24
 vehicle: 2011 Toyota Sienna
+delivery: in-person
 module: Smart key and steering lock system
 symptom: No start, keys not working
 makes:

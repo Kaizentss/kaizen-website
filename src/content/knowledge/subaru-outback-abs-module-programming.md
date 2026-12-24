@@ -5,12 +5,13 @@ description: A 2014 Subaru Outback had a new ABS module installed. We programmed
 type: case-study
 date: 2026-12-24
 vehicle: 2014 Subaru Outback
+delivery: remote
+software: Subaru Select Monitor
 module: ABS/VDC module
 symptom: New ABS module needs programming
 makes:
   - subaru
 services:
-  - local-oem-programming
   - module-coding-configuration
 photos:
   - subaru-outback-no-codes | Subaru Select Monitor screen: no diagnostic code present

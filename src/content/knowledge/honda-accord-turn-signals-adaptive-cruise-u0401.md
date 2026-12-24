@@ -5,6 +5,8 @@ description: "A 2018 Honda Accord had no turn signals, and adaptive cruise shut 
 type: case-study
 date: 2026-12-24
 vehicle: 2018 Honda Accord
+delivery: in-person
+collision: yes
 module: Engine computer (PGM-FI)
 symptom: No turn signals, adaptive cruise shuts off
 codes: U0401

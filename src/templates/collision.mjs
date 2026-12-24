@@ -3,6 +3,7 @@ import { layout, breadcrumb, button, requestHref, faqList, url, photo, addrLink,
 import { site } from '../data/site.mjs';
 import { collision as c, COLLISION_PATH } from '../data/collision.mjs';
 import { manifest, alt as photoAlt } from '../data/photos.mjs';
+import { caseBlock } from './knowledge.mjs';
 import { abs, breadcrumbs, webPage, service as serviceLd, faqPage } from '../lib/schema.mjs';
 
 /** Full-width link to the collision page (home, Services, Mobile, Remote and related service pages). */
@@ -16,7 +17,7 @@ export function collisionBanner({ track = 'banner' } = {}) {
 /** Service area grouped by region. Areas served, not locations. */
 export const regionList = ({ notes = false } = {}) => html`<dl class="regions">${site.serviceArea.regions.map((r) => html`<div><dt>${r.name}</dt><dd>${r.cities.join(', ')}${notes && r.note ? html`<small>${r.note}</small>` : ''}</dd></div>`)}</dl>`;
 
-export function collisionPage() {
+export function collisionPage({ articles = [] } = {}) {
   const path = COLLISION_PATH;
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services.html' }, { name: c.navName, path }];
   const cta = (where) => button(requestHref(c.requestType), 'Request Service / Ask for Estimate', 'primary', `data-track="cta-collision${where}" data-pulse`);
@@ -70,6 +71,8 @@ export function collisionPage() {
     ${faqList(c.faqs, 'faq', { openFirst: false })}
     <div class="hero__actions cat__end">${cta('-bottom')}</div>
   </section>
+
+  ${caseBlock(articles.filter((a) => a.collision), { title: 'Collision jobs we solved' })}
 </div>`;
 
   const node = serviceLd({ slug: c.slug, name: 'Collision sublet services', lede: c.metaDescription, scope: 'wa', audience: c.partners });

@@ -5,12 +5,13 @@ description: A 2013 Porsche Panamera 4 needed its rear electronics module coded 
 type: case-study
 date: 2026-12-24
 vehicle: 2013 Porsche Panamera 4
+delivery: remote
+software: PIWIS
 module: Rear-end electronics module
 symptom: Rear electronics module needs coding and immobilizer setup
 makes:
   - porsche
 services:
-  - local-oem-programming
   - module-coding-configuration
   - key-programming
 photos:

@@ -12,7 +12,9 @@ import { makeBySlug } from '../data/makes.mjs';
 import { makePages, SERVICES, CHANNELS, makeHref } from '../data/make-pages.mjs';
 import { manifest, alt as photoAlt } from '../data/photos.mjs';
 import { gallerySets } from '../data/gallery.mjs';
-import { site, equipmentNote } from '../data/site.mjs';
+import { site, equipmentNote, equipmentOptions } from '../data/site.mjs';
+import { makeRemote } from '../data/make-remote.mjs';
+import { articleList } from './knowledge.mjs';
 import { abs, breadcrumbs, webPage, faqPage } from '../lib/schema.mjs';
 
 // Alt text for Remote gallery frames, from the Remote page photo sets.
@@ -42,6 +44,31 @@ const toolList = (p) => {
   const t = p.platforms.map((x) => x.name);
   return t.length > 1 ? `${t.slice(0, -1).join(', ')} and ${t.at(-1)}` : t[0];
 };
+
+/** Model-year limits, from the price list: rows that carry a condition. */
+const yearLimits = (group) => (group ? group.rows.filter((r) => !r.aux && r.note && !/not guaranteed/i.test(r.note)).map((r) => `${r.years}: ${r.note.charAt(0).toLowerCase()}${r.note.slice(1)}.`) : []);
+
+/**
+ * "Remote <make> programming for repair shops": common jobs, equipment, limits, price and request links.
+ * Shown for makes on the price list (they are the ones Kaizen programs remotely at a published price).
+ */
+function remoteSection(slug, name, p, priceGroup) {
+  if (!priceGroup || !p.services.includes('oem-programming')) return '';
+  const r = makeRemote[slug] || {};
+  const equipment = r.equipment || equipmentOptions;
+  const limits = [...new Set(yearLimits(priceGroup))];
+  return html`<section class="svc__block" aria-labelledby="remote-h">
+    <h2 class="h2" id="remote-h">Remote ${name} programming for repair shops</h2>
+    <p class="mk-lead">A service for repair shops, collision centers and dealerships anywhere in the US. The vehicle stays in your bay.</p>
+    ${r.jobs ? html`<ul class="kit__grid mk-jobs">${r.jobs.map((x) => html`<li><strong>${x.t}</strong><span>${x.d}</span></li>`)}</ul>` : ''}
+    <div class="price-need mk-need">
+      <h3 class="price-need__h">${equipment.length > 1 ? html`Equipment at your shop <span>Any one of these</span>` : 'Equipment at your shop'}</h3>
+      <ul class="price-need__list">${equipment.map((o) => html`<li><strong>${o.t}</strong>${o.d ? html`<span>${o.d}</span>` : ''}</li>`)}</ul>
+      <p class="price-need__note">${equipmentNote} Not every ${name} model, module or interface is supported.${limits.length ? ` ${limits.join(' ')}` : ''}</p>
+    </div>
+    <p class="mk-links"><a class="link-arrow" href="/remote.html">How remote programming works</a> <a class="link-arrow" href="${pricingHref(name)}" data-track="pricing-make-${slug}-remote">${name} prices</a> <a class="link-arrow" href="${requestHref()}" data-track="cta-make-${slug}-remote">Request Service / Ask for Estimate</a></p>
+  </section>`;
+}
 
 export function makePage(slug, { articles = [] } = {}) {
   const p = makePages[slug];
@@ -91,6 +118,8 @@ export function makePage(slug, { articles = [] } = {}) {
     </div>
   </section>
 
+  ${remoteSection(slug, name, p, priceGroup)}
+
   <section class="svc__block" aria-labelledby="services-h">
     <h2 class="h2" id="services-h">Supported ${name} services</h2>
     <div class="table-wrap"><table class="mk-table">
@@ -131,9 +160,9 @@ export function makePage(slug, { articles = [] } = {}) {
     <h3 class="h3">Programming requirements</h3>
     <ul class="mk-req">${p.requirements.map((r) => html`<li>${inline(r)}</li>`)}<li>${equipmentNote}</li></ul>
     ${cases.length ? html`<h3 class="h3">Case studies</h3>
-    <ul class="article-list">${cases.map((a) => html`<li><a href="${a.path}"><span class="article-list__type">${a.typeLabel}</span><span class="article-list__title">${a.title}</span></a></li>`)}</ul>` : ''}
+    ${articleList(cases)}` : ''}
     ${guides.length ? html`<h3 class="h3">Guides</h3>
-    <ul class="article-list">${guides.map((a) => html`<li><a href="${a.path}"><span class="article-list__type">${a.typeLabel}</span><span class="article-list__title">${a.title}</span></a></li>`)}</ul>` : ''}
+    ${articleList(guides)}` : ''}
     <p class="more-link"><a class="link-arrow" href="/knowledge/">Knowledge Center</a></p>
   </section>
 
@@ -163,6 +192,7 @@ export function makePage(slug, { articles = [] } = {}) {
     brand: { '@type': 'Brand', name },
     areaServed: [{ '@type': 'Country', name: 'United States' }, { '@type': 'State', name: 'Washington' }],
     audience: { '@type': 'BusinessAudience', audienceType: 'Independent repair shops, collision repair facilities, dealerships and fleets' },
+    ...(cases.length ? { subjectOf: cases.map((a) => ({ '@id': `${abs(a.path)}#article` })) } : {}),
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: `${name} services`,

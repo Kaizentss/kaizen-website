@@ -5,12 +5,13 @@ description: A 2021 Polestar 2 had its onboard charger module replaced. We insta
 type: case-study
 date: 2026-12-24
 vehicle: 2021 Polestar 2
+delivery: remote
+software: VIDA
 module: Onboard charger module (OBC)
 symptom: Onboard charger replaced
 makes:
   - polestar
 services:
-  - local-oem-programming
   - module-coding-configuration
 photos:
   - polestar-2-installation-complete | Polestar VIDA screen: installation complete, the software has been installed into the vehicle

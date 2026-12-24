@@ -5,12 +5,13 @@ description: A 2009 Pontiac G8 GT needed its transmission control module program
 type: case-study
 date: 2026-12-24
 vehicle: 2009 Pontiac G8 GT
+delivery: remote
+software: Techline Connect
 module: Transmission control module (TCM)
 symptom: Transmission module needs programming
 makes:
   - pontiac
 services:
-  - local-oem-programming
   - module-coding-configuration
 photos:
   - pontiac-g8-tcm-programmed | GM Techline Connect screen: transmission control module programming, action complete

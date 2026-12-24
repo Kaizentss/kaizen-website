@@ -5,6 +5,8 @@ description: The power liftgate on a 2019 Mazda CX-5 did not respond to any swit
 type: case-study
 date: 2026-12-24
 vehicle: 2019 Mazda CX-5
+delivery: in-person
+collision: yes
 module: Rear body control module
 symptom: Power liftgate not responding
 makes:

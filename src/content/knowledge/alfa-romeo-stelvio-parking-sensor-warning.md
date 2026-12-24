@@ -5,6 +5,8 @@ description: A 2018 Alfa Romeo Stelvio had a parking sensor warning and disabled
 type: case-study
 date: 2026-12-24
 vehicle: 2018 Alfa Romeo Stelvio
+delivery: in-person
+collision: yes
 module: Park assist
 symptom: Parking sensor warning, park assist disabled
 makes:

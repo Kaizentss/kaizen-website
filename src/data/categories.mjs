@@ -15,7 +15,7 @@ export const categories = [
     navSum: 'Pre-scan, post-scan, programming and diagnostics, nationwide.',
     title: 'Remote OEM programming and diagnostics',
     metaTitle: 'Remote OEM Programming, Scans and Diagnostics | Kaizen Automotive',
-    metaDescription: 'Remote OEM programming for ECM, PCM, BCM, TCM and other modules, plus scans and diagnostics, for repair and collision shops nationwide. J2534 or Autel.',
+    metaDescription: 'Remote OEM programming for ECM, PCM, BCM, TCM and other modules, plus scans and diagnostics, for shops nationwide. Autel, J2534 or TOPDON RLink Lite.',
     lede: 'Pre-scan, post-scan, programming and diagnostics. Remote, with OEM software.',
     hero: 'ford-cluster-after-programming',
     // Owner-stated ranking (Roy 2026-12-19).
@@ -42,11 +42,16 @@ export const categories = [
     pricingTab: 'Programming Pricing',
     kit: {
       needs: [
-        { or: 'Option 1', t: 'Autel tablet with Remote Expert', d: 'With its VCI and a USB cable.' },
+        { or: 'Option 1', t: 'Autel tablet with Remote Expert', d: 'With its VCI and a USB cable. Models are listed below.' },
         { or: 'Option 2', t: 'Windows laptop', d: 'With a J2534 device, an ENET OBD cable, or the OEM VCI.' },
         // Roy 2026-12-23: RLink Lite only, no other RLink models.
         { or: 'Option 3', t: 'TOPDON RLink Lite', d: 'Connected to the vehicle at your shop.' },
         { t: 'Wired internet', d: 'USB-to-Ethernet adapter, plugged into your internet provider.' },
+      ],
+      limits: [
+        { t: 'Not every combination works.', d: 'The vehicle, the module and your interface all have to be supported.' },
+        { t: 'Some vehicles need an extra interface.', d: 'Older GM may need a Tech 2, for example. We tell you before the session.' },
+        { t: 'Calibrations that need targets', d: 'are done in person, in Washington.' },
       ],
       // Roy 2026-12-20. MS906 Pro: supported once activated by the supplier or vendor.
       devices: [
@@ -69,6 +74,9 @@ export const categories = [
       { t: 'Diagnostics', d: 'Diagnostics assisted by OEM software.', photo: 'diag-fjds-bcm-codes', gallery: 'diagnostics' },
     ],
     makesLink: true,
+    modules: ['Engine (ECM / PCM)', 'Transmission (TCM)', 'Body control (BCM)', 'ABS and brake', 'Power steering', 'Airbag (SRS)', 'Camera and radar', 'Headlight', 'Gateway', 'Instrument cluster'],
+    endCta: true,
+    cases: { title: 'Remote jobs we completed', pick: (a) => a.delivery === 'remote' },
     stepsTitle: 'How to get a module programmed',
     steps: [
       { t: 'Request service', d: 'Send the VIN, the module and the equipment you have.' },
@@ -82,6 +90,7 @@ export const categories = [
     faqs: [
       { q: 'Can you program modules remotely anywhere in the US?', a: 'Yes. We run remote sessions for repair shops anywhere in the United States, Monday to Friday, 5 am to 6 pm Pacific.' },
       { q: 'What does my shop need for a remote session?', a: 'Any one of these:', list: equipmentList, stack: true, after: `Plus a wired internet connection. ${equipmentNote}` },
+      { q: 'Can you program a replacement module without the vehicle leaving our shop?', a: 'Yes, when the make, the module and your equipment support it. Your technician installs the module and connects the vehicle, and we program it with OEM software. Used modules are different: some can be programmed, some need [module cloning](/module-cloning.html).' },
       { q: 'Do you do remote J2534 programming?', a: 'Yes. With a J2534 pass-thru device and a Windows 10 or 11 laptop at the vehicle, we run the manufacturer\u2019s own software through your device. Tell us which device you have and we will confirm it for the job.' },
       { q: 'Do you support remote programming on the TOPDON RLink Lite?', a: 'Yes. Send the VIN, the module and tell us you have an RLink Lite. All equipment is verified case by case.' },
       { q: 'How much does remote programming cost?', a: `It starts at ${startingPrice}. The price depends on the make, the model year and the module. See [prices by make](/remote-pricing.html).` },
@@ -109,7 +118,10 @@ export const categories = [
     hero: 'gmc-duramax-onsite',
     requestType: 'local-service',
     collision: true,
-    partners: ['Collision repair centers', 'Dealerships', 'Used-car retailers and reconditioning lots', 'Independent repair shops'],
+    partners: ['Collision repair centers', 'Dealerships', 'Independent mechanical shops', 'Multi-location repair groups', 'Used-car retailers and reconditioning lots'],
+    regions: true,
+    endCta: true,
+    cases: { title: 'Jobs we solved in person', pick: (a) => a.delivery === 'in-person' && a.collision },
     // Collision work first, general work after it.
     items: [
       { t: 'ADAS systems and programming', d: 'Calibration and programming for camera and radar systems.', photo: 'adas-tacoma-calibration-frame', link: 'adas-calibration' },
@@ -123,10 +135,12 @@ export const categories = [
       { t: 'Mechanical jobs', d: 'On site, or at our Calibration and Diagnostics Center in Lynnwood, WA.', photo: 'chevy-silverado-hd-bay' },
       { t: 'Automotive locksmithing', d: 'Specializing in security: transponder and smart keys, all keys lost, immobilizer relearn and lockouts.', photo: 'key-smart-fob', link: 'key-programming' },
     ],
-    service: { name: 'Mobile automotive programming, calibration and diagnostics', scope: 'wa', audience: ['Collision repair centers', 'Dealerships', 'Used-car retailers and reconditioning lots', 'Independent repair shops'] },
+    service: { name: 'Mobile automotive programming, calibration and diagnostics', scope: 'wa', audience: ['Collision repair centers', 'Dealerships', 'Independent mechanical shops', 'Multi-location repair groups', 'Used-car retailers and reconditioning lots'] },
     faqs: [
       { q: 'Do you take sublet work from dealerships and used-car lots?', a: 'Yes. We come to the dealership, body shop or reconditioning lot for programming, calibration, diagnostics, SRS, A/C and keys.' },
       { q: 'How far do you travel?', a: 'Greater Puget Sound, from Arlington to Olympia. That includes Everett, Lynnwood, Seattle, Bellevue, Renton, Kent, Auburn, Federal Way, Tacoma and Puyallup.' },
+      { q: 'Do you come to body shops in Everett, Bellevue, Kent and Tacoma?', a: 'Yes. All four are in our mobile service area for ADAS calibration, programming, scans and electrical diagnostics. Our one location is in Lynnwood.' },
+      { q: 'We have several locations. Can you be the programming sublet for all of them?', a: 'Yes. In Washington we come to each shop from Arlington to Olympia. Shops anywhere else in the US can use [remote programming](/remote.html).' },
       { q: 'What if the job cannot be done at our shop?', a: 'You can bring the vehicle to our Calibration and Diagnostics Center in Lynnwood, open Tuesday to Friday, 8 am to 5:30 pm.' },
     ],
   },

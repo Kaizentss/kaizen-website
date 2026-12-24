@@ -5,6 +5,7 @@ description: A 2020 Range Rover Velar had its airbag light on with code B00A0-87
 type: case-study
 date: 2026-12-24
 vehicle: 2020 Range Rover Velar
+delivery: in-person
 module: Occupant classification module
 symptom: Airbag warning light on
 codes: B00A0-87

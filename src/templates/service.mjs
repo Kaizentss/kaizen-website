@@ -1,11 +1,12 @@
 import { html, inline, plain } from '../lib/html.mjs';
-import { layout, breadcrumb, button, requestHref, verifyBox, faqList, ctaBand, url, photo, phoneButton } from './layout.mjs';
+import { layout, breadcrumb, button, requestHref, verifyBox, faqList, url, photo, addrLink, phoneButton } from './layout.mjs';
 import { slots } from '../data/photos.mjs';
 import { bySlug, services } from '../data/services.mjs';
 import { tileGrid } from './home.mjs';
 import { breadcrumbs, service as serviceLd, faqPage, webPage } from '../lib/schema.mjs';
-import { collisionBanner } from './collision.mjs';
-import { equipmentNote } from '../data/site.mjs';
+import { collisionBanner, regionList } from './collision.mjs';
+import { articleList } from './knowledge.mjs';
+import { site, equipmentNote } from '../data/site.mjs';
 
 const scopeLabel = { national: 'Mail-in', wa: 'Mobile' };
 const scopeAnchor = { national: '/mail-in.html', wa: '/mobile.html' };
@@ -62,7 +63,15 @@ export function servicePage(s, { articles = [] } = {}) {
     <div class="receipts">${s.receipts.map((r) => html`<figure class="receipt" data-reveal>${photo(r.photo, { cls: 'receipt__img', sizes: '(max-width: 960px) 100vw, 1100px' })}<figcaption><strong>${r.tool}</strong> ${r.caption}</figcaption></figure>`)}</div>
   </section>` : ''}
 
-  ${s.collision ? html`<div class="svc__block">${collisionBanner({ track: s.slug })}</div>` : ''}
+  ${s.collision ? html`<section class="svc__block" aria-labelledby="who-h">
+    <h2 class="h2" id="who-h">Who we work with</h2>
+    <ul class="chips chips--big">${s.audience.map((a) => html`<li>${a}</li>`)}</ul>
+  </section>
+  <section class="svc__block" aria-labelledby="jobs-h">
+    <h2 class="h2" id="jobs-h">Common jobs</h2>
+    <ul class="chips chips--big">${s.problems.map((p) => html`<li>${inline(p)}</li>`)}</ul>
+  </section>
+  <div class="svc__block">${collisionBanner({ track: s.slug })}</div>` : ''}
 
   <section class="svc__block" aria-labelledby="process-h">
     <h2 class="h2" id="process-h">How it works</h2>
@@ -85,10 +94,10 @@ export function servicePage(s, { articles = [] } = {}) {
         <h3 class="h3">Requirements</h3>
         <ul>${s.requirements.map((r) => html`<li><strong>${r.label}:</strong> ${inline(r.detail)}</li>`)}</ul>
         ${(s.sections || []).map((sec) => html`<h3 class="h3">${sec.h}</h3>${sec.body.map((p) => html`<p>${inline(p)}</p>`)}`)}
-        <h3 class="h3">Common problems it solves</h3>
+        ${s.collision ? '' : html`<h3 class="h3">Common problems it solves</h3>
         <ul>${s.problems.map((p) => html`<li>${inline(p)}</li>`)}</ul>
         <h3 class="h3">Who it is for</h3>
-        <ul>${s.audience.map((a) => html`<li>${a}</li>`)}</ul>
+        <ul>${s.audience.map((a) => html`<li>${a}</li>`)}</ul>`}
         <h3 class="h3">Vehicles</h3>
         <p>${inline(s.vehicles)} See the <a href="/manufacturers.html">manufacturer directory</a>.</p>
         <h3 class="h3">Availability</h3>
@@ -98,14 +107,21 @@ export function servicePage(s, { articles = [] } = {}) {
     </details>
   </section>
 
+  ${s.collision ? html`<section class="svc__block" aria-labelledby="area-h">
+    <h2 class="h2" id="area-h">Areas we serve</h2>
+    ${regionList()}
+    <p class="cat__note">Our one location is the ${site.address.name}, ${addrLink('link-strong')}.</p>
+  </section>` : ''}
+
   <section class="svc__block" aria-labelledby="faq-h">
     <h2 class="h2" id="faq-h">Questions</h2>
     ${faqList(s.faqs, 'faq', { openFirst: false })}
+    ${s.collision ? html`<div class="hero__actions cat__end">${button(requestHref(s.requestType), 'Request Service / Ask for Estimate', 'primary', `data-track="cta-${s.slug}-bottom" data-pulse`)}</div>` : ''}
   </section>
 
   ${caseStudies.length || guides.length
     ? html`<section class="svc__block" aria-labelledby="kc-h"><h2 class="h3" id="kc-h">Read more</h2>
-      <ul class="article-list">${[...caseStudies.slice(0, 6), ...guides].map((a) => html`<li><a href="${a.path}"><span class="article-list__type">${a.typeLabel}</span><span class="article-list__title">${a.title}</span></a></li>`)}</ul>${caseStudies.length > 6 ? html`<p class="more-link"><a class="link-arrow" href="/knowledge/">All case studies</a></p>` : ''}</section>`
+      ${articleList([...caseStudies.slice(0, 6), ...guides])}${caseStudies.length > 6 ? html`<p class="more-link"><a class="link-arrow" href="/knowledge/">All case studies</a></p>` : ''}</section>`
     : ''}
 </div>
 

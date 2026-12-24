@@ -5,6 +5,7 @@ description: The blind spot system on a 2021 Subaru Outback turned off while dri
 type: case-study
 date: 2026-12-24
 vehicle: 2021 Subaru Outback
+delivery: in-person
 module: Right blind spot module
 symptom: Blind spot system turns off while driving
 makes:

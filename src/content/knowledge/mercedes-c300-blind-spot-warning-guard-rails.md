@@ -5,6 +5,8 @@ description: A 2019 Mercedes-Benz C300 gave false blind spot alerts when passing
 type: case-study
 date: 2026-12-24
 vehicle: 2019 Mercedes-Benz C300
+delivery: in-person
+collision: yes
 module: Right rear blind spot radar
 symptom: False blind spot alerts
 makes:

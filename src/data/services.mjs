@@ -263,7 +263,7 @@ export const services = [
       'Some jobs are better done in person: vehicles that also need hands-on diagnosis, shops without a pass-thru setup, security procedures, or programming tied to other repairs. For Washington customers, Kaizen provides OEM programming locally with our own equipment.',
       'If your shop has its own interface and a stable connection, [remote OEM programming](/remote.html) is also available and is often faster to schedule.',
     ],
-    audience: ['Collision repair facilities', 'Dealerships needing other-brand programming', 'Independent shops in Greater Puget Sound', 'Fleet operators', 'Vehicle owners'],
+    audience: ['Collision repair facilities', 'Dealerships needing other-brand programming', 'Multi-location repair groups', 'Independent shops in Greater Puget Sound', 'Fleet operators', 'Vehicle owners'],
     problems: [
       'Module replacement programming and setup',
       'Software updates and service bulletin programming',
@@ -283,6 +283,7 @@ export const services = [
     ],
     faqs: [
       { q: 'Do you come to our shop?', a: 'Yes. We come to collision centers, dealerships, repair shops and lots from Arlington to Olympia. You can also bring the vehicle to our Lynnwood center.' },
+      { q: 'Can you program a brand our dealership does not sell?', a: 'Yes. We program other-brand vehicles for dealerships and their body shops with factory software for that make. See the [makes we support](/manufacturers.html).' },
       { q: 'Which areas do you cover?', a: 'Greater Puget Sound from Arlington to Olympia, including Marysville, Everett, Lynnwood, Seattle, Bellevue, Renton, Kent, Federal Way, Tacoma, Puyallup and Lacey. See [service area](/about.html#washington).' },
     ],
     related: ['electrical-diagnostics', 'key-programming', 'adas-calibration'],
@@ -298,7 +299,7 @@ export const services = [
     h1: 'Advanced Automotive Electrical Diagnostics',
     navTitle: 'Electrical Diagnostics',
     metaTitle: 'Advanced Electrical Diagnostics | Seattle Area | Kaizen',
-    metaDescription: 'No-start, parasitic draw, wiring and intermittent electrical faults diagnosed with OEM tools across Greater Puget Sound. Remote support nationwide.',
+    metaDescription: 'Mobile electrical diagnostics for body shops, dealers and repair shops in Everett, Seattle, Bellevue, Kent and Tacoma: no-start, battery draw and wiring faults.',
     eyebrow: 'Washington · Local · Remote support nationwide',
     lede: 'No-starts, parasitic draws, intermittent faults and wiring problems traced to a confirmed cause with OEM scan tools, manufacturer wiring diagrams and proper test equipment.',
     summary: 'No-starts, draws, wiring and intermittent faults, traced to the cause.',
@@ -306,7 +307,7 @@ export const services = [
       'Electrical faults waste the most time when they are approached by replacing parts. We approach them by testing: confirm the complaint, read the system data, study the manufacturer\'s wiring and circuit operation, and measure until the cause is proven.',
       'We specialize in no-crank, no-start and security light concerns, which often sit across several systems at once.',
     ],
-    audience: ['Vehicle owners', 'Independent repair shops', 'Collision repair facilities', 'Fleet operators'],
+    audience: ['Collision repair facilities', 'Dealerships', 'Independent repair shops', 'Multi-location repair groups', 'Fleet operators', 'Vehicle owners'],
     problems: [
       'No crank, no start and security light concerns',
       'Parasitic battery draw and repeated dead batteries',
@@ -330,6 +331,7 @@ export const services = [
       { h: 'Equipment', body: ['OEM scan tools and diagnostic interfaces, the Autel MaxiSYS platform, manufacturer wiring diagrams, and electrical test equipment including tools for wiring harness work.'] },
     ],
     faqs: [
+      { q: 'Do you offer mobile electrical diagnostics in Everett, Bellevue, Kent and Tacoma?', a: 'Yes. We come to collision centers, dealerships and repair shops in all four, and across Greater Puget Sound from Arlington to Olympia. Our one location is in Lynnwood.' },
       { q: 'What causes a parasitic battery draw?', a: 'A module or circuit that keeps drawing current after the vehicle is shut off. Common causes include modules that will not go to sleep, aftermarket accessories, stuck relays and water intrusion. Finding it takes current measurement and patience, not guesswork.' },
       { q: 'Why is my security light on and the car will not start?', a: 'The immobilizer is not recognizing the key, or the modules involved in authorizing the start are not communicating. It can be a key, a module, wiring or software problem. See also [key and immobilizer programming](/key-programming.html).' },
       { q: 'Do you work on hybrids and EVs?', a: 'Yes, for low-voltage electrical and network diagnostics, following the manufacturer\'s safety procedures.' },
@@ -354,7 +356,7 @@ export const services = [
       'Modern vehicles connect dozens of modules over networks such as CAN and LIN, often joined through a gateway. When one module or one section of wiring misbehaves, it can take others offline with it and set communication codes across the vehicle.',
       'Network diagnosis means finding which part of the network is at fault: a module, a connector, a terminating resistor, a short to power or ground, or a gateway. It is measured, not guessed.',
     ],
-    audience: ['Independent repair shops', 'Collision repair facilities', 'Fleet operators', 'Vehicle owners'],
+    audience: ['Collision repair facilities', 'Dealerships', 'Independent repair shops', 'Multi-location repair groups', 'Fleet operators', 'Vehicle owners'],
     problems: [
       'U-codes and lost-communication codes',
       'Modules that do not respond to a scan tool',
@@ -377,6 +379,7 @@ export const services = [
     faqs: [
       { q: 'What is a U-code?', a: 'A U-code is a network communication trouble code. It means a module lost communication with another module, or received invalid data. The module that set the code is often not the one at fault.' },
       { q: 'Can you find a communication fault after a collision repair?', a: 'Yes. Harness damage, unplugged connectors and unprogrammed replacement modules are common after a collision. We come to the body shop and find the cause.' },
+      { q: 'Do you come to shops in Everett, Bellevue, Kent and Tacoma for communication faults?', a: 'Yes. All four are in our mobile service area, from Arlington to Olympia. Send the VIN and the code list when you request service.' },
       { q: 'What is CAN bus?', a: 'Controller Area Network is the main communication network modules use to share information in most modern vehicles.' },
     ],
     related: ['electrical-diagnostics', 'pre-post-repair-scanning', 'local-oem-programming'],
@@ -514,7 +517,7 @@ export const services = [
       'A pre-repair scan records the faults present before work starts, including damage that is not visible. A post-repair scan confirms that every system is communicating, faults are resolved, and required calibrations and initializations are complete.',
       'Many manufacturers publish position statements requiring these scans after collision repair.',
     ],
-    audience: ['Collision repair facilities', 'Independent repair shops', 'Fleet operators'],
+    audience: ['Collision repair facilities', 'Dealership body shops', 'Independent repair shops', 'Multi-location repair groups', 'Fleet operators'],
     problems: [
       'Documenting existing faults before repair',
       'Hidden electrical or sensor damage after a collision',
@@ -531,6 +534,7 @@ export const services = [
     ],
     faqs: [
       { q: 'Why are pre- and post-repair scans required?', a: 'Modern vehicles can store faults with no warning light. Scans document the vehicle\'s condition and confirm the repair is complete, which many manufacturers require after collision repair.' },
+      { q: 'Do you scan vehicles at body shops in Everett, Bellevue, Kent and Tacoma?', a: 'Yes. We come to the shop, from Arlington to Olympia. One visit can often include the [ADAS calibration](/adas-calibration.html) and [programming](/local-oem-programming.html) too.' },
       { q: 'Can we attach the scan report to the repair order?', a: 'Yes. You get the scan reports for your repair order and estimate.' },
       { q: 'Can you scan the vehicle without coming to the shop?', a: 'Yes, if you have a supported Autel tablet, or a Windows laptop with a vehicle interface. See [remote services](/remote.html).' },
     ],

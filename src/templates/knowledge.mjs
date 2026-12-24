@@ -1,5 +1,6 @@
 import { html, raw } from '../lib/html.mjs';
-import { layout, breadcrumb, verifyBox, ctaBand, url, makeLogo, REVIEW } from './layout.mjs';
+import { layout, breadcrumb, verifyBox, url, makeLogo, button, requestHref, phoneButton, REVIEW } from './layout.mjs';
+import { COLLISION_PATH } from '../data/collision.mjs';
 import { bySlug } from '../data/services.mjs';
 import { makeBySlug } from '../data/makes.mjs';
 import { makePages, makeHref } from '../data/make-pages.mjs';
@@ -14,6 +15,24 @@ export const TYPE_LABELS = {
 };
 
 const TYPE_PLURALS = { 'case-study': 'Case studies', requirements: 'Programming requirements' };
+
+/** How a case study job was done, from its ticket (`delivery` in the front matter). Left out when the ticket does not say. */
+export const DELIVERY = { remote: 'Remote', 'in-person': 'In person, Washington' };
+
+/** Linked article titles. Case studies say how the job was done when it is on record. */
+export const articleList = (list) => html`<ul class="article-list">${list.map((a) => html`<li><a href="${a.path}"><span class="article-list__type">${a.typeLabel}${a.delivery === 'remote' ? ' · Remote' : ''}</span><span class="article-list__title">${a.title}</span></a></li>`)}</ul>`;
+
+/** "Case studies" block for service pages: up to `max` jobs, then a link to all of them. */
+export const caseBlock = (list, { title = 'Case studies', max = 6 } = {}) => (list.length ? html`<section class="svc__block" aria-labelledby="kc-h"><h2 class="h2" id="kc-h">${title}</h2>
+    ${articleList(list.slice(0, max))}
+    <p class="more-link"><a class="link-arrow" href="/knowledge/">All case studies</a></p></section>` : '');
+
+/** Service links of a case study: the commercial page that matches how the job was done comes first. */
+const serviceLinks = (a) => [
+  ...(a.delivery === 'remote' ? [{ name: 'Remote OEM programming', href: '/remote.html', id: '/remote.html#service' }, { name: 'Remote programming prices', href: '/remote-pricing.html' }] : []),
+  ...(a.collision ? [{ name: 'Collision sublet services', href: COLLISION_PATH, id: `${COLLISION_PATH}#service` }] : []),
+  ...(a.services || []).map((s) => bySlug[s]).filter(Boolean).map((s) => ({ name: s.name, href: url(s.slug), id: `${url(s.slug)}#service` })),
+];
 
 const makeName = (slug) => makeBySlug[slug]?.name || slug;
 
@@ -63,10 +82,11 @@ export function knowledgeIndex(articles) {
 
 export function articlePage(a) {
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Knowledge Center', path: '/knowledge/' }, { name: a.title, path: a.path }];
-  const services = (a.services || []).map((s) => bySlug[s]).filter(Boolean);
+  const services = serviceLinks(a);
   const makeLinks = a.type === 'case-study' ? a.makes.filter((m) => makePages[m]) : [];
   const facts = [
     ['Vehicle', a.vehicle], ['Module', a.module], ['Complaint', a.symptom], ['Codes', a.codes],
+    ['Service', DELIVERY[a.delivery]], ['OEM software', a.software],
     ['Applies to', a.type === 'case-study' ? '' : (a.makes || []).map(makeName).join(', ')], ['Modules', (a.modules || []).join(', ')],
   ].filter(([, v]) => v);
 
@@ -77,7 +97,7 @@ export function articlePage(a) {
     <p class="eyebrow">${a.typeLabel}</p>
     <h1 class="h1 h1--article">${a.title}</h1>
     <p class="lede">${a.description}</p>
-    <p class="article__meta">By Kaizen Automotive · <time datetime="${a.date}">${fmtDate(a.date)}</time>${a.updated ? html` · Updated <time datetime="${a.updated}">${fmtDate(a.updated)}</time>` : ''}</p>
+    <p class="article__meta">By <a href="/about.html">Kaizen Automotive</a> · <time datetime="${a.date}">${fmtDate(a.date)}</time>${a.updated ? html` · Updated <time datetime="${a.updated}">${fmtDate(a.updated)}</time>` : ''}</p>
   </div></header>
   <div class="wrap article__layout">
     <aside class="article__aside">
@@ -88,12 +108,12 @@ export function articlePage(a) {
       ${a.draft && REVIEW ? verifyBox(['Draft article: not included in the production build.']) : ''}
       ${a.photos.length ? html`<ul class="case-photos case-photos--${a.photos.length}" data-lightbox="${a.vehicle || a.title}">${a.photos.map((p) => html`<li><button type="button" class="gallery__open" data-full="/assets/cases/${p.name}.webp" data-alt="${p.alt}" aria-label="Open photo: ${p.alt}">${casePhoto(p, 'case-photos__img')}</button></li>`)}</ul>` : ''}
       ${raw(a.html)}
-      ${services.length || makeLinks.length ? html`<aside class="article__services"><p class="eyebrow">Related services</p><ul>${services.map((s) => html`<li><a href="${url(s.slug)}">${s.name}</a></li>`)}${makeLinks.map((m) => html`<li><a href="${makeHref(m)}">${makeName(m)} programming and diagnostics</a></li>`)}</ul></aside>` : ''}
+      ${services.length || makeLinks.length ? html`<aside class="article__services"><p class="eyebrow">Related services</p><ul>${services.map((s) => html`<li><a href="${s.href}">${s.name}</a></li>`)}${makeLinks.map((m) => html`<li><a href="${makeHref(m)}">${makeName(m)} programming and diagnostics</a></li>`)}</ul>${a.type === 'case-study' ? html`<div class="hero__actions">${button(requestHref(), 'Request Service / Ask for Estimate', 'primary', `data-track="cta-case-${a.slug}"`)}${phoneButton()}</div>` : ''}</aside>` : ''}
     </div>
   </div>
 </article>`;
   return layout({
     path: a.path, title: (a.seoTitle || a.title).length > 50 ? (a.seoTitle || a.title) : `${a.seoTitle || a.title} | Kaizen Automotive`, description: a.description, body, current: 'knowledge', ogType: 'article',
-    schema: [webPage({ path: a.path, title: a.title, description: a.description }), breadcrumbs(crumbs), articleLd({ ...a, about: [...(a.makes || []).map(makeName), ...(a.modules || []), ...(a.type === 'case-study' ? [a.vehicle, a.module, a.symptom, a.codes].filter(Boolean) : [])] })],
+    schema: [webPage({ path: a.path, title: a.title, description: a.description }), breadcrumbs(crumbs), articleLd({ ...a, mentions: [...services.filter((s) => s.id).map((s) => s.id), ...makeLinks.map((m) => `${makeHref(m)}#service`)], about: [...(a.makes || []).map(makeName), ...(a.modules || []), ...(a.type === 'case-study' ? [a.vehicle, a.module, a.symptom, a.codes].filter(Boolean) : [])] })],
   });
 }

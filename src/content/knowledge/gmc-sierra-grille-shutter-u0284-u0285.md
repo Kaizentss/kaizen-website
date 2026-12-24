@@ -5,6 +5,8 @@ description: A 2021 GMC Sierra 1500 kept grille shutter codes U0284 and U0285 th
 type: case-study
 date: 2026-12-24
 vehicle: 2021 GMC Sierra 1500
+delivery: in-person
+collision: yes
 module: Active grille shutters
 symptom: Grille shutter codes will not clear
 codes: U0284, U0285

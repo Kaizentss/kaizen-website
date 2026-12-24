@@ -17,7 +17,7 @@ export const collision = {
   metaDescription: 'One sublet for OEM programming, ADAS calibration, scans, SRS and electrical. Mobile to body shops in Everett, Seattle, Bellevue, Kent, Tacoma and Puget Sound.',
   lede: 'One sublet for programming, calibrations, scans, SRS and electrical. At your shop, or at our Lynnwood center.',
   hero: 'adas-gti-target-stand',
-  partners: ['Collision repair centers', 'Dealership body shops', 'Used-car retailers and reconditioning', 'Fleets'],
+  partners: ['Collision repair centers', 'Dealership body shops', 'Mechanical repair shops', 'Multi-location repair groups', 'Used-car retailers and reconditioning', 'Fleets'],
   /** Keep a multiple of 4 (full rows). `offer` is the plain service name used in structured data. */
   items: [
     { t: 'OEM programming and coding', offer: 'OEM module programming and coding', d: 'Replacement modules, programmed and set up with factory software.', photo: 'programming-crv-bay', link: 'local-oem-programming' },
@@ -54,6 +54,7 @@ export const collision = {
     { q: 'Do you come to our body shop?', a: 'Yes. We are mobile across Greater Puget Sound. You can also bring the vehicle to our Calibration and Diagnostics Center in Lynnwood.' },
     { q: 'Can one visit cover programming, calibration and scans?', a: 'Often, yes. Send the VIN and the repair estimate, and we will tell you what the vehicle needs and what can be done together.' },
     { q: 'Do you cover Everett, Bellevue, Kent and Tacoma?', a: 'Yes. All four are in our mobile service area, along with Seattle, Lynnwood, Renton, Auburn, Federal Way, Puyallup and Olympia. We come to your shop. Our one location is in Lynnwood.' },
+    { q: 'We run several shops. Can you be our programming and calibration sublet for all of them?', a: 'Yes. We work with repair groups across Washington from Arlington to Olympia, and shops outside our mobile area can use [remote programming](/remote.html). Each vehicle is requested on its own, with its VIN.' },
     { q: 'Which modules need programming after a collision repair?', a: 'It depends on the vehicle and what was replaced. Common ones are airbag, ABS and brake, power steering, headlight, camera, radar, blind-spot, body control and door modules. Send the VIN and the list of replaced parts, and we will confirm what needs programming.' },
     { q: 'Can the programming be done remotely instead?', a: 'Often, yes, if your shop has a supported Autel tablet, or a Windows laptop with a vehicle interface. See [remote programming](/remote.html). Calibrations that need targets are done in person.' },
     { q: 'Do you work with dealerships and used-car reconditioning centers?', a: 'Yes. We work with dealerships, their body shops, and used-car retailers and reconditioning lots, on any of the [makes we support](/manufacturers.html).' },

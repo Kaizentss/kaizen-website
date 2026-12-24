@@ -5,6 +5,8 @@ description: A 2025 Mazda CX-50 Hybrid lit up with warnings on the freeway after
 type: case-study
 date: 2026-12-24
 vehicle: 2025 Mazda CX-50 Hybrid
+delivery: in-person
+collision: yes
 module: 12-volt battery
 symptom: Multiple warnings, vehicle shut down
 makes:

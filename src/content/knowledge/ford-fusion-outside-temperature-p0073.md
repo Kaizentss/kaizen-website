@@ -5,6 +5,7 @@ description: A 2013 Ford Fusion Hybrid showed -40 degrees outside with code P007
 type: case-study
 date: 2026-12-24
 vehicle: 2013 Ford Fusion Hybrid
+delivery: in-person
 module: Ambient air temperature circuit
 symptom: Outside temperature reads -40
 codes: P0073

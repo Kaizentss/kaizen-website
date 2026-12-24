@@ -5,6 +5,8 @@ description: A 2008 Acura MDX would not start after a collision, showed multiple
 type: case-study
 date: 2026-12-24
 vehicle: 2008 Acura MDX
+delivery: in-person
+collision: yes
 module: Fuse box and starter
 symptom: No start, multiple warning lights
 makes:

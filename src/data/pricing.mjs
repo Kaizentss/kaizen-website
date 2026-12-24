@@ -176,5 +176,6 @@ export const pricingFaqs = [
   { q: 'How much does remote module programming cost?', a: `Remote programming starts at ${startingPrice} for ${lowestMakes.slice(0, -1).join(', ')} and ${lowestMakes.at(-1)}. The price depends on the make, the model year and whether the module is security-related. Some makes add an OE subscription fee.` },
   { q: 'Why does security-related programming cost more?', a: 'It covers modules tied to vehicle security, such as the PCM and BCM. Each make above shows its own price.' },
   { q: 'Is there an OE subscription fee?', a: `Yes, ${money(fees[0].price)}, only where it is marked in the prices.` },
+  { q: 'Can I use an Autel tablet, a J2534 device or a TOPDON RLink Lite?', a: 'Yes, any one of them can work, depending on the vehicle and the module. See [compatible equipment](/remote.html#kit-h). All equipment is verified case by case before the session.' },
   { q: 'What if my make or module is not listed?', a: 'Request service or ask for an estimate with the vehicle and the module, and we will price it.' },
 ];

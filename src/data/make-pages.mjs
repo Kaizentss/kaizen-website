@@ -54,12 +54,12 @@ const CORE = ['oem-programming', 'coding', 'software-updates', 'replacement-init
 // (GM, Ford, Stellantis, Toyota, Honda, Nissan, Hyundai/Kia, BMW, Mercedes-Benz, VW/Audi).
 const CLONE = ['used-module', 'cloning', 'bench'];
 
-const D = '2026-12-21';
+const D = '2026-12-24';
 
 export const makePages = {
   bmw: {
-    updated: '2026-12-23',
-    metaTitle: 'BMW ISTA Programming, Coding & DME/FEM Cloning | Kaizen',
+    updated: '2026-12-24',
+    metaTitle: 'Remote BMW ISTA Programming, Coding & DME Cloning | Kaizen',
     metaDescription: 'BMW programming and coding with ISTA, DME and FEM/BDC cloning, board-level work and ADAS calibration. Remote nationwide, mobile in Washington, mail-in.',
     h1: 'BMW ISTA programming, coding and module cloning',
     lede: 'ISTA programming and coding, DME and FEM work on the bench, and BMW calibrations.',
@@ -116,8 +116,8 @@ export const makePages = {
   },
 
   'mercedes-benz': {
-    updated: '2026-12-23',
-    metaTitle: 'Mercedes-Benz XENTRY Programming & SCN Coding | Kaizen',
+    updated: '2026-12-24',
+    metaTitle: 'Remote Mercedes-Benz XENTRY Programming & SCN Coding | Kaizen',
     metaDescription: 'Mercedes-Benz programming, SCN coding and diagnostics with XENTRY and DAS, module cloning and pre/post-repair scans. Remote nationwide, mobile in Washington.',
     h1: 'Mercedes-Benz XENTRY programming, coding and diagnostics',
     lede: 'XENTRY and DAS programming, SCN coding, quick tests and module cloning.',
@@ -164,8 +164,8 @@ export const makePages = {
   },
 
   toyota: {
-    updated: '2026-12-23',
-    metaTitle: 'Toyota Techstream Programming & ADAS Calibration | Kaizen',
+    updated: '2026-12-24',
+    metaTitle: 'Remote Toyota Techstream & GTS+ Programming, ADAS | Kaizen',
     metaDescription: 'Toyota ECU programming, calibration updates and Toyota Safety Sense calibrations with Techstream and GTS+, plus module cloning. Remote nationwide, mobile in WA.',
     h1: 'Toyota Techstream programming, calibration and diagnostics',
     lede: 'Techstream and GTS+ programming, Toyota Safety Sense calibrations and diagnostics.',
@@ -210,8 +210,8 @@ export const makePages = {
   },
 
   lexus: {
-    updated: '2026-12-23',
-    metaTitle: 'Lexus Techstream Programming, Smart Keys & ADAS | Kaizen',
+    updated: '2026-12-24',
+    metaTitle: 'Remote Lexus Techstream & GTS+ Programming, Keys | Kaizen',
     metaDescription: 'Lexus ECU programming, smart key registration and Lexus Safety System+ calibrations with Techstream and GTS+. Remote nationwide, mobile in Washington.',
     h1: 'Lexus Techstream programming, keys and calibration',
     lede: 'Techstream programming, smart keys and Lexus Safety System+ calibrations.',
@@ -253,7 +253,7 @@ export const makePages = {
 
   ford: {
     updated: D,
-    metaTitle: 'Ford Module Programming with FDRS & FJDS | Kaizen Automotive',
+    metaTitle: 'Remote Ford Module Programming with FDRS, FJDS & IDS | Kaizen',
     metaDescription: 'Ford PCM, TCM, BCM and SYNC programming with FDRS and FJDS, PMI and transmission characterization, module cloning and PATS keys. Remote nationwide.',
     h1: 'Ford module programming with FDRS and FJDS',
     lede: 'FDRS and FJDS programming, module installation, transmission characterization and keys.',
@@ -309,8 +309,8 @@ export const makePages = {
   },
 
   chevrolet: {
-    updated: '2026-12-23',
-    metaTitle: 'Chevrolet Programming with SPS2 & Techline Connect | Kaizen',
+    updated: '2026-12-24',
+    metaTitle: 'Remote Chevrolet Programming, SPS2 & Techline Connect | Kaizen',
     metaDescription: 'Chevrolet Silverado, Tahoe and passenger car module programming with GM Techline Connect, SPS2 and GDS2, plus module cloning. Remote nationwide, mobile in WA.',
     h1: 'Chevrolet module programming with GM SPS2',
     lede: 'Techline Connect and SPS2 programming, GDS2 diagnostics and module cloning.',
@@ -355,8 +355,8 @@ export const makePages = {
   },
 
   gmc: {
-    updated: '2026-12-23',
-    metaTitle: 'GMC Sierra, Yukon & Duramax Programming, SPS2 | Kaizen',
+    updated: '2026-12-24',
+    metaTitle: 'Remote GMC Programming, SPS2: Sierra, Yukon & Duramax | Kaizen',
     metaDescription: 'GMC Sierra, Yukon and Duramax ECM and TCM programming with GM Techline Connect and SPS2, GDS2 diagnostics and keys. Remote nationwide, mobile in Washington.',
     h1: 'GMC module programming with GM SPS2',
     lede: 'Sierra, Yukon and Duramax programming with GM Techline Connect and SPS2.',
@@ -396,8 +396,8 @@ export const makePages = {
   },
 
   ram: {
-    updated: '2026-12-23',
-    metaTitle: 'Ram 1500, HD & ProMaster Programming with wiTECH | Kaizen',
+    updated: '2026-12-24',
+    metaTitle: 'Remote Ram wiTECH Programming: 1500, HD & ProMaster | Kaizen',
     metaDescription: 'Ram 1500, heavy duty and ProMaster module programming, configuration and scans with Stellantis wiTECH 2.0, plus module cloning. Remote nationwide, mobile in WA.',
     h1: 'Ram wiTECH programming, configuration and scans',
     lede: 'wiTECH 2.0 programming, vehicle configuration and scan reports for Ram trucks and vans.',
@@ -438,8 +438,8 @@ export const makePages = {
   },
 
   jeep: {
-    updated: '2026-12-23',
-    metaTitle: 'Jeep Module Programming & wiTECH Scans | Kaizen Automotive',
+    updated: '2026-12-24',
+    metaTitle: 'Remote Jeep Module Programming & wiTECH Scans | Kaizen',
     metaDescription: 'Jeep Wrangler, Grand Cherokee and Renegade module programming, configuration and scan reports with Stellantis wiTECH 2.0. Remote nationwide, mobile in Washington.',
     h1: 'Jeep wiTECH programming, configuration and scans',
     lede: 'wiTECH 2.0 programming, configuration and scan reports for Jeep vehicles.',
@@ -478,7 +478,7 @@ export const makePages = {
   },
 
   honda: {
-    updated: '2026-12-23',
+    updated: '2026-12-24',
     metaTitle: 'Honda i-HDS Programming & Honda Sensing Calibration | Kaizen',
     metaDescription: 'Honda PCM programming and updates with i-HDS, module replacement, Honda Sensing camera and radar calibration and cloning. Remote nationwide, mobile in WA.',
     h1: 'Honda i-HDS programming and Honda Sensing calibration',
@@ -518,7 +518,7 @@ export const makePages = {
   },
 
   acura: {
-    updated: '2026-12-23',
+    updated: '2026-12-24',
     metaTitle: 'Acura i-HDS Programming, Keys & AcuraWatch | Kaizen',
     metaDescription: 'Acura module programming and diagnostics with i-HDS, key programming, AcuraWatch camera and radar calibration and circuit testing. Remote nationwide, mobile in WA.',
     h1: 'Acura i-HDS programming, keys and diagnostics',
@@ -556,8 +556,8 @@ export const makePages = {
   },
 
   nissan: {
-    updated: '2026-12-23',
-    metaTitle: 'Nissan ECM & CVT Programming with CONSULT | Kaizen',
+    updated: '2026-12-24',
+    metaTitle: 'Remote Nissan ECM, TCM & CVT Programming, CONSULT | Kaizen',
     metaDescription: 'Nissan ECM and TCM reprogramming, CVT calibration data and BCM configuration with CONSULT-III plus and CONSULT 4, plus module cloning. Remote nationwide, mobile WA.',
     h1: 'Nissan CONSULT programming and configuration',
     lede: 'CONSULT reprogramming, CVT calibration data and module configuration.',
@@ -599,7 +599,7 @@ export const makePages = {
   },
 
   hyundai: {
-    updated: '2026-12-23',
+    updated: '2026-12-24',
     metaTitle: 'Hyundai Programming & Transmission Learning with GDS | Kaizen',
     metaDescription: 'Hyundai ECM and TCM programming, transmission learning and module setup with Hyundai GDS, plus cloning and diagnostics. Remote nationwide, mobile in Washington.',
     h1: 'Hyundai GDS programming and diagnostics',
@@ -638,8 +638,8 @@ export const makePages = {
   },
 
   audi: {
-    updated: '2026-12-23',
-    metaTitle: 'Audi ODIS Programming, Coding & Component Protection | Kaizen',
+    updated: '2026-12-24',
+    metaTitle: 'Remote Audi ODIS Programming & Component Protection | Kaizen',
     metaDescription: 'Audi programming, coding, basic settings and driver assistance calibration with ODIS, plus module cloning and DTC scans. Remote nationwide, mobile in Washington.',
     h1: 'Audi ODIS programming, coding and calibration',
     lede: 'ODIS programming, coding, basic settings and driver assistance calibration.',
@@ -679,8 +679,8 @@ export const makePages = {
   },
 
   porsche: {
-    updated: '2026-12-23',
-    metaTitle: 'Porsche PIWIS Programming, Coding & Radar Calibration | Kaizen',
+    updated: '2026-12-24',
+    metaTitle: 'Remote Porsche PIWIS Programming, Coding & Radar | Kaizen',
     metaDescription: 'Porsche programming, control unit coding, component protection and radar and ACC calibration with PIWIS, Taycan included. Remote nationwide, mobile in WA.',
     h1: 'Porsche PIWIS programming, coding and calibration',
     lede: 'PIWIS programming, coding, component protection and radar calibration.',
@@ -725,8 +725,8 @@ export const makePages = {
   },
 
   'land-rover': {
-    updated: '2026-12-23',
-    metaTitle: 'Land Rover Programming & Diagnostics with TOPIx | Kaizen',
+    updated: '2026-12-24',
+    metaTitle: 'Remote Land Rover Programming & Diagnostics, TOPIx | Kaizen',
     metaDescription: 'Land Rover and Range Rover module programming, configuration and network diagnostics with JLR TOPIx and SDD. Remote nationwide, mobile in Washington.',
     h1: 'Land Rover TOPIx programming and diagnostics',
     lede: 'TOPIx programming, configuration and network diagnostics for Land Rover and Range Rover.',
@@ -767,7 +767,7 @@ export const makePages = {
   },
 
   tesla: {
-    updated: '2026-12-23',
+    updated: '2026-12-24',
     metaTitle: 'Tesla Toolbox 3 Programming, Diagnostics & HV Shutoff | Kaizen',
     metaDescription: 'Tesla software reinstall, module replacement setup and diagnostics with Tesla Toolbox 3, plus high-voltage shutoff for collision repair. Remote nationwide, WA mobile.',
     h1: 'Tesla Toolbox 3 programming and diagnostics',
@@ -816,7 +816,7 @@ export const makePages = {
 
   buick: {
     updated: D,
-    metaTitle: 'Buick Module Programming with GM SPS2 & GDS2 | Kaizen',
+    metaTitle: 'Remote Buick Module Programming with GM SPS2 & GDS2 | Kaizen',
     metaDescription: 'Buick Enclave, Encore, Envision and LaCrosse module programming and setup with GM Techline Connect, SPS2 and GDS2, plus cloning. Remote nationwide, mobile in WA.',
     h1: 'Buick module programming and diagnostics',
     lede: 'GM Techline Connect and SPS2 programming and GDS2 diagnostics for Buick.',
@@ -857,7 +857,7 @@ export const makePages = {
 
   cadillac: {
     updated: D,
-    metaTitle: 'Cadillac Module Programming, SPS2 & ADAS Calibration | Kaizen',
+    metaTitle: 'Remote Cadillac Module Programming, SPS2 & ADAS | Kaizen',
     metaDescription: 'Cadillac Escalade, CT and XT module programming with GM Techline Connect and SPS2, GDS2 diagnostics, cloning and ADAS calibration. Remote nationwide, mobile in WA.',
     h1: 'Cadillac module programming and diagnostics',
     lede: 'GM SPS2 programming, GDS2 diagnostics and driver assistance calibration for Cadillac.',
@@ -899,7 +899,7 @@ export const makePages = {
 
   lincoln: {
     updated: D,
-    metaTitle: 'Lincoln Module Programming with FDRS & FJDS | Kaizen',
+    metaTitle: 'Remote Lincoln Module Programming, FDRS & FJDS | Kaizen',
     metaDescription: 'Lincoln Navigator, Aviator, Nautilus and Corsair module programming, PMI and SYNC updates with Ford FDRS and FJDS, plus cloning. Remote nationwide, mobile in WA.',
     h1: 'Lincoln module programming with FDRS and FJDS',
     lede: 'Ford FDRS and FJDS programming, module installation and SYNC updates for Lincoln.',
@@ -979,8 +979,8 @@ export const makePages = {
   },
 
   chrysler: {
-    updated: '2026-12-23',
-    metaTitle: 'Chrysler Pacifica & 300 Programming with wiTECH 2.0 | Kaizen',
+    updated: '2026-12-24',
+    metaTitle: 'Remote Chrysler Programming, wiTECH: Pacifica & 300 | Kaizen',
     metaDescription: 'Chrysler Pacifica, Voyager and 300 module programming, configuration and scan reports with Stellantis wiTECH 2.0, plus cloning. Remote nationwide, mobile in WA.',
     h1: 'Chrysler wiTECH programming, configuration and scans',
     lede: 'wiTECH 2.0 programming, vehicle configuration and scan reports for Chrysler.',
@@ -1018,8 +1018,8 @@ export const makePages = {
   },
 
   dodge: {
-    updated: '2026-12-23',
-    metaTitle: 'Dodge Durango, Charger & Challenger Programming | wiTECH | Kaizen',
+    updated: '2026-12-24',
+    metaTitle: 'Remote Dodge Programming, wiTECH: Durango & Charger | Kaizen',
     metaDescription: 'Dodge Durango, Charger and Challenger module programming, configuration and network topology scans with Stellantis wiTECH 2.0, plus cloning. Remote nationwide.',
     h1: 'Dodge wiTECH programming, configuration and scans',
     lede: 'wiTECH 2.0 programming, configuration and network topology for Dodge.',
@@ -1170,7 +1170,7 @@ export const makePages = {
   },
 
   kia: {
-    updated: '2026-12-23',
+    updated: '2026-12-24',
     metaTitle: 'Kia Module Programming & Diagnostics with KDS | Kaizen',
     metaDescription: 'Kia Telluride, Sorento, Sportage and Forte ECM and TCM programming, module setup and network scans with Kia KDS, plus cloning. Remote nationwide, mobile in WA.',
     h1: 'Kia KDS programming and diagnostics',
@@ -1249,7 +1249,7 @@ export const makePages = {
 
   infiniti: {
     updated: D,
-    metaTitle: 'Infiniti Module Programming with CONSULT | Kaizen Automotive',
+    metaTitle: 'Remote Infiniti Module Programming with CONSULT | Kaizen',
     metaDescription: 'Infiniti Q50, QX60 and QX80 ECM and TCM reprogramming, BCM configuration and driver assistance calibration with CONSULT-III plus and CONSULT 4. Remote nationwide.',
     h1: 'Infiniti programming and configuration',
     lede: 'CONSULT reprogramming, configuration and calibration for Infiniti.',
@@ -1330,11 +1330,11 @@ export const makePages = {
   },
 
   subaru: {
-    updated: '2026-12-23',
-    metaTitle: 'Subaru ECM Programming & EyeSight Calibration | SSM | Kaizen',
-    metaDescription: 'Subaru Outback, Forester, Crosstrek and WRX ECM and TCM reprogramming, BIU setup and EyeSight camera calibration with Subaru SSM. Remote nationwide, mobile in WA.',
+    updated: '2026-12-24',
+    metaTitle: 'Remote Subaru Programming, SSM3, SSM4, SSM5 & GTS+ | Kaizen',
+    metaDescription: 'Subaru Outback, Forester, Crosstrek and WRX programming with SSM3, SSM4, SSM5 and GTS+, BIU setup and EyeSight calibration. Remote nationwide, mobile in WA.',
     h1: 'Subaru SSM programming and EyeSight calibration',
-    lede: 'SSM reprogramming, module setup and EyeSight calibration for Subaru.',
+    lede: 'SSM3, SSM4, SSM5 and GTS+ programming, module setup and EyeSight calibration.',
     overview: [
       'Kaizen reprograms and diagnoses Subaru vehicles with Subaru Select Monitor (SSM3, SSM4 and SSM5 by model year), and GTS+ where it applies. ECM and CVT control updates, BIU setup after replacement and immobilizer registration steps are the common jobs.',
       'Subaru EyeSight uses a stereo camera behind the windshield. Collision repair and glass shops use Kaizen for scans before and after the repair and, in Washington, for EyeSight calibration after windshield or camera work.',
@@ -1372,8 +1372,8 @@ export const makePages = {
   },
 
   mitsubishi: {
-    updated: '2026-12-23',
-    metaTitle: 'Mitsubishi Module Programming & Configuration | MUT-III | Kaizen',
+    updated: '2026-12-24',
+    metaTitle: 'Remote Mitsubishi Programming with MUT-III | Kaizen',
     metaDescription: 'Mitsubishi Outlander, Eclipse Cross and Mirage ECM, CVT and ETACS programming and automatic configuration with MUT-III. Remote nationwide, mobile in Washington.',
     h1: 'Mitsubishi MUT-III programming and configuration',
     lede: 'MUT-III programming, automatic configuration and diagnostics for Mitsubishi.',
@@ -1740,8 +1740,8 @@ export const makePages = {
   },
 
   volkswagen: {
-    updated: '2026-12-23',
-    metaTitle: 'Volkswagen ODIS Programming, Coding & Calibration | Kaizen',
+    updated: '2026-12-24',
+    metaTitle: 'Remote Volkswagen ODIS Programming & Coding | Kaizen',
     metaDescription: 'Volkswagen Golf, GTI, Jetta, Tiguan, Atlas and ID.4 programming, coding, basic settings and ADAS calibration with ODIS, plus cloning. Remote nationwide, mobile in WA.',
     h1: 'Volkswagen ODIS programming, coding and calibration',
     lede: 'ODIS programming, coding, basic settings and driver assistance calibration.',
@@ -1818,7 +1818,7 @@ export const makePages = {
 
   mini: {
     updated: D,
-    metaTitle: 'MINI Cooper Programming, Coding & Module Cloning | ISTA | Kaizen',
+    metaTitle: 'Remote MINI Programming & Coding with ISTA, Cloning | Kaizen',
     metaDescription: 'MINI Cooper and Countryman DME, FEM and BDC programming and coding with BMW ISTA, plus CAS and FRM cloning. Remote nationwide, mobile in Washington, mail-in.',
     h1: 'MINI programming, coding and module cloning',
     lede: 'BMW ISTA programming and coding, and module cloning for MINI.',
@@ -1900,7 +1900,7 @@ export const makePages = {
   },
 
   volvo: {
-    updated: '2026-12-23',
+    updated: '2026-12-24',
     metaTitle: 'Volvo CEM Programming & Software Download with VIDA | Kaizen',
     metaDescription: 'Volvo XC90, XC60, XC40 and S60 software download, CEM and module programming and ADAS calibration with Volvo VIDA. Remote nationwide, mobile in Washington.',
     h1: 'Volvo VIDA programming and diagnostics',
@@ -1977,8 +1977,8 @@ export const makePages = {
   },
 
   jaguar: {
-    updated: '2026-12-23',
-    metaTitle: 'Jaguar Module Programming & Diagnostics with TOPIx | Kaizen',
+    updated: '2026-12-24',
+    metaTitle: 'Remote Jaguar Programming & Diagnostics with TOPIx | Kaizen',
     metaDescription: 'Jaguar F-PACE, XF, F-TYPE and I-PACE module programming, CCF configuration and diagnostics with JLR TOPIx and SDD. Remote nationwide, mobile in Washington.',
     h1: 'Jaguar TOPIx programming and diagnostics',
     lede: 'TOPIx programming, configuration and diagnostics for Jaguar.',
