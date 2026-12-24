@@ -15,6 +15,8 @@ services:
   - module-coding-configuration
 photos:
   - nissan-sentra-2013-programming-complete | Nissan CONSULT screen: programming is completed
+remoteOption: program
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -32,3 +34,19 @@ We reset and programmed the transmission control module with Nissan factory soft
 ## Result
 
 The factory software confirmed that **programming was completed**.
+
+## Does a used Nissan CVT need programming?
+
+Every vehicle is different. These are common reasons the repair is not finished yet:
+
+- The control module still holds data from before the swap
+- The calibration data does not match the used unit
+- The used transmission has a fault of its own
+
+## Is programming or calibration needed?
+
+On this Sentra, yes. The control module had to be reset and programmed for the used transmission.
+
+## How Kaizen can help
+
+We tell you what data is needed from the used unit, then program the control module.

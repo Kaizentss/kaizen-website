@@ -18,6 +18,8 @@ photos:
   - range-rover-velar-airbag-light | Range Rover Velar cluster with the amber airbag warning light on
   - range-rover-velar-seat-module-connector | Unplugged green module connector in a Range Rover Velar
   - range-rover-velar-cluster-clear | Range Rover Velar cluster with the airbag light off after the repair
+remoteOption: hands
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -35,3 +37,20 @@ We secured the connector, rescanned the vehicle and checked the front passenger 
 ## Result
 
 The airbag light went off, the module communicated again and no codes returned. No module was replaced.
+
+## What can cause code B00A0-87 on a Range Rover?
+
+The same problem on another vehicle can have a different cause. Common ones:
+
+- A loose connector under the passenger seat
+- Power or ground lost at the occupant classification module
+- A network wiring fault
+- A failed occupant classification module
+
+## Is programming or calibration needed?
+
+Not on this Velar. A connector was loose. If the module or seat sensor is replaced, it may need programming or calibration.
+
+## How Kaizen can help
+
+We find why the module went quiet before anyone replaces it, then verify the whole seat system.

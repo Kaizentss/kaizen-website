@@ -13,6 +13,8 @@ makes:
 services:
   - adas-calibration
   - electrical-diagnostics
+remoteOption: adas
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -30,3 +32,20 @@ The right blind spot module was replaced and calibrated.
 ## Result
 
 The system **worked properly** in its functional test.
+
+## What can cause a blind spot system to turn off with no codes?
+
+The same problem on another vehicle can have a different cause. Common ones:
+
+- A sensor that fails only while driving
+- Dirt, damage or a repaired bumper in front of the sensor
+- A sensor or bracket out of position
+- A loose connector
+
+## Is programming or calibration needed?
+
+Yes. A replaced blind spot sensor needs calibration. Calibrating a sensor that has failed will not fix it.
+
+## How Kaizen can help
+
+We road test with live data to find the failed sensor, then calibrate the new one.

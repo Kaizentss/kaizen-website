@@ -15,6 +15,8 @@ services:
   - module-coding-configuration
 photos:
   - pontiac-g8-tcm-programmed | GM Techline Connect screen: transmission control module programming, action complete
+remoteOption: remote
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -32,3 +34,20 @@ We programmed the module with GM factory software and cleared the codes.
 ## Result
 
 GM software reported **action complete**, and the codes were successfully cleared.
+
+## When does a GM transmission control module need programming?
+
+Every vehicle is different. These are common reasons the repair is not finished yet:
+
+- The module was replaced with a new or used one
+- The transmission that contains the module was replaced
+- The software level does not match the vehicle
+- Codes stored while the module was not programmed
+
+## Is programming or calibration needed?
+
+Yes. A replaced transmission control module needs GM software for that vehicle.
+
+## How Kaizen can help
+
+We program the module with GM factory software and clear the codes.

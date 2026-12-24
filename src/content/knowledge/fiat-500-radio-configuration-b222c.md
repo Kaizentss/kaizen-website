@@ -16,6 +16,8 @@ services:
   - module-coding-configuration
 photos:
   - fiat-500-radio-configuration-written | Stellantis wiTECH screen: configuration has been written to the Fiat 500 radio
+remoteOption: remote
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -33,3 +35,19 @@ We programmed the vehicle configuration into the radio with Stellantis factory s
 ## Result
 
 The factory software confirmed that the **configuration was written to the radio**.
+
+## What does B222C mean after a module is replaced?
+
+Every vehicle is different. These are common reasons the repair is not finished yet:
+
+- The new module has not been given the vehicle configuration
+- A used module still holds another vehicle’s configuration
+- The configuration was interrupted or did not save
+
+## Is programming or calibration needed?
+
+Yes. This code means the vehicle configuration is not programmed. Poor reception on its own can also be an antenna or wiring fault.
+
+## How Kaizen can help
+
+We write the correct vehicle configuration with Stellantis factory software.
