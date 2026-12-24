@@ -164,6 +164,18 @@ export const makeRemote = {
     j('ECM replaced or updated', 'Programming to the vehicle.'),
     j('Module replaced after a collision', 'Setup and a check for codes.'),
   ] },
+  volvo: { jobs: [
+    j('CEM replaced', 'Software download and configuration with VIDA.'),
+    j('ECM or TCM replaced', 'Programming for the car it is going into.'),
+    j('Door, cluster or keyless module replaced', 'Software download and setup.'),
+    j('Module replaced after a collision', 'Programming remotely. Calibration in person in Washington.'),
+  ] },
+  polestar: { jobs: [
+    j('Onboard charger replaced', 'Software download and setup with VIDA.'),
+    j('Control module replaced', 'Software download and configuration for the car.'),
+    j('Software update needed', 'Updates with Volvo factory software.'),
+    j('Module replaced after a collision', 'Programming remotely, then a check for codes.'),
+  ] },
   tesla: { equipment: [{ t: 'Windows 10 or 11 laptop', d: 'with an ENET OBD cable' }] },
   isuzu: { equipment: [{ t: 'Windows 10 or 11 laptop', d: 'with a supported Isuzu interface' }] },
   'rolls-royce': { equipment: ista },

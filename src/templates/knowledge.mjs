@@ -21,12 +21,12 @@ const TYPE_PLURALS = { 'case-study': 'Case studies', requirements: 'Programming 
 export const DELIVERY = { remote: 'Remote', 'in-person': 'In person, Washington' };
 
 /** Linked article titles. Case studies say how the job was done when it is on record. */
-export const articleList = (list) => html`<ul class="article-list">${list.map((a) => html`<li><a href="${a.path}"><span class="article-list__type">${a.typeLabel}${a.delivery === 'remote' ? ' · Remote' : ''}</span><span class="article-list__title">${a.title}</span></a></li>`)}</ul>`;
+export const articleList = (list) => html`<ul class="article-list">${list.map((a) => html`<li><a href="${a.path}"><span class="article-list__type">${a.typeLabel}${{ remote: ' · Remote', 'in-person': ' · Washington' }[a.delivery] || ''}</span><span class="article-list__title">${a.title}</span></a></li>`)}</ul>`;
 
 /** "Case studies" block for service pages: up to `max` jobs, then a link to all of them. */
 export const caseBlock = (list, { title = 'Case studies', max = 6 } = {}) => (list.length ? html`<section class="svc__block" aria-labelledby="kc-h"><h2 class="h2" id="kc-h">${title}</h2>
     ${articleList(list.slice(0, max))}
-    <p class="more-link"><a class="link-arrow" href="/knowledge/">All case studies</a></p></section>` : '');
+    <p class="more-link"><a class="link-arrow" href="/knowledge/">All case studies</a> <a class="link-arrow" href="${FINDER_PATH}">Find a fault code or symptom</a></p></section>` : '');
 
 /** Service links of a case study: the commercial page that matches how the job was done comes first. */
 const serviceLinks = (a) => [
@@ -94,6 +94,18 @@ const relatedArticles = (a, articles) => (a.type === 'case-study'
   ? articles.filter((g) => g.cases.includes(a.slug))
   : a.cases.map((slug) => articles.find((c) => c.slug === slug)).filter(Boolean));
 
+/** Up to `max` other jobs like this one: same make first, then the next ones in the same symptom group (in a ring, so every job gets links). */
+const similarJobs = (a, articles, max = 4) => {
+  const cases = articles.filter((c) => c.type === 'case-study' && c.slug !== a.slug);
+  const group = symptomGroups.find((g) => g.cases.includes(a.slug))?.cases || [];
+  const at = group.indexOf(a.slug);
+  const next = [...group.slice(at + 1), ...group.slice(0, Math.max(at, 0))].map((s) => cases.find((c) => c.slug === s)).filter(Boolean);
+  return [...new Set([...cases.filter((c) => c.makes.some((m) => a.makes.includes(m))).slice(0, 2), ...next])].slice(0, max);
+};
+
+/** Link to the fault code and symptom finder (service pages, make pages and articles). */
+export const finderLink = html`<a class="link-arrow" href="${FINDER_PATH}">Find a fault code or symptom</a>`;
+
 /** Fault codes and symptoms from published case studies. */
 export function finderPage(articles) {
   const path = FINDER_PATH;
@@ -134,6 +146,7 @@ export function articlePage(a, articles = []) {
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Knowledge Center', path: '/knowledge/' }, { name: a.title, path: a.path }];
   const services = serviceLinks(a);
   const related = relatedArticles(a, articles);
+  const similar = a.type === 'case-study' ? similarJobs(a, articles) : [];
   const makeLinks = a.type === 'case-study' ? a.makes.filter((m) => makePages[m]) : [];
   const facts = [
     ['Vehicle', a.vehicle], ['Module', a.module], ['Complaint', a.symptom], ['Codes', a.codes],
@@ -161,6 +174,8 @@ export function articlePage(a, articles = []) {
       ${raw(a.html)}
       ${remoteBlock(a)}
       ${related.length ? html`<h2 id="related">${a.type === 'case-study' ? 'Related guides' : 'Case studies'}</h2>${articleList(related)}` : ''}
+      ${similar.length ? html`<h2 id="similar">Similar jobs</h2>${articleList(similar)}` : ''}
+      <p class="more-link">${finderLink}</p>
       ${services.length || makeLinks.length ? html`<aside class="article__services"><p class="eyebrow">Related services</p><ul>${services.map((s) => html`<li><a href="${s.href}">${s.name}</a></li>`)}${makeLinks.map((m) => html`<li><a href="${makeHref(m)}">${makeName(m)} programming and diagnostics</a></li>`)}</ul>${a.type === 'case-study' || a.remoteOption ? html`<div class="hero__actions">${button(requestHref(), 'Request Service / Ask for Estimate', 'primary', `data-track="cta-case-${a.slug}"`)}${phoneButton()}</div>` : ''}</aside>` : ''}
     </div>
   </div>

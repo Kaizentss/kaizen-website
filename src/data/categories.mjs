@@ -1,5 +1,6 @@
 import { served } from './served.mjs';
 import { startingPrice } from './pricing.mjs';
+import { makes } from './makes.mjs';
 import { equipmentList, equipmentNote } from './site.mjs';
 /**
  * The three service tabs (Roy 2026-12-19): Remote, Mobile, Mail-in.
@@ -40,7 +41,22 @@ export const categories = [
     heroDiagram: true,
     // Under the connection tabs; opens /remote-pricing.html (Roy 2026-12-23).
     pricingTab: 'Programming Pricing',
+    // Checkable facts in one place, for shops and for search and AI answers (Roy 2026-12-24, P5).
+    facts: [
+      ['Where', 'Repair shops anywhere in the US'],
+      ['Makes', `${makes.length}, domestic, Asian and European`],
+      ['Prices', `From ${startingPrice}, by make and model year`],
+      ['Hours', 'Mon–Fri, 5 am – 6 pm Pacific'],
+    ],
     kit: {
+      // Which setup fits (Roy 2026-12-24, P4). General use only; every job is still checked against the VIN.
+      fit: [
+        { t: 'Autel tablet with Remote Expert', use: 'Programming, coding and scans on many makes.', limit: 'Some makes and modules need factory software on a laptop.' },
+        { t: 'Laptop with a J2534 device', use: 'Factory software over pass-thru, such as Ford FDRS, GM SPS2 and Toyota Techstream.', limit: 'The device has to work with that make\u2019s software.' },
+        { t: 'Laptop with an ENET OBD cable', use: 'BMW, MINI, Rolls-Royce and Tesla.', limit: 'Some BMW Group chassis need a BMW ICOM.' },
+        { t: 'Laptop with the OEM VCI', use: 'Makes that need their own interface, such as Isuzu.', limit: 'The interface has to match the make.' },
+        { t: 'TOPDON RLink Lite', use: 'Remote programming on supported vehicles.', limit: 'Tell us the VIN and the module first.' },
+      ],
       needs: [
         { or: 'Option 1', t: 'Autel tablet with Remote Expert', d: 'With its VCI and a USB cable. Models are listed below.' },
         { or: 'Option 2', t: 'Windows laptop', d: 'With a J2534 device, an ENET OBD cable, or the OEM VCI.' },
@@ -89,10 +105,13 @@ export const categories = [
     // FAQ (audit 2026-12-21, pending Roy's approval): states WHAT and WHERE only, never HOW.
     faqs: [
       { q: 'Can you program modules remotely anywhere in the US?', a: 'Yes. We run remote sessions for repair shops anywhere in the United States, Monday to Friday, 5 am to 6 pm Pacific.' },
+      { q: 'How many shops has Kaizen worked with remotely?', a: `${served.clients.toLocaleString('en-US')} client shops and ${served.total.toLocaleString('en-US')} completed remote jobs, from June 2022 to December 17, 2026, counted from our Autel Remote Expert orders.` },
+      { q: 'When is remote programming not the right choice?', a: 'When the fault has not been found yet, when a calibration needs targets, when the module does not communicate, or when the vehicle or your equipment is not supported. In Washington we can [come to you](/mobile.html). For many used or failed modules, [mail-in](/mail-in.html) fits better.' },
       { q: 'What does my shop need for a remote session?', a: 'Any one of these:', list: equipmentList, stack: true, after: `Plus a wired internet connection. ${equipmentNote}` },
       { q: 'Can you program a replacement module without the vehicle leaving our shop?', a: 'Yes, when the make, the module and your equipment support it. Your technician installs the module and connects the vehicle, and we program it with OEM software. Used modules are different: some can be programmed, some need [module cloning](/module-cloning.html).' },
       { q: 'Do you do remote J2534 programming?', a: 'Yes. With a J2534 pass-thru device and a Windows 10 or 11 laptop at the vehicle, we run the manufacturer\u2019s own software through your device. Tell us which device you have and we will confirm it for the job.' },
       { q: 'Do you support remote programming on the TOPDON RLink Lite?', a: 'Yes. Send the VIN, the module and tell us you have an RLink Lite. All equipment is verified case by case.' },
+      { q: 'Can you program through an ENET OBD cable?', a: 'Yes, for BMW, MINI, Rolls-Royce and Tesla, with a Windows 10 or 11 laptop at the vehicle. Some BMW Group chassis need a BMW ICOM instead. All equipment is verified case by case.' },
       { q: 'How much does remote programming cost?', a: `It starts at ${startingPrice}. The price depends on the make, the model year and the module. See [prices by make](/remote-pricing.html).` },
       { q: 'Can you help diagnose an electrical or communication fault remotely?', a: 'Yes. We assist with OEM software while your technician tests at the vehicle. In Washington we can also come to you for [electrical diagnostics](/electrical-diagnostics.html).' },
       { q: 'Which modules can you program remotely?', a: 'ECM and PCM, BCM, TCM, brake, steering, airbag, camera, radar and body modules, among others. It depends on the make, the model year and what the manufacturer allows, so send the VIN and the module and we will confirm.' },
