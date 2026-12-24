@@ -18,6 +18,8 @@ photos:
   - crv-hybrid-power-system-warning | Honda CR-V Hybrid cluster showing Power system problem, do not drive
   - crv-hybrid-charging-voltage | Multimeter reading 14.47 volts on a Honda CR-V Hybrid
   - crv-hybrid-ready | Honda CR-V Hybrid cluster showing the green READY light
+remoteOption: hands
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -35,3 +37,21 @@ We supported the 12-volt system, cleared the collision codes with Honda factory 
 ## Result
 
 The CR-V went to **READY** and the engine ran. The charging system measured 14.47 volts.
+
+## Why won’t a hybrid go to READY after a collision?
+
+The same problem on another vehicle can have a different cause. Common ones:
+
+- Collision codes that keep the high-voltage system shut off
+- A drained 12-volt battery
+- Damage to high-voltage parts or wiring
+- An open safety interlock or service plug
+- Airbag system faults that were never cleared
+
+## Is programming or calibration needed?
+
+This car needed diagnosis and code clearing with factory software, not a new module. High-voltage damage has to be ruled out first.
+
+## How Kaizen can help
+
+We find what is keeping the vehicle from powering on and verify it reaches READY.

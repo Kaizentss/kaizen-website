@@ -15,6 +15,8 @@ makes:
 services:
   - pre-post-repair-scanning
   - electrical-diagnostics
+remoteOption: hands
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -32,3 +34,20 @@ We cleared the codes with GM factory software, then road tested the truck throug
 ## Result
 
 The codes **did not return**.
+
+## What can cause U0284 and U0285 after front-end repair?
+
+The same problem on another vehicle can have a different cause. Common ones:
+
+- A shutter connector left unplugged during the repair
+- Damaged wiring at the front of the truck
+- A shutter motor that was damaged or replaced with the wrong part
+- Codes stored while the parts were disconnected
+
+## Is programming or calibration needed?
+
+Not here. The shutters worked and the stored codes only had to be cleared and proven. Some replacement parts do need setup.
+
+## How Kaizen can help
+
+We test the shutters, clear the codes with factory software and confirm they stay away.

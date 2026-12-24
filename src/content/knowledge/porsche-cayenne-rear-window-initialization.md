@@ -15,6 +15,8 @@ services:
   - module-coding-configuration
 photos:
   - porsche-cayenne-window-taught | Porsche PIWIS screen: power window standardization run successful
+remoteOption: remote
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -32,3 +34,20 @@ We ran the power window standardization with Porsche factory software.
 ## Result
 
 The software reported a successful run, and **the window was taught successfully**.
+
+## Why does a Porsche window need initialization?
+
+The same problem on another vehicle can have a different cause. Common ones:
+
+- The battery or window motor was disconnected
+- The door module, motor or regulator was replaced
+- Door or glass repair changed the travel of the window
+- A mechanical fault that stops the window short
+
+## Is programming or calibration needed?
+
+Yes. The door module has to relearn the travel of the window. If it still fails, the window itself needs to be checked.
+
+## How Kaizen can help
+
+We run the initialization with Porsche factory software and confirm the result.

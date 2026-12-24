@@ -14,6 +14,8 @@ makes:
 services:
   - electrical-diagnostics
   - pre-post-repair-scanning
+remoteOption: hands
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -31,3 +33,20 @@ A new rear interior keyless antenna was installed.
 ## Result
 
 All faults **went away**, and the keyless problems were resolved.
+
+## What can cause a Honda keyless warning with B1664?
+
+The same problem on another vehicle can have a different cause. Common ones:
+
+- An open circuit at the rear interior antenna
+- An antenna left out or unplugged after interior work
+- A failed antenna
+- A fault in the keyless control module
+
+## Is programming or calibration needed?
+
+Not for the antenna on this CR-V. Replacing the keyless control module or adding a key does need programming.
+
+## How Kaizen can help
+
+We trace the circuit, fit the correct part and confirm that every keyless function works.

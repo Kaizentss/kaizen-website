@@ -18,6 +18,8 @@ photos:
   - acura-mdx-front | Black 2008 Acura MDX in for no-start diagnosis
   - acura-mdx-vsa-warning | Acura MDX cluster showing Check VSA system
   - acura-mdx-fuse-box | Acura MDX under-hood fuse box during diagnosis
+remoteOption: hands
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -35,3 +37,21 @@ We replaced the missing fuses, moved the other to its correct position, then sca
 ## Result
 
 The offline systems and the diagnostic port came back with the fuses corrected. After the starter was replaced, the **no-start was resolved**.
+
+## What can cause a no-start with multiple warnings after a collision?
+
+The same problem on another vehicle can have a different cause. Common ones:
+
+- Missing, blown or misplaced fuses
+- Power or ground lost to a group of modules
+- A damaged harness or connector
+- Stored crash or immobilizer codes that block starting
+- A failed starter or weak battery
+
+## Is programming or calibration needed?
+
+Not always. This MDX needed fuses and a starter, not programming. Programming comes in when a module was damaged and has to be replaced.
+
+## How Kaizen can help
+
+We find out why the vehicle is offline, scan every module and document the codes before and after the repair.

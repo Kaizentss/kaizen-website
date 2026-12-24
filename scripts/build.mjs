@@ -36,7 +36,8 @@ import { homePage } from '../src/templates/home.mjs';
 import { servicePage } from '../src/templates/service.mjs';
 import { adasPage } from '../src/templates/adas.mjs';
 import { servicesPage, manufacturersPage, aboutPage, workPage, contactPage, requestPage, privacyPage, notFoundPage } from '../src/templates/pages.mjs';
-import { knowledgeIndex, articlePage, TYPE_LABELS } from '../src/templates/knowledge.mjs';
+import { FINDER_PATH } from '../src/data/symptoms.mjs';
+import { knowledgeIndex, articlePage, finderPage, TYPE_LABELS } from '../src/templates/knowledge.mjs';
 import { makePage } from '../src/templates/make.mjs';
 import { makePages, makeHref } from '../src/data/make-pages.mjs';
 import { makes } from '../src/data/makes.mjs';
@@ -73,7 +74,7 @@ const articles = readdirSync(kcDir).filter((f) => f.endsWith('.md')).map((f) => 
   const { html, headings } = markdown(body);
   for (const req of ['title', 'description', 'type', 'date']) if (!data[req]) throw new Error(`${f}: missing front matter "${req}"`);
   if (!TYPE_LABELS[data.type]) throw new Error(`${f}: unknown type "${data.type}"`);
-  return { ...data, slug, path: `/knowledge/${slug}.html`, html, headings, typeLabel: TYPE_LABELS[data.type], services: [].concat(data.services || []), makes: [].concat(data.makes || []), modules: [].concat(data.modules || []),
+  return { ...data, slug, path: `/knowledge/${slug}.html`, html, headings, typeLabel: TYPE_LABELS[data.type], services: [].concat(data.services || []), makes: [].concat(data.makes || []), modules: [].concat(data.modules || []), cases: [].concat(data.cases || []),
     photos: [].concat(data.photos || []).map((x) => { const [name, alt] = x.split(' | '); return { name, alt }; }) };
 }).filter((a) => PREVIEW || REVIEW || !a.draft).sort((a, b) => (b.updated || b.date).localeCompare(a.updated || a.date));
 
@@ -108,7 +109,8 @@ add('/work.html', workPage(), { priority: 0.7 });
 add('/contact.html', contactPage(), { priority: 0.5 });
 add('/privacy.html', privacyPage(), { priority: 0.2 });
 add('/knowledge/', knowledgeIndex(articles), { priority: 0.7 });
-for (const a of articles) add(a.path, articlePage(a), { lastmod: a.updated || a.date, priority: 0.6 });
+add(FINDER_PATH, finderPage(articles), { priority: 0.7 });
+for (const a of articles) add(a.path, articlePage(a, articles), { lastmod: a.updated || a.date, priority: 0.6 });
 // /makes/ itself has no page: forward to the Makes directory (301 in render.yaml / redirects.txt).
 // Stub only on the preview, for the same reason as the retired pages above.
 if (PREVIEW) mkdirSync(join(out, 'makes'), { recursive: true });
@@ -224,6 +226,7 @@ ${makes.filter((m) => makePages[m.slug]).map((m) => `- [${m.name}](${site.url}${
 - [Request service](${site.requestUrl})
 
 ## Knowledge Center
+- [Fault codes and symptoms](${site.url}${FINDER_PATH}): Fault codes and vehicle problems from completed jobs, each linked to what was found.
 ${articles.map((a) => `- [${a.title}](${site.url}${a.path}): ${a.description}`).join('\n')}
 `);
 

@@ -16,6 +16,8 @@ services:
 photos:
   - isuzu-npr-front | White Isuzu NPR-HD truck in the bay for transmission programming
   - isuzu-npr-programming-complete | Isuzu IDSS screen: programming complete
+remoteOption: program
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -33,3 +35,19 @@ We programmed the module with Isuzu factory software.
 ## Result
 
 The factory software confirmed **programming complete**.
+
+## Does a remanufactured Isuzu NPR transmission need programming?
+
+Every vehicle is different. These are common reasons the repair is not finished yet:
+
+- The control module has no software for this truck, or the wrong version
+- The learned values belong to the old transmission
+- A wiring or mechanical fault that programming will not fix
+
+## Is programming or calibration needed?
+
+On this truck, yes. The transmission control module needed the correct Isuzu software.
+
+## How Kaizen can help
+
+We identify the right software for the truck and program it with Isuzu factory software.

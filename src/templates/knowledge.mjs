@@ -4,6 +4,7 @@ import { COLLISION_PATH } from '../data/collision.mjs';
 import { bySlug } from '../data/services.mjs';
 import { makeBySlug } from '../data/makes.mjs';
 import { makePages, makeHref } from '../data/make-pages.mjs';
+import { FINDER_PATH, faultCodes, symptomGroups, remoteOptions, remoteLinks } from '../data/symptoms.mjs';
 import { breadcrumbs, webPage, article as articleLd } from '../lib/schema.mjs';
 
 export const TYPE_LABELS = {
@@ -59,6 +60,7 @@ export function knowledgeIndex(articles) {
 <section class="section section--tight"><div class="wrap">
   ${types.map((t) => html`<div class="kc-group">
     <h2 class="h2">${TYPE_PLURALS[t] || TYPE_LABELS[t] + 's'}</h2>
+    ${t === 'case-study' ? html`<p class="kc-finder"><a class="link-arrow" href="${FINDER_PATH}">Find a fault code or symptom</a></p>` : ''}
     ${t === 'case-study' && firstOfMake.size > 6 ? html`<nav aria-label="Case studies by make"><ul class="case-makes">${[...firstOfMake.keys()].map((m) => html`<li><a href="#${m}">${makeName(m)}</a></li>`)}</ul></nav>` : ''}
     <ul class="article-cards${t === 'case-study' ? ' article-cards--cases' : ''}">${(t === 'case-study' ? cases : articles.filter((a) => a.type === t)).map((a) => html`<li${firstOfMake.get(a.makes[0]) === a ? html` id="${a.makes[0]}"` : ''}><a href="${a.path}">
       ${a.type !== 'case-study' ? '' : a.photos.length ? casePhoto(a.photos[0], 'article-cards__img') : html`<span class="article-cards__img article-cards__img--logo">${makeLogo(makeName(a.makes[0]))}</span>`}
@@ -80,9 +82,58 @@ export function knowledgeIndex(articles) {
   });
 }
 
-export function articlePage(a) {
+/** "Can this be done remotely?" with links to the matching service pages. */
+const remoteBlock = (a) => {
+  const o = remoteOptions[a.remoteOption];
+  if (!o) return '';
+  return html`<h2 id="remote">Can this be done remotely?</h2><p>${o.a}</p><p>${o.links.map((l, i) => html`${i ? ' · ' : ''}<a href="${remoteLinks[l][0]}">${remoteLinks[l][1]}</a>`)}</p>`;
+};
+
+/** Guides list the case studies behind them (`cases`); a case study links back to those guides. */
+const relatedArticles = (a, articles) => (a.type === 'case-study'
+  ? articles.filter((g) => g.cases.includes(a.slug))
+  : a.cases.map((slug) => articles.find((c) => c.slug === slug)).filter(Boolean));
+
+/** Fault codes and symptoms from published case studies. */
+export function finderPage(articles) {
+  const path = FINDER_PATH;
+  const bySlugArticle = Object.fromEntries(articles.map((a) => [a.slug, a]));
+  const cases = articles.filter((a) => a.type === 'case-study');
+  const grouped = symptomGroups.flatMap((g) => g.cases);
+  for (const a of cases) if (grouped.filter((s) => s === a.slug).length !== 1) throw new Error(`symptoms.mjs: ${a.slug} must be in exactly one symptom group`);
+  for (const s of [...grouped, ...faultCodes.map((c) => c.slug), ...symptomGroups.map((g) => g.guide)]) if (!bySlugArticle[s]) throw new Error(`symptoms.mjs: unknown article ${s}`);
+  for (const c of faultCodes) if (!String(bySlugArticle[c.slug].codes || '').includes(c.code)) throw new Error(`symptoms.mjs: ${c.code} is not in the codes of ${c.slug}`);
+  const crumbs = [{ name: 'Home', path: '/' }, { name: 'Knowledge Center', path: '/knowledge/' }, { name: 'Fault codes and symptoms', path }];
+  const title = 'Fault Codes and Vehicle Symptoms | Kaizen Automotive';
+  const description = `${faultCodes.length} fault codes and ${cases.length} vehicle problems from completed Kaizen jobs, by code, symptom, year, make and model, each with what was found.`;
+  const body = html`
+<section class="page-hero page-hero--simple"><div class="wrap">
+  ${breadcrumb(crumbs)}
+  <p class="eyebrow">Kaizen Technical Knowledge Center</p>
+  <h1 class="h1">Fault codes and symptoms</h1>
+  <p class="lede">Every code and problem here comes from a vehicle we worked on. The same code can have another cause on your vehicle.</p>
+</div></section>
+<section class="section section--tight"><div class="wrap finder">
+  <nav aria-label="On this page"><ul class="case-makes"><li><a href="#codes">Fault codes</a></li>${symptomGroups.map((g) => html`<li><a href="#${g.id}">${g.title}</a></li>`)}</ul></nav>
+  <h2 class="h2" id="codes">Fault codes</h2>
+  <div class="finder__scroll"><table class="finder__table"><thead><tr><th scope="col">Code</th><th scope="col">What it refers to</th><th scope="col">Vehicle and what we found</th></tr></thead><tbody>${faultCodes.map((c) => html`<tr><th scope="row">${c.code}</th><td>${c.meaning}</td><td><a href="${bySlugArticle[c.slug].path}">${bySlugArticle[c.slug].title}</a></td></tr>`)}</tbody></table></div>
+  ${symptomGroups.map((g) => html`<h2 class="h2" id="${g.id}">${g.title}</h2>
+  <div class="finder__scroll"><table class="finder__table"><thead><tr><th scope="col">Vehicle</th><th scope="col">Problem</th><th scope="col">Case study</th></tr></thead><tbody>${g.cases.map((s) => bySlugArticle[s]).map((a) => html`<tr><th scope="row">${a.vehicle}</th><td>${a.symptom}</td><td><a href="${a.path}">${a.title}</a></td></tr>`)}</tbody></table></div>
+  <p class="more-link"><a class="link-arrow" href="${bySlugArticle[g.guide].path}">${bySlugArticle[g.guide].title}</a></p>`)}
+  <aside class="article__services"><p class="eyebrow">Have a vehicle like this?</p><p>Send the year, make, model, symptom and codes. <a href="/remote.html">Remote services</a> are nationwide and <a href="/mobile.html">hands-on service</a> is in Washington.</p><div class="hero__actions">${button(requestHref(), 'Request Service / Ask for Estimate', 'primary', 'data-track="cta-finder"')}${phoneButton()}</div></aside>
+</div></section>`;
+  return layout({
+    path, title, description, body, current: 'knowledge',
+    schema: [webPage({ path, title: 'Fault codes and symptoms', description, type: 'CollectionPage' }), breadcrumbs(crumbs), {
+      '@type': 'ItemList', itemListElement: cases.map((a, i) => ({ '@type': 'ListItem', position: i + 1, url: 'https://kaizen-automotive.com' + a.path, name: a.title })),
+    }],
+  });
+}
+
+export function articlePage(a, articles = []) {
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Knowledge Center', path: '/knowledge/' }, { name: a.title, path: a.path }];
   const services = serviceLinks(a);
+  const related = relatedArticles(a, articles);
   const makeLinks = a.type === 'case-study' ? a.makes.filter((m) => makePages[m]) : [];
   const facts = [
     ['Vehicle', a.vehicle], ['Module', a.module], ['Complaint', a.symptom], ['Codes', a.codes],
@@ -97,7 +148,7 @@ export function articlePage(a) {
     <p class="eyebrow">${a.typeLabel}</p>
     <h1 class="h1 h1--article">${a.title}</h1>
     <p class="lede">${a.description}</p>
-    <p class="article__meta">By <a href="/about.html">Kaizen Automotive</a> · <time datetime="${a.date}">${fmtDate(a.date)}</time>${a.updated ? html` · Updated <time datetime="${a.updated}">${fmtDate(a.updated)}</time>` : ''}</p>
+    <p class="article__meta">By <a href="/about.html">Kaizen Automotive</a> · <time datetime="${a.date}">${fmtDate(a.date)}</time>${a.updated && a.updated !== a.date ? html` · Updated <time datetime="${a.updated}">${fmtDate(a.updated)}</time>` : ''}</p>
   </div></header>
   <div class="wrap article__layout">
     <aside class="article__aside">
@@ -108,7 +159,9 @@ export function articlePage(a) {
       ${a.draft && REVIEW ? verifyBox(['Draft article: not included in the production build.']) : ''}
       ${a.photos.length ? html`<ul class="case-photos case-photos--${a.photos.length}" data-lightbox="${a.vehicle || a.title}">${a.photos.map((p) => html`<li><button type="button" class="gallery__open" data-full="/assets/cases/${p.name}.webp" data-alt="${p.alt}" aria-label="Open photo: ${p.alt}">${casePhoto(p, 'case-photos__img')}</button></li>`)}</ul>` : ''}
       ${raw(a.html)}
-      ${services.length || makeLinks.length ? html`<aside class="article__services"><p class="eyebrow">Related services</p><ul>${services.map((s) => html`<li><a href="${s.href}">${s.name}</a></li>`)}${makeLinks.map((m) => html`<li><a href="${makeHref(m)}">${makeName(m)} programming and diagnostics</a></li>`)}</ul>${a.type === 'case-study' ? html`<div class="hero__actions">${button(requestHref(), 'Request Service / Ask for Estimate', 'primary', `data-track="cta-case-${a.slug}"`)}${phoneButton()}</div>` : ''}</aside>` : ''}
+      ${remoteBlock(a)}
+      ${related.length ? html`<h2 id="related">${a.type === 'case-study' ? 'Related guides' : 'Case studies'}</h2>${articleList(related)}` : ''}
+      ${services.length || makeLinks.length ? html`<aside class="article__services"><p class="eyebrow">Related services</p><ul>${services.map((s) => html`<li><a href="${s.href}">${s.name}</a></li>`)}${makeLinks.map((m) => html`<li><a href="${makeHref(m)}">${makeName(m)} programming and diagnostics</a></li>`)}</ul>${a.type === 'case-study' || a.remoteOption ? html`<div class="hero__actions">${button(requestHref(), 'Request Service / Ask for Estimate', 'primary', `data-track="cta-case-${a.slug}"`)}${phoneButton()}</div>` : ''}</aside>` : ''}
     </div>
   </div>
 </article>`;

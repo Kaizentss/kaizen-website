@@ -12,6 +12,8 @@ makes:
   - infiniti
 services:
   - electrical-diagnostics
+remoteOption: hands
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -29,3 +31,20 @@ We rerouted the cables and recommended rekeying the lock cylinder.
 ## Result
 
 With the cables rerouted, **the window works**.
+
+## What can stop a window from going all the way down after door repair?
+
+The same problem on another vehicle can have a different cause. Common ones:
+
+- A cable or harness routed through the window track
+- Glass or a regulator that is out of position
+- A window that has not been initialized
+- A failed motor or switch
+
+## Is programming or calibration needed?
+
+Not on this car. The cause was mechanical. Many vehicles do need the window initialized after the motor, regulator or battery is disconnected.
+
+## How Kaizen can help
+
+We find out whether the cause is mechanical, electrical or a missing setup step.

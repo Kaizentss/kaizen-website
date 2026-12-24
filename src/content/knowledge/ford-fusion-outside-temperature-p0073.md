@@ -18,6 +18,8 @@ photos:
   - ford-fusion-minus-40 | Ford Fusion display showing an outside temperature of -40 degrees
   - ford-fusion-temperature-correct | Ford Fusion display showing 64 degrees after the repair
   - ford-fusion-ambient-sensor | Ambient air temperature sensor connector on a Ford Fusion
+remoteOption: hands
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -35,3 +37,21 @@ We performed a full power reset of the vehicle, then checked the reading again.
 ## Result
 
 The display went from -40 to **64 degrees**, and the sensor reads properly.
+
+## What can cause P0073 or a -40 degree reading?
+
+The same problem on another vehicle can have a different cause. Common ones:
+
+- An open circuit at the ambient air temperature sensor
+- The sensor unplugged or missing after front-end work
+- A failed sensor
+- A stored value that has not reset after the repair
+- A fault in the module that reads the sensor
+
+## Is programming or calibration needed?
+
+Not on this car. A reset was enough once the circuit had been checked. Replacing the sensor again would not have helped.
+
+## How Kaizen can help
+
+We check the circuit and the module’s reading, so the shop does not keep changing the same part.
