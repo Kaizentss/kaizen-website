@@ -261,6 +261,6 @@ export function related(slugs) {
 export function faqList(faqs, id = 'faq', { openFirst = true } = {}) {
   return html`<div class="faq">${faqs.map((f, i) => html`<details class="faq__item" ${i === 0 && openFirst ? raw('open') : ''}>
     <summary><h3 class="faq__q">${f.q}</h3><span class="faq__icon" aria-hidden="true"></span></summary>
-    <div class="faq__a"><p>${inline(f.a)}</p>${f.list ? html`<ul class="faq__list">${f.list.map((x) => html`<li>${x}</li>`)}</ul>` : ''}${f.after ? html`<p>${inline(f.after)}</p>` : ''}</div>
+    <div class="faq__a"><p>${inline(f.a)}</p>${f.list ? html`<ul class="faq__list${f.stack ? ' faq__list--stack' : ''}">${f.list.map((x) => html`<li>${x}</li>`)}</ul>` : ''}${f.after ? html`<p>${inline(f.after)}</p>` : ''}</div>
   </details>`)}</div>`;
 }

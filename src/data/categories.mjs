@@ -1,5 +1,6 @@
 import { served } from './served.mjs';
 import { startingPrice } from './pricing.mjs';
+import { equipmentList, equipmentNote } from './site.mjs';
 /**
  * The three service tabs (Roy 2026-12-19): Remote, Mobile, Mail-in.
  * Each renders one page via src/templates/category.mjs. Copy is Roy's own
@@ -80,7 +81,7 @@ export const categories = [
     // FAQ (audit 2026-12-21, pending Roy's approval): states WHAT and WHERE only, never HOW.
     faqs: [
       { q: 'Can you program modules remotely anywhere in the US?', a: 'Yes. We run remote sessions for repair shops anywhere in the United States, Monday to Friday, 5 am to 6 pm Pacific.' },
-      { q: 'What does my shop need for a remote session?', a: 'An Autel tablet with Remote Expert and its VCI, a Windows laptop with a J2534 device, an ENET OBD cable or the OEM VCI, or a TOPDON RLink Lite. Plus a wired internet connection. All equipment is verified case by case.' },
+      { q: 'What does my shop need for a remote session?', a: 'Any one of these:', list: equipmentList, stack: true, after: `Plus a wired internet connection. ${equipmentNote}` },
       { q: 'Do you do remote J2534 programming?', a: 'Yes. With a J2534 pass-thru device and a Windows 10 or 11 laptop at the vehicle, we run the manufacturer\u2019s own software through your device. Tell us which device you have and we will confirm it for the job.' },
       { q: 'Do you support remote programming on the TOPDON RLink Lite?', a: 'Yes. Send the VIN, the module and tell us you have an RLink Lite. All equipment is verified case by case.' },
       { q: 'How much does remote programming cost?', a: `It starts at ${startingPrice}. The price depends on the make, the model year and the module. See [prices by make](/remote-pricing.html).` },
