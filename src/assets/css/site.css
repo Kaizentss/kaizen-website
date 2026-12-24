@@ -1541,3 +1541,19 @@ p.price-exclusive { margin: 1.25rem 0 1.75rem; max-width: 62ch; line-height: 1.5
 .regions dd small { display: block; margin-top: .2rem; font-size: var(--fs-0); color: var(--muted); }
 .vhero__paths { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem 2rem; margin: 1.5rem 0 0; padding: 0; }
 .vhero__paths .link-arrow { color: #fff; margin: 0; font-size: var(--fs-1); }
+
+/* ---------- Case studies ---------- */
+.case-photos { --cols: 3; list-style: none; padding: 0; margin: 0 0 2.5rem; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 10px; }
+.case-photos--2 { --cols: 2; }
+.prose .case-photos { padding: 0; }
+.case-photos li { margin: 0; }
+.case-photos .gallery__open { aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--radius); box-shadow: var(--shadow); }
+.case-photos__img, .case-photos__img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.article-cards__img { display: block; margin-bottom: 1.1rem; }
+.article-cards__img img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
+@media (max-width: 760px) { .case-photos--3 { --cols: 2; } .case-photos--3 li:first-child { grid-column: 1 / -1; } }
+.article-cards--cases { gap: 2.5rem 1.75rem; border-top: 0; padding: 0; margin-top: 1.5rem; }
+.article-cards--cases li, .article-cards--cases li + li { border: 0; }
+.article-cards--cases a, .article-cards--cases li + li a { padding: 0; }
+.article-cards__img--logo { display: grid; place-items: center; aspect-ratio: 4 / 3; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
+.article-cards__img--logo img { width: 88px; aspect-ratio: auto; border-radius: 0; object-fit: contain; }

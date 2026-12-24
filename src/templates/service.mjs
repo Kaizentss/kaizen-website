@@ -105,7 +105,7 @@ export function servicePage(s, { articles = [] } = {}) {
 
   ${caseStudies.length || guides.length
     ? html`<section class="svc__block" aria-labelledby="kc-h"><h2 class="h3" id="kc-h">Read more</h2>
-      <ul class="article-list">${[...caseStudies, ...guides].map((a) => html`<li><a href="${a.path}"><span class="article-list__type">${a.typeLabel}</span><span class="article-list__title">${a.title}</span></a></li>`)}</ul></section>`
+      <ul class="article-list">${[...caseStudies.slice(0, 6), ...guides].map((a) => html`<li><a href="${a.path}"><span class="article-list__type">${a.typeLabel}</span><span class="article-list__title">${a.title}</span></a></li>`)}</ul>${caseStudies.length > 6 ? html`<p class="more-link"><a class="link-arrow" href="/knowledge/">All case studies</a></p>` : ''}</section>`
     : ''}
 </div>
 
