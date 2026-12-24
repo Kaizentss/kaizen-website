@@ -5,12 +5,13 @@ description: A 2008 Saab 9-3 had a used engine computer installed. We programmed
 type: case-study
 date: 2026-12-24
 vehicle: 2008 Saab 9-3
+delivery: remote
+software: Tech 2
 module: Engine control module (ECM)
 symptom: Used engine computer needs programming
 makes:
   - saab
 services:
-  - local-oem-programming
   - key-programming
 photos:
   - saab-9-3-tech-2 | Factory Tech 2 tool connected for Saab 9-3 engine computer programming

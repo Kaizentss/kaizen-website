@@ -5,12 +5,13 @@ description: A 2020 INFINITI QX50 needed a new transmission control module and a
 type: case-study
 date: 2026-12-24
 vehicle: 2020 INFINITI QX50
+delivery: remote
+software: CONSULT
 module: Transmission control module (TCM)
 symptom: Missing transmission input speed reading
 makes:
   - infiniti
 services:
-  - local-oem-programming
   - module-coding-configuration
 photos:
   - infiniti-qx50-data-written | INFINITI CONSULT screen: data writing completed successfully

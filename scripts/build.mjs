@@ -80,8 +80,8 @@ const articles = readdirSync(kcDir).filter((f) => f.endsWith('.md')).map((f) => 
 // Pages
 add('/index.html', homePage({ articles }), { priority: 1.0 });
 add('/services.html', servicesPage(), { priority: 0.9 });
-for (const c of categories) add(`/${c.slug}.html`, categoryPage(c), { priority: 0.9 });
-add(COLLISION_PATH, collisionPage(), { priority: 0.9 });
+for (const c of categories) add(`/${c.slug}.html`, categoryPage(c, { articles }), { priority: 0.9 });
+add(COLLISION_PATH, collisionPage({ articles }), { priority: 0.9 });
 add('/remote-pricing.html', pricingPage(), { priority: 0.9 });
 // Retired service pages: real 301s are in render.yaml (live) and redirects.txt.
 // Render serves a file that exists before it applies a redirect rule, so the
@@ -95,7 +95,7 @@ if (PREVIEW) for (const [from, to] of Object.entries(RETIRED)) {
 }
 for (const s of services) {
   const rel = articles.filter((a) => a.services.includes(s.slug));
-  add(`/${s.slug}.html`, s.page === 'adas' ? adasPage(s) : servicePage(s, { articles: rel }), { priority: s.scope === 'national' ? 0.9 : 0.8 });
+  add(`/${s.slug}.html`, s.page === 'adas' ? adasPage(s, { articles: rel }) : servicePage(s, { articles: rel }), { priority: s.scope === 'national' ? 0.9 : 0.8 });
 }
 add('/manufacturers.html', manufacturersPage(), { priority: 0.7 });
 // Manufacturer pages (/makes/<slug>/). lastmod = the page's own `updated` date, not the build date.

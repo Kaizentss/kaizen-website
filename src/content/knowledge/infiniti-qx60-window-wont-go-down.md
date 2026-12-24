@@ -5,6 +5,7 @@ description: The driver window on a 2018 INFINITI QX60 would not go all the way 
 type: case-study
 date: 2026-12-24
 vehicle: 2018 INFINITI QX60
+delivery: in-person
 module: Driver door
 symptom: Window won’t go all the way down
 makes:

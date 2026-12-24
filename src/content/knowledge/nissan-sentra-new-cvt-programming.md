@@ -5,6 +5,7 @@ description: A 2019 Nissan Sentra had a new CVT from the dealer. We programmed t
 type: case-study
 date: 2026-12-24
 vehicle: 2019 Nissan Sentra
+delivery: in-person
 module: Transmission control module (TCM)
 symptom: New CVT needs programming
 makes:

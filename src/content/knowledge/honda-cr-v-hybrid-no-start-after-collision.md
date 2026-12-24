@@ -5,6 +5,8 @@ description: A 2024 Honda CR-V Hybrid was towed in with a power system warning a
 type: case-study
 date: 2026-12-24
 vehicle: 2024 Honda CR-V Hybrid
+delivery: in-person
+collision: yes
 module: Hybrid power system
 symptom: No start, “Power system problem” message
 makes:

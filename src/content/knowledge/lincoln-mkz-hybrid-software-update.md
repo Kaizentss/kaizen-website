@@ -5,12 +5,13 @@ description: A 2016 Lincoln MKZ Hybrid needed an engine computer update. Ford fa
 type: case-study
 date: 2026-12-24
 vehicle: 2016 Lincoln MKZ Hybrid
+delivery: remote
+software: FJDS
 module: PCM, ABS, battery and charger control modules
 symptom: Engine computer update needed
 makes:
   - lincoln
 services:
-  - local-oem-programming
   - module-coding-configuration
 photos:
   - lincoln-mkz-modules-updated | Ford FJDS module reprogramming screen listing four updated Lincoln MKZ modules

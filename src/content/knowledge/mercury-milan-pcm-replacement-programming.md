@@ -5,12 +5,13 @@ description: A 2009 Mercury Milan had its engine computer replaced. We programme
 type: case-study
 date: 2026-12-24
 vehicle: 2009 Mercury Milan
+delivery: remote
+software: FJDS
 module: Engine computer (PCM)
 symptom: Engine computer replaced
 makes:
   - mercury
 services:
-  - local-oem-programming
   - key-programming
 photos:
   - mercury-milan-operation-successful | Ford FJDS screen: operation successful, module reset is now complete

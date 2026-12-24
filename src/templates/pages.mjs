@@ -76,7 +76,7 @@ ${simpleHero({ crumbs, eyebrow: 'Manufacturer directory', title: 'Supported vehi
       </tr>`)}</tbody>
     </table></div>
   </div>`)}
-  <p class="fineprint">Manufacturer software names are listed to describe each manufacturer's service ecosystem and and logos are trademarks of their owners. Listing does not imply affiliation or endorsement.</p>
+  <p class="fineprint">Manufacturer software names are listed to describe each manufacturer's service ecosystem, and logos are trademarks of their owners. Listing does not imply affiliation or endorsement.</p>
 </div></section>
 <section class="section section--tight section--panel"><div class="wrap home-faq">
   <div><p class="eyebrow">Questions</p><h2 class="h2">Manufacturer coverage</h2></div>

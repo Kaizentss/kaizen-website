@@ -8,23 +8,23 @@
   "lastmod": "2026-12-23"
  },
  "/remote.html": {
-  "hash": "0496f151ffeeddd5",
+  "hash": "962fb3a9dc75e0ad",
   "lastmod": "2026-12-24"
  },
  "/mobile.html": {
-  "hash": "a3e9242ac0782c54",
-  "lastmod": "2026-12-23"
+  "hash": "64c1bac7b265d496",
+  "lastmod": "2026-12-24"
  },
  "/mail-in.html": {
   "hash": "c399178da388f9ff",
   "lastmod": "2026-12-20"
  },
  "/collision-sublet-services.html": {
-  "hash": "b9a351375db56205",
+  "hash": "9c462ac7eae783c9",
   "lastmod": "2026-12-24"
  },
  "/remote-pricing.html": {
-  "hash": "0ed32d5e8e97369b",
+  "hash": "fb565aa3e1f6fb59",
   "lastmod": "2026-12-24"
  },
  "/module-cloning.html": {
@@ -44,71 +44,71 @@
   "lastmod": "2026-12-24"
  },
  "/module-coding-configuration.html": {
-  "hash": "3198a019b11bc4ef",
+  "hash": "0e6411c73fa2954e",
   "lastmod": "2026-12-24"
  },
  "/local-oem-programming.html": {
-  "hash": "a4f925d58c4f1405",
+  "hash": "ed248a93911d3fae",
   "lastmod": "2026-12-24"
  },
  "/electrical-diagnostics.html": {
-  "hash": "f5912c3070fe090b",
+  "hash": "09624dab2d3ffcb6",
   "lastmod": "2026-12-24"
  },
  "/can-bus-network-diagnostics.html": {
-  "hash": "c4488770eba681ab",
+  "hash": "c4af2bbcdd02e55d",
   "lastmod": "2026-12-24"
  },
  "/adas-calibration.html": {
-  "hash": "a369ea2a9bd48a3d",
-  "lastmod": "2026-12-23"
+  "hash": "e31303abfc751532",
+  "lastmod": "2026-12-24"
  },
  "/key-programming.html": {
-  "hash": "7ea316860e4d7d2d",
+  "hash": "04f2da1e02bb86bd",
   "lastmod": "2026-12-24"
  },
  "/pre-post-repair-scanning.html": {
-  "hash": "e8f6f1df07ea0104",
+  "hash": "e91286b2f61d80f8",
   "lastmod": "2026-12-24"
  },
  "/manufacturers.html": {
-  "hash": "0ba7ba77007ace0c",
-  "lastmod": "2026-12-21"
+  "hash": "e6d6be6c065bd936",
+  "lastmod": "2026-12-24"
  },
  "/makes/acura/": {
-  "hash": "99ab9348488067c7",
+  "hash": "956dcee0632abcf5",
   "lastmod": "2026-12-24"
  },
  "/makes/alfa-romeo/": {
-  "hash": "2f3bcfa4f5043030",
+  "hash": "3547f2e51ce94862",
   "lastmod": "2026-12-24"
  },
  "/makes/audi/": {
-  "hash": "f59a03f8b2b2e478",
+  "hash": "4024ca2b85e584b3",
   "lastmod": "2026-12-24"
  },
  "/makes/bentley/": {
-  "hash": "6c8cca896f39a51c",
+  "hash": "0ca0bf3a4e2f6537",
   "lastmod": "2026-12-24"
  },
  "/makes/bmw/": {
-  "hash": "5221084e75cbd81d",
+  "hash": "e781e47527a8c2ea",
   "lastmod": "2026-12-24"
  },
  "/makes/buick/": {
-  "hash": "665e2d854ff8f054",
+  "hash": "26bac511b0109a30",
   "lastmod": "2026-12-24"
  },
  "/makes/cadillac/": {
-  "hash": "9dd204657edb6405",
+  "hash": "d0785c92928cd42c",
   "lastmod": "2026-12-24"
  },
  "/makes/chevrolet/": {
-  "hash": "cfb123f44d598352",
+  "hash": "dc7cca6f24dff02e",
   "lastmod": "2026-12-24"
  },
  "/makes/chrysler/": {
-  "hash": "b64e18905291c4a1",
+  "hash": "89442be4d4096936",
   "lastmod": "2026-12-24"
  },
  "/makes/daewoo/": {
@@ -116,27 +116,27 @@
   "lastmod": "2026-12-24"
  },
  "/makes/dodge/": {
-  "hash": "c3f3285d1ca2766d",
+  "hash": "b2480440d9de423c",
   "lastmod": "2026-12-24"
  },
  "/makes/fiat/": {
-  "hash": "d61635d6ecba5fb9",
+  "hash": "9190e6ac6e36d7a2",
   "lastmod": "2026-12-24"
  },
  "/makes/ford/": {
-  "hash": "ce308860a8aa0bbf",
+  "hash": "5230cdbb69c83800",
   "lastmod": "2026-12-24"
  },
  "/makes/genesis/": {
-  "hash": "a289e226251af190",
+  "hash": "6bcdd43d434b4bfa",
   "lastmod": "2026-12-24"
  },
  "/makes/gmc/": {
-  "hash": "6ba3b9933549a166",
+  "hash": "72e34b1db03c3a95",
   "lastmod": "2026-12-24"
  },
  "/makes/honda/": {
-  "hash": "eb9b769684a49712",
+  "hash": "4cb5eafeb81960e0",
   "lastmod": "2026-12-24"
  },
  "/makes/hummer/": {
@@ -144,63 +144,63 @@
   "lastmod": "2026-12-24"
  },
  "/makes/hyundai/": {
-  "hash": "f3dc698cf2f7b994",
+  "hash": "c4538755df1b82d7",
   "lastmod": "2026-12-24"
  },
  "/makes/infiniti/": {
-  "hash": "5fb3cbd31ecce9b9",
+  "hash": "601e1f68c4c0f785",
   "lastmod": "2026-12-24"
  },
  "/makes/isuzu/": {
-  "hash": "f232e2a65e1db599",
+  "hash": "09a623714e0843dc",
   "lastmod": "2026-12-24"
  },
  "/makes/jaguar/": {
-  "hash": "10cf88521834e637",
+  "hash": "58ca846c5c3c9324",
   "lastmod": "2026-12-24"
  },
  "/makes/jeep/": {
-  "hash": "aa073798947d3221",
+  "hash": "9658f5fa2a90a032",
   "lastmod": "2026-12-24"
  },
  "/makes/kia/": {
-  "hash": "1f4c1e87ef6c77a7",
+  "hash": "0265572959f7fc61",
   "lastmod": "2026-12-24"
  },
  "/makes/land-rover/": {
-  "hash": "268567d18353aa46",
+  "hash": "34926ef0535c44b5",
   "lastmod": "2026-12-24"
  },
  "/makes/lexus/": {
-  "hash": "a5e84620cdee10a7",
+  "hash": "3d128ffe4efe7434",
   "lastmod": "2026-12-24"
  },
  "/makes/lincoln/": {
-  "hash": "1d119f48c5db4506",
+  "hash": "1018781506defdcd",
   "lastmod": "2026-12-24"
  },
  "/makes/mazda/": {
-  "hash": "5d8a62c4b5f7cd90",
+  "hash": "3cd3a5bdc3a0e543",
   "lastmod": "2026-12-24"
  },
  "/makes/mercedes-benz/": {
-  "hash": "9c80a84076dd09ce",
+  "hash": "93aba512535cd820",
   "lastmod": "2026-12-24"
  },
  "/makes/mercury/": {
-  "hash": "8fc125ae3bb42c9f",
+  "hash": "f21f5844c823d3c4",
   "lastmod": "2026-12-24"
  },
  "/makes/mini/": {
-  "hash": "2a079cb9db685c4d",
+  "hash": "e02730964cd0b707",
   "lastmod": "2026-12-24"
  },
  "/makes/mitsubishi/": {
-  "hash": "9248d24955ed005b",
+  "hash": "27ebf581e58b7ef2",
   "lastmod": "2026-12-24"
  },
  "/makes/nissan/": {
-  "hash": "0c48772721ccedfc",
+  "hash": "059d70c79a69bfff",
   "lastmod": "2026-12-24"
  },
  "/makes/oldsmobile/": {
@@ -212,35 +212,35 @@
   "lastmod": "2026-12-24"
  },
  "/makes/polestar/": {
-  "hash": "971ab86e9f92aff1",
+  "hash": "634bb27dd1262a7f",
   "lastmod": "2026-12-24"
  },
  "/makes/pontiac/": {
-  "hash": "585d12677b7b8c70",
+  "hash": "136ea61036b1e906",
   "lastmod": "2026-12-24"
  },
  "/makes/porsche/": {
-  "hash": "3fcd1a28f9cc5b7f",
+  "hash": "666b05d37878473b",
   "lastmod": "2026-12-24"
  },
  "/makes/ram/": {
-  "hash": "6f2f5307b182cbcc",
+  "hash": "3b6ee4b35734596a",
   "lastmod": "2026-12-24"
  },
  "/makes/rolls-royce/": {
-  "hash": "f9f9fcc0af3ae4e6",
+  "hash": "d6185ceaeeac4ab2",
   "lastmod": "2026-12-24"
  },
  "/makes/saab/": {
-  "hash": "3d7327b0afae636c",
+  "hash": "77f19be4ebcc1c72",
   "lastmod": "2026-12-24"
  },
  "/makes/saturn/": {
-  "hash": "e9e74927e161552b",
+  "hash": "60a93f74c21f1cfe",
   "lastmod": "2026-12-24"
  },
  "/makes/scion/": {
-  "hash": "b0c1ad305632c9e4",
+  "hash": "b42c8e4dee804c53",
   "lastmod": "2026-12-24"
  },
  "/makes/smart/": {
@@ -248,23 +248,23 @@
   "lastmod": "2026-12-24"
  },
  "/makes/subaru/": {
-  "hash": "2f3d6a1025d8119f",
+  "hash": "be64300244b7a64d",
   "lastmod": "2026-12-24"
  },
  "/makes/tesla/": {
-  "hash": "425a979b6176f82f",
+  "hash": "111424d66c20a6e2",
   "lastmod": "2026-12-24"
  },
  "/makes/toyota/": {
-  "hash": "7734dfac602007f7",
+  "hash": "84f9375ab47015d7",
   "lastmod": "2026-12-24"
  },
  "/makes/volkswagen/": {
-  "hash": "e3a5d8a79f540629",
+  "hash": "d27055120421428b",
   "lastmod": "2026-12-24"
  },
  "/makes/volvo/": {
-  "hash": "3ef276c0e19526ee",
+  "hash": "5ec5f065f85e0d7d",
   "lastmod": "2026-12-24"
  },
  "/about.html": {
@@ -288,223 +288,223 @@
   "lastmod": "2026-12-24"
  },
  "/knowledge/acura-mdx-no-start-after-collision.html": {
-  "hash": "1f14b44b29385be6",
+  "hash": "fd8eac8974047523",
   "lastmod": "2026-12-24"
  },
  "/knowledge/acura-rdx-fuse-box-immobilizer.html": {
-  "hash": "463c9c33202f8d3a",
+  "hash": "e5ef7ee7044783e6",
   "lastmod": "2026-12-24"
  },
  "/knowledge/alfa-romeo-stelvio-parking-sensor-warning.html": {
-  "hash": "6c830bff75102f9b",
+  "hash": "43c054ddbdbcb31e",
   "lastmod": "2026-12-24"
  },
  "/knowledge/bmw-650i-used-transmission-tcm-cloning.html": {
-  "hash": "4b3aba7be22ca00d",
+  "hash": "c04facffef3b75d9",
   "lastmod": "2026-12-24"
  },
  "/knowledge/cadillac-escalade-used-transmission-programming.html": {
-  "hash": "00acb2e2dfb54f3d",
+  "hash": "7bdb5d75ff1e18d6",
   "lastmod": "2026-12-24"
  },
  "/knowledge/chevrolet-traverse-turn-signal-bcm.html": {
-  "hash": "8b24b43f1a1256a3",
+  "hash": "d2bc724096b3977e",
   "lastmod": "2026-12-24"
  },
  "/knowledge/chevrolet-trax-airbag-light-b0085.html": {
-  "hash": "04873fffff2f9f29",
+  "hash": "60bc034e86522e73",
   "lastmod": "2026-12-24"
  },
  "/knowledge/fiat-500-radio-configuration-b222c.html": {
-  "hash": "e11dc0d21f4690a0",
+  "hash": "6d47414ab778bbc4",
   "lastmod": "2026-12-24"
  },
  "/knowledge/ford-f-150-multiple-warnings-after-collision.html": {
-  "hash": "d82339c730a0308c",
+  "hash": "ab8c7ee16539427d",
   "lastmod": "2026-12-24"
  },
  "/knowledge/ford-fusion-outside-temperature-p0073.html": {
-  "hash": "9878d65e2c3ecb5a",
+  "hash": "dcf9c0eda7ccb8b5",
   "lastmod": "2026-12-24"
  },
  "/knowledge/gmc-sierra-grille-shutter-u0284-u0285.html": {
-  "hash": "2827032f58b8a1c6",
+  "hash": "831ec8b3df9ba1e6",
   "lastmod": "2026-12-24"
  },
  "/knowledge/gmc-yukon-hands-free-liftgate-u1103.html": {
-  "hash": "50135915b823c8b2",
+  "hash": "8dc99ecbd5f973d9",
   "lastmod": "2026-12-24"
  },
  "/knowledge/honda-accord-turn-signals-adaptive-cruise-u0401.html": {
-  "hash": "52944376074dc3bc",
+  "hash": "9ac202a3e44bf01c",
   "lastmod": "2026-12-24"
  },
  "/knowledge/honda-cr-v-hybrid-no-start-after-collision.html": {
-  "hash": "14e7e6840777ed23",
+  "hash": "6c79d9acc8a5750d",
   "lastmod": "2026-12-24"
  },
  "/knowledge/honda-cr-v-keyless-warning-b1664.html": {
-  "hash": "b094adaa04383487",
+  "hash": "4cf78896151701c4",
   "lastmod": "2026-12-24"
  },
  "/knowledge/hummer-h3-used-abs-module-vin-mismatch.html": {
-  "hash": "5b9dcfcf14e2dd73",
+  "hash": "10170b5b3e852bd1",
   "lastmod": "2026-12-24"
  },
  "/knowledge/hummer-h3t-bcm-replacement-programming.html": {
-  "hash": "1b80fc5f7cd70b73",
+  "hash": "aa4fa31da59b171a",
   "lastmod": "2026-12-24"
  },
  "/knowledge/infiniti-qx50-cvt-tcm-replacement.html": {
-  "hash": "82584361ae902871",
+  "hash": "323a2f63fd9b32bd",
   "lastmod": "2026-12-24"
  },
  "/knowledge/infiniti-qx60-window-wont-go-down.html": {
-  "hash": "5cf676d7e18bceb0",
+  "hash": "ac6c69d212ca3359",
   "lastmod": "2026-12-24"
  },
  "/knowledge/isuzu-npr-transmission-programming.html": {
-  "hash": "dfa074d7c6de4b72",
+  "hash": "46937e8cc1d13450",
   "lastmod": "2026-12-24"
  },
  "/knowledge/jaguar-x-type-used-ecm-not-compatible.html": {
-  "hash": "73b5b8b455bdecd7",
+  "hash": "ef1db163e327ad62",
   "lastmod": "2026-12-24"
  },
  "/knowledge/kia-soul-radio-usb-cut-cables-theft.html": {
-  "hash": "0f50381867df3129",
+  "hash": "2c773e5d9a59f9cd",
   "lastmod": "2026-12-24"
  },
  "/knowledge/lexus-gs300-wont-start-b2799.html": {
-  "hash": "37de2c2ac7d07f43",
+  "hash": "b7312c358030e3aa",
   "lastmod": "2026-12-24"
  },
  "/knowledge/lincoln-mkz-hybrid-software-update.html": {
-  "hash": "602f6db02cb6e3e4",
+  "hash": "9294c8eb14f234d5",
   "lastmod": "2026-12-24"
  },
  "/knowledge/lincoln-navigator-no-crank-after-battery-replacement.html": {
-  "hash": "aee33470f0b68a09",
+  "hash": "5fa8b1183482f0af",
   "lastmod": "2026-12-24"
  },
  "/knowledge/mazda-cx-5-power-liftgate-not-working.html": {
-  "hash": "c366112cc7a2cb67",
+  "hash": "8b38441c180204ff",
   "lastmod": "2026-12-24"
  },
  "/knowledge/mazda-cx-50-hybrid-warnings-stalled.html": {
-  "hash": "0676fd07b4ff574c",
+  "hash": "14a6f113ebba0af9",
   "lastmod": "2026-12-24"
  },
  "/knowledge/mercedes-c300-blind-spot-warning-guard-rails.html": {
-  "hash": "851a799e89756311",
+  "hash": "f8c8a313535a0f54",
   "lastmod": "2026-12-24"
  },
  "/knowledge/mercedes-gle350-front-parking-sensors-b124915.html": {
-  "hash": "8f516b835511561f",
+  "hash": "eff60193e239b7a8",
   "lastmod": "2026-12-24"
  },
  "/knowledge/mercury-mariner-instrument-cluster-programming.html": {
-  "hash": "4de23d569cbea273",
+  "hash": "c643921c215d38af",
   "lastmod": "2026-12-24"
  },
  "/knowledge/mercury-milan-pcm-replacement-programming.html": {
-  "hash": "a58bef641335daf2",
+  "hash": "b4e2bb77d46a1177",
   "lastmod": "2026-12-24"
  },
  "/knowledge/mitsubishi-lancer-new-transmission-programming.html": {
-  "hash": "9bbdf4b844a8a0b3",
+  "hash": "24550eb15a6b81f6",
   "lastmod": "2026-12-24"
  },
  "/knowledge/nissan-altima-ecm-replacement-programming.html": {
-  "hash": "c73127dd5f9adc1a",
+  "hash": "d9d248881028903d",
   "lastmod": "2026-12-24"
  },
  "/knowledge/nissan-sentra-new-cvt-programming.html": {
-  "hash": "9b2b6974e39458c5",
+  "hash": "2c6fe0379c01a2bd",
   "lastmod": "2026-12-24"
  },
  "/knowledge/nissan-sentra-used-transmission-programming.html": {
-  "hash": "967db5adeec09e7e",
+  "hash": "91e6554f66db342e",
   "lastmod": "2026-12-24"
  },
  "/knowledge/polestar-2-onboard-charger-replacement.html": {
-  "hash": "9a9177064a238f4c",
+  "hash": "06c389318765fab2",
   "lastmod": "2026-12-24"
  },
  "/knowledge/polestar-2-parking-camera-calibration.html": {
-  "hash": "86c06010f5b82da6",
+  "hash": "bb10a03fdc5bfe24",
   "lastmod": "2026-12-24"
  },
  "/knowledge/pontiac-g8-tcm-programming.html": {
-  "hash": "fdcea5680f750270",
+  "hash": "752bfc5130b124fe",
   "lastmod": "2026-12-24"
  },
  "/knowledge/porsche-cayenne-rear-window-initialization.html": {
-  "hash": "c66a18ae08287934",
+  "hash": "65885c50051fdc25",
   "lastmod": "2026-12-24"
  },
  "/knowledge/porsche-panamera-rear-electronics-immobilizer.html": {
-  "hash": "fa03383b8d2c835c",
+  "hash": "63f3aa3f6b923a87",
   "lastmod": "2026-12-24"
  },
  "/knowledge/range-rover-velar-airbag-light-b00a0-87.html": {
-  "hash": "d88f581798753f38",
+  "hash": "305e54cf3fc06e1b",
   "lastmod": "2026-12-24"
  },
  "/knowledge/saab-9-3-used-ecm-programming.html": {
-  "hash": "bec47f89a07820d8",
+  "hash": "c78f623f0f3732b3",
   "lastmod": "2026-12-24"
  },
  "/knowledge/saturn-l200-dimmer-switch-bcm.html": {
-  "hash": "160b602621b02191",
+  "hash": "d7622e5f1a6bc3dc",
   "lastmod": "2026-12-24"
  },
  "/knowledge/scion-ia-no-start-misfire-after-collision.html": {
-  "hash": "64480e83a763840f",
+  "hash": "c42794e1f847fede",
   "lastmod": "2026-12-24"
  },
  "/knowledge/subaru-forester-u0126-u0122-u0131.html": {
-  "hash": "3ad26360a8da5241",
+  "hash": "f7660a370521e9e3",
   "lastmod": "2026-12-24"
  },
  "/knowledge/subaru-outback-abs-module-programming.html": {
-  "hash": "ec2f6e0aa19a7953",
+  "hash": "d56696f5a6a8bbd8",
   "lastmod": "2026-12-24"
  },
  "/knowledge/subaru-outback-blind-spot-turns-off.html": {
-  "hash": "bee0c22378d7fa54",
+  "hash": "a0740452b567e600",
   "lastmod": "2026-12-24"
  },
  "/knowledge/tesla-model-x-park-assist-unavailable.html": {
-  "hash": "494e3896829f8b14",
+  "hash": "ac3a1961df65935f",
   "lastmod": "2026-12-24"
  },
  "/knowledge/tesla-model-y-headlight-stays-on.html": {
-  "hash": "ba7c3f1a6fd36f53",
+  "hash": "485e50de0e444b26",
   "lastmod": "2026-12-24"
  },
  "/knowledge/toyota-avalon-no-crank-smart-key.html": {
-  "hash": "87521021fcfa7c64",
+  "hash": "eb4d0987d0d7cfd5",
   "lastmod": "2026-12-24"
  },
  "/knowledge/toyota-sienna-no-start-smart-key.html": {
-  "hash": "bc224756d905e4a9",
+  "hash": "2eb71d8a08b400cb",
   "lastmod": "2026-12-24"
  },
  "/knowledge/toyota-tundra-parking-assist-malfunction.html": {
-  "hash": "76eed96fcd6dcd8c",
+  "hash": "680e34761c9967ce",
   "lastmod": "2026-12-24"
  },
  "/knowledge/volkswagen-jetta-turbo-wastegate-adaptation.html": {
-  "hash": "24589afdae180324",
+  "hash": "685d060eb3b82775",
   "lastmod": "2026-12-24"
  },
  "/knowledge/volvo-s80-cem-replacement-programming.html": {
-  "hash": "02ef2826888f6076",
+  "hash": "7ffb7f55869ec36b",
   "lastmod": "2026-12-24"
  },
  "/knowledge/volvo-xc60-blind-spot-warning-b118d13.html": {
-  "hash": "117505dc2e8d693b",
+  "hash": "4525bd0fc72d85e8",
   "lastmod": "2026-12-24"
  },
  "/knowledge/remote-programming-checklist.html": {

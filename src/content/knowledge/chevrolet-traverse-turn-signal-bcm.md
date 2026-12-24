@@ -5,6 +5,7 @@ description: The right front turn signal on a 2017 Chevrolet Traverse did not wo
 type: case-study
 date: 2026-12-24
 vehicle: 2017 Chevrolet Traverse
+delivery: in-person
 module: Body control module (BCM)
 symptom: Right front turn signal not working
 makes:

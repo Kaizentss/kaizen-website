@@ -3,11 +3,12 @@ import { layout, breadcrumb, button, requestHref, verifyBox, faqList, url, photo
 import { site, equipmentNote } from '../data/site.mjs';
 import { gallerySets } from '../data/gallery.mjs';
 import { breadcrumbs, webPage, service as serviceLd, faqPage } from '../lib/schema.mjs';
-import { collisionBanner } from './collision.mjs';
+import { collisionBanner, regionList } from './collision.mjs';
+import { caseBlock } from './knowledge.mjs';
 import { connSvg, connTabs } from './remote-connect.mjs';
 
 /** One service tab page: Remote, Mobile or Mail-in. */
-export function categoryPage(c) {
+export function categoryPage(c, { articles = [] } = {}) {
   const path = url(c.slug);
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services.html' }, { name: c.name, path }];
   const n = c.items.length;
@@ -72,21 +73,36 @@ export function categoryPage(c) {
     <h2 class="h2" id="kit-h">What you need</h2>
     <ul class="kit__grid">${c.kit.needs.map((k) => html`<li>${k.or ? html`<span class="kit__or">${k.or}</span>` : ''}<strong>${k.t}</strong><span>${k.d}</span></li>`)}</ul>
     <p class="cat__note"><strong>${equipmentNote}</strong></p>
+    ${c.kit.limits ? html`<ul class="price-need__list kit__limits">${c.kit.limits.map((l) => html`<li><strong>${l.t}</strong><span>${l.d}</span></li>`)}</ul>` : ''}
     <h3 class="kit__h">Autel devices with Remote Expert</h3>
     <table class="kit__table"><thead><tr><th scope="col">Autel device</th><th scope="col">Interface</th></tr></thead><tbody>${c.kit.devices.map((d) => html`<tr><td>${d.device}${d.note ? html`<small>${d.note}</small>` : ''}</td><td>${d.iface}</td></tr>`)}</tbody></table>
   </section>` : ''}
   ${c.badge?.credit ? html`<p class="fineprint cat__credit">${c.badge.credit}</p>` : ''}
   ${c.makesLink ? html`<p class="more-link"><a class="link-arrow" href="/manufacturers.html">See all of the makes we support</a></p>` : ''}
 
+  ${c.modules ? html`<section class="svc__block" aria-labelledby="mods-h">
+    <h2 class="h2" id="mods-h">Modules we program remotely</h2>
+    <ul class="chips chips--big">${c.modules.map((m) => html`<li>${m}</li>`)}</ul>
+    <p class="cat__note">It depends on the make, the model year and what the manufacturer allows. Send the VIN and the module, and we will confirm.</p>
+  </section>` : ''}
+
   ${c.steps ? html`<section class="svc__block" aria-labelledby="steps-h">
     <h2 class="h2" id="steps-h">${c.stepsTitle || 'How mail-in works'}</h2>
     <ol class="big-steps big-steps--4">${c.steps.map((st, i) => html`<li><span class="big-steps__n">${String(i + 1).padStart(2, '0')}</span><strong>${st.t}</strong><span>${st.d}</span></li>`)}</ol>
   </section>` : ''}
 
+  ${c.regions ? html`<section class="svc__block" aria-labelledby="area-h">
+    <h2 class="h2" id="area-h">Areas we serve</h2>
+    ${regionList()}
+  </section>` : ''}
+
   ${c.faqs?.length ? html`<section class="svc__block cat__faq" aria-labelledby="faq-h">
     <h2 class="h2" id="faq-h">Questions</h2>
     ${faqList(c.faqs, 'faq', { openFirst: false })}
+    ${c.endCta ? html`<div class="hero__actions cat__end">${button(requestHref(c.requestType), 'Request Service / Ask for Estimate', 'primary', `data-track="cta-${c.slug}-bottom" data-pulse`)}${phoneButton()}</div>` : ''}
   </section>` : ''}
+
+  ${c.cases ? caseBlock(articles.filter(c.cases.pick), { title: c.cases.title }) : ''}
 </div>`;
   return layout({ path, title: c.metaTitle, description: c.metaDescription, body, current: 'services', schema: [
     webPage({ path, title: c.metaTitle, description: c.metaDescription }),

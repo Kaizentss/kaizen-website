@@ -5,6 +5,8 @@ description: A 2018 Toyota Tundra showed Parking Assist Malfunction after its re
 type: case-study
 date: 2026-12-24
 vehicle: 2018 Toyota Tundra
+delivery: in-person
+collision: yes
 module: Parking assist
 symptom: Parking Assist Malfunction message
 makes:

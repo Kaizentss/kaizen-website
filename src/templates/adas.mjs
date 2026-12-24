@@ -5,12 +5,13 @@ import { manifest, alt as photoAlt, slots } from '../data/photos.mjs';
 import { breadcrumbs, webPage, service as serviceLd, faqPage } from '../lib/schema.mjs';
 import { collisionBanner, regionList } from './collision.mjs';
 import { relatedTiles } from './service.mjs';
+import { caseBlock } from './knowledge.mjs';
 
 /**
  * ADAS calibration page, built for body shops that sublet the work
  * (Roy 2026-12-23). Copy lives in services.mjs. WHAT we do, never HOW.
  */
-export function adasPage(s) {
+export function adasPage(s, { articles = [] } = {}) {
   const path = url(s.slug);
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Mobile', path: '/mobile.html' }, { name: s.name, path }];
   const cta = (where) => button(requestHref(s.requestType), 'Request Service / Ask for Estimate', 'primary', `data-track="cta-adas-calibration${where}" data-pulse`);
@@ -75,6 +76,8 @@ export function adasPage(s) {
     ${faqList(s.faqs, 'faq', { openFirst: false })}
     <div class="hero__actions cat__end">${cta('-bottom')}</div>
   </section>
+
+  ${caseBlock(articles.filter((a) => a.type === 'case-study'), { title: 'Camera and radar jobs we solved' })}
 </div>
 
 ${relatedTiles(s.related)}`;

@@ -70,6 +70,15 @@ Services listed per make:
 4. Set `updated` to today. It is the sitemap `lastmod` for the page.
 5. `npm run build && npm run check`.
 
+## Remote programming block
+
+Makes on the price list show "Remote <make> programming for repair shops". Common jobs and equipment
+overrides live in `src/data/make-remote.mjs`; model-year limits come from the notes in
+`src/data/pricing.mjs`. Say what is done, never how, and never imply that every vehicle is supported.
+
+Case study front matter: `delivery: remote | in-person`, only when the job ticket records it;
+`software`, only when the article already shows it; `collision: yes` for collision-related jobs.
+
 ## Case studies and ReggieWatch findings
 
 Add a Markdown file to `src/content/knowledge/` with front matter `type: case-study` and

@@ -5,6 +5,8 @@ description: A 2016 Scion iA would not start after a collision, then shook under
 type: case-study
 date: 2026-12-24
 vehicle: 2016 Scion iA
+delivery: in-person
+collision: yes
 module: Engine control module (ECM)
 symptom: No start, then shaking and misfire
 makes:

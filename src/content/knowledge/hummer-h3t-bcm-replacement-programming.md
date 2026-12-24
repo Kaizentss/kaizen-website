@@ -5,6 +5,7 @@ description: A 2009 Hummer H3T needed its replacement body control module progra
 type: case-study
 date: 2026-12-24
 vehicle: 2009 Hummer H3T
+delivery: in-person
 module: Body control module (BCM)
 symptom: Replacement BCM needs programming
 makes:

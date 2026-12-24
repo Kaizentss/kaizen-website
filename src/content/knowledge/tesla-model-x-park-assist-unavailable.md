@@ -5,6 +5,7 @@ description: A 2018 Tesla Model X showed park assist unavailable, with the front
 type: case-study
 date: 2026-12-24
 vehicle: 2018 Tesla Model X
+delivery: in-person
 module: Front bumper harness
 symptom: Park assist unavailable
 makes:

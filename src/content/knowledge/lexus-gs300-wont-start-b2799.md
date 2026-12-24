@@ -5,6 +5,7 @@ description: A 2006 Lexus GS300 would not start and stored immobilizer code B279
 type: case-study
 date: 2026-12-24
 vehicle: 2006 Lexus GS300
+delivery: in-person
 module: Immobilizer ID code box
 symptom: Will not start
 codes: B2799

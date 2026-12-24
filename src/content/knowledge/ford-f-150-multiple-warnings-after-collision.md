@@ -5,6 +5,8 @@ description: A 2022 Ford F-150 still had several dash messages and engine codes 
 type: case-study
 date: 2026-12-24
 vehicle: 2022 Ford F-150
+delivery: in-person
+collision: yes
 module: Engine bay fuse box
 symptom: Multiple dash messages and engine codes
 makes:

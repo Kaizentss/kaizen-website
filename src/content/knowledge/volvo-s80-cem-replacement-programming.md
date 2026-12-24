@@ -5,12 +5,13 @@ description: A 2016 Volvo S80 with an intermittent theft deterrent signal had it
 type: case-study
 date: 2026-12-24
 vehicle: 2016 Volvo S80
+delivery: remote
+software: VIDA
 module: Central electronic module (CEM)
 symptom: Intermittent theft deterrent signal
 makes:
   - volvo
 services:
-  - local-oem-programming
   - module-coding-configuration
 photos:
   - volvo-s80-software-installed | Volvo VIDA screen: verification, download and confirmation complete

@@ -5,6 +5,8 @@ description: A 2022 Subaru Forester stored codes U0126, U0122 and U0131 after a 
 type: case-study
 date: 2026-12-24
 vehicle: 2022 Subaru Forester
+delivery: in-person
+collision: yes
 module: Steering angle sensor and 12-volt battery
 symptom: Lost communication codes
 codes: U0126, U0122, U0131

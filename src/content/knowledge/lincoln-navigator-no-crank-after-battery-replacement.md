@@ -5,6 +5,7 @@ description: A 2018 Lincoln Navigator would not crank after its battery was repl
 type: case-study
 date: 2026-12-24
 vehicle: 2018 Lincoln Navigator
+delivery: in-person
 module: Body control module (BCM)
 symptom: No crank, no accessories
 makes:
