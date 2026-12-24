@@ -32,4 +32,4 @@ We replaced the missing fuses, moved the other to its correct position, then sca
 
 ## Result
 
-The offline systems and the diagnostic port came back, and the starter was replaced to finish the no-start repair. One vehicle speed code was left to clear on its own with normal driving.
+The offline systems and the diagnostic port came back with the fuses corrected. After the starter was replaced, the **no-start was resolved**.
