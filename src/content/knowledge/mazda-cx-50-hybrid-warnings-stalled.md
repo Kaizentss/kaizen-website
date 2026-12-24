@@ -17,6 +17,8 @@ services:
 photos:
   - mazda-cx-50-engine-bay | Mazda CX-50 Hybrid engine bay during battery and fuse box testing
   - mazda-cx-50-cluster | Mazda CX-50 Hybrid cluster showing the green READY light during the road test
+remoteOption: hands
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -34,3 +36,20 @@ The battery was replaced. We scanned the car again, road tested it and checked t
 ## Result
 
 **No codes were found**, and the radar and camera functions work.
+
+## What can cause many warnings at once on a hybrid?
+
+The same problem on another vehicle can have a different cause. Common ones:
+
+- A 12-volt battery that is failing under load
+- A poor battery terminal or ground after repair
+- A 12-volt charging fault
+- A network fault that affects several modules
+
+## Is programming or calibration needed?
+
+Not on this car. Replacing the 12-volt battery cleared the faults. Cameras and radar should be checked after a collision, and calibrated if the manufacturer calls for it.
+
+## How Kaizen can help
+
+We separate the real fault from the codes that low voltage leaves behind, then verify the driver assistance systems.

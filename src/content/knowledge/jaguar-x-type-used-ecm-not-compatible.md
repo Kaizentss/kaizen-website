@@ -16,6 +16,8 @@ services:
 photos:
   - jaguar-x-type-front | Gold 2004 Jaguar X-Type in the shop for engine computer programming
   - jaguar-x-type-cluster | Jaguar X-Type instrument cluster powered up
+remoteOption: mailin
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -33,3 +35,21 @@ We supplied a compatible engine computer from our stock and programmed it to the
 ## Result
 
 The car **starts and runs**, with no errors on the dash and none in the scan.
+
+## Why does a used engine computer keep setting errors?
+
+The same problem on another vehicle can have a different cause. Common ones:
+
+- Hardware or software that does not match the car
+- Data from the donor car still in the module
+- An immobilizer that is not matched
+- A fault inside the used module
+- The original wiring or sensor fault is still there
+
+## Is programming or calibration needed?
+
+Yes, but programming cannot fix the wrong part. Compare part numbers before buying a used module.
+
+## How Kaizen can help
+
+We check compatibility first, and program or clone a module that suits the car.

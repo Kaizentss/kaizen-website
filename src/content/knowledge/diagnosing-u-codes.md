@@ -4,6 +4,15 @@ seoTitle: Diagnosing U-Codes and CAN Bus Faults
 description: What lost-communication codes mean, why the module that sets the code is rarely the one at fault, and a step-by-step method for isolating CAN bus faults.
 type: guide
 date: 2026-12-16
+updated: 2026-12-24
+remoteOption: hands
+cases:
+  - mazda-cx-5-power-liftgate-not-working
+  - range-rover-velar-airbag-light-b00a0-87
+  - subaru-forester-u0126-u0122-u0131
+  - gmc-sierra-grille-shutter-u0284-u0285
+  - gmc-yukon-hands-free-liftgate-u1103
+  - tesla-model-x-park-assist-unavailable
 services:
   - can-bus-network-diagnostics
   - electrical-diagnostics

@@ -12,6 +12,8 @@ makes:
   - kia
 services:
   - electrical-diagnostics
+remoteOption: hands
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -29,3 +31,20 @@ We replaced the antenna and USB cables.
 ## Result
 
 The **radio and USB work** as they should.
+
+## What can cause a dead radio and USB port after a theft?
+
+The same problem on another vehicle can have a different cause. Common ones:
+
+- Cut or torn cables behind the radio
+- A blown fuse
+- A damaged radio or USB port
+- A replacement radio that has not been set up
+
+## Is programming or calibration needed?
+
+Not on this car. The cables were cut. Some replacement radios do need coding or an anti-theft code.
+
+## How Kaizen can help
+
+We find every damaged circuit after a break-in and confirm what works before parts are ordered.

@@ -15,6 +15,8 @@ makes:
 services:
   - electrical-diagnostics
   - local-oem-programming
+remoteOption: hands
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -32,3 +34,20 @@ We moved the fuse to its correct position. We then updated the engine computer s
 ## Result
 
 All turn signals worked. Adaptive cruise stayed on through the follow-up road test, and we could not reproduce the fault.
+
+## What can cause adaptive cruise to shut off with U0401?
+
+The same problem on another vehicle can have a different cause. Common ones:
+
+- Engine computer software with a known issue
+- A fault in the engine computer’s own data or sensors
+- Low system voltage
+- A radar or camera that is blocked, damaged or out of alignment
+
+## Is programming or calibration needed?
+
+On this Accord, yes. A Honda service bulletin called for an engine computer update. On another car the same code may need diagnosis first.
+
+## How Kaizen can help
+
+We check for bulletins and updated software before parts are replaced, then confirm the fix on the road.

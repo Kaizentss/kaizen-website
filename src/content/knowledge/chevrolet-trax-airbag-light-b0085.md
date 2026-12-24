@@ -15,6 +15,8 @@ makes:
 services:
   - electrical-diagnostics
   - pre-post-repair-scanning
+remoteOption: hands
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -32,3 +34,20 @@ We replaced the impact sensor and cleared the codes.
 ## Result
 
 We verified that **the airbag light is off**.
+
+## What can cause code B0085 after a side collision?
+
+The same problem on another vehicle can have a different cause. Common ones:
+
+- A side impact sensor damaged in the collision, even with no visible damage
+- An open or shorted wire in the door
+- A connector that is loose or not fully seated
+- A fault in the airbag control module
+
+## Is programming or calibration needed?
+
+Not for the sensor on this Trax. If the airbag control module itself is replaced, that module does need programming.
+
+## How Kaizen can help
+
+We test the circuit first, then confirm with a factory scan that the airbag system is clear.

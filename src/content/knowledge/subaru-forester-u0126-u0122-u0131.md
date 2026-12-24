@@ -16,6 +16,8 @@ services:
   - can-bus-network-diagnostics
   - electrical-diagnostics
   - adas-calibration
+remoteOption: hands
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -33,3 +35,21 @@ We replaced the steering angle sensor assembly and calibrated it.
 ## Result
 
 All of the **communication codes are gone**, and EyeSight worked as intended on the road test.
+
+## What can cause U0126, U0122 and U0131 together?
+
+The same problem on another vehicle can have a different cause. Common ones:
+
+- Low battery voltage
+- A failed steering angle sensor
+- A network wiring or connector fault
+- A steering, brake or stability module that is offline
+- Codes stored while parts were unplugged during repair
+
+## Is programming or calibration needed?
+
+Calibration was needed here, because the steering angle sensor was replaced. Lost communication codes alone do not mean a module needs programming.
+
+## How Kaizen can help
+
+We work out which codes point to the real fault, then replace and calibrate only what has failed.

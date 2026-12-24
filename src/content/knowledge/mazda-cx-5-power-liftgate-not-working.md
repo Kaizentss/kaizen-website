@@ -15,6 +15,8 @@ services:
   - can-bus-network-diagnostics
   - electrical-diagnostics
   - pre-post-repair-scanning
+remoteOption: hands
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -32,3 +34,21 @@ We reseated the pin and reconnected the module.
 ## Result
 
 The liftgate **responds as expected**, and its module communicates again.
+
+## What can cause a power liftgate to stop responding after a collision?
+
+The same problem on another vehicle can have a different cause. Common ones:
+
+- A loose pin or connector on the network wiring
+- A liftgate module without power or ground
+- A damaged harness at the tailgate hinge
+- A failed liftgate module or motor
+- A liftgate that needs to be initialized
+
+## Is programming or calibration needed?
+
+Not on this car. The module was fine and had lost communication. A replaced liftgate module may need configuration.
+
+## How Kaizen can help
+
+We trace the network fault to its source, so a good module is not replaced.

@@ -15,6 +15,8 @@ services:
   - module-coding-configuration
 photos:
   - subaru-outback-no-codes | Subaru Select Monitor screen: no diagnostic code present
+remoteOption: remote
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -32,3 +34,20 @@ We connected remotely through the shop’s laptop and programmed the module with
 ## Result
 
 Programming completed, and the module shows **no diagnostic codes**.
+
+## What does a Subaru need after a new ABS module is installed?
+
+Every vehicle is different. These are common reasons the repair is not finished yet:
+
+- The new module has no setup for this car
+- Related sensors have not been calibrated
+- Codes stored while the module was out
+- A wiring or brake system fault from the original problem
+
+## Is programming or calibration needed?
+
+Yes. The new module had to be programmed for this Outback. Some models also need sensor calibration afterwards.
+
+## How Kaizen can help
+
+We connect through your shop’s laptop and program the module with Subaru factory software.

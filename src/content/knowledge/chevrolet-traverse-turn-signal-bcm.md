@@ -13,6 +13,8 @@ makes:
 services:
   - electrical-diagnostics
   - local-oem-programming
+remoteOption: hands
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -30,3 +32,20 @@ The body control module was replaced and programmed with GM factory software.
 ## Result
 
 The turn signal output was **restored at the lamp**.
+
+## What can cause one turn signal to stop working with no codes?
+
+The same problem on another vehicle can have a different cause. Common ones:
+
+- A failed bulb or LED lamp assembly
+- A poor connection or corrosion at the lamp
+- A broken wire between the lamp and the body control module
+- A failed output inside the body control module
+
+## Is programming or calibration needed?
+
+Only if the body control module is replaced. The new module then needs programming and setup for the vehicle.
+
+## How Kaizen can help
+
+We prove whether the fault is the lamp, the wiring or the module before a module is ordered, then program the replacement.

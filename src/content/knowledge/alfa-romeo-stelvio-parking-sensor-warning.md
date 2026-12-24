@@ -18,6 +18,8 @@ photos:
   - alfa-stelvio-rear | Grey 2018 Alfa Romeo Stelvio in after a minor rear collision
   - alfa-stelvio-torn-wire | Damaged wire at a parking sensor connector on an Alfa Romeo Stelvio
   - alfa-stelvio-park-assist-display | Alfa Romeo Stelvio display showing park assist and the backup camera working
+remoteOption: hands
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -35,3 +37,20 @@ We repaired the damaged wire and its connector pin, then scanned the vehicle aga
 ## Result
 
 The parking sensor code is **gone** and park assist works properly.
+
+## What can cause a parking sensor warning after a rear collision?
+
+The same problem on another vehicle can have a different cause. Common ones:
+
+- A damaged wire or connector pin behind the bumper
+- A sensor that was hit, painted over or seated at the wrong angle
+- A connector that was never plugged back in
+- A failed parking assist module
+
+## Is programming or calibration needed?
+
+Not on this car. The fault was in the wiring. Some vehicles do need configuration or calibration after a sensor or module is replaced.
+
+## How Kaizen can help
+
+We trace the circuit to the exact fault, so parts are only replaced when they need to be.

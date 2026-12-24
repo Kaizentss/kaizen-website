@@ -14,6 +14,8 @@ makes:
 services:
   - electrical-diagnostics
   - pre-post-repair-scanning
+remoteOption: hands
+updated: 2026-12-24
 ---
 
 ## Customer concern
@@ -31,3 +33,20 @@ The front bumper harness was replaced. We rechecked the circuits, scanned the ve
 ## Result
 
 No codes remained for the front parking sensors, and the system **passed its checks**.
+
+## What can cause code B124915 on a Mercedes?
+
+The same problem on another vehicle can have a different cause. Common ones:
+
+- An open wire inside the bumper harness
+- A damaged parking sensor
+- Water or corrosion in a connector
+- A fault in the parking assist module
+
+## Is programming or calibration needed?
+
+Not for the harness on this GLE. A replaced parking module may need coding.
+
+## How Kaizen can help
+
+We test power, ground and communication at the sensor, so the right part is replaced the first time.
