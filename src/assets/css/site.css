@@ -1557,3 +1557,7 @@ p.price-exclusive { margin: 1.25rem 0 1.75rem; max-width: 62ch; line-height: 1.5
 .article-cards--cases a, .article-cards--cases li + li a { padding: 0; }
 .article-cards__img--logo { display: grid; place-items: center; aspect-ratio: 4 / 3; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); }
 .article-cards__img--logo img { width: 88px; aspect-ratio: auto; border-radius: 0; object-fit: contain; }
+.case-makes { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 0; padding: 0; }
+.case-makes a { display: block; padding: 0.55rem 0.9rem; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--card, #fff); color: var(--text); font-size: var(--fs-1); line-height: 1.2; text-decoration: none; }
+.case-makes a:hover { border-color: var(--red); }
+.article-cards--cases li { scroll-margin-top: calc(var(--header-h, 72px) + 1.5rem); }
