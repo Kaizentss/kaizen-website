@@ -33,6 +33,7 @@ import { parseFrontMatter, markdown } from '../src/lib/markdown.mjs';
 import { assetVersion, PREVIEW, REVIEW } from '../src/templates/layout.mjs';
 import { homePage } from '../src/templates/home.mjs';
 import { servicePage } from '../src/templates/service.mjs';
+import { adasPage } from '../src/templates/adas.mjs';
 import { servicesPage, manufacturersPage, aboutPage, workPage, contactPage, requestPage, privacyPage, notFoundPage } from '../src/templates/pages.mjs';
 import { knowledgeIndex, articlePage, TYPE_LABELS } from '../src/templates/knowledge.mjs';
 import { makePage } from '../src/templates/make.mjs';
@@ -92,7 +93,7 @@ if (PREVIEW) for (const [from, to] of Object.entries(RETIRED)) {
 }
 for (const s of services) {
   const rel = articles.filter((a) => a.services.includes(s.slug));
-  add(`/${s.slug}.html`, servicePage(s, { articles: rel }), { priority: s.scope === 'national' ? 0.9 : 0.8 });
+  add(`/${s.slug}.html`, s.page === 'adas' ? adasPage(s) : servicePage(s, { articles: rel }), { priority: s.scope === 'national' ? 0.9 : 0.8 });
 }
 add('/manufacturers.html', manufacturersPage(), { priority: 0.7 });
 // Manufacturer pages (/makes/<slug>/). lastmod = the page's own `updated` date, not the build date.
