@@ -3,6 +3,7 @@ title: "2019 Audi Q8: power loss under hard acceleration"
 seoTitle: "Audi Q8 Loses Power Under Acceleration: Cause Found"
 description: A 2019 Audi Q8 lost power under hard acceleration, with a check engine light and driver assistance unavailable. The cause was an unseated charge pressure sensor.
 type: case-study
+draft: true
 date: 2026-12-24
 vehicle: 2019 Audi Q8
 module: Charge pressure sensor

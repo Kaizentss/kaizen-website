@@ -1561,3 +1561,11 @@ p.price-exclusive { margin: 1.25rem 0 1.75rem; max-width: 62ch; line-height: 1.5
 .case-makes a { display: block; padding: 0.55rem 0.9rem; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--card, #fff); color: var(--text); font-size: var(--fs-1); line-height: 1.2; text-decoration: none; }
 .case-makes a:hover { border-color: var(--red); }
 .article-cards--cases li { scroll-margin-top: calc(var(--header-h, 72px) + 1.5rem); }
+/* A single case card left over on the last row fills the row: photo left, text right. */
+@media (min-width: 961px) {
+  .article-cards--cases li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+  .article-cards--cases li:last-child:nth-child(3n + 1) a { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 1.75rem; }
+  .article-cards--cases li:last-child:nth-child(3n + 1) a > * { grid-column: 2 / -1; }
+  .article-cards--cases li:last-child:nth-child(3n + 1) .article-cards__img { grid-column: 1; grid-row: 1 / -1; margin-bottom: 0; }
+  .article-cards--cases li:last-child:nth-child(3n + 1) time { margin-top: 0; }
+}

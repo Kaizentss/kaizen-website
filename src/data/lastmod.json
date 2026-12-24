@@ -44,15 +44,15 @@
   "lastmod": "2026-12-24"
  },
  "/module-coding-configuration.html": {
-  "hash": "c5600e901a245b72",
+  "hash": "3198a019b11bc4ef",
   "lastmod": "2026-12-24"
  },
  "/local-oem-programming.html": {
-  "hash": "8b7c859f62f75a0d",
+  "hash": "a4f925d58c4f1405",
   "lastmod": "2026-12-24"
  },
  "/electrical-diagnostics.html": {
-  "hash": "34813ae0e5f3ed72",
+  "hash": "f5912c3070fe090b",
   "lastmod": "2026-12-24"
  },
  "/can-bus-network-diagnostics.html": {
@@ -68,7 +68,7 @@
   "lastmod": "2026-12-24"
  },
  "/pre-post-repair-scanning.html": {
-  "hash": "cfb1fce92eabecf4",
+  "hash": "e8f6f1df07ea0104",
   "lastmod": "2026-12-24"
  },
  "/manufacturers.html": {
@@ -84,7 +84,7 @@
   "lastmod": "2026-12-24"
  },
  "/makes/audi/": {
-  "hash": "119687da7739acee",
+  "hash": "f59a03f8b2b2e478",
   "lastmod": "2026-12-24"
  },
  "/makes/bentley/": {
@@ -284,7 +284,7 @@
   "lastmod": "2026-12-20"
  },
  "/knowledge/": {
-  "hash": "0b5189c4ef420d13",
+  "hash": "322eefee14f9e5ef",
   "lastmod": "2026-12-24"
  },
  "/knowledge/acura-mdx-no-start-after-collision.html": {
@@ -297,14 +297,6 @@
  },
  "/knowledge/alfa-romeo-stelvio-parking-sensor-warning.html": {
   "hash": "6c830bff75102f9b",
-  "lastmod": "2026-12-24"
- },
- "/knowledge/audi-q8-power-loss-hard-acceleration.html": {
-  "hash": "57018971a7e15c4f",
-  "lastmod": "2026-12-24"
- },
- "/knowledge/audi-s4-rear-window-reverses-auto-up.html": {
-  "hash": "24cf099bf303468f",
   "lastmod": "2026-12-24"
  },
  "/knowledge/bmw-650i-used-transmission-tcm-cloning.html": {
