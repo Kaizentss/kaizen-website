@@ -1061,7 +1061,7 @@ button.cat__link:focus-visible { outline: 2px solid var(--red-2); outline-offset
 
 /* What you need + supported devices */
 .kit { margin: 3rem 0 0; }
-.kit__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0 0 12px; padding: 0; list-style: none; }
+.kit__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin: 0 0 12px; padding: 0; list-style: none; }
 .kit__grid li { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.1rem 1.25rem 1.25rem; }
 .kit__grid strong { display: block; color: var(--hi); font-size: var(--fs-2); margin-bottom: .35rem; }
 .kit__grid span { color: var(--muted); line-height: 1.45; }
@@ -1072,7 +1072,8 @@ button.cat__link:focus-visible { outline: 2px solid var(--red-2); outline-offset
 .kit__table thead th { font: 600 var(--fs-0) var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); background: #f5f6f7; }
 .kit__table td:first-child { font-weight: 700; color: var(--hi); }
 .kit__table small { display: block; color: var(--muted); font-weight: 400; }
-@media (max-width: 900px) { .kit__grid { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .kit__grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .kit__grid { grid-template-columns: 1fr; } }
 
 .kit__h { margin: 1.75rem 0 .75rem; font-size: var(--fs-3, 1.35rem); color: var(--hi); }
 

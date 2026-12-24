@@ -66,7 +66,7 @@ export function pricingPage() {
 </div></section>
 
 <div class="wrap svc pricing">
-  <p class="price-need">${required} ${equipmentNote}</p>
+  <p class="price-need">${required} TOPDON RLink Lite is also supported. ${equipmentNote}</p>
   <h2 class="sr-only">Prices by make</h2>
   <div class="price-cols">${[pricing.slice(0, half), pricing.slice(half)].map((col) => html`<ul class="price-list">${col.map(group)}</ul>`)}</div>
 
