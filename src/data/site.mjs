@@ -11,6 +11,14 @@
 /** Shown wherever remote session equipment is listed (Roy 2026-12-23). */
 export const equipmentNote = 'All equipment is verified case by case before the session.';
 
+/** The shop needs one of these for a remote session. Always shown as a list, never one long line (Roy 2026-12-23). */
+export const equipmentOptions = [
+  { t: 'Windows 10 or 11 laptop', d: 'with an OEM VCI, J2534 VCI or ENET OBD cable' },
+  { t: 'Autel tablet', d: 'with Remote Expert' },
+  { t: 'TOPDON RLink Lite', d: '' },
+];
+export const equipmentList = equipmentOptions.map((o) => [o.t, o.d].filter(Boolean).join(' '));
+
 export const site = {
   name: 'Kaizen Automotive',
   legalName: 'Kaizen Automotive LLC',

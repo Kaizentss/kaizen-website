@@ -120,8 +120,6 @@ export const fees = [
   { price: 220.5, what: 'Calibration check, no flash required', note: 'BMW, MINI and Rolls-Royce I-Level' },
 ];
 
-// Roy's wording (2026-12-23; "cable" added the same day at his request). Line 1 of his price list, so it sits above the prices.
-export const required = 'Windows laptop 10 or 11 + OEM VCI or J2534 VCI or ENET OBD cable / Autel Tablet with Remote Expert Capabilities REQUIRED.';
 
 /** Roy 2026-12-23: these prices are for direct requests only, not other platforms. */
 export const exclusive = {

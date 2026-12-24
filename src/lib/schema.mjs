@@ -123,7 +123,7 @@ export function service(s) {
 export function faqPage(faqs) {
   return {
     '@type': 'FAQPage',
-    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: plain(f.q), acceptedAnswer: { '@type': 'Answer', text: plain([f.a, f.list && `${f.list.join(', ')}.`, f.after].filter(Boolean).join(' ')) } })),
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: plain(f.q), acceptedAnswer: { '@type': 'Answer', text: plain([f.a, f.list && `${f.list.join(f.stack ? '; ' : ', ')}.`, f.after].filter(Boolean).join(' ')) } })),
   };
 }
 
