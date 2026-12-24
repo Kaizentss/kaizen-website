@@ -195,7 +195,7 @@ Hours: ${site.hours.map((h) => `${h.label} ${h.text}`).join('; ')}
 Customers: professional repair shops, collision repair centers, dealerships and fleets.
 Track record: ${served.total.toLocaleString('en-US')} remote jobs completed for ${served.clients.toLocaleString('en-US')} client shops (Autel Remote Expert, ${served.from} to ${served.to}).
 Founder: ${site.founder.name}, ${site.founder.credentials.join(', ')}. Established ${site.foundingYear} in ${site.foundingCity}.
-Service model: remote sessions through the shop's J2534 pass-thru or Autel interface; mail-in bench work; in-person service in Washington State only. Kaizen is independent and not affiliated with any vehicle manufacturer.
+Service model: remote sessions through the shop's Autel tablet, Windows laptop with a J2534, ENET OBD cable or OEM interface, or TOPDON RLink Lite (equipment verified case by case); mail-in bench work; in-person service in Washington State only. Kaizen is independent and not affiliated with any vehicle manufacturer.
 
 ## Services
 ${categories.map((c) => `- [${c.title}](${site.url}/${c.slug}.html): ${c.lede}`).join('\n')}
