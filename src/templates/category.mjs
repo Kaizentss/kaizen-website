@@ -49,6 +49,11 @@ export function categoryPage(c, { articles = [] } = {}) {
     return html`<li class="cat__item">${it.link ? html`<a class="cat__link" href="${url(it.link)}">${inner}</a>` : html`<div class="cat__link">${inner}</div>`}</li>`;
   })}</ul>
 
+  ${c.facts ? html`<section class="svc__block" aria-labelledby="facts-h">
+    <h2 class="h2" id="facts-h">${c.name} programming at a glance</h2>
+    <dl class="glance">${c.facts.map(([k, v]) => html`<div><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>
+  </section>` : ''}
+
   ${c.profile ? html`<section class="re-profile" aria-labelledby="re-h">
     <h2 class="h2" id="re-h">Find us on Autel Remote Expert</h2>
     <div class="re-top">
@@ -74,6 +79,8 @@ export function categoryPage(c, { articles = [] } = {}) {
     <ul class="kit__grid">${c.kit.needs.map((k) => html`<li>${k.or ? html`<span class="kit__or">${k.or}</span>` : ''}<strong>${k.t}</strong><span>${k.d}</span></li>`)}</ul>
     <p class="cat__note"><strong>${equipmentNote}</strong></p>
     ${c.kit.limits ? html`<ul class="price-need__list kit__limits">${c.kit.limits.map((l) => html`<li><strong>${l.t}</strong><span>${l.d}</span></li>`)}</ul>` : ''}
+    ${c.kit.fit ? html`<h3 class="kit__h">Which setup fits</h3>
+    <table class="kit__table kit__table--fit"><thead><tr><th scope="col">You have</th><th scope="col">Used for</th><th scope="col">Limits</th></tr></thead><tbody>${c.kit.fit.map((f) => html`<tr><td>${f.t}</td><td>${f.use}</td><td>${f.limit}</td></tr>`)}</tbody></table>` : ''}
     <h3 class="kit__h">Autel devices with Remote Expert</h3>
     <table class="kit__table"><thead><tr><th scope="col">Autel device</th><th scope="col">Interface</th></tr></thead><tbody>${c.kit.devices.map((d) => html`<tr><td>${d.device}${d.note ? html`<small>${d.note}</small>` : ''}</td><td>${d.iface}</td></tr>`)}</tbody></table>
   </section>` : ''}

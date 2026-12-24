@@ -129,6 +129,7 @@ function footer() {
           <li><a href="/about.html">About Kaizen</a></li>
           <li><a href="/manufacturers.html">Manufacturers</a></li>
           <li><a href="/knowledge/">Knowledge Center</a></li>
+          <li><a href="/knowledge/fault-codes.html">Fault codes and symptoms</a></li>
           <li><a href="/about.html#washington">Service area</a></li>
           <li><a href="/contact.html">Contact</a></li>
           <li><a href="${site.requestUrl}">Request Service / Ask for Estimate</a></li>

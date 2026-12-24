@@ -5,7 +5,7 @@ import { bySlug, services } from '../data/services.mjs';
 import { tileGrid } from './home.mjs';
 import { breadcrumbs, service as serviceLd, faqPage, webPage } from '../lib/schema.mjs';
 import { collisionBanner, regionList } from './collision.mjs';
-import { articleList } from './knowledge.mjs';
+import { articleList, finderLink } from './knowledge.mjs';
 import { site, equipmentNote } from '../data/site.mjs';
 
 const scopeLabel = { national: 'Mail-in', wa: 'Mobile' };
@@ -121,7 +121,7 @@ export function servicePage(s, { articles = [] } = {}) {
 
   ${caseStudies.length || guides.length
     ? html`<section class="svc__block" aria-labelledby="kc-h"><h2 class="h3" id="kc-h">Read more</h2>
-      ${articleList([...caseStudies.slice(0, 6), ...guides])}${caseStudies.length > 6 ? html`<p class="more-link"><a class="link-arrow" href="/knowledge/">All case studies</a></p>` : ''}</section>`
+      ${articleList([...caseStudies.slice(0, 6), ...guides])}${caseStudies.length ? html`<p class="more-link">${caseStudies.length > 6 ? html`<a class="link-arrow" href="/knowledge/">All case studies</a> ` : ''}${finderLink}</p>` : ''}</section>`
     : ''}
 </div>
 

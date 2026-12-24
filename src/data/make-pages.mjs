@@ -109,6 +109,7 @@ export const makePages = {
       { q: 'Can Kaizen program a replacement BMW module remotely?', a: 'In many cases, yes. Kaizen connects to the car through your ENET OBD cable, ICOM or a supported Autel tablet and programs and codes the new unit with ISTA. Whether a specific module can be done remotely depends on the chassis, the module and the interface, so send the VIN and the module first.' },
       { q: 'Can a used BMW DME be cloned?', a: 'Often, yes. A used DME carries another car\'s VIN and ISN. Kaizen can clone the original DME\'s data into the used unit on the bench so it matches your car. If the original DME is damaged beyond reading, other options depend on the DME type.' },
       { q: 'Do you repair or clone BMW FEM and BDC modules?', a: 'Kaizen clones and programs FEM and BDC units, including board-level reads when the module will not communicate. Send the module part number and what happened to it for a quote.' },
+      { q: 'Does a replacement BMW headlight need coding?', a: 'Usually, yes. LED and adaptive headlights have their own driver modules, and a replacement is coded to the car with ISTA. Kaizen does it remotely or on site in Washington. Send the VIN and the headlight part number.' },
       { q: 'Do I need a dealer to code a BMW replacement part?', a: 'No. Coding with ISTA uses the car\'s vehicle order, and Kaizen does it remotely or on site in Washington.' },
     ],
     review: ['Confirm BMW key programming (CAS/FEM/BDC key learning) before adding it as a service.'],
@@ -1901,7 +1902,7 @@ export const makePages = {
 
   volvo: {
     updated: '2026-12-24',
-    metaTitle: 'Volvo CEM Programming & Software Download with VIDA | Kaizen',
+    metaTitle: 'Remote Volvo Programming with VIDA: CEM, ECM & TCM | Kaizen',
     metaDescription: 'Volvo XC90, XC60, XC40 and S60 software download, CEM and module programming and ADAS calibration with Volvo VIDA. Remote nationwide, mobile in Washington.',
     h1: 'Volvo VIDA programming and diagnostics',
     lede: 'VIDA software download, module programming and calibration for Volvo.',
@@ -1941,7 +1942,7 @@ export const makePages = {
 
   polestar: {
     updated: D,
-    metaTitle: 'Polestar 2 Software & Module Programming with VIDA | Kaizen',
+    metaTitle: 'Remote Polestar 2 Module Programming with VIDA | Kaizen',
     metaDescription: 'Polestar 2 and Polestar 3 software download, module replacement and diagnostics with Volvo VIDA, plus ADAS calibration. Remote nationwide, mobile in Washington.',
     h1: 'Polestar programming and diagnostics',
     lede: 'VIDA software download, module replacement and diagnostics for Polestar.',

@@ -14,7 +14,7 @@ import { manifest, alt as photoAlt } from '../data/photos.mjs';
 import { gallerySets } from '../data/gallery.mjs';
 import { site, equipmentNote, equipmentOptions } from '../data/site.mjs';
 import { makeRemote } from '../data/make-remote.mjs';
-import { articleList } from './knowledge.mjs';
+import { articleList, finderLink } from './knowledge.mjs';
 import { abs, breadcrumbs, webPage, faqPage } from '../lib/schema.mjs';
 
 // Alt text for Remote gallery frames, from the Remote page photo sets.
@@ -84,6 +84,8 @@ export function makePage(slug, { articles = [] } = {}) {
   const offersRecovery = p.services.includes('recovery');
   const cases = makeArticles.filter((a) => a.type === 'case-study');
   const guides = [...makeArticles.filter((a) => a.type !== 'case-study'), ...articles.filter((a) => !a.makes.length && a.type !== 'case-study' && (offersRecovery || a.slug !== 'interrupted-flash-recovery'))];
+  // Makes with few jobs of their own also show jobs on related makes, which share the factory software.
+  const related = cases.length < 3 ? (p.siblings || []).flatMap((s) => articles.filter((a) => a.type === 'case-study' && a.makes.includes(s) && !a.makes.includes(slug)).slice(0, 2)).slice(0, 4) : [];
   const priceGroup = pricingFor(name);
   const from = priceGroup && fromRow(priceGroup);
   const siblings = (p.siblings || []).filter((s) => makePages[s]);
@@ -161,9 +163,11 @@ export function makePage(slug, { articles = [] } = {}) {
     <ul class="mk-req">${p.requirements.map((r) => html`<li>${inline(r)}</li>`)}<li>${equipmentNote}</li></ul>
     ${cases.length ? html`<h3 class="h3">Case studies</h3>
     ${articleList(cases)}` : ''}
+    ${related.length ? html`<h3 class="h3">Jobs on related makes</h3>
+    ${articleList(related)}` : ''}
     ${guides.length ? html`<h3 class="h3">Guides</h3>
     ${articleList(guides)}` : ''}
-    <p class="more-link"><a class="link-arrow" href="/knowledge/">Knowledge Center</a></p>
+    <p class="more-link"><a class="link-arrow" href="/knowledge/">Knowledge Center</a> ${finderLink}</p>
   </section>
 
   <section class="svc__block" aria-labelledby="faq-h">
