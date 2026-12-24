@@ -78,7 +78,7 @@ export function categoryPage(c) {
   ${c.makesLink ? html`<p class="more-link"><a class="link-arrow" href="/manufacturers.html">See all of the makes we support</a></p>` : ''}
 
   ${c.steps ? html`<section class="svc__block" aria-labelledby="steps-h">
-    <h2 class="h2" id="steps-h">How mail-in works</h2>
+    <h2 class="h2" id="steps-h">${c.stepsTitle || 'How mail-in works'}</h2>
     <ol class="big-steps big-steps--4">${c.steps.map((st, i) => html`<li><span class="big-steps__n">${String(i + 1).padStart(2, '0')}</span><strong>${st.t}</strong><span>${st.d}</span></li>`)}</ol>
   </section>` : ''}
 

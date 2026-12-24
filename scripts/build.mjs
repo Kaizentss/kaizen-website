@@ -22,6 +22,7 @@ import { collisionPage } from '../src/templates/collision.mjs';
 import { collision, COLLISION_PATH } from '../src/data/collision.mjs';
 import { pricingPage } from '../src/templates/pricing.mjs';
 import { pricing, money, exclusive } from '../src/data/pricing.mjs';
+import { served } from '../src/data/served.mjs';
 
 /** Service pages folded into the three tabs (Roy 2026-12-19). slug -> new path */
 export const RETIRED = {
@@ -33,6 +34,7 @@ import { parseFrontMatter, markdown } from '../src/lib/markdown.mjs';
 import { assetVersion, PREVIEW, REVIEW } from '../src/templates/layout.mjs';
 import { homePage } from '../src/templates/home.mjs';
 import { servicePage } from '../src/templates/service.mjs';
+import { adasPage } from '../src/templates/adas.mjs';
 import { servicesPage, manufacturersPage, aboutPage, workPage, contactPage, requestPage, privacyPage, notFoundPage } from '../src/templates/pages.mjs';
 import { knowledgeIndex, articlePage, TYPE_LABELS } from '../src/templates/knowledge.mjs';
 import { makePage } from '../src/templates/make.mjs';
@@ -92,7 +94,7 @@ if (PREVIEW) for (const [from, to] of Object.entries(RETIRED)) {
 }
 for (const s of services) {
   const rel = articles.filter((a) => a.services.includes(s.slug));
-  add(`/${s.slug}.html`, servicePage(s, { articles: rel }), { priority: s.scope === 'national' ? 0.9 : 0.8 });
+  add(`/${s.slug}.html`, s.page === 'adas' ? adasPage(s) : servicePage(s, { articles: rel }), { priority: s.scope === 'national' ? 0.9 : 0.8 });
 }
 add('/manufacturers.html', manufacturersPage(), { priority: 0.7 });
 // Manufacturer pages (/makes/<slug>/). lastmod = the page's own `updated` date, not the build date.
@@ -188,6 +190,11 @@ writeFileSync(join(out, 'llms.txt'), `# ${site.name}
 > ${site.legalName} is an automotive technology company providing nationwide remote OEM programming, ECU/ECM/PCM, BCM and TCM module programming, automotive module cloning, mail-in bench and board-level programming, failed module recovery and remote diagnostics for repair shops across the United States. In Washington State (${site.serviceArea.cities.join(', ')} and Greater Puget Sound) it also provides local OEM programming, advanced electrical and CAN bus diagnostics, ADAS calibration and key and immobilizer programming.
 
 Contact: ${site.phone.display} · ${site.email}
+Location: ${site.address.name}, ${site.address.street}, ${site.address.suite}, ${site.address.locality}, ${site.address.region} ${site.address.postalCode}. This is the only location; other Washington cities are areas served.
+Hours: ${site.hours.map((h) => `${h.label} ${h.text}`).join('; ')}
+Customers: professional repair shops, collision repair centers, dealerships and fleets.
+Track record: ${served.total.toLocaleString('en-US')} remote jobs completed for ${served.clients.toLocaleString('en-US')} client shops (Autel Remote Expert, ${served.from} to ${served.to}).
+Founder: ${site.founder.name}, ${site.founder.credentials.join(', ')}. Established ${site.foundingYear} in ${site.foundingCity}.
 Service model: remote sessions through the shop's J2534 pass-thru or Autel interface; mail-in bench work; in-person service in Washington State only. Kaizen is independent and not affiliated with any vehicle manufacturer.
 
 ## Services

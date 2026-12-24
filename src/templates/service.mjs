@@ -125,7 +125,7 @@ ${relatedTiles(s.related)}
   });
 }
 
-function relatedTiles(slugs) {
+export function relatedTiles(slugs) {
   const list = slugs.map((x) => bySlug[x]).filter(Boolean).slice(0, 3);
   if (!list.length) return '';
   return html`<section class="section section--tight section--panel" aria-labelledby="related-title"><div class="wrap">

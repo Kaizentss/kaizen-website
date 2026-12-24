@@ -1,4 +1,5 @@
 import { served } from './served.mjs';
+import { startingPrice } from './pricing.mjs';
 /**
  * The three service tabs (Roy 2026-12-19): Remote, Mobile, Mail-in.
  * Each renders one page via src/templates/category.mjs. Copy is Roy's own
@@ -65,12 +66,22 @@ export const categories = [
       { t: 'Diagnostics', d: 'Diagnostics assisted by OEM software.', photo: 'diag-fjds-bcm-codes', gallery: 'diagnostics' },
     ],
     makesLink: true,
+    stepsTitle: 'How to get a module programmed',
+    steps: [
+      { t: 'Request service', d: 'Send the VIN, the module and the equipment you have.' },
+      { t: 'We confirm', d: 'Whether it can be done remotely, what it needs and the price.' },
+      { t: 'Connect the vehicle', d: 'Your technician plugs in, with battery support on. The vehicle stays in your bay.' },
+      { t: 'We program and verify', d: 'With OEM software, followed by a check for codes.' },
+    ],
     // Service schema (audit 2026-12-21). Nationwide, for repair businesses.
     service: { name: 'Remote OEM programming and diagnostics', scope: 'national', audience: ['Independent repair shops', 'Collision repair centers', 'Dealerships', 'Fleets'] },
     // FAQ (audit 2026-12-21, pending Roy's approval): states WHAT and WHERE only, never HOW.
     faqs: [
       { q: 'Can you program modules remotely anywhere in the US?', a: 'Yes. We run remote sessions for repair shops anywhere in the United States, Monday to Friday, 5 am to 6 pm Pacific.' },
       { q: 'What does my shop need for a remote session?', a: 'An Autel tablet with Remote Expert and its VCI, or a Windows laptop with a J2534 device, an Ethernet (ENET) cable or the OEM VCI. Plus a wired internet connection.' },
+      { q: 'Do you do remote J2534 programming?', a: 'Yes. With a J2534 pass-thru device and a Windows 10 or 11 laptop at the vehicle, we run the manufacturer\u2019s own software through your device. Tell us which device you have and we will confirm it for the job.' },
+      { q: 'How much does remote programming cost?', a: `It starts at ${startingPrice}. The price depends on the make, the model year and the module. See [prices by make](/remote-pricing.html).` },
+      { q: 'Can you help diagnose an electrical or communication fault remotely?', a: 'Yes. We assist with OEM software while your technician tests at the vehicle. In Washington we can also come to you for [electrical diagnostics](/electrical-diagnostics.html).' },
       { q: 'Which modules can you program remotely?', a: 'ECM and PCM, BCM, TCM, brake, steering, airbag, camera, radar and body modules, among others. It depends on the make, the model year and what the manufacturer allows, so send the VIN and the module and we will confirm.' },
       { q: 'Which makes do you support?', a: 'Domestic, Asian and European makes, with factory software for each. See [all of the makes we support](/manufacturers.html).' },
       { q: 'Can you program a 2026 Subaru Outback with Subaru SSM5?', a: 'Yes. Your shop needs a Windows laptop on site and one of these pass-thru devices: CarDAQ 3, CarDAQ 4, AEZ Flasher 3 or Snap-on Pass Thru 4.' },

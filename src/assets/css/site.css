@@ -1524,3 +1524,9 @@ p.price-exclusive { margin: 1.25rem 0 1.75rem; max-width: 62ch; line-height: 1.5
   .cband__img { min-height: 0; aspect-ratio: 16 / 10; }
   .regions > div { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ---------- Collision page: why one sublet, region notes. Home hero: two paths ---------- */
+.mk-avail--flat li { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.2rem 1.3rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); color: var(--text); }
+.regions dd small { display: block; margin-top: .2rem; font-size: var(--fs-0); color: var(--muted); }
+.vhero__paths { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem 2rem; margin: 1.5rem 0 0; padding: 0; }
+.vhero__paths .link-arrow { color: #fff; margin: 0; font-size: var(--fs-1); }
