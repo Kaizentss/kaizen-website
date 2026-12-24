@@ -5,7 +5,7 @@ import { bySlug, services } from '../data/services.mjs';
 import { tileGrid } from './home.mjs';
 import { breadcrumbs, service as serviceLd, faqPage, webPage } from '../lib/schema.mjs';
 import { collisionBanner } from './collision.mjs';
-import { site } from '../data/site.mjs';
+import { equipmentNote } from '../data/site.mjs';
 
 const scopeLabel = { national: 'Mail-in', wa: 'Mobile' };
 const scopeAnchor = { national: '/mail-in.html', wa: '/mobile.html' };
@@ -72,6 +72,7 @@ export function servicePage(s, { articles = [] } = {}) {
   <section class="svc__block" aria-labelledby="req-h">
     <h2 class="h2" id="req-h">What you need</h2>
     <ul class="chips chips--big">${s.requirements.map((r) => html`<li>${r.label}</li>`)}</ul>
+    ${s.requirements.some((r) => r.label === 'Pass-thru interface') ? html`<p class="cat__note">${equipmentNote}</p>` : ''}
   </section>
 
   <section class="svc__block" aria-labelledby="overview-h">

@@ -93,7 +93,7 @@ export const makePages = {
       ['Headlight modules', 'LED and adaptive headlight driver modules'],
     ],
     requirements: [
-      'BMW programming runs from a Windows laptop with ISTA. F- and G-series vehicles connect through an ENET cable or BMW ICOM interface; older chassis need the ICOM.',
+      'BMW programming runs from a Windows laptop with ISTA. F- and G-series vehicles connect through an ENET OBD cable or BMW ICOM interface; older chassis need the ICOM.',
       'A programming power supply is required. BMW sessions often run long and the battery voltage must stay steady for the whole flash.',
       'A replacement DME must match the vehicle\'s ISN with the CAS, FEM or BDC. A used DME usually needs cloning or an ISN transfer before it will start the engine.',
       'Coding uses the vehicle order (FA). Retrofits and changed equipment have to be added to the FA before coding.',
@@ -106,7 +106,7 @@ export const makePages = {
       'adas-bmw-rear-camera-view'],
     frames: ['pre-ista', 'post-ista', 'prog-ista-final'],
     faqs: [
-      { q: 'Can Kaizen program a replacement BMW module remotely?', a: 'In many cases, yes. Kaizen connects to the car through your ENET cable, ICOM or a supported Autel tablet and programs and codes the new unit with ISTA. Whether a specific module can be done remotely depends on the chassis, the module and the interface, so send the VIN and the module first.' },
+      { q: 'Can Kaizen program a replacement BMW module remotely?', a: 'In many cases, yes. Kaizen connects to the car through your ENET OBD cable, ICOM or a supported Autel tablet and programs and codes the new unit with ISTA. Whether a specific module can be done remotely depends on the chassis, the module and the interface, so send the VIN and the module first.' },
       { q: 'Can a used BMW DME be cloned?', a: 'Often, yes. A used DME carries another car\'s VIN and ISN. Kaizen can clone the original DME\'s data into the used unit on the bench so it matches your car. If the original DME is damaged beyond reading, other options depend on the DME type.' },
       { q: 'Do you repair or clone BMW FEM and BDC modules?', a: 'Kaizen clones and programs FEM and BDC units, including board-level reads when the module will not communicate. Send the module part number and what happened to it for a quote.' },
       { q: 'Do I need a dealer to code a BMW replacement part?', a: 'No. Coding with ISTA uses the car\'s vehicle order, and Kaizen does it remotely or on site in Washington.' },
@@ -154,6 +154,7 @@ export const makePages = {
     photos: [],
     frames: ['pre-xentry'],
     faqs: [
+      { q: 'Can Kaizen program and SCN code Mercedes-Benz modules remotely?', a: 'Often, yes. Kaizen runs XENTRY remotely through a supported interface at your shop, and the online SCN coding is done in the same session. Send the VIN and the module part number to confirm.' },
       { q: 'Can Mercedes-Benz headlight modules be coded remotely?', a: 'Often, yes. Replacement headlamp control units usually need programming and SCN coding with XENTRY, which Kaizen can do remotely when your interface supports the model. Some models need extra steps such as headlamp basic settings. Send the VIN and the part number to confirm.' },
       { q: 'What is SCN coding?', a: 'SCN coding is Mercedes-Benz online coding. It writes the correct software and coding for the vehicle\'s equipment into a control unit, using the manufacturer\'s server. Many new control units will not work until they are SCN coded.' },
       { q: 'Can a used Mercedes-Benz control unit be reused?', a: 'Some can. Depending on the unit, Kaizen either clones the original unit\'s data into the used one by mail or programs it to the vehicle. Kaizen confirms which before you buy or ship anything.' },
@@ -298,7 +299,7 @@ export const makePages = {
       'diag-autel-ford-system-scan'],
     frames: ['prog-fdrs', 'pre-fdrs-mache', 'post-fdrs-mache'],
     faqs: [
-      { q: 'What equipment is required for remote Ford FDRS programming?', a: 'A Windows laptop at the vehicle with a Ford-supported interface (a Ford VCM or a J2534 device Ford supports), stable wired internet and a programming power supply. A supported Autel tablet with Remote Expert also works for many Ford jobs. Send the VIN and module to confirm which setup the job needs.' },
+      { q: 'What equipment is required for remote Ford FDRS programming?', a: 'A Windows laptop at the vehicle with a Ford-supported interface (a Ford VCM or a J2534 device Ford supports), stable wired internet and a programming power supply. A supported Autel tablet with Remote Expert also works for many Ford jobs. All equipment is verified case by case. Send the VIN and module to confirm which setup the job needs.' },
       { q: 'Can Kaizen program a used Ford PCM or BCM?', a: 'Often, yes. Depending on the module, Kaizen either programs it as a new installation with FDRS or clones the original module\'s data into it. Kaizen confirms which before you buy or ship anything.' },
       { q: 'Does a replacement Ford transmission or TCM need programming?', a: 'Usually, yes. Ford transmissions such as the 10R80 need their characterization data loaded into the TCM, and the TCM needs the correct strategy. Kaizen handles both remotely.' },
       { q: 'Can Kaizen update SYNC?', a: 'Yes. APIM (SYNC) software updates and reprogramming are done with Ford\'s software, remotely or on site in Washington.' },
@@ -428,6 +429,7 @@ export const makePages = {
     photos: ['ram-1500-onsite', 'ram-cluster-after-programming'],
     frames: ['post-witech-ram-topology', 'post-witech-ram', 'pre-witech-promaster', 'post-witech-promaster'],
     faqs: [
+      { q: 'Can a replacement Ram PCM or BCM be programmed at my shop?', a: 'Yes, for most models. Kaizen runs wiTECH 2.0 remotely through a supported interface while the truck stays in your bay. Tell us if the part is new or used, because used modules may need cloning instead.' },
       { q: 'Can Kaizen program a Ram module through the security gateway?', a: 'Yes. Kaizen programs Ram modules with wiTECH 2.0, which includes authorized access through the security gateway. The exact steps depend on the model year.' },
       { q: 'What is a wiTECH vehicle scan report?', a: 'A wiTECH vehicle scan report lists every module, its part and flash numbers and its trouble codes. Kaizen provides one before and after the repair.' },
     ],
@@ -588,6 +590,7 @@ export const makePages = {
     photos: ['programming-sentra-bay', 'proof-consult-vehicle-condition', 'nissan-pathfinder-bay', 'proof-consult-write-configuration', 'proof-consult-calibration-saved'],
     frames: ['prog-consult'],
     faqs: [
+      { q: 'Can Kaizen program a Nissan ECM or TCM remotely?', a: 'Yes, for most models. Kaizen runs CONSULT through a supported interface at your shop. A replacement CVT or TCM also needs its calibration data, so tell us which part was replaced and send the VIN.' },
       { q: 'Does a replacement Nissan CVT need programming?', a: 'Usually, yes. The TCM needs the calibration data that matches the transmission. Kaizen writes it with CONSULT, remotely or on site in Washington.' },
       { q: 'Can Kaizen configure a replacement Nissan BCM?', a: 'Yes. Kaizen writes the vehicle configuration to the new BCM with CONSULT and checks the related functions afterward.' },
     ],
@@ -596,10 +599,10 @@ export const makePages = {
   },
 
   hyundai: {
-    updated: D,
+    updated: '2026-12-23',
     metaTitle: 'Hyundai Programming & Transmission Learning with GDS | Kaizen',
     metaDescription: 'Hyundai ECM and TCM programming, transmission learning and module setup with Hyundai GDS, plus cloning and diagnostics. Remote nationwide, mobile in Washington.',
-    h1: 'Hyundai programming and diagnostics',
+    h1: 'Hyundai GDS programming and diagnostics',
     lede: 'GDS programming, transmission learning and module setup.',
     overview: [
       'Kaizen programs and diagnoses Hyundai vehicles with GDS, Hyundai\'s own diagnostic software. That covers ECM and TCM software updates, replacement module setup and learning procedures such as transmission learning.',
@@ -713,6 +716,7 @@ export const makePages = {
     photos: ['proof-piwis-radar-programming-campaign', 'proof-piwis-component-protection', 'proof-piwis-coding-complete', 'proof-piwis-acc-calibrated', 'proof-piwis-front-radar-calibrated', 'proof-piwis-rear-radar-calibrated'],
     frames: ['pre-piwis-taycan', 'post-piwis-taycan', 'prog-piwis'],
     faqs: [
+      { q: 'Can Porsche modules be programmed remotely?', a: 'Often, yes. Kaizen programs and codes Porsche control units remotely with PIWIS. Component protection adds online steps on some modules, so send the VIN and the module first.' },
       { q: 'Can Kaizen commission component protection on a Porsche?', a: 'Yes. Kaizen has commissioned component protection on replacement Porsche control units with PIWIS. The online steps depend on the model and module, so send the VIN and the part first.' },
       { q: 'Does a Porsche need radar calibration after a bumper repair?', a: 'Often, yes. Front corner radar, lane change radar and ACC sensors usually need calibration after bumper or body work. Kaizen calibrates them in Washington with PIWIS.' },
       { q: 'Do you work on the Taycan?', a: 'Yes. Kaizen scans, programs and calibrates Taycan models with PIWIS.' },
@@ -721,10 +725,10 @@ export const makePages = {
   },
 
   'land-rover': {
-    updated: D,
+    updated: '2026-12-23',
     metaTitle: 'Land Rover Programming & Diagnostics with TOPIx | Kaizen',
     metaDescription: 'Land Rover and Range Rover module programming, configuration and network diagnostics with JLR TOPIx and SDD. Remote nationwide, mobile in Washington.',
-    h1: 'Land Rover programming and diagnostics',
+    h1: 'Land Rover TOPIx programming and diagnostics',
     lede: 'TOPIx programming, configuration and network diagnostics for Land Rover and Range Rover.',
     overview: [
       'Kaizen programs and diagnoses Land Rover and Range Rover vehicles with JLR TOPIx, and SDD on older models. A TOPIx session starts by reading every module, so you see which modules respond before any programming begins.',
@@ -763,17 +767,17 @@ export const makePages = {
   },
 
   tesla: {
-    updated: D,
+    updated: '2026-12-23',
     metaTitle: 'Tesla Toolbox 3 Programming, Diagnostics & HV Shutoff | Kaizen',
     metaDescription: 'Tesla software reinstall, module replacement setup and diagnostics with Tesla Toolbox 3, plus high-voltage shutoff for collision repair. Remote nationwide, WA mobile.',
-    h1: 'Tesla programming and diagnostics',
+    h1: 'Tesla Toolbox 3 programming and diagnostics',
     lede: 'Toolbox 3 software reinstall, module setup, diagnostics and high-voltage shutoff.',
     overview: [
       'Kaizen services Tesla vehicles with Tesla Toolbox 3, Tesla\'s own service software. That covers software reinstalls, setup after a controller is replaced, alert review in service mode and network diagnostics.',
       'Collision repair facilities in Washington use Kaizen to make the vehicle safe before work, using Tesla\'s high-voltage shutoff procedures, and to clear alerts and reinstall software after the repair. Independent shops use Kaizen for diagnostics and software work without a service center appointment.',
     ],
     platforms: [{ name: 'Toolbox 3', d: 'Tesla service software: diagnostics, software reinstall, routines and service mode.' }],
-    services: ['oem-programming', 'software-updates', 'replacement-init', 'scans', 'electrical', 'network', 'recovery'],
+    services: ['oem-programming', 'software-updates', 'replacement-init', 'scans', 'electrical', 'network'], // no failed programming recovery on Tesla (Roy 2026-12-23)
     notes: {
       'software-updates': 'Software reinstall and redeploy.',
       'replacement-init': 'Setup routines after a controller is replaced.',
@@ -793,13 +797,14 @@ export const makePages = {
       ['ESP', 'Stability control'],
     ],
     requirements: [
-      'Toolbox 3 needs a laptop with stable internet connected to the vehicle by Tesla\'s supported connection.',
+      'Toolbox 3 needs a laptop with stable internet connected to the vehicle with an ENET OBD cable.',
       'The 12 V or low-voltage battery must be supported during software work.',
       'During a software reinstall the vehicle must not be driven or powered down until Toolbox reports it complete.',
     ],
     photos: ['tesla-model-y-bay-programming', 'tesla-service-mode', 'tesla-frunk-open', 'tesla-service-alerts', 'tesla-model-y'],
     frames: ['prog-tesla'],
     faqs: [
+      { q: 'What does my shop need for remote Tesla programming?', a: 'A Windows laptop and an ENET OBD cable. All equipment is verified case by case. Kaizen then runs Tesla Toolbox 3 remotely for module setup and software work on 2017 and newer vehicles. The low-voltage battery must be supported for the whole session.' },
       { q: 'Can Kaizen reinstall software on a Tesla?', a: 'Yes. Kaizen runs software reinstalls with Tesla Toolbox 3, for example after a controller is replaced. A reinstall typically takes several minutes and the vehicle must not be driven during it.' },
       { q: 'Can Kaizen make a Tesla safe for collision repair?', a: 'Yes, in Washington State. Kaizen uses Tesla\'s procedures and software to shut off the high-voltage system before collision or other repair work.' },
     ],
@@ -1165,10 +1170,10 @@ export const makePages = {
   },
 
   kia: {
-    updated: D,
+    updated: '2026-12-23',
     metaTitle: 'Kia Module Programming & Diagnostics with KDS | Kaizen',
     metaDescription: 'Kia Telluride, Sorento, Sportage and Forte ECM and TCM programming, module setup and network scans with Kia KDS, plus cloning. Remote nationwide, mobile in WA.',
-    h1: 'Kia programming and diagnostics',
+    h1: 'Kia KDS programming and diagnostics',
     lede: 'KDS programming, module setup and network scans for Kia.',
     overview: [
       'Kaizen programs and diagnoses Kia vehicles with KDS, Kia\'s own diagnostic software. That covers ECM and TCM software updates, replacement module setup and learning procedures on Telluride, Sorento, Sportage, Forte and other models.',
@@ -1325,10 +1330,10 @@ export const makePages = {
   },
 
   subaru: {
-    updated: D,
+    updated: '2026-12-23',
     metaTitle: 'Subaru ECM Programming & EyeSight Calibration | SSM | Kaizen',
     metaDescription: 'Subaru Outback, Forester, Crosstrek and WRX ECM and TCM reprogramming, BIU setup and EyeSight camera calibration with Subaru SSM. Remote nationwide, mobile in WA.',
-    h1: 'Subaru programming and EyeSight calibration',
+    h1: 'Subaru SSM programming and EyeSight calibration',
     lede: 'SSM reprogramming, module setup and EyeSight calibration for Subaru.',
     overview: [
       'Kaizen reprograms and diagnoses Subaru vehicles with Subaru Select Monitor (SSM3, SSM4 and SSM5 by model year), and GTS+ where it applies. ECM and CVT control updates, BIU setup after replacement and immobilizer registration steps are the common jobs.',
@@ -1359,6 +1364,7 @@ export const makePages = {
     ],
     photos: [], frames: [],
     faqs: [
+      { q: 'Can you program a 2026 Subaru Outback with SSM5?', a: 'Yes. Your shop needs a Windows laptop on site and one of these pass-thru devices: CarDAQ 3, CarDAQ 4, AEZ Flasher 3 or Snap-on Pass Thru 4. All equipment is verified case by case.' },
       { q: 'Does a Subaru need EyeSight calibration after a windshield replacement?', a: 'Yes. Subaru calls for EyeSight calibration after windshield replacement. Kaizen does it in Washington.' },
       { q: 'Can Kaizen reprogram a Subaru ECM remotely?', a: 'Yes, for most models, with Subaru\'s software through a supported interface. Send the VIN to confirm.' },
     ],
@@ -1366,10 +1372,10 @@ export const makePages = {
   },
 
   mitsubishi: {
-    updated: D,
+    updated: '2026-12-23',
     metaTitle: 'Mitsubishi Module Programming & Configuration | MUT-III | Kaizen',
     metaDescription: 'Mitsubishi Outlander, Eclipse Cross and Mirage ECM, CVT and ETACS programming and automatic configuration with MUT-III. Remote nationwide, mobile in Washington.',
-    h1: 'Mitsubishi programming and configuration',
+    h1: 'Mitsubishi MUT-III programming and configuration',
     lede: 'MUT-III programming, automatic configuration and diagnostics for Mitsubishi.',
     overview: [
       'Kaizen programs and configures Mitsubishi vehicles with MUT-III, Mitsubishi\'s own diagnostic system. When a module such as the ETACS is replaced, MUT-III writes the vehicle\'s configuration to it so the car\'s equipment works as built.',
@@ -1395,6 +1401,7 @@ export const makePages = {
     ],
     photos: [], frames: ['prog-mut'],
     faqs: [
+      { q: 'Can Kaizen program a Mitsubishi module remotely?', a: 'Yes, for most 2015 and newer models, with MUT-III through a supported interface. Older models may need additional equipment. Send the VIN and the module to confirm.' },
       { q: 'Does a replacement Mitsubishi ETACS need programming?', a: 'Yes. A new ETACS needs the vehicle\'s configuration written with MUT-III. Kaizen does it remotely or on site in Washington.' },
       { q: 'Can Kaizen update a Mitsubishi CVT?', a: 'Yes, for most models, with MUT-III through a supported interface. Send the VIN to confirm.' },
     ],
@@ -1838,7 +1845,7 @@ export const makePages = {
       ['ACSM', 'Advanced crash safety module'],
     ],
     requirements: [
-      'F-series MINIs connect through an ENET cable or ICOM; R-series need an ICOM.',
+      'F-series MINIs connect through an ENET OBD cable or ICOM; R-series need an ICOM.',
       'A replacement DME must match the vehicle\'s immobilizer data (ISN) in the CAS or BDC.',
       'A programming power supply is required.',
     ],
@@ -1879,7 +1886,7 @@ export const makePages = {
       ['Rear entertainment', 'Rear-seat displays'],
     ],
     requirements: [
-      'ISTA programming connects through an ENET cable or BMW ICOM, depending on the model.',
+      'ISTA programming connects through an ENET OBD cable or BMW ICOM, depending on the model.',
       'Sessions can be long and program many modules; a programming power supply is required.',
       'Coding uses the vehicle order (FA).',
     ],
@@ -1893,10 +1900,10 @@ export const makePages = {
   },
 
   volvo: {
-    updated: D,
+    updated: '2026-12-23',
     metaTitle: 'Volvo CEM Programming & Software Download with VIDA | Kaizen',
     metaDescription: 'Volvo XC90, XC60, XC40 and S60 software download, CEM and module programming and ADAS calibration with Volvo VIDA. Remote nationwide, mobile in Washington.',
-    h1: 'Volvo programming and diagnostics',
+    h1: 'Volvo VIDA programming and diagnostics',
     lede: 'VIDA software download, module programming and calibration for Volvo.',
     overview: [
       'Kaizen programs and diagnoses Volvo vehicles with VIDA, Volvo\'s own service software. Replacement modules are downloaded and configured from Volvo\'s server, so a new CEM, DIM or door module is set up for the car it goes into.',
@@ -1924,6 +1931,7 @@ export const makePages = {
     ],
     photos: [], frames: [],
     faqs: [
+      { q: 'Can Kaizen program Volvo modules remotely?', a: 'Yes, for most 2015 and newer models, with VIDA through a supported interface and stable wired internet. Older models may need additional equipment. Send the VIN and the module to confirm.' },
       { q: 'Does a replacement Volvo CEM need programming?', a: 'Yes. A new CEM is downloaded and configured with VIDA from Volvo\'s server. Kaizen does it remotely or on site in Washington.' },
       { q: 'Is BCM on a Volvo the body control module?', a: 'No. On Volvo, BCM is the brake control module. Body functions sit mainly in the CEM.' },
     ],
@@ -1969,10 +1977,10 @@ export const makePages = {
   },
 
   jaguar: {
-    updated: D,
+    updated: '2026-12-23',
     metaTitle: 'Jaguar Module Programming & Diagnostics with TOPIx | Kaizen',
     metaDescription: 'Jaguar F-PACE, XF, F-TYPE and I-PACE module programming, CCF configuration and diagnostics with JLR TOPIx and SDD. Remote nationwide, mobile in Washington.',
-    h1: 'Jaguar programming and diagnostics',
+    h1: 'Jaguar TOPIx programming and diagnostics',
     lede: 'TOPIx programming, configuration and diagnostics for Jaguar.',
     overview: [
       'Kaizen programs and diagnoses Jaguar vehicles with JLR TOPIx, and SDD on older models. F-PACE, XF, XE, F-TYPE and the electric I-PACE share Land Rover\'s electrical architecture and procedures.',

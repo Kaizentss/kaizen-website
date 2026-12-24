@@ -1,11 +1,11 @@
 import { html } from '../lib/html.mjs';
-import { layout, button, requestHref, url, ctaBand, photo, makeLogo, phoneButton } from './layout.mjs';
+import { layout, button, requestHref, url, ctaBand, photo, makeLogo, phoneButton, faqList } from './layout.mjs';
 import { slots, workGroups, manifest, alt as photoAlt } from '../data/photos.mjs';
 import { washington } from '../data/services.mjs';
 import { makes } from '../data/makes.mjs';
 import { makePages, makeHref } from '../data/make-pages.mjs';
 import { collisionBanner } from './collision.mjs';
-import { site } from '../data/site.mjs';
+import { site, equipmentList, equipmentNote } from '../data/site.mjs';
 import { webPage, faqPage } from '../lib/schema.mjs';
 import { served } from '../data/served.mjs';
 
@@ -14,7 +14,7 @@ const homeFaqs = [
   { q: 'Can a used ECU, BCM or TCM be made to work in my vehicle?', a: 'Often, yes. Many used modules can be cloned from the vehicle\'s original module, which transfers its VIN, security and configuration data. Some can be reprogrammed instead. Kaizen confirms which approach fits the part before you buy or ship anything.' },
   { q: 'Does Kaizen provide local service in Washington State?', a: 'Yes. Kaizen provides in-person OEM programming, advanced electrical and network diagnostics, ADAS calibration and key programming across Greater Puget Sound from Arlington to Olympia, including Marysville, Everett, Lynnwood, Seattle, Bellevue, Renton, Kent, Federal Way, Tacoma, Puyallup and Lacey.' },
   { q: 'Do you take sublet work from collision shops and dealerships?', a: 'Yes. In Washington, Kaizen handles OEM programming, ADAS calibration, pre-repair and post-repair scans, SRS and electrical diagnostics as sublet work for collision centers and dealerships, at your shop or at the Lynnwood center. Remote programming and scans are available nationwide.' },
-  { q: 'What do I need for a remote programming session?', a: 'A J2534-compliant interface or supported Autel tool, a Windows laptop with stable internet at the vehicle, a programming power supply, and the vehicle\'s VIN.' },
+  { q: 'What do I need for a remote programming session?', a: 'Any one of these:', list: equipmentList, stack: true, after: `Plus wired internet, a programming power supply and the vehicle's VIN. ${equipmentNote}` },
 ];
 
 /** The three service tabs, as photo tiles (home and services page). */
@@ -60,6 +60,10 @@ export function homePage({ articles }) {
       ${button(requestHref(), 'Request Service / Ask for Estimate', 'primary', 'data-track="cta-hero" data-pulse')}
       ${phoneButton()}
     </div>
+    <ul class="vhero__paths">
+      <li><a class="link-arrow" href="/remote.html" data-track="hero-path-remote">US shops: remote programming</a></li>
+      <li><a class="link-arrow" href="/collision-sublet-services.html" data-track="hero-path-collision">WA body shops: collision sublets</a></li>
+    </ul>
     <ul class="vhero__stats">
       <li><strong>${served.clients.toLocaleString('en-US')}</strong><span>Client shops served</span></li>
       <li><strong>${served.total.toLocaleString('en-US')}</strong><span>Remote jobs completed</span></li>
@@ -117,7 +121,7 @@ export function homePage({ articles }) {
 <section class="section" aria-labelledby="faq-title">
   <div class="wrap home-faq">
     <h2 class="h2" id="faq-title">Quick answers</h2>
-    <div class="faq">${homeFaqs.map((f) => html`<details class="faq__item"><summary><h3 class="faq__q">${f.q}</h3><span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__a"><p>${f.a}</p></div></details>`)}</div>
+    ${faqList(homeFaqs, 'faq', { openFirst: false })}
   </div>
 </section>
 

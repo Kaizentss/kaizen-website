@@ -14,7 +14,7 @@ export function collisionBanner({ track = 'banner' } = {}) {
 }
 
 /** Service area grouped by region. Areas served, not locations. */
-export const regionList = () => html`<dl class="regions">${site.serviceArea.regions.map((r) => html`<div><dt>${r.name}</dt><dd>${r.cities.join(', ')}</dd></div>`)}</dl>`;
+export const regionList = ({ notes = false } = {}) => html`<dl class="regions">${site.serviceArea.regions.map((r) => html`<div><dt>${r.name}</dt><dd>${r.cities.join(', ')}${notes && r.note ? html`<small>${r.note}</small>` : ''}</dd></div>`)}</dl>`;
 
 export function collisionPage() {
   const path = COLLISION_PATH;
@@ -40,6 +40,11 @@ export function collisionPage() {
     return html`<li class="cat__item">${it.link ? html`<a class="cat__link" href="${url(it.link)}">${inner}</a>` : html`<div class="cat__link">${inner}</div>`}</li>`;
   })}</ul>
 
+  <section class="svc__block" aria-labelledby="why-h">
+    <h2 class="h2" id="why-h">${c.why.title}</h2>
+    <ul class="mk-avail mk-avail--flat">${c.why.items.map((w) => html`<li><h3 class="h3">${w.t}</h3><span>${w.d}</span></li>`)}</ul>
+  </section>
+
   <section class="svc__block" aria-labelledby="ways-h">
     <h2 class="h2" id="ways-h">Where we do it</h2>
     <ul class="mk-avail">${c.ways.map((w) => {
@@ -56,7 +61,7 @@ export function collisionPage() {
 
   <section class="svc__block" aria-labelledby="area-h">
     <h2 class="h2" id="area-h">Areas we serve</h2>
-    ${regionList()}
+    ${regionList({ notes: true })}
     <p class="cat__note">Our one location is the ${site.address.name}, ${addrLink('link-strong')}.</p>
   </section>
 

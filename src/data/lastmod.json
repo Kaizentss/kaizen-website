@@ -1,15 +1,15 @@
 {
  "/index.html": {
-  "hash": "72c38d065c2ce06a",
-  "lastmod": "2026-12-23"
+  "hash": "2c98976b4b672718",
+  "lastmod": "2026-12-24"
  },
  "/services.html": {
   "hash": "ae6a8e4e86deca1b",
   "lastmod": "2026-12-23"
  },
  "/remote.html": {
-  "hash": "2a2bdde72c17962a",
-  "lastmod": "2026-12-23"
+  "hash": "0496f151ffeeddd5",
+  "lastmod": "2026-12-24"
  },
  "/mobile.html": {
   "hash": "a3e9242ac0782c54",
@@ -20,12 +20,12 @@
   "lastmod": "2026-12-20"
  },
  "/collision-sublet-services.html": {
-  "hash": "9bf1d1c0d7e6a17f",
-  "lastmod": "2026-12-23"
+  "hash": "b9a351375db56205",
+  "lastmod": "2026-12-24"
  },
  "/remote-pricing.html": {
-  "hash": "47cb0a023c01586b",
-  "lastmod": "2026-12-23"
+  "hash": "0ed32d5e8e97369b",
+  "lastmod": "2026-12-24"
  },
  "/module-cloning.html": {
   "hash": "2bae2f7474c6b641",
@@ -40,12 +40,12 @@
   "lastmod": "2026-12-20"
  },
  "/failed-module-recovery.html": {
-  "hash": "bdef2fe32d4c8868",
-  "lastmod": "2026-12-20"
+  "hash": "0f624173effc8a71",
+  "lastmod": "2026-12-24"
  },
  "/module-coding-configuration.html": {
-  "hash": "5869fb7695700b3d",
-  "lastmod": "2026-12-20"
+  "hash": "8783390b1ecbeac4",
+  "lastmod": "2026-12-24"
  },
  "/local-oem-programming.html": {
   "hash": "b3c45be43e4b0c35",
@@ -76,196 +76,196 @@
   "lastmod": "2026-12-21"
  },
  "/makes/acura/": {
-  "hash": "264aa498f3cd36fc",
-  "lastmod": "2026-12-23"
+  "hash": "546202da20e23635",
+  "lastmod": "2026-12-24"
  },
  "/makes/alfa-romeo/": {
-  "hash": "eceb2846ac9c0f94",
-  "lastmod": "2026-12-23"
+  "hash": "2f450b2115055630",
+  "lastmod": "2026-12-24"
  },
  "/makes/audi/": {
-  "hash": "64cdce34ab01c7b2",
-  "lastmod": "2026-12-23"
+  "hash": "f59a03f8b2b2e478",
+  "lastmod": "2026-12-24"
  },
  "/makes/bentley/": {
-  "hash": "40c5cff4ccf4235e",
-  "lastmod": "2026-12-23"
+  "hash": "6c8cca896f39a51c",
+  "lastmod": "2026-12-24"
  },
  "/makes/bmw/": {
-  "hash": "7ecb2d8d51a93dd7",
-  "lastmod": "2026-12-23"
+  "hash": "b08a7b1bd863599c",
+  "lastmod": "2026-12-24"
  },
  "/makes/buick/": {
-  "hash": "610e92d59c0d2737",
-  "lastmod": "2026-12-23"
+  "hash": "665e2d854ff8f054",
+  "lastmod": "2026-12-24"
  },
  "/makes/cadillac/": {
-  "hash": "24c47f881a9ded0a",
-  "lastmod": "2026-12-23"
+  "hash": "63624ecf37cc2ffa",
+  "lastmod": "2026-12-24"
  },
  "/makes/chevrolet/": {
-  "hash": "556d1c8412059e59",
-  "lastmod": "2026-12-23"
+  "hash": "2b17fbd6b1afb437",
+  "lastmod": "2026-12-24"
  },
  "/makes/chrysler/": {
-  "hash": "bd2793c9341fda00",
-  "lastmod": "2026-12-23"
+  "hash": "b64e18905291c4a1",
+  "lastmod": "2026-12-24"
  },
  "/makes/daewoo/": {
-  "hash": "41db4a10f87f320f",
-  "lastmod": "2026-12-23"
+  "hash": "e3432cbaed829479",
+  "lastmod": "2026-12-24"
  },
  "/makes/dodge/": {
-  "hash": "26da23f3679e252c",
-  "lastmod": "2026-12-23"
+  "hash": "c3f3285d1ca2766d",
+  "lastmod": "2026-12-24"
  },
  "/makes/fiat/": {
-  "hash": "05e874d0fc8107c5",
-  "lastmod": "2026-12-23"
+  "hash": "37949c17770d1cce",
+  "lastmod": "2026-12-24"
  },
  "/makes/ford/": {
-  "hash": "1a4ec9d5fef69f91",
-  "lastmod": "2026-12-23"
+  "hash": "eeeccfb10c69b345",
+  "lastmod": "2026-12-24"
  },
  "/makes/genesis/": {
-  "hash": "df1b6320a8a3950b",
-  "lastmod": "2026-12-23"
+  "hash": "a289e226251af190",
+  "lastmod": "2026-12-24"
  },
  "/makes/gmc/": {
-  "hash": "a566937a7cb538d5",
-  "lastmod": "2026-12-23"
+  "hash": "858abb9607d42af1",
+  "lastmod": "2026-12-24"
  },
  "/makes/honda/": {
-  "hash": "1b60289f450b5954",
-  "lastmod": "2026-12-23"
+  "hash": "ee9d289bf92d2f03",
+  "lastmod": "2026-12-24"
  },
  "/makes/hummer/": {
-  "hash": "0ae11cdc40a5ee5a",
-  "lastmod": "2026-12-23"
+  "hash": "c266920082124d88",
+  "lastmod": "2026-12-24"
  },
  "/makes/hyundai/": {
-  "hash": "f2f418949b8305bc",
-  "lastmod": "2026-12-23"
+  "hash": "f3dc698cf2f7b994",
+  "lastmod": "2026-12-24"
  },
  "/makes/infiniti/": {
-  "hash": "a66472357dbcd867",
-  "lastmod": "2026-12-23"
+  "hash": "5b9049aa5d236b86",
+  "lastmod": "2026-12-24"
  },
  "/makes/isuzu/": {
-  "hash": "35efa0d3548e48dc",
-  "lastmod": "2026-12-23"
+  "hash": "187f7c2a192d76a4",
+  "lastmod": "2026-12-24"
  },
  "/makes/jaguar/": {
-  "hash": "56c37dd5fed7e22f",
-  "lastmod": "2026-12-23"
+  "hash": "ff946829a9190d27",
+  "lastmod": "2026-12-24"
  },
  "/makes/jeep/": {
-  "hash": "b4246e32b9045c1f",
-  "lastmod": "2026-12-23"
+  "hash": "aa073798947d3221",
+  "lastmod": "2026-12-24"
  },
  "/makes/kia/": {
-  "hash": "747356525f66c7b9",
-  "lastmod": "2026-12-23"
+  "hash": "0c203fa0a1e5507c",
+  "lastmod": "2026-12-24"
  },
  "/makes/land-rover/": {
-  "hash": "134f93e25da5ea74",
-  "lastmod": "2026-12-23"
+  "hash": "52d56023b85ea28f",
+  "lastmod": "2026-12-24"
  },
  "/makes/lexus/": {
-  "hash": "45f1784d4db233eb",
-  "lastmod": "2026-12-23"
+  "hash": "776b0be377956bd4",
+  "lastmod": "2026-12-24"
  },
  "/makes/lincoln/": {
-  "hash": "a4bce3703e66645b",
-  "lastmod": "2026-12-23"
+  "hash": "fa7fb8f37407ddf2",
+  "lastmod": "2026-12-24"
  },
  "/makes/mazda/": {
-  "hash": "acdbb3f37fe014dc",
-  "lastmod": "2026-12-23"
+  "hash": "008e2720d71eb371",
+  "lastmod": "2026-12-24"
  },
  "/makes/mercedes-benz/": {
-  "hash": "0789e00a99ab010c",
-  "lastmod": "2026-12-23"
+  "hash": "45c4289dd64a6d62",
+  "lastmod": "2026-12-24"
  },
  "/makes/mercury/": {
-  "hash": "5c34febcf09da6d8",
-  "lastmod": "2026-12-23"
+  "hash": "e6f4c8b8c0331267",
+  "lastmod": "2026-12-24"
  },
  "/makes/mini/": {
-  "hash": "5cea1b161baae966",
-  "lastmod": "2026-12-23"
+  "hash": "2a079cb9db685c4d",
+  "lastmod": "2026-12-24"
  },
  "/makes/mitsubishi/": {
-  "hash": "ab0cd248dcbcead5",
-  "lastmod": "2026-12-23"
+  "hash": "4f5aa9e8d9f4ac9a",
+  "lastmod": "2026-12-24"
  },
  "/makes/nissan/": {
-  "hash": "c510281e574a62cb",
-  "lastmod": "2026-12-23"
+  "hash": "c5dea5b4a2b8369b",
+  "lastmod": "2026-12-24"
  },
  "/makes/oldsmobile/": {
-  "hash": "b4ba22cf757f48af",
-  "lastmod": "2026-12-23"
+  "hash": "60b2cc52a03fcb91",
+  "lastmod": "2026-12-24"
  },
  "/makes/plymouth/": {
-  "hash": "087254c433518e5d",
-  "lastmod": "2026-12-23"
+  "hash": "d3efd3d549980120",
+  "lastmod": "2026-12-24"
  },
  "/makes/polestar/": {
-  "hash": "eed9a93d0cb0de8f",
-  "lastmod": "2026-12-23"
+  "hash": "52e43807b4a2147e",
+  "lastmod": "2026-12-24"
  },
  "/makes/pontiac/": {
-  "hash": "7cf5315c1f07540f",
-  "lastmod": "2026-12-23"
+  "hash": "f8505bb2e04718aa",
+  "lastmod": "2026-12-24"
  },
  "/makes/porsche/": {
-  "hash": "e05d153aa02b1fb5",
-  "lastmod": "2026-12-23"
+  "hash": "edf14b37b7108c4d",
+  "lastmod": "2026-12-24"
  },
  "/makes/ram/": {
-  "hash": "69d4190955cc304e",
-  "lastmod": "2026-12-23"
+  "hash": "6f2f5307b182cbcc",
+  "lastmod": "2026-12-24"
  },
  "/makes/rolls-royce/": {
-  "hash": "931a0807884529b3",
-  "lastmod": "2026-12-23"
+  "hash": "f9f9fcc0af3ae4e6",
+  "lastmod": "2026-12-24"
  },
  "/makes/saab/": {
-  "hash": "e06530456faef891",
-  "lastmod": "2026-12-23"
+  "hash": "3b24a5a4d7ac0a6d",
+  "lastmod": "2026-12-24"
  },
  "/makes/saturn/": {
-  "hash": "34a36d88bfd67c2f",
-  "lastmod": "2026-12-23"
+  "hash": "a3c18ae0e00b0ce4",
+  "lastmod": "2026-12-24"
  },
  "/makes/scion/": {
-  "hash": "93b8049af8542c97",
-  "lastmod": "2026-12-23"
+  "hash": "b9c85554e2257488",
+  "lastmod": "2026-12-24"
  },
  "/makes/smart/": {
-  "hash": "de7779e26755d9ed",
-  "lastmod": "2026-12-23"
+  "hash": "a83b920b1b0f7f31",
+  "lastmod": "2026-12-24"
  },
  "/makes/subaru/": {
-  "hash": "a13de9ee96398688",
-  "lastmod": "2026-12-23"
+  "hash": "4999fd9cba858a09",
+  "lastmod": "2026-12-24"
  },
  "/makes/tesla/": {
-  "hash": "e98459ed0fc8311a",
-  "lastmod": "2026-12-23"
+  "hash": "8b4aeef9286c496c",
+  "lastmod": "2026-12-24"
  },
  "/makes/toyota/": {
-  "hash": "c4705a1e097fab79",
-  "lastmod": "2026-12-23"
+  "hash": "6f28d169cf75ddb7",
+  "lastmod": "2026-12-24"
  },
  "/makes/volkswagen/": {
-  "hash": "936b332ecb90357f",
-  "lastmod": "2026-12-23"
+  "hash": "d69d362eec4f5a92",
+  "lastmod": "2026-12-24"
  },
  "/makes/volvo/": {
-  "hash": "df266dfc63bbb8d1",
-  "lastmod": "2026-12-23"
+  "hash": "b00720bf66766d45",
+  "lastmod": "2026-12-24"
  },
  "/about.html": {
   "hash": "fd5c3013e0109a79",
@@ -287,16 +287,16 @@
   "hash": "4e217486526a9f17",
   "lastmod": "2026-12-23"
  },
+ "/knowledge/remote-programming-checklist.html": {
+  "hash": "59279aad2464eb41",
+  "lastmod": "2026-12-24"
+ },
  "/knowledge/diagnosing-u-codes.html": {
   "hash": "7bbf174cc15842ce",
   "lastmod": "2026-12-16"
  },
  "/knowledge/interrupted-flash-recovery.html": {
   "hash": "a10b235f1c499f32",
-  "lastmod": "2026-12-16"
- },
- "/knowledge/remote-programming-checklist.html": {
-  "hash": "392d55dd781cbfdc",
   "lastmod": "2026-12-16"
  },
  "/knowledge/used-module-clone-or-program.html": {

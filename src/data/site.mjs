@@ -8,6 +8,17 @@
  * Anything marked VERIFY needs confirmation from Kaizen before launch.
  * See docs/OPEN-QUESTIONS.md.
  */
+/** Shown wherever remote session equipment is listed (Roy 2026-12-23). */
+export const equipmentNote = 'All equipment is verified case by case before the session.';
+
+/** The shop needs one of these for a remote session. Always shown as a list, never one long line (Roy 2026-12-23). */
+export const equipmentOptions = [
+  { t: 'Windows 10 or 11 laptop', d: 'with an OEM VCI, J2534 VCI or ENET OBD cable' },
+  { t: 'Autel tablet', d: 'with Remote Expert' },
+  { t: 'TOPDON RLink Lite', d: '' },
+];
+export const equipmentList = equipmentOptions.map((o) => [o.t, o.d].filter(Boolean).join(' '));
+
 export const site = {
   name: 'Kaizen Automotive',
   legalName: 'Kaizen Automotive LLC',
@@ -43,7 +54,11 @@ export const site = {
   foundingCity: 'Seattle, Washington',
 
   /** Social / directory profiles used for schema sameAs. Add verified URLs only. */
-  sameAs: [],
+  sameAs: [
+    // Google Business Profile (Lynnwood, verified) and Facebook page (Roy 2026-12-21).
+    'https://www.google.com/maps?cid=7692425869651559861',
+    'https://www.facebook.com/p/Kaizen-Automotive-LLC-100075967978000/',
+  ],
 
   /** Washington service area. Shown as areas served, never as office locations. */
   serviceArea: {
@@ -53,12 +68,13 @@ export const site = {
     // North to south along I-5, Arlington to Olympia (Roy 2026-12-19). Keep an even count (2-col grid).
     cities: ['Arlington', 'Marysville', 'Lake Stevens', 'Everett', 'Mukilteo', 'Mill Creek', 'Lynnwood', 'Bothell', 'Shoreline', 'Seattle', 'Bellevue', 'Renton', 'Kent', 'Auburn', 'Federal Way', 'Tacoma', 'Puyallup', 'Lakewood', 'Lacey', 'Olympia'],
     // The same 20 cities by region (Roy 2026-12-23). Keep in step with `cities`.
+    // `note` = the practical difference for a shop there (collision page only). Facts only: one location, Lynnwood.
     regions: [
-      { name: 'Snohomish County', cities: ['Arlington', 'Marysville', 'Lake Stevens', 'Everett', 'Mukilteo', 'Mill Creek', 'Lynnwood'] },
-      { name: 'Seattle', cities: ['Seattle', 'Shoreline'] },
-      { name: 'Eastside', cities: ['Bellevue', 'Bothell'] },
-      { name: 'South King County', cities: ['Renton', 'Kent', 'Auburn', 'Federal Way'] },
-      { name: 'South Sound', cities: ['Tacoma', 'Puyallup', 'Lakewood', 'Lacey', 'Olympia'] },
+      { name: 'Snohomish County', cities: ['Arlington', 'Marysville', 'Lake Stevens', 'Everett', 'Mukilteo', 'Mill Creek', 'Lynnwood'], note: 'Closest to our Lynnwood center. We come to you, or you drop off.' },
+      { name: 'Seattle', cities: ['Seattle', 'Shoreline'], note: 'Mobile to your shop, or bring it up I-5 to Lynnwood.' },
+      { name: 'Eastside', cities: ['Bellevue', 'Bothell'], note: 'Mobile to your shop. BMW, Mercedes-Benz, Audi, Porsche and Tesla included.' },
+      { name: 'South King County', cities: ['Renton', 'Kent', 'Auburn', 'Federal Way'], note: 'We come to you, so the vehicle stays at your shop.' },
+      { name: 'South Sound', cities: ['Tacoma', 'Puyallup', 'Lakewood', 'Lacey', 'Olympia'], note: 'We come to you. Scans and programming can also be done remotely.' },
     ],
   },
 

@@ -1,6 +1,6 @@
 import { html } from '../lib/html.mjs';
 import { layout, breadcrumb, button, requestHref, verifyBox, faqList, url, photo, addrLink, phoneButton } from './layout.mjs';
-import { site } from '../data/site.mjs';
+import { site, equipmentNote } from '../data/site.mjs';
 import { gallerySets } from '../data/gallery.mjs';
 import { breadcrumbs, webPage, service as serviceLd, faqPage } from '../lib/schema.mjs';
 import { collisionBanner } from './collision.mjs';
@@ -25,7 +25,7 @@ export function categoryPage(c) {
       ${phoneButton()}
     </div>
     ${c.heroDiagram ? connTabs() : ''}
-    ${c.pricingTab ? html`<a class="conn__tab conn__tab--price" href="${url('remote-pricing')}" data-track="pricing-tab">${c.pricingTab}<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>` : ''}
+    ${c.pricingTab ? html`<a class="conn__tab conn__tab--price" href="${url('remote-pricing')}" data-track="pricing-tab">${c.pricingTab}<svg viewBox="0 0 26 14" aria-hidden="true"><path d="M1 7h23M18 1.5 24 7l-6 5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>` : ''}
   </div></div>
 </section>
 
@@ -71,6 +71,7 @@ export function categoryPage(c) {
   ${c.kit ? html`<section class="kit" aria-labelledby="kit-h">
     <h2 class="h2" id="kit-h">What you need</h2>
     <ul class="kit__grid">${c.kit.needs.map((k) => html`<li>${k.or ? html`<span class="kit__or">${k.or}</span>` : ''}<strong>${k.t}</strong><span>${k.d}</span></li>`)}</ul>
+    <p class="cat__note"><strong>${equipmentNote}</strong></p>
     <h3 class="kit__h">Autel devices with Remote Expert</h3>
     <table class="kit__table"><thead><tr><th scope="col">Autel device</th><th scope="col">Interface</th></tr></thead><tbody>${c.kit.devices.map((d) => html`<tr><td>${d.device}${d.note ? html`<small>${d.note}</small>` : ''}</td><td>${d.iface}</td></tr>`)}</tbody></table>
   </section>` : ''}
@@ -78,7 +79,7 @@ export function categoryPage(c) {
   ${c.makesLink ? html`<p class="more-link"><a class="link-arrow" href="/manufacturers.html">See all of the makes we support</a></p>` : ''}
 
   ${c.steps ? html`<section class="svc__block" aria-labelledby="steps-h">
-    <h2 class="h2" id="steps-h">How mail-in works</h2>
+    <h2 class="h2" id="steps-h">${c.stepsTitle || 'How mail-in works'}</h2>
     <ol class="big-steps big-steps--4">${c.steps.map((st, i) => html`<li><span class="big-steps__n">${String(i + 1).padStart(2, '0')}</span><strong>${st.t}</strong><span>${st.d}</span></li>`)}</ol>
   </section>` : ''}
 

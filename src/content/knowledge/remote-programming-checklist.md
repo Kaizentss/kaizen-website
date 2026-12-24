@@ -4,6 +4,7 @@ seoTitle: Remote Programming Checklist for Shops
 description: The interface, laptop, power and network setup that make a remote OEM programming session succeed, and the common mistakes that cause failed flashes.
 type: requirements
 date: 2026-12-16
+updated: 2026-12-23
 services:
   - remote-oem-programming
   - j2534-remote-programming
@@ -30,6 +31,7 @@ Programming can run for a few minutes or well over an hour, with the ignition on
 - Use a **J2534-compliant interface** or a supported Autel VCI, with current firmware and drivers installed.
 - Connect the interface to the laptop by USB where possible. Wireless links between the interface and laptop add a point of failure.
 - Tell your remote provider the exact make and model of your interface in advance. Some manufacturers and modules require specific hardware, and it is better to find out before the vehicle is prepped.
+- All equipment is verified case by case before the session.
 
 ## 3. Laptop
 

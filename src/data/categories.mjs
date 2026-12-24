@@ -1,4 +1,6 @@
 import { served } from './served.mjs';
+import { startingPrice } from './pricing.mjs';
+import { equipmentList, equipmentNote } from './site.mjs';
 /**
  * The three service tabs (Roy 2026-12-19): Remote, Mobile, Mail-in.
  * Each renders one page via src/templates/category.mjs. Copy is Roy's own
@@ -17,7 +19,7 @@ export const categories = [
     lede: 'Pre-scan, post-scan, programming and diagnostics. Remote, with OEM software.',
     hero: 'ford-cluster-after-programming',
     // Owner-stated ranking (Roy 2026-12-19).
-    badge: { stars: 5, logo: '/assets/img/autel-logo.svg', logoAlt: 'Autel', credit: 'Autel® and the Autel logo are trademarks of Autel Intelligent Technology Corp., Ltd. Remote Expert is an Autel platform.', text: 'Highly ranked in the United States on Autel Remote Expert Platform as an independent company.' },
+    badge: { stars: 5, logo: '/assets/img/autel-logo.svg', logoAlt: 'Autel', credit: 'Autel® and the Autel logo are trademarks of Autel Intelligent Technology Corp., Ltd. Remote Expert is an Autel platform. TOPDON and RLink are trademarks of their owner.', text: 'Highly ranked in the United States on Autel Remote Expert Platform as an independent company.' },
     // Autel Remote Expert profile, from Roy's screenshot 2026-12-20 (region, order counts, expert block left out).
     profile: {
       name: 'Kaizen RemoteExpert',
@@ -41,7 +43,9 @@ export const categories = [
     kit: {
       needs: [
         { or: 'Option 1', t: 'Autel tablet with Remote Expert', d: 'With its VCI and a USB cable.' },
-        { or: 'Option 2', t: 'Windows laptop', d: 'With a J2534 device, an Ethernet (ENET) cable, or the OEM VCI.' },
+        { or: 'Option 2', t: 'Windows laptop', d: 'With a J2534 device, an ENET OBD cable, or the OEM VCI.' },
+        // Roy 2026-12-23: RLink Lite only, no other RLink models.
+        { or: 'Option 3', t: 'TOPDON RLink Lite', d: 'Connected to the vehicle at your shop.' },
         { t: 'Wired internet', d: 'USB-to-Ethernet adapter, plugged into your internet provider.' },
       ],
       // Roy 2026-12-20. MS906 Pro: supported once activated by the supplier or vendor.
@@ -65,15 +69,26 @@ export const categories = [
       { t: 'Diagnostics', d: 'Diagnostics assisted by OEM software.', photo: 'diag-fjds-bcm-codes', gallery: 'diagnostics' },
     ],
     makesLink: true,
+    stepsTitle: 'How to get a module programmed',
+    steps: [
+      { t: 'Request service', d: 'Send the VIN, the module and the equipment you have.' },
+      { t: 'We confirm', d: 'Whether it can be done remotely, what it needs and the price.' },
+      { t: 'Connect the vehicle', d: 'Your technician plugs in, with battery support on. The vehicle stays in your bay.' },
+      { t: 'We program and verify', d: 'With OEM software, followed by a check for codes.' },
+    ],
     // Service schema (audit 2026-12-21). Nationwide, for repair businesses.
     service: { name: 'Remote OEM programming and diagnostics', scope: 'national', audience: ['Independent repair shops', 'Collision repair centers', 'Dealerships', 'Fleets'] },
     // FAQ (audit 2026-12-21, pending Roy's approval): states WHAT and WHERE only, never HOW.
     faqs: [
       { q: 'Can you program modules remotely anywhere in the US?', a: 'Yes. We run remote sessions for repair shops anywhere in the United States, Monday to Friday, 5 am to 6 pm Pacific.' },
-      { q: 'What does my shop need for a remote session?', a: 'An Autel tablet with Remote Expert and its VCI, or a Windows laptop with a J2534 device, an Ethernet (ENET) cable or the OEM VCI. Plus a wired internet connection.' },
+      { q: 'What does my shop need for a remote session?', a: 'Any one of these:', list: equipmentList, stack: true, after: `Plus a wired internet connection. ${equipmentNote}` },
+      { q: 'Do you do remote J2534 programming?', a: 'Yes. With a J2534 pass-thru device and a Windows 10 or 11 laptop at the vehicle, we run the manufacturer\u2019s own software through your device. Tell us which device you have and we will confirm it for the job.' },
+      { q: 'Do you support remote programming on the TOPDON RLink Lite?', a: 'Yes. Send the VIN, the module and tell us you have an RLink Lite. All equipment is verified case by case.' },
+      { q: 'How much does remote programming cost?', a: `It starts at ${startingPrice}. The price depends on the make, the model year and the module. See [prices by make](/remote-pricing.html).` },
+      { q: 'Can you help diagnose an electrical or communication fault remotely?', a: 'Yes. We assist with OEM software while your technician tests at the vehicle. In Washington we can also come to you for [electrical diagnostics](/electrical-diagnostics.html).' },
       { q: 'Which modules can you program remotely?', a: 'ECM and PCM, BCM, TCM, brake, steering, airbag, camera, radar and body modules, among others. It depends on the make, the model year and what the manufacturer allows, so send the VIN and the module and we will confirm.' },
       { q: 'Which makes do you support?', a: 'Domestic, Asian and European makes, with factory software for each. See [all of the makes we support](/manufacturers.html).' },
-      { q: 'Can you program a 2026 Subaru Outback with Subaru SSM5?', a: 'Yes. Your shop needs a Windows laptop on site and one of these pass-thru devices: CarDAQ 3, CarDAQ 4, AEZ Flasher 3 or Snap-on Pass Thru 4.' },
+      { q: 'Can you program a 2026 Subaru Outback with Subaru SSM5?', a: 'Yes. Your shop needs a Windows laptop on site and one of these pass-thru devices: CarDAQ 3, CarDAQ 4, AEZ Flasher 3 or Snap-on Pass Thru 4. All equipment is verified case by case.' },
       { q: 'Can I send the job through Autel Remote Expert?', a: 'Yes. Designate Kaizen as your expert with the designated order code dGv6bT (case-sensitive), then send the order from your tablet.' },
       { q: 'Do you do pre-repair and post-repair scans for collision shops?', a: 'Yes. Full-vehicle pre-scans and post-scans, remote, with OEM software.' },
       { q: 'We are a collision shop in Washington. Can you come to us?', a: 'Yes. See our [collision sublet services](/collision-sublet-services.html).' },
