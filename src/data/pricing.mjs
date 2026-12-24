@@ -99,7 +99,7 @@ export const pricing = [
     row(450, '2014 and older', 'Remote programming', { note: EQUIP }),
   ] },
   { makes: ['Tesla'], rows: [
-    row(650, '2017+', 'All modules, software updates, calibrations, special functions', { note: 'Windows laptop and Ethernet (ENET) cable required' }),
+    row(650, '2017+', 'All modules, software updates, calibrations, special functions', { note: 'Windows laptop and ENET OBD cable required' }),
     row(250, '2017+', 'OEM pre-scan', { aux: true }),
     row(250, '2017+', 'OEM post-scan', { aux: true }),
   ] },
@@ -120,8 +120,8 @@ export const fees = [
   { price: 220.5, what: 'Calibration check, no flash required', note: 'BMW, MINI and Rolls-Royce I-Level' },
 ];
 
-// Roy's wording, verbatim (2026-12-23). Line 1 of his price list, so it sits above the prices.
-export const required = 'Windows laptop 10 or 11 + OEM VCI or J2534 VCI or ENET OBD / Autel Tablet with Remote Expert Capabilities REQUIRED.';
+// Roy's wording (2026-12-23; "cable" added the same day at his request). Line 1 of his price list, so it sits above the prices.
+export const required = 'Windows laptop 10 or 11 + OEM VCI or J2534 VCI or ENET OBD cable / Autel Tablet with Remote Expert Capabilities REQUIRED.';
 
 /** Roy 2026-12-23: these prices are for direct requests only, not other platforms. */
 export const exclusive = {

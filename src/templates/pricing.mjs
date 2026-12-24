@@ -2,6 +2,7 @@ import { html } from '../lib/html.mjs';
 import { layout, breadcrumb, faqList, button, requestHref, phoneButton, makeLogo } from './layout.mjs';
 import { breadcrumbs, webPage, faqPage, service, abs } from '../lib/schema.mjs';
 import { makeSlug } from '../data/makes.mjs';
+import { equipmentNote } from '../data/site.mjs';
 import { pricing, fees, required, exclusive, partsPolicy, money, fromRow, startingPrice, pricingFaqs } from '../data/pricing.mjs';
 
 const PATH = '/remote-pricing.html';
@@ -65,7 +66,7 @@ export function pricingPage() {
 </div></section>
 
 <div class="wrap svc pricing">
-  <p class="price-need">${required}</p>
+  <p class="price-need">${required} ${equipmentNote}</p>
   <h2 class="sr-only">Prices by make</h2>
   <div class="price-cols">${[pricing.slice(0, half), pricing.slice(half)].map((col) => html`<ul class="price-list">${col.map(group)}</ul>`)}</div>
 

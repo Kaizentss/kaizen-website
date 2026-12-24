@@ -3,7 +3,7 @@ import { html, raw } from '../lib/html.mjs';
 /*
  * Remote page hero (Roy 2026-12-20): real photos in the background, like the home map.
  * Two Kaizen jobs, cut out from their bays (Roy 2026-12-20): Tesla Model Y with a Windows laptop
- * on an Ethernet cable, GMC Sierra with an Autel tablet and VCI. They swap with the tabs. Plates blurred at the source.
+ * on an ENET OBD cable, GMC Sierra with an Autel tablet and VCI. They swap with the tabs. Plates blurred at the source.
  * Kaizen <-> internet <-> device <-> VCI <-> diagnostic port, data both ways at the home-map pace.
  * Voltage maintainer on the car: red clamp +, black clamp -.
  * Laptop screen = Tesla Toolbox "Routine Completed / Passed" from a Kaizen job (VIN blurred).
@@ -77,15 +77,15 @@ const zoom = (kind, [zx, zy]) => `
 
 
 
-// Roy 2026-12-20: Tesla = Windows laptop + Ethernet cable; BMW = Windows laptop + OEM VCI (ISTA screen); GMC = Autel tablet + VCI.
+// Roy 2026-12-20: Tesla = Windows laptop + ENET OBD cable; BMW = Windows laptop + OEM VCI (ISTA screen); GMC = Autel tablet + VCI.
 const setups = [
   {
-    id: 'pc', tab: 'Laptop + Ethernet', car: 'tesla', plug: 'enet',
+    id: 'pc', tab: 'Laptop + ENET OBD cable', car: 'tesla', plug: 'enet',
     device: `<image href="/assets/hero/laptop-toolbox.webp" x="860" y="440" width="410" height="301" class="conn__photo"/>`,
     devNet: [900, 470], nameAt: [1070, 790], name: 'Windows laptop',
     // real ENET cable (Roy's photo): OBD plug end toward the car
     kit: `<image href="/assets/hero/hw-enet.webp" x="905" y="830" width="190" height="192" class="conn__photo"/>`,
-    kitIn: [1040, 750, 1088, 845], kitOut: [960, 850], kitName: ['Ethernet cable', 1000, 1060],
+    kitIn: [1040, 750, 1088, 845], kitOut: [960, 850], kitName: ['ENET OBD cable', 1000, 1060],
   },
   {
     id: 'oem', tab: 'Laptop + OEM VCI', car: 'bmw', plug: 'vci',
