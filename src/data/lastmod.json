@@ -52,11 +52,11 @@
   "lastmod": "2026-12-24"
  },
  "/electrical-diagnostics.html": {
-  "hash": "bf24219ce24a9bf3",
+  "hash": "5482886ea3e90643",
   "lastmod": "2026-12-24"
  },
  "/can-bus-network-diagnostics.html": {
-  "hash": "d675f66700ff0ba5",
+  "hash": "b6e38a0024527b6d",
   "lastmod": "2026-12-24"
  },
  "/adas-calibration.html": {
@@ -68,7 +68,7 @@
   "lastmod": "2026-12-24"
  },
  "/pre-post-repair-scanning.html": {
-  "hash": "2ab4479c30486d78",
+  "hash": "a5e17be77febc3ee",
   "lastmod": "2026-12-24"
  },
  "/manufacturers.html": {
@@ -80,7 +80,7 @@
   "lastmod": "2026-12-24"
  },
  "/makes/alfa-romeo/": {
-  "hash": "2f450b2115055630",
+  "hash": "2f3bcfa4f5043030",
   "lastmod": "2026-12-24"
  },
  "/makes/audi/": {
@@ -224,7 +224,7 @@
   "lastmod": "2026-12-24"
  },
  "/makes/ram/": {
-  "hash": "2e858fe7d77c057b",
+  "hash": "6f2f5307b182cbcc",
   "lastmod": "2026-12-24"
  },
  "/makes/rolls-royce/": {
@@ -256,7 +256,7 @@
   "lastmod": "2026-12-24"
  },
  "/makes/toyota/": {
-  "hash": "6f28d169cf75ddb7",
+  "hash": "e0a6be2752b84dc2",
   "lastmod": "2026-12-24"
  },
  "/makes/volkswagen/": {
@@ -284,11 +284,15 @@
   "lastmod": "2026-12-20"
  },
  "/knowledge/": {
-  "hash": "80ffd1b496f07949",
+  "hash": "987ac441d0a24f1b",
   "lastmod": "2026-12-24"
  },
  "/knowledge/acura-mdx-no-start-after-collision.html": {
-  "hash": "193085d104cdd5ec",
+  "hash": "1f14b44b29385be6",
+  "lastmod": "2026-12-24"
+ },
+ "/knowledge/alfa-romeo-stelvio-parking-sensor-warning.html": {
+  "hash": "6c830bff75102f9b",
   "lastmod": "2026-12-24"
  },
  "/knowledge/audi-s4-rear-window-reverses-auto-up.html": {
@@ -319,20 +323,16 @@
   "hash": "aee33470f0b68a09",
   "lastmod": "2026-12-24"
  },
- "/knowledge/ram-1500-blind-spot-module-no-communication.html": {
-  "hash": "90fd9e7c281913b8",
-  "lastmod": "2026-12-24"
- },
- "/knowledge/ram-1500-p0456-evap-leak.html": {
-  "hash": "337b6c8e025f29a3",
-  "lastmod": "2026-12-24"
- },
  "/knowledge/range-rover-velar-airbag-light-b00a0-87.html": {
   "hash": "d88f581798753f38",
   "lastmod": "2026-12-24"
  },
  "/knowledge/tesla-model-x-park-assist-unavailable.html": {
   "hash": "494e3896829f8b14",
+  "lastmod": "2026-12-24"
+ },
+ "/knowledge/toyota-tundra-parking-assist-malfunction.html": {
+  "hash": "76eed96fcd6dcd8c",
   "lastmod": "2026-12-24"
  },
  "/knowledge/remote-programming-checklist.html": {
