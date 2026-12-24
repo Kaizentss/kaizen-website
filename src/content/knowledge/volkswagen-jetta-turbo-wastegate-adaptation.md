@@ -5,13 +5,14 @@ description: A 2018 Volkswagen Jetta had its turbo wastegate replaced. The engin
 type: case-study
 date: 2026-12-24
 vehicle: 2018 Volkswagen Jetta
+delivery: remote
+software: ODIS
 module: Charge pressure actuator
 symptom: Adaptation needed after wastegate replacement
 makes:
   - volkswagen
 services:
   - module-coding-configuration
-  - local-oem-programming
 photos:
   - vw-jetta-adaptation-successful | Volkswagen ODIS screen: the adaptation was successful, charge pressure actuator
   - vw-jetta-actuator-basic-setting | Volkswagen ODIS screen running the charge air pressure actuator basic setting

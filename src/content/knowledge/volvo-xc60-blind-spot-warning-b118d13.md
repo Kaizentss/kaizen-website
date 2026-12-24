@@ -5,6 +5,7 @@ description: A 2017 Volvo XC60 showed blind spot and cross traffic warnings with
 type: case-study
 date: 2026-12-24
 vehicle: 2017 Volvo XC60
+delivery: in-person
 module: Right blind spot indicator lamp
 symptom: Blind spot and cross traffic warnings
 codes: B118D13

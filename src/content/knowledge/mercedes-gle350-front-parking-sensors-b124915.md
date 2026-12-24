@@ -5,6 +5,7 @@ description: A 2021 Mercedes-Benz GLE350 had dead front parking sensors and code
 type: case-study
 date: 2026-12-24
 vehicle: 2021 Mercedes-Benz GLE350
+delivery: in-person
 module: Front bumper harness
 symptom: Front parking sensors not working
 codes: B124915

@@ -130,6 +130,7 @@ export function faqPage(faqs) {
 export function article(a) {
   return {
     '@type': a.type === 'case-study' ? 'TechArticle' : 'Article',
+    '@id': abs(a.path) + '#article',
     headline: a.title,
     description: a.description,
     url: abs(a.path),
@@ -138,6 +139,8 @@ export function article(a) {
     author: { '@id': ORG_ID },
     publisher: { '@id': ORG_ID },
     mainEntityOfPage: abs(a.path),
+    isPartOf: { '@id': WEB_ID },
+    ...(a.mentions?.length ? { mentions: a.mentions.map((id) => ({ '@id': abs(id) })) } : {}),
     ...(a.photos?.length ? { image: a.photos.map((p) => abs(`/assets/cases/${p.name}.jpg`)) } : {}),
     ...(a.about?.length ? { about: a.about.map((x) => ({ '@type': 'Thing', name: x })) } : {}),
   };

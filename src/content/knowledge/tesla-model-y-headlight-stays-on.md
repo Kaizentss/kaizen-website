@@ -5,6 +5,7 @@ description: The left headlight on a 2023 Tesla Model Y stayed on after it was r
 type: case-study
 date: 2026-12-24
 vehicle: 2023 Tesla Model Y
+collision: yes
 module: Left headlight
 symptom: Headlight stays on with the car off
 makes:

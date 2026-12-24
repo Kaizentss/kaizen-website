@@ -5,6 +5,7 @@ description: A 2018 Isuzu NPR-HD truck had a remanufactured transmission install
 type: case-study
 date: 2026-12-24
 vehicle: 2018 Isuzu NPR-HD
+software: Isuzu IDSS
 module: Transmission control module (TCM)
 symptom: Remanufactured transmission needs programming
 makes:

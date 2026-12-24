@@ -5,6 +5,8 @@ description: A 2024 Polestar 2 needed its parking assistance cameras calibrated.
 type: case-study
 date: 2026-12-24
 vehicle: 2024 Polestar 2
+delivery: remote
+software: VIDA
 module: Parking assistance cameras
 symptom: Parking camera not calibrated
 makes:

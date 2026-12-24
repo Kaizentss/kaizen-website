@@ -5,6 +5,7 @@ description: A 2011 Toyota Avalon would not crank and did not recognize its smar
 type: case-study
 date: 2026-12-24
 vehicle: 2011 Toyota Avalon
+delivery: in-person
 module: Smart key computer
 symptom: No crank, keys not recognized
 makes:

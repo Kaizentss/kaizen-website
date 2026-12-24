@@ -5,6 +5,7 @@ description: A 2013 Nissan Sentra had a used transmission installed that needed 
 type: case-study
 date: 2026-12-24
 vehicle: 2013 Nissan Sentra
+software: CONSULT
 module: Transmission control module (TCM)
 symptom: Used transmission needs programming
 makes:

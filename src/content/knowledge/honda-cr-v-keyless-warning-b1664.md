@@ -5,6 +5,7 @@ description: A 2016 Honda CR-V had a keyless entry fault on the dash and code B1
 type: case-study
 date: 2026-12-24
 vehicle: 2016 Honda CR-V
+delivery: in-person
 module: Rear interior keyless antenna
 symptom: Keyless entry warning
 codes: B1664

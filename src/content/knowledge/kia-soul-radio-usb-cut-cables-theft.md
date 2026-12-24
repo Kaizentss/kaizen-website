@@ -5,6 +5,7 @@ description: The radio and USB port on a 2019 Kia Soul stopped working after a t
 type: case-study
 date: 2026-12-24
 vehicle: 2019 Kia Soul
+delivery: in-person
 module: Radio and USB wiring
 symptom: Radio and USB not working
 makes:

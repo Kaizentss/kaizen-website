@@ -5,6 +5,8 @@ description: A 2024 Chevrolet Trax had its airbag light on with code B0085-05 af
 type: case-study
 date: 2026-12-24
 vehicle: 2024 Chevrolet Trax
+delivery: in-person
+collision: yes
 module: Left front side impact sensor
 symptom: Airbag light on
 codes: B0085-05

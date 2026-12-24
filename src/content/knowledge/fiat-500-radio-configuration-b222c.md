@@ -5,6 +5,8 @@ description: A 2016 Fiat 500 had code B222C-00, vehicle configuration not progra
 type: case-study
 date: 2026-12-24
 vehicle: 2016 Fiat 500
+delivery: remote
+software: wiTECH
 module: Entertainment telematics module (ETM)
 symptom: Radio problem after module replacement
 codes: B222C-00
@@ -12,7 +14,6 @@ makes:
   - fiat
 services:
   - module-coding-configuration
-  - local-oem-programming
 photos:
   - fiat-500-radio-configuration-written | Stellantis wiTECH screen: configuration has been written to the Fiat 500 radio
 ---
