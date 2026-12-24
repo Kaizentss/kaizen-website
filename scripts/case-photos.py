@@ -41,8 +41,6 @@ P = {
     'bmw-650i-bay': dict(box=(.15, .22, .85)),
     'bmw-650i-transmission-case': dict(box=(0, .2, 1), blur=[(.28, .5, .58, .61)]),
     'bmw-650i-cluster': dict(box=(0, .02, 1)),
-    'audi-s4-parameters-written': dict(box=(0, .105, .6)),
-    'audi-s4-window-initialized': dict(box=(0, .12, .32)),
     'ford-f150-lot': dict(box=(0, .27, 1), blur=[(.19, .54, .27, .64)]),
     'ford-f150-blown-fuse': dict(box=(0, .28, 1)),
     'mercedes-c300-front': dict(box=(.28, .13, .65), blur=[(.69, .54, .76, .66), (.805, .28, .84, .315)]),
