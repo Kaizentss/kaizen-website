@@ -177,6 +177,6 @@ export const makeRemote = {
     j('Module replaced after a collision', 'Programming remotely, then a check for codes.'),
   ] },
   tesla: { equipment: [{ t: 'Windows 10 or 11 laptop', d: 'with an ENET OBD cable' }] },
-  isuzu: { equipment: [{ t: 'Windows 10 or 11 laptop', d: 'with a supported Isuzu interface' }] },
+  isuzu: { equipment: [{ t: 'Windows 10 or 11 laptop', d: 'with a supported interface' }] },
   'rolls-royce': { equipment: ista },
 };

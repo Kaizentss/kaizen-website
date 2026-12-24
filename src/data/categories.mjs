@@ -54,7 +54,7 @@ export const categories = [
         { t: 'Autel tablet with Remote Expert', use: 'Programming, coding and scans on many makes.', limit: 'Some makes and modules need factory software on a laptop.' },
         { t: 'Laptop with a J2534 device', use: 'Factory software over pass-thru, such as Ford FDRS, GM SPS2 and Toyota Techstream.', limit: 'The device has to work with that make\u2019s software.' },
         { t: 'Laptop with an ENET OBD cable', use: 'BMW, MINI, Rolls-Royce and Tesla.', limit: 'Some BMW Group chassis need a BMW ICOM.' },
-        { t: 'Laptop with the OEM VCI', use: 'Makes that need their own interface, such as Isuzu.', limit: 'The interface has to match the make.' },
+        { t: 'Laptop with an OEM VCI, or equal', use: 'Newer Jaguar and Land Rover vehicles.', limit: 'The interface has to be supported for that vehicle.' },
         { t: 'TOPDON RLink Lite', use: 'Remote programming on supported vehicles.', limit: 'Tell us the VIN and the module first.' },
       ],
       needs: [
