@@ -20,7 +20,7 @@ export const collision = {
   quick: [
     ['Can Kaizen help?', 'Replaced modules, calibrations, scans, airbag lights and wiring faults after a collision repair.'],
     ['Can it be done remotely?', 'Programming and scans often can. Calibrations that need targets are done in person.'],
-    ['Your shop needs', 'The repair finished and the battery charged. For calibration, a level floor and clear space.'],
+    ['Your shop needs', 'The battery charged. For calibration, a level floor, clear space and the sensor mounted properly.'],
     ['Send us', 'The repair estimate or parts list, your shop location and the ready date.'],
     ['We do', 'Tell you what the vehicle needs, complete it and give you reports for the repair order.'],
   ],

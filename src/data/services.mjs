@@ -501,10 +501,10 @@ export const services = [
       note: 'The manufacturer\'s repair information for the VIN decides. Send the VIN and the estimate, and we tell you what the vehicle needs. For the modules, see [programming after a collision repair](/collision-sublet-services.html#need-h).',
     },
     where: [
-      { t: 'We come to you', items: ['Your floor is level, with clear space around the vehicle', 'Lighting can be controlled for camera targets', 'The repair is finished and the vehicle can be driven'] },
+      { t: 'We come to you', items: ['Your floor is level, with clear space around the vehicle', 'Lighting can be controlled for camera targets', 'The sensor is on and mounted properly. Some radars are calibrated with the bumper off'] },
       { t: 'Bring it to Lynnwood', items: ['Your shop does not have the space or a level floor', 'The vehicle also needs longer diagnosis', 'You would rather drop it off'] },
     ],
-    ready: ['VIN and repair estimate', 'Repairs, glass and paint finished', 'Alignment done, if the repair calls for it', 'Tire pressures set and cargo removed', 'Battery charged', 'Any scan report you have'],
+    ready: ['VIN and repair estimate', 'Sensors installed and mounted properly', 'Glass and structural work finished', 'Alignment done, if the repair calls for it', 'Tire pressures set and cargo removed', 'Battery charged', 'Any scan report you have'],
     areaText: 'We calibrate at collision centers, dealerships, glass companies and repair shops in Everett, Bellevue, Seattle, Kent, Tacoma and Lynnwood, and across Greater Puget Sound.',
     overview: [
       'Advanced driver-assistance systems such as lane keeping, adaptive cruise, automatic emergency braking and blind spot monitoring rely on cameras and radar sensors aimed precisely. After a windshield replacement, a collision repair, a wheel alignment or suspension work, those sensors often need to be recalibrated.',
@@ -541,6 +541,7 @@ export const services = [
       { q: 'Can you do the calibration, programming and scans together?', a: 'Often, yes. Send the VIN and the repair estimate, and we will tell you what the vehicle needs and what can be done together. See [collision sublet services](/collision-sublet-services.html).' },
       { q: 'Does a replaced radar or camera need programming before calibration?', a: 'Often, yes. A new radar, camera or blind-spot sensor may need software and coding before it will calibrate. We can do both. See [blind spot warnings after a bumper replacement](/knowledge/blind-spot-warning-after-bumper-replacement.html).' },
       { q: 'Can ADAS calibration be done remotely?', a: 'Calibrations that need targets are done in person, in Washington. If your shop has the targets but your scan tool lacks the function, we can help start the calibration [remotely](/remote.html).' },
+      { q: 'Does the bumper have to be on for a radar calibration?', a: 'Not always. Some radars are calibrated with the bumper off. What matters is that the sensor is on and mounted properly. Ask us before you refit the bumper.' },
       { q: 'What paperwork do we get?', a: 'Scan reports and the calibration result, for your repair order and estimate.' },
       { q: 'What is the difference between static and dynamic calibration?', a: 'Static calibration uses targets with the vehicle stationary. Dynamic calibration is done by driving the vehicle under specified conditions. Some vehicles require both.' },
       { q: 'Do I need ADAS calibration after a windshield replacement?', a: 'If the vehicle has a forward-facing camera mounted on the windshield, the manufacturer almost always requires calibration after replacement.' },

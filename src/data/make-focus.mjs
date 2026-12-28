@@ -253,7 +253,7 @@ export const makeFocus = {
     ],
     parts: ['Programmed with i-HDS, then registered to the immobilizer.', 'A used PCM may need cloning from the original.', 'Send the part number, and we confirm it for the VIN.'] },
 
-  mazda: { tool: 'MDARS and IDS', cta: 'Request Mazda Programming',
+  mazda: { tool: 'MDARS, MDARS2 or IDS', cta: 'Request Mazda Programming',
     needs: 'A Windows laptop with a supported interface, or a supported Autel tablet.',
     does: 'Program and set up the module with Mazda factory software, then check for codes.',
     jobs: [
@@ -264,16 +264,16 @@ export const makeFocus = {
     ],
     parts: ['Programmed and configured with Mazda factory software.', 'Not every used Mazda module can be matched to another car. Ask before you buy.', 'Send the part number, and we confirm it for the VIN.'] },
 
-  mitsubishi: { tool: 'MUT-III', cta: 'Request Mitsubishi Programming',
+  mitsubishi: { tool: 'MUT-III SE', cta: 'Request Mitsubishi Programming',
     needs: 'A Windows laptop with a supported interface, or a supported Autel tablet.',
-    does: 'Program or configure the module with MUT-III, then check for codes.',
+    does: 'Program or configure the module with MUT-III SE, then check for codes.',
     jobs: [
       j('New CVT installed', 'We programmed one in a Lancer.', '/knowledge/mitsubishi-lancer-new-transmission-programming.html'),
       j('ABS (ASC) unit replaced', 'Setup after the repair.', GUIDE.abs),
       cam('Front camera or radar'),
       failed,
     ],
-    parts: ['Programmed or configured to the car with MUT-III.', 'Not every used Mitsubishi module can be matched to another car. Ask before you buy.', 'Ask the supplier for the calibration data that belongs to a CVT.'] },
+    parts: ['Programmed or configured to the car with MUT-III SE.', 'Not every used Mitsubishi module can be matched to another car. Ask before you buy.', 'Ask the supplier for the calibration data that belongs to a CVT.'] },
 };
 
 /** "Factory software by make" on /remote.html: the way from a tool name to the right page. */
@@ -290,5 +290,5 @@ export const toolLinks = [
   { t: 'VW Group ODIS', links: mk('Volkswagen', 'Audi') },
   { t: 'Honda i-HDS', links: mk('Honda', 'Acura') },
   { t: 'Subaru SSM', links: mk('Subaru') },
-  { t: 'Mazda MDARS, Mitsubishi MUT-III', links: mk('Mazda', 'Mitsubishi') },
+  { t: 'Mazda MDARS, Mitsubishi MUT-III SE', links: mk('Mazda', 'Mitsubishi') },
 ];
