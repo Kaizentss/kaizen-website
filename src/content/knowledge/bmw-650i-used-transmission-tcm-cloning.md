@@ -7,6 +7,9 @@ date: 2026-12-24
 vehicle: 2013 BMW 650i
 module: Transmission control module (TCM)
 symptom: Used transmission needs to match the car
+replaced: Used transmission
+work: TCM cloning
+result: Shifts in and out of gear, no transmission codes
 makes:
   - bmw
 services:
@@ -17,7 +20,7 @@ photos:
   - bmw-650i-transmission-case | Transmission case from a BMW 650i on the shop floor
   - bmw-650i-cluster | BMW 650i instrument cluster in Park
 remoteOption: mailin
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 ## Customer concern

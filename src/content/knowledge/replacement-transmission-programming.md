@@ -1,9 +1,10 @@
 ---
-title: Replacement transmission: does it need programming?
-seoTitle: Does a Replacement Transmission Need Programming?
+title: Why won’t my replacement transmission shift? Programming explained
+seoTitle: Replacement Transmission Won’t Shift? Programming Help
 description: When a new, used or remanufactured transmission needs programming, why it shifts badly or sets codes after installation, and what to check first.
 type: guide
 date: 2026-12-24
+updated: 2026-12-28
 services:
   - local-oem-programming
   - module-coding-configuration
@@ -11,6 +12,7 @@ services:
 modules:
   - TCM
 remoteOption: program
+cta: Request Transmission Programming
 cases:
   - cadillac-escalade-used-transmission-programming
   - nissan-sentra-used-transmission-programming
@@ -32,6 +34,10 @@ On most modern vehicles, **yes**. The transmission control module has to match b
 | Remanufactured | Software, and sometimes new calibration data | Is the control module included, and is it blank? |
 | Used | Programming, or cloning of the original data | Can this module be programmed again for another vehicle? |
 
+## Can a used transmission be programmed?
+
+Often, yes. We programmed a used one in a [2020 Cadillac Escalade](/knowledge/cadillac-escalade-used-transmission-programming.html). On some vehicles the module cannot take a new VIN, and the original data is cloned instead, as on a [2013 BMW 650i](/knowledge/bmw-650i-used-transmission-tcm-cloning.html). **Keep the original module** until the job is done.
+
 ## Signs that programming is missing
 
 - Harsh, late or missing shifts right after installation
@@ -51,4 +57,11 @@ Programming will not fix any of these. If the vehicle still acts up after the so
 
 ## How Kaizen can help
 
-We confirm whether the control module can be used, then program or clone it for the vehicle. Have the VIN, the source of the transmission and the current codes ready.
+We confirm whether the control module can be used, then program or clone it for the vehicle. Most of this can be done [remotely, at any shop in the US](/remote.html).
+
+## What to have ready
+
+- Year, make, model and VIN
+- Where the transmission came from: new, used or remanufactured
+- The part number on the control module, and any calibration data that came with it
+- The codes stored now

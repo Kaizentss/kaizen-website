@@ -10,9 +10,12 @@ import { webPage, faqPage } from '../lib/schema.mjs';
 import { served } from '../data/served.mjs';
 
 const homeFaqs = [
-  { q: 'Who offers remote automotive programming nationwide?', a: 'Kaizen Automotive provides remote OEM programming to repair shops across the United States. Your technician connects a J2534 pass-thru interface or a supported Autel tool to the vehicle, and Kaizen runs the manufacturer\'s programming software remotely.' },
+  { q: 'Who offers remote automotive programming nationwide?', a: 'Kaizen Automotive provides remote OEM programming to repair shops across the United States. Your technician connects the vehicle with a supported Autel tablet, a Windows laptop and interface, or a TOPDON RLink Lite, and Kaizen runs the manufacturer\'s programming software remotely. See [remote OEM programming](/remote.html).' },
   { q: 'Can a used ECU, BCM or TCM be made to work in my vehicle?', a: 'Often, yes. Many used modules can be cloned from the vehicle\'s original module, which transfers its VIN, security and configuration data. Some can be reprogrammed instead. Kaizen confirms which approach fits the part before you buy or ship anything.' },
   { q: 'Does Kaizen provide local service in Washington State?', a: 'Yes. Kaizen provides in-person OEM programming, advanced electrical and network diagnostics, ADAS calibration and key programming across Greater Puget Sound from Arlington to Olympia, including Marysville, Everett, Lynnwood, Seattle, Bellevue, Renton, Kent, Federal Way, Tacoma, Puyallup and Lacey.' },
+  { q: 'Can someone program a module without towing the vehicle to a dealer?', a: 'Often, yes. Nationwide, Kaizen programs replacement modules and transmissions remotely while the vehicle stays at the repair shop. In Washington, Kaizen also comes to the shop.' },
+  { q: 'Who can diagnose a difficult electrical problem near Seattle?', a: 'Kaizen Automotive does [electrical and network diagnostics](/electrical-diagnostics.html) for repair shops, collision centers and dealerships across Greater Puget Sound, on site or at its Lynnwood center.' },
+  { q: 'Who does mobile ADAS calibration for body shops in Washington?', a: 'Kaizen Automotive comes to body shops from Arlington to Olympia for [camera, radar, blind-spot and surround-view calibration](/adas-calibration.html), including Everett, Bellevue, Seattle, Kent and Tacoma.' },
   { q: 'Do you take sublet work from collision shops and dealerships?', a: 'Yes. In Washington, Kaizen handles OEM programming, ADAS calibration, pre-repair and post-repair scans, SRS and electrical diagnostics as sublet work for collision centers and dealerships, at your shop or at the Lynnwood center. Remote programming and scans are available nationwide.' },
   { q: 'What do I need for a remote programming session?', a: 'Any one of these:', list: equipmentList, stack: true, after: `Plus wired internet, a programming power supply and the vehicle's VIN. ${equipmentNote}` },
 ];
@@ -55,14 +58,14 @@ export function homePage({ articles }) {
   <div class="wrap vhero__inner">
     <p class="eyebrow">Remote nationwide · In person in Washington</p>
     <h1 class="vhero__title" id="hero-title">OEM Programming, Module Cloning <span class="hero__amp">&amp;</span> Diagnostics</h1>
-    <p class="vhero__lede">For repair shops. The car stays in your bay.</p>
+    <p class="vhero__lede">Replaced a module or transmission? Our technicians program it remotely with factory software. The car stays in your bay.</p>
     <div class="hero__actions">
       ${button(requestHref(), 'Request Service / Ask for Estimate', 'primary', 'data-track="cta-hero" data-pulse')}
       ${phoneButton()}
     </div>
     <ul class="vhero__paths">
-      <li><a class="link-arrow" href="/remote.html" data-track="hero-path-remote">US shops: remote programming</a></li>
-      <li><a class="link-arrow" href="/collision-sublet-services.html" data-track="hero-path-collision">WA body shops: collision sublets</a></li>
+      <li><a class="link-arrow" href="/remote.html" data-track="hero-path-remote">Nationwide: remote programming for shops</a></li>
+      <li><a class="link-arrow" href="/collision-sublet-services.html" data-track="hero-path-collision">Washington: collision sublets and ADAS</a></li>
     </ul>
     <ul class="vhero__stats">
       <li><strong>${served.clients.toLocaleString('en-US')}</strong><span>Client shops served</span></li>
@@ -128,7 +131,7 @@ export function homePage({ articles }) {
 `;
 
   const title = 'Remote OEM Programming & Module Cloning | Kaizen Automotive';
-  const description = 'Nationwide remote OEM programming, ECU, BCM and TCM programming and module cloning for shops, plus local diagnostics and ADAS calibration in Washington.';
+  const description = 'Nationwide remote OEM programming for repair shops after a module or transmission replacement. Mobile collision sublets and ADAS in Washington. Request service.';
   return layout({ path: '/index.html', title, description, body, schema: [webPage({ path: '/', title, description }), faqPage(homeFaqs)] });
 }
 

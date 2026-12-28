@@ -1,5 +1,5 @@
-import { html } from '../lib/html.mjs';
-import { layout, breadcrumb, button, requestHref, faqList, url, photo, addrLink, phoneButton } from './layout.mjs';
+import { html, inline } from '../lib/html.mjs';
+import { layout, breadcrumb, button, requestHref, faqList, url, photo, addrLink, phoneButton, noVin, needTable, quickAnswers } from './layout.mjs';
 import { site } from '../data/site.mjs';
 import { collision as c, COLLISION_PATH } from '../data/collision.mjs';
 import { manifest, alt as photoAlt } from '../data/photos.mjs';
@@ -20,7 +20,7 @@ export const regionList = ({ notes = false } = {}) => html`<dl class="regions">$
 export function collisionPage({ articles = [] } = {}) {
   const path = COLLISION_PATH;
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Services', path: '/services.html' }, { name: c.navName, path }];
-  const cta = (where) => button(requestHref(c.requestType), 'Request Service / Ask for Estimate', 'primary', `data-track="cta-collision${where}" data-pulse`);
+  const cta = (where) => button(requestHref(c.requestType), c.cta, 'primary', `data-track="cta-collision${where}" data-pulse`);
   const body = html`
 <section class="vhero vhero--page">
   ${photo(c.hero, { cls: 'vhero__img', eager: true, label: c.navName })}
@@ -35,11 +35,24 @@ export function collisionPage({ articles = [] } = {}) {
 <div class="wrap svc cat">
   <ul class="chips chips--big cat__partners" aria-label="Who we work with">${c.partners.map((p) => html`<li>${p}</li>`)}</ul>
 
+  ${quickAnswers(c.quick, { track: 'collision', label: c.cta })}
+
   <h2 class="sr-only">What you can sublet</h2>
   <ul class="cat__items cat__items--4">${c.items.map((it) => {
     const inner = html`${photo(it.photo, { cls: 'cat__img', square: true, sizes: '(max-width: 900px) 50vw, 25vw' })}<span class="cat__text"><strong>${it.t}</strong><span>${it.d}</span></span>`;
     return html`<li class="cat__item">${it.link ? html`<a class="cat__link" href="${url(it.link)}">${inner}</a>` : html`<div class="cat__link">${inner}</div>`}</li>`;
   })}</ul>
+
+  <section class="svc__block" aria-labelledby="need-h">
+    <h2 class="h2" id="need-h">${c.need.title}</h2>
+    ${needTable(c.need)}
+    <p class="cat__note">${inline(c.need.note)}</p>
+  </section>
+
+  <section class="svc__block" aria-labelledby="ready-h">
+    <h2 class="h2" id="ready-h">Have ready</h2>
+    <ul class="chips chips--big">${c.ready.map((x) => html`<li>${x}</li>`)}</ul>
+  </section>
 
   <section class="svc__block" aria-labelledby="why-h">
     <h2 class="h2" id="why-h">${c.why.title}</h2>
@@ -70,6 +83,7 @@ export function collisionPage({ articles = [] } = {}) {
     <h2 class="h2" id="faq-h">Questions</h2>
     ${faqList(c.faqs, 'faq', { openFirst: false })}
     <div class="hero__actions cat__end">${cta('-bottom')}</div>
+    ${noVin()}
   </section>
 
   ${caseBlock(articles.filter((a) => a.collision), { title: 'Collision jobs we solved' })}

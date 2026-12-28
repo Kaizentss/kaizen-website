@@ -7,6 +7,9 @@ date: 2026-12-24
 vehicle: 2008 Hummer H3
 module: ABS control module
 symptom: VIN mismatch code after a used module
+replaced: ABS module (used)
+work: Module programming
+result: Module matches the vehicle
 makes:
   - hummer
 services:
@@ -15,7 +18,7 @@ services:
 photos:
   - hummer-h3-front | Red 2008 Hummer H3 in for ABS module programming
 remoteOption: program
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 ## Customer concern

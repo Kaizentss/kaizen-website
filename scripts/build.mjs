@@ -20,6 +20,7 @@ import { categories } from '../src/data/categories.mjs';
 import { categoryPage } from '../src/templates/category.mjs';
 import { collisionPage } from '../src/templates/collision.mjs';
 import { collision, COLLISION_PATH } from '../src/data/collision.mjs';
+import { gmPage, GM_HUB, gmDescription } from '../src/templates/gm.mjs';
 import { pricingPage } from '../src/templates/pricing.mjs';
 import { pricing, money, exclusive } from '../src/data/pricing.mjs';
 import { served } from '../src/data/served.mjs';
@@ -83,6 +84,7 @@ add('/index.html', homePage({ articles }), { priority: 1.0 });
 add('/services.html', servicesPage(), { priority: 0.9 });
 for (const c of categories) add(`/${c.slug}.html`, categoryPage(c, { articles }), { priority: 0.9 });
 add(COLLISION_PATH, collisionPage({ articles }), { priority: 0.9 });
+add(GM_HUB, gmPage({ articles }), { priority: 0.9 });
 add('/remote-pricing.html', pricingPage(), { priority: 0.9 });
 // Retired service pages: real 301s are in render.yaml (live) and redirects.txt.
 // Render serves a file that exists before it applies a redirect rule, so the
@@ -192,17 +194,19 @@ writeFileSync(join(out, 'llms.txt'), `# ${site.name}
 
 > ${site.legalName} is an automotive technology company providing nationwide remote OEM programming, ECU/ECM/PCM, BCM and TCM module programming, automotive module cloning, mail-in bench and board-level programming, failed module recovery and remote diagnostics for repair shops across the United States. In Washington State (${site.serviceArea.cities.join(', ')} and Greater Puget Sound) it also provides local OEM programming, advanced electrical and CAN bus diagnostics, ADAS calibration and key and immobilizer programming.
 
+Identity: ${site.identity} "${site.platformName}" is the same company's name on the Autel Remote Expert platform.
 Contact: ${site.phone.display} · ${site.email}
 Location: ${site.address.name}, ${site.address.street}, ${site.address.suite}, ${site.address.locality}, ${site.address.region} ${site.address.postalCode}. This is the only location; other Washington cities are areas served.
 Hours: ${site.hours.map((h) => `${h.label} ${h.text}`).join('; ')}
 Customers: professional repair shops, collision repair centers, dealerships and fleets.
 Track record: ${served.total.toLocaleString('en-US')} remote jobs completed for ${served.clients.toLocaleString('en-US')} client shops (Autel Remote Expert, ${served.from} to ${served.to}).
 Founder: ${site.founder.name}, ${site.founder.credentials.join(', ')}. Established ${site.foundingYear} in ${site.foundingCity}.
-Service model: remote sessions through the shop's Autel tablet, Windows laptop with a J2534, ENET OBD cable or OEM interface, or TOPDON RLink Lite (equipment verified case by case); mail-in bench work; in-person service in Washington State only. Kaizen is independent and not affiliated with any vehicle manufacturer.
+Service model: remote sessions through the shop's Autel tablet, Windows laptop with a J2534, ENET OBD cable or OEM interface, or TOPDON RLink Lite (equipment verified case by case); mail-in bench work; in-person service in Washington State only. Every remote session also needs wired internet and a programming power supply at the vehicle. Kaizen is independent and not affiliated with any vehicle manufacturer.
 
 ## Services
 ${categories.map((c) => `- [${c.title}](${site.url}/${c.slug}.html): ${c.lede}`).join('\n')}
 - [Collision sublet services in Washington](${site.url}${COLLISION_PATH}): ${collision.metaDescription}
+- [Remote GM SPS2 programming](${site.url}${GM_HUB}): ${gmDescription}
 - [Remote programming pricing](${site.url}/remote-pricing.html): Prices by make and model year.
 
 ## Remote programming prices (USD)

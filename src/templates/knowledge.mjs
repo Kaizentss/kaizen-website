@@ -1,5 +1,5 @@
 import { html, raw } from '../lib/html.mjs';
-import { layout, breadcrumb, verifyBox, url, makeLogo, button, requestHref, phoneButton, REVIEW } from './layout.mjs';
+import { layout, breadcrumb, verifyBox, url, makeLogo, button, requestHref, phoneButton, noVin, REVIEW } from './layout.mjs';
 import { COLLISION_PATH } from '../data/collision.mjs';
 import { bySlug } from '../data/services.mjs';
 import { makeBySlug } from '../data/makes.mjs';
@@ -28,9 +28,17 @@ export const caseBlock = (list, { title = 'Case studies', max = 6 } = {}) => (li
     ${articleList(list.slice(0, max))}
     <p class="more-link"><a class="link-arrow" href="/knowledge/">All case studies</a> <a class="link-arrow" href="${FINDER_PATH}">Find a fault code or symptom</a></p></section>` : '');
 
+/** Services that moved to the Remote page; older articles still list them. */
+const MERGED = new Set(['remote-oem-programming', 'remote-ecu-programming', 'remote-bcm-programming', 'remote-tcm-programming', 'j2534-remote-programming', 'autel-remote-expert', 'remote-diagnostics']);
+const REMOTE_LINK = { name: 'Remote OEM programming', href: '/remote.html', id: '/remote.html#service' };
+
+/** Request button of an article: what a shop with this problem would ask for. `cta` in the front matter wins. */
+const CTA = { remote: 'Request Remote Programming', program: 'Get Help With a Replacement Module', mailin: 'Request Module Cloning', adas: 'Schedule ADAS Calibration', site: 'Request Programming Help', keys: 'Request Diagnostics', hands: 'Request Electrical Diagnostics' };
+const articleCta = (a) => a.cta || (a.collision && a.remoteOption === 'hands' ? 'Request Collision Sublet Service' : CTA[a.remoteOption]) || 'Request Service / Ask for Estimate';
+
 /** Service links of a case study: the commercial page that matches how the job was done comes first. */
 const serviceLinks = (a) => [
-  ...(a.delivery === 'remote' ? [{ name: 'Remote OEM programming', href: '/remote.html', id: '/remote.html#service' }, { name: 'Remote programming prices', href: '/remote-pricing.html' }] : []),
+  ...(a.delivery === 'remote' || (a.services || []).some((s) => MERGED.has(s)) ? [REMOTE_LINK, { name: 'Remote programming prices', href: '/remote-pricing.html' }] : []),
   ...(a.collision ? [{ name: 'Collision sublet services', href: COLLISION_PATH, id: `${COLLISION_PATH}#service` }] : []),
   ...(a.services || []).map((s) => bySlug[s]).filter(Boolean).map((s) => ({ name: s.name, href: url(s.slug), id: `${url(s.slug)}#service` })),
 ];
@@ -132,7 +140,7 @@ export function finderPage(articles) {
   ${symptomGroups.map((g) => html`<h2 class="h2" id="${g.id}">${g.title}</h2>
   <div class="finder__scroll"><table class="finder__table"><thead><tr><th scope="col">Vehicle</th><th scope="col">Problem</th><th scope="col">Case study</th></tr></thead><tbody>${g.cases.map((s) => bySlugArticle[s]).map((a) => html`<tr><th scope="row">${a.vehicle}</th><td>${a.symptom}</td><td><a href="${a.path}">${a.title}</a></td></tr>`)}</tbody></table></div>
   <p class="more-link"><a class="link-arrow" href="${bySlugArticle[g.guide].path}">${bySlugArticle[g.guide].title}</a></p>`)}
-  <aside class="article__services"><p class="eyebrow">Have a vehicle like this?</p><p>Send the year, make, model, symptom and codes. <a href="/remote.html">Remote services</a> are nationwide and <a href="/mobile.html">hands-on service</a> is in Washington.</p><div class="hero__actions">${button(requestHref(), 'Request Service / Ask for Estimate', 'primary', 'data-track="cta-finder"')}${phoneButton()}</div></aside>
+  <aside class="article__services"><p class="eyebrow">Have a vehicle like this?</p><p>Send the year, make, model, symptom and codes. <a href="/remote.html">Remote services</a> are nationwide and <a href="/mobile.html">hands-on service</a> is in Washington.</p><div class="hero__actions">${button(requestHref(), 'Request Service / Ask for Estimate', 'primary', 'data-track="cta-finder"')}${phoneButton()}</div>${noVin()}</aside>
 </div></section>`;
   return layout({
     path, title, description, body, current: 'knowledge',
@@ -150,7 +158,8 @@ export function articlePage(a, articles = []) {
   const makeLinks = a.type === 'case-study' ? a.makes.filter((m) => makePages[m]) : [];
   const facts = [
     ['Vehicle', a.vehicle], ['Module', a.module], ['Complaint', a.symptom], ['Codes', a.codes],
-    ['Service', DELIVERY[a.delivery]], ['OEM software', a.software],
+    ['Part replaced', a.replaced], ['Service performed', a.work], ['Result', a.result],
+    ['Where', DELIVERY[a.delivery]], ['OEM software', a.software],
     ['Applies to', a.type === 'case-study' ? '' : (a.makes || []).map(makeName).join(', ')], ['Modules', (a.modules || []).join(', ')],
   ].filter(([, v]) => v);
 
@@ -162,6 +171,7 @@ export function articlePage(a, articles = []) {
     <h1 class="h1 h1--article">${a.title}</h1>
     <p class="lede">${a.description}</p>
     <p class="article__meta">By <a href="/about.html">Kaizen Automotive</a> · <time datetime="${a.date}">${fmtDate(a.date)}</time>${a.updated && a.updated !== a.date ? html` · Updated <time datetime="${a.updated}">${fmtDate(a.updated)}</time>` : ''}</p>
+    <p class="article__cta"><a class="link-arrow" href="${requestHref()}" data-track="cta-case-${a.slug}-top">${articleCta(a)}</a>${services[0] ? html` <a class="link-arrow" href="${services[0].href}">${services[0].name}</a>` : ''}</p>
   </div></header>
   <div class="wrap article__layout">
     <aside class="article__aside">
@@ -176,7 +186,7 @@ export function articlePage(a, articles = []) {
       ${related.length ? html`<h2 id="related">${a.type === 'case-study' ? 'Related guides' : 'Case studies'}</h2>${articleList(related)}` : ''}
       ${similar.length ? html`<h2 id="similar">Similar jobs</h2>${articleList(similar)}` : ''}
       <p class="more-link">${finderLink}</p>
-      ${services.length || makeLinks.length ? html`<aside class="article__services"><p class="eyebrow">Related services</p><ul>${services.map((s) => html`<li><a href="${s.href}">${s.name}</a></li>`)}${makeLinks.map((m) => html`<li><a href="${makeHref(m)}">${makeName(m)} programming and diagnostics</a></li>`)}</ul>${a.type === 'case-study' || a.remoteOption ? html`<div class="hero__actions">${button(requestHref(), 'Request Service / Ask for Estimate', 'primary', `data-track="cta-case-${a.slug}"`)}${phoneButton()}</div>` : ''}</aside>` : ''}
+      ${services.length || makeLinks.length ? html`<aside class="article__services"><p class="eyebrow">Related services</p><ul>${services.map((s) => html`<li><a href="${s.href}">${s.name}</a></li>`)}${makeLinks.map((m) => html`<li><a href="${makeHref(m)}">${makeName(m)} programming and diagnostics</a></li>`)}</ul><div class="hero__actions">${button(requestHref(), articleCta(a), 'primary', `data-track="cta-case-${a.slug}"`)}${phoneButton()}</div>${noVin()}</aside>` : ''}
     </div>
   </div>
 </article>`;

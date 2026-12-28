@@ -1,9 +1,10 @@
 ---
-title: Module replaced and now the vehicle won’t start
-seoTitle: No Start After Replacing an ECM, BCM or Cluster
+title: Why won’t my car start after a module replacement?
+seoTitle: Car Won’t Start After Replacing a BCM or PCM
 description: Why a vehicle may not crank or start after an ECM, PCM, BCM, cluster or fuse box is replaced, and when programming or an immobilizer setup is needed.
 type: guide
 date: 2026-12-24
+updated: 2026-12-28
 services:
   - key-programming
   - local-oem-programming
@@ -15,7 +16,9 @@ modules:
   - BCM
   - Immobilizer
 remoteOption: program
+cta: Get Help With a Replacement Module
 cases:
+  - hummer-h3t-bcm-replacement-programming
   - mercury-milan-pcm-replacement-programming
   - nissan-altima-ecm-replacement-programming
   - acura-rdx-fuse-box-immobilizer
@@ -35,6 +38,14 @@ The new part may be fine. On many vehicles the anti-theft system will not let th
 - Instrument cluster, on models where it holds the key security
 - Under-dash fuse box, on models with the immobilizer built in
 - Smart key, steering lock or immobilizer module
+
+## After a BCM replacement
+
+The body module often handles the keys, the start request and the anti-theft system. Without setup, the engine may not crank, and the keys or remotes may stop working. Cruise, lighting and tire pressure settings can be wrong too.
+
+## After a PCM or ECM replacement
+
+The engine may crank but not run, or start and stall. The new computer needs the right software and VIN, and has to be matched to the anti-theft system.
 
 ## Possible causes
 

@@ -9,6 +9,9 @@ delivery: in-person
 collision: yes
 module: Engine bay fuse box
 symptom: Multiple dash messages and engine codes
+replaced: 10-amp fuse
+work: Diagnosis, repair, scan
+result: Dash messages did not return
 makes:
   - ford
 services:
@@ -18,7 +21,7 @@ photos:
   - ford-f150-lot | White 2022 Ford F-150 in for electrical diagnosis after a collision
   - ford-f150-blown-fuse | 10-amp fuse removed from a Ford F-150, held in a hand
 remoteOption: hands
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 ## Customer concern
