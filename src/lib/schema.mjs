@@ -6,13 +6,16 @@
  * site.address is set. Until a customer-facing address is confirmed the
  * business is described as an Organization with areaServed.
  */
-import { site } from '../data/site.mjs';
+import { site, deliveryModes } from '../data/site.mjs';
 import { plain } from './html.mjs';
 
 const ORG_ID = `${site.url}/#organization`;
 const WEB_ID = `${site.url}/#website`;
 
 export const abs = (path) => (path.startsWith('http') ? path : site.url + path);
+
+/** The company, by id and by name, so a Service read on its own still names the one provider. */
+export const orgRef = () => ({ '@type': 'Organization', '@id': ORG_ID, name: site.name });
 
 const waAreas = () => [
   { '@type': 'State', name: 'Washington' },
@@ -38,6 +41,8 @@ export function organization() {
     '@id': ORG_ID,
     name: site.name,
     legalName: site.legalName,
+    alternateName: site.platformName,
+    disambiguatingDescription: site.identity,
     url: site.url + '/',
     logo: { '@type': 'ImageObject', url: abs('/assets/img/kaizen-mark-512.png'), width: 512, height: 512 },
     image: abs('/assets/img/og-default.png'),
@@ -61,6 +66,14 @@ export function organization() {
       'Automotive electrical diagnostics', 'CAN bus network diagnostics', 'ADAS calibration',
       'Key and immobilizer programming',
     ],
+  };
+  node.hasOfferCatalog = {
+    '@type': 'OfferCatalog',
+    name: `${site.name} services`,
+    itemListElement: deliveryModes.map((m) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: m.name, url: abs(m.href), areaServed: m.where === 'Nationwide' ? { '@type': 'Country', name: 'United States' } : { '@type': 'State', name: 'Washington' } },
+    })),
   };
   if (site.foundingYear) node.foundingDate = String(site.foundingYear);
   if (site.foundingCity) node.foundingLocation = { '@type': 'Place', name: site.foundingCity };
@@ -114,7 +127,7 @@ export function service(s) {
     serviceType: s.name,
     description: plain(s.lede),
     url: abs(`/${s.slug}.html`),
-    provider: { '@id': ORG_ID },
+    provider: orgRef(),
     areaServed: s.scope === 'national' ? { '@type': 'Country', name: 'United States' } : waAreas(),
     audience: { '@type': 'BusinessAudience', audienceType: s.audience.join(', ') },
   };

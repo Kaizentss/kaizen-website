@@ -4,11 +4,17 @@ seoTitle: Used ECU, BCM or TCM: Clone or Program?
 description: How to decide between cloning and programming when replacing an ECM, PCM, BCM or TCM, and why the condition of the replacement module matters most.
 type: guide
 date: 2026-12-16
+updated: 2026-12-28
+remoteOption: mailin
+cta: Ask About a Used Module
+cases:
+  - hummer-h3-used-abs-module-vin-mismatch
+  - saab-9-3-used-ecm-programming
+  - jaguar-x-type-used-ecm-not-compatible
+  - bmw-650i-used-transmission-tcm-cloning
 services:
   - module-cloning
-  - remote-ecu-programming
-  - remote-bcm-programming
-  - remote-tcm-programming
+  - module-coding-configuration
 modules:
   - ECM
   - PCM
@@ -45,6 +51,10 @@ Cloning needs two things:
 ## Check compatibility before buying a donor
 
 The cheapest time to avoid a problem is before the used module is bought. Compare the hardware part number on the original module's label with the donor, and send both to your programmer if you are unsure. Software part numbers can differ; hardware generally should not.
+
+## Can a used BCM be programmed?
+
+It depends on the make. Some body modules accept a new VIN and are set up like a new part. Others stay tied to their first vehicle, and the original data has to be cloned. Send both part numbers before you buy the used one.
 
 ## When neither works
 

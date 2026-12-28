@@ -9,6 +9,9 @@ delivery: remote
 software: Subaru Select Monitor
 module: ABS/VDC module
 symptom: New ABS module needs programming
+replaced: ABS/VDC module (new)
+work: Module programming
+result: No codes
 makes:
   - subaru
 services:
@@ -16,7 +19,7 @@ services:
 photos:
   - subaru-outback-no-codes | Subaru Select Monitor screen: no diagnostic code present
 remoteOption: remote
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 ## Customer concern

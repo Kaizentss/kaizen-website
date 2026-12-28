@@ -9,6 +9,9 @@ delivery: remote
 software: CONSULT
 module: Transmission control module (TCM)
 symptom: Missing transmission input speed reading
+replaced: TCM and remanufactured CVT
+work: TCM programming, calibration data
+result: Data writing completed
 makes:
   - infiniti
 services:
@@ -16,7 +19,7 @@ services:
 photos:
   - infiniti-qx50-data-written | INFINITI CONSULT screen: data writing completed successfully
 remoteOption: remote
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 ## Customer concern

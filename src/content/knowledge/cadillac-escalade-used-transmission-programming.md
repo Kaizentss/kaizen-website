@@ -7,6 +7,9 @@ date: 2026-12-24
 vehicle: 2020 Cadillac Escalade ESV
 module: Transmission control module (TCM)
 symptom: Used transmission needs programming
+replaced: Used transmission
+work: TCM programming
+result: Programming successful, no concerns
 makes:
   - cadillac
 services:
@@ -16,7 +19,7 @@ photos:
   - cadillac-escalade-side | Black 2020 Cadillac Escalade ESV in for transmission programming
   - cadillac-escalade-front | Front of a black 2020 Cadillac Escalade ESV
 remoteOption: program
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 ## Customer concern

@@ -1,7 +1,7 @@
 import { served } from './served.mjs';
 import { startingPrice } from './pricing.mjs';
 import { makes } from './makes.mjs';
-import { equipmentList, equipmentNote } from './site.mjs';
+import { site, equipmentList, equipmentNote, sessionNeeds } from './site.mjs';
 /**
  * The three service tabs (Roy 2026-12-19): Remote, Mobile, Mail-in.
  * Each renders one page via src/templates/category.mjs. Copy is Roy's own
@@ -14,16 +14,25 @@ export const categories = [
     slug: 'remote',
     name: 'Remote',
     navSum: 'Pre-scan, post-scan, programming and diagnostics, nationwide.',
-    title: 'Remote OEM programming and diagnostics',
-    metaTitle: 'Remote OEM Programming, Scans and Diagnostics | Kaizen Automotive',
-    metaDescription: 'Remote OEM programming for ECM, PCM, BCM, TCM and other modules, plus scans and diagnostics, for shops nationwide. Autel, J2534 or TOPDON RLink Lite.',
-    lede: 'Pre-scan, post-scan, programming and diagnostics. Remote, with OEM software.',
+    title: 'Remote OEM programming for repair shops nationwide',
+    metaTitle: 'Remote OEM Programming for Shops Nationwide | Kaizen Automotive',
+    metaDescription: 'Replaced a module or transmission? We program, code and set it up remotely with factory software. Autel, J2534 or TOPDON RLink Lite. Send the VIN to request.',
+    lede: 'Replaced a module or transmission? Our technicians program, code and set it up with factory software. The vehicle stays in your bay.',
+    cta: 'Request Remote Programming',
+    quick: [
+      ['Can Kaizen help?', 'A new, used or remanufactured module or transmission that needs programming, coding or a relearn.'],
+      ['Can it be done remotely?', 'Yes, for most programming and coding. We confirm your vehicle and module first.'],
+      ['Your shop needs', '[One supported setup](#kit-h), wired internet and a programming power supply.'],
+      ['Send us', 'The module, whether it is new or used, and the equipment you have.'],
+      ['We do', 'Program, code, configure and run the relearns the manufacturer calls for, then check for codes.'],
+    ],
     hero: 'ford-cluster-after-programming',
     // Owner-stated ranking (Roy 2026-12-19).
     badge: { stars: 5, logo: '/assets/img/autel-logo.svg', logoAlt: 'Autel', credit: 'Autel® and the Autel logo are trademarks of Autel Intelligent Technology Corp., Ltd. Remote Expert is an Autel platform. TOPDON and RLink are trademarks of their owner.', text: 'Highly ranked in the United States on Autel Remote Expert Platform as an independent company.' },
     // Autel Remote Expert profile, from Roy's screenshot 2026-12-20 (region, order counts, expert block left out).
     profile: {
-      name: 'Kaizen RemoteExpert',
+      name: site.platformName,
+      note: 'Kaizen RemoteExpert is Kaizen Automotive. Same company, same team.',
       // Roy 2026-12-20: only provider name + rating; emerald logo is the one on the platform.
       sections: [
         { h: 'Service provider', rows: [['Name', 'Kaizen Automotive'], ['Rating', '5.0/5.0', 5], ['Client shops served', served.clients.toLocaleString('en-US')], ['Remote jobs completed', served.total.toLocaleString('en-US')]] },
@@ -62,7 +71,9 @@ export const categories = [
         { or: 'Option 2', t: 'Windows laptop', d: 'With a J2534 device, an ENET OBD cable, or the OEM VCI.' },
         // Roy 2026-12-23: RLink Lite only, no other RLink models.
         { or: 'Option 3', t: 'TOPDON RLink Lite', d: 'Connected to the vehicle at your shop.' },
-        { t: 'Wired internet', d: 'USB-to-Ethernet adapter, plugged into your internet provider.' },
+        { or: 'Every session', t: 'Wired internet', d: 'USB-to-Ethernet adapter, plugged into your internet provider.' },
+        { or: 'Every session', t: 'Programming power supply', d: 'Holds the battery voltage steady. A trickle charger is not enough.' },
+        { or: 'Every session', t: 'VIN and module details', d: 'Part number, and whether it is new, used or remanufactured.' },
       ],
       limits: [
         { t: 'Not every combination works.', d: 'The vehicle, the module and your interface all have to be supported.' },
@@ -107,8 +118,12 @@ export const categories = [
       { q: 'Can you program modules remotely anywhere in the US?', a: 'Yes. We run remote sessions for repair shops anywhere in the United States, Monday to Friday, 5 am to 6 pm Pacific.' },
       { q: 'How many shops has Kaizen worked with remotely?', a: `${served.clients.toLocaleString('en-US')} client shops and ${served.total.toLocaleString('en-US')} completed remote jobs, from June 2022 to December 17, 2026, counted from our Autel Remote Expert orders.` },
       { q: 'When is remote programming not the right choice?', a: 'When the fault has not been found yet, when a calibration needs targets, when the module does not communicate, or when the vehicle or your equipment is not supported. In Washington we can [come to you](/mobile.html). For many used or failed modules, [mail-in](/mail-in.html) fits better.' },
-      { q: 'What does my shop need for a remote session?', a: 'Any one of these:', list: equipmentList, stack: true, after: `Plus a wired internet connection. ${equipmentNote}` },
+      { q: 'What does my shop need for a remote session?', a: 'Any one of these:', list: equipmentList, stack: true, after: `Plus ${sessionNeeds[0].t.toLowerCase()}, a programming power supply and the VIN. ${equipmentNote}` },
       { q: 'Can you program a replacement module without the vehicle leaving our shop?', a: 'Yes, when the make, the module and your equipment support it. Your technician installs the module and connects the vehicle, and we program it with OEM software. Used modules are different: some can be programmed, some need [module cloning](/module-cloning.html).' },
+      { q: 'Can you remotely program a replacement transmission or TCM?', a: 'Often, yes. A new, used or remanufactured transmission usually needs its control module programmed to the vehicle, and we do that with factory software through your equipment. See [when a replacement transmission needs programming](/knowledge/replacement-transmission-programming.html).' },
+      { q: 'Can you program a new PCM or configure a replacement BCM without a dealer visit?', a: 'Often, yes. We program the PCM or BCM, write the vehicle configuration and complete the security setup the manufacturer allows remotely. If it still will not start, see [no start after a module replacement](/knowledge/no-start-after-module-replacement.html).' },
+      { q: 'Can you help after module programming failed?', a: 'Often. If the module still responds we may be able to finish the job remotely. If it does not, it may need [bench recovery](/failed-module-recovery.html). It depends on the make, the module and its condition, so tell us what software was used and where it stopped.' },
+      { q: 'Can I use an Autel MaxiFlash?', a: 'Yes, as the interface for a supported Autel tablet with Remote Expert. The [device list](#kit-h) shows which MaxiFlash goes with each tablet. If you plan to use it with a laptop instead, tell us the exact model and we confirm it for the job.' },
       { q: 'Do you do remote J2534 programming?', a: 'Yes. With a J2534 pass-thru device and a Windows 10 or 11 laptop at the vehicle, we run the manufacturer\u2019s own software through your device. Tell us which device you have and we will confirm it for the job.' },
       { q: 'Do you support remote programming on the TOPDON RLink Lite?', a: 'Yes. Send the VIN, the module and tell us you have an RLink Lite. All equipment is verified case by case.' },
       { q: 'Can you program through an ENET OBD cable?', a: 'Yes, for BMW, MINI, Rolls-Royce and Tesla, with a Windows 10 or 11 laptop at the vehicle. Some BMW Group chassis need a BMW ICOM instead. All equipment is verified case by case.' },
@@ -117,7 +132,7 @@ export const categories = [
       { q: 'Which modules can you program remotely?', a: 'ECM and PCM, BCM, TCM, brake, steering, airbag, camera, radar and body modules, among others. It depends on the make, the model year and what the manufacturer allows, so send the VIN and the module and we will confirm.' },
       { q: 'Which makes do you support?', a: 'Domestic, Asian and European makes, with factory software for each. See [all of the makes we support](/manufacturers.html).' },
       { q: 'Can you program a 2026 Subaru Outback with Subaru SSM5?', a: 'Yes. Your shop needs a Windows laptop on site and one of these pass-thru devices: CarDAQ 3, CarDAQ 4, AEZ Flasher 3 or Snap-on Pass Thru 4. All equipment is verified case by case.' },
-      { q: 'Can I send the job through Autel Remote Expert?', a: 'Yes. Designate Kaizen as your expert with the designated order code dGv6bT (case-sensitive), then send the order from your tablet.' },
+      { q: 'Can I send the job through Autel Remote Expert?', a: 'Yes. On Autel Remote Expert we appear as Kaizen RemoteExpert, which is Kaizen Automotive, the same company. Designate us with the order code dGv6bT (case-sensitive), then send the order from your tablet.' },
       { q: 'Do you do pre-repair and post-repair scans for collision shops?', a: 'Yes. Full-vehicle pre-scans and post-scans, remote, with OEM software.' },
       { q: 'We are a collision shop in Washington. Can you come to us?', a: 'Yes. See our [collision sublet services](/collision-sublet-services.html).' },
       { q: 'Can this replace a trip to the dealer for programming?', a: 'For programming, coding and setup, often yes. The work is done at your shop with OEM software, so the vehicle stays in your bay.' },
@@ -130,10 +145,18 @@ export const categories = [
     navSum: 'On site across Washington, or at our Lynnwood center.',
     showAddress: true,
     // Roy 2026-12-23: Mobile leads with collision and dealer sublets ("#1 is collision").
-    title: 'Mobile collision and dealer sublets',
+    title: 'Mobile collision and dealer sublets in Washington',
     metaTitle: 'Mobile Collision & Dealer Sublet Services, WA | Kaizen Automotive',
-    metaDescription: 'Mobile sublet service in Washington for collision centers, dealerships and used-car reconditioning: ADAS, OEM programming, SRS, diagnostics and high-voltage shutoff.',
-    lede: 'We come to collision centers, dealerships and used-car lots across Washington.',
+    metaDescription: 'One visit for programming, ADAS calibration, scans and electrical faults. We come to collision centers and dealers from Everett to Tacoma. Request a sublet.',
+    lede: 'We come to collision centers, dealerships and used-car lots from Arlington to Olympia.',
+    cta: 'Request Collision Sublet Service',
+    quick: [
+      ['Can Kaizen help?', 'Programming, ADAS calibration, scans, SRS and electrical faults on vehicles at your shop or lot.'],
+      ['Can it be done remotely?', 'Programming and scans often can. Outside Washington, use [nationwide remote programming](/remote.html).'],
+      ['Your shop needs', 'The vehicle with its repairs finished, and a safe place to work. Some calibrations need a level floor and clear space.'],
+      ['Send us', 'The repair estimate or the list of replaced parts, and your shop location.'],
+      ['We do', 'Tell you what the vehicle needs, do the work with factory software and give you the reports.'],
+    ],
     hero: 'gmc-duramax-onsite',
     requestType: 'local-service',
     collision: true,
@@ -170,8 +193,24 @@ export const categories = [
     navSum: 'Ship the module. Cloning, VIN and mileage correction, recovery.',
     title: 'Mail-in module services',
     metaTitle: 'Mail-In Module Cloning & VIN Correction | Kaizen Automotive',
-    metaDescription: 'Ship your module to Kaizen: cloning, VIN correction, odometer mileage correction, flash recovery, engine-swap security and used module reset.',
+    metaDescription: 'Used, locked or failed module? Ship it to us for cloning, VIN correction, flash recovery or a used-module reset. Nationwide. Send the details before you ship.',
     lede: 'Ship the module to us. It comes back ready to install.',
+    cta: 'Request Mail-In Service',
+    endCta: true,
+    quick: [
+      ['Can Kaizen help?', 'A used module to match to the vehicle, or a failed one to recover.'],
+      ['Can it be done remotely?', 'This work is done on our bench. A module that still communicates may suit [remote programming](/remote.html).'],
+      ['Your shop needs', 'The module, and the original one too if it is being cloned.'],
+      ['Send us', 'The part numbers, and what happened to the module. Wait for our instructions before you ship.'],
+      ['We do', 'Confirm the job and the price, do the bench work, verify it and ship it back.'],
+    ],
+    service: { name: 'Mail-in module cloning, correction and recovery', scope: 'national', audience: ['Independent repair shops', 'Transmission specialists', 'Collision repair centers', 'Fleets'] },
+    faqs: [
+      { q: 'What do I do before I ship a module?', a: 'Send a request first, with the vehicle, the part numbers and the work you need. We confirm the job, the price and the shipping details, so nothing is shipped that we cannot help with.' },
+      { q: 'Can a used BCM, ECM or TCM be made to work in my vehicle?', a: 'Often. Some used modules can be cloned from the original, and some can be reset and programmed. See [clone it or program it](/knowledge/used-module-clone-or-program.html) before you buy the part.' },
+      { q: 'Do I need to send the original module?', a: 'For cloning, yes. The data comes from the original, so do not discard it, even if it has failed.' },
+      { q: 'Should I mail the module or have it programmed remotely?', a: 'A new module that communicates in the vehicle is usually a [remote programming](/remote.html) job. Used, locked or dead modules are more often bench work.' },
+    ],
     hero: 'dme-on-bench-mat',
     requestType: 'module-cloning',
     items: [

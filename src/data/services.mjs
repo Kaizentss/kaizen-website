@@ -14,19 +14,18 @@
  * Existing URLs (electrical-diagnostics, key-programming, module-cloning,
  * remote-diagnostics) are kept exactly.
  */
+import { equipmentList, equipmentNote, sessionNeeds } from './site.mjs';
 
+/** Remote sessions: the approved setups and needs from site.mjs, so every page says the same thing. */
 const REMOTE_REQUIREMENTS = [
-  { label: 'Pass-thru interface', detail: 'A J2534-compliant device, or a supported Autel VCI. Tell us the make and model of your interface and we will confirm it works for the job before the session.' },
-  { label: 'Windows laptop at the vehicle', detail: 'Windows 10 or 11, administrator access, current updates, sleep and screen lock disabled for the session.' },
-  { label: 'Stable internet', detail: 'Wired Ethernet is preferred. If only Wi-Fi is available, the laptop should have a strong, consistent signal at the vehicle.' },
-  { label: 'Battery support', detail: 'A programming power supply capable of holding steady system voltage for the full session. A trickle charger is not enough.' },
-  { label: 'Vehicle details', detail: 'Year, make, model and full VIN, plus the module being replaced or programmed and its part number if known.' },
+  { label: 'One supported setup', detail: `Any one of these: ${equipmentList.join('; ')}. ${equipmentNote}` },
+  ...sessionNeeds.map((n) => ({ label: n.t, detail: `${n.d.charAt(0).toUpperCase()}${n.d.slice(1)}.` })),
 ];
 
 const REMOTE_STEPS = [
   { t: 'Send the request', d: 'Submit the vehicle, VIN, module and the equipment you have. We review it against the manufacturer\'s requirements.' },
   { t: 'Confirm feasibility', d: 'We tell you whether the job can be done remotely, what it needs, and anything that could block it, such as part number compatibility or security access.' },
-  { t: 'Prepare the vehicle', d: 'Connect battery support and the pass-thru interface, open the remote session on the laptop, and keep the vehicle in the stated key and door state.' },
+  { t: 'Prepare the vehicle', d: 'Connect battery support and your tablet, or your laptop and interface, and keep the vehicle in your bay.' },
   { t: 'Programming session', d: 'We run the manufacturer software remotely, program or configure the module, and complete any required setup procedures.' },
   { t: 'Verify', d: 'We clear and rescan codes, confirm communication with related modules, and tell you about any follow-up relearns the vehicle needs.' },
 ];
@@ -35,13 +34,21 @@ export const services = [
   // ───────────────────────────── NATIONWIDE ─────────────────────────────
   {
     slug: 'module-cloning',
+    cta: 'Request Module Cloning',
+    quick: [
+      ['Can Kaizen help?', 'A used replacement the vehicle will not accept, or a failed original with data worth saving.'],
+      ['Can it be done remotely?', 'No. Both modules come to our bench by mail, or locally in Washington. A new module can often be [programmed remotely](/remote.html) instead.'],
+      ['Your shop needs', 'The original module and a matching replacement.'],
+      ['Send us', 'Both part numbers, before you buy the donor if you can.'],
+      ['We do', 'Move the VIN, security and configuration data to the replacement, and verify it.'],
+    ],
     scope: 'national',
     group: 'Module programming & cloning',
     name: 'Automotive Module Cloning',
     h1: 'Automotive Module Cloning',
     navTitle: 'Module Cloning',
     metaTitle: 'ECU, BCM & TCM Module Cloning | Mail-In & Local | Kaizen Automotive',
-    metaDescription: 'Clone ECM, PCM, BCM, TCM and other control modules to a replacement unit. Keeps VIN, immobilizer and configuration data. Mail-in nationwide and local in Washington.',
+    metaDescription: 'Used ECM, BCM or TCM the vehicle will not accept? Mail both modules. We move the VIN, security and configuration data to the replacement. Nationwide service.',
     eyebrow: 'Nationwide · Mail-in & local',
     lede: 'Transfer the data from your original control module into a replacement, so the vehicle accepts it as its own. VIN, security and configuration stay intact.',
     summary: 'Original module data transferred into a replacement unit.',
@@ -85,6 +92,14 @@ export const services = [
   },
   {
     slug: 'bench-programming',
+    cta: 'Request Bench Programming',
+    quick: [
+      ['Can Kaizen help?', 'A module that cannot be programmed on the vehicle.'],
+      ['Can it be done remotely?', 'No. The module comes to us by mail. If it still communicates, [remote programming](/remote.html) may be faster.'],
+      ['Your shop needs', 'The module, packed in anti-static material.'],
+      ['Send us', 'Vehicle details and the part numbers on the label.'],
+      ['We do', 'Program, clone or recover the module on the bench, then send it back.'],
+    ],
     scope: 'national',
     group: 'Module programming & cloning',
     name: 'Bench Programming',
@@ -128,6 +143,14 @@ export const services = [
   },
   {
     slug: 'board-level-programming',
+    cta: 'Request Board-Level Work',
+    quick: [
+      ['Can Kaizen help?', 'A module that is locked, dead or will not communicate.'],
+      ['Can it be done remotely?', 'No. The module comes to us by mail.'],
+      ['Your shop needs', 'The module, and its history before it failed.'],
+      ['Send us', 'Vehicle details and clear photos of the label.'],
+      ['We do', 'Assess it first, then read or restore the data on the board where that is possible.'],
+    ],
     scope: 'national',
     group: 'Module programming & cloning',
     name: 'Board-Level Module Programming',
@@ -171,12 +194,20 @@ export const services = [
   },
   {
     slug: 'failed-module-recovery',
+    cta: 'Get Help With Failed Programming',
+    quick: [
+      ['Can Kaizen help?', 'A module that stopped responding, or came back wrong, after a programming attempt.'],
+      ['Can it be done remotely?', 'Sometimes, if the module still responds. If not, it comes to us by mail.'],
+      ['Your shop needs', 'For remote work, a [supported setup](/remote.html#kit-h). For mail-in, the module.'],
+      ['Send us', 'The software used, and where the programming stopped.'],
+      ['We do', 'Tell you which route fits, then recover the module or correct its software where possible.'],
+    ],
     scope: 'national',
     group: 'Module programming & cloning',
     name: 'Failed Module Recovery & Flash Correction',
     h1: 'Failed Module Recovery & Flash Correction',
     metaTitle: 'Failed ECU Flash Recovery & Module Recovery | Kaizen Automotive',
-    metaDescription: 'Recovery for modules left unresponsive by an interrupted or failed flash, and correction of wrong or mismatched software. Remote, bench and board-level options.',
+    metaDescription: 'Module dead or wrong after a failed flash? Stop and send us the details. We tell you if it can be recovered remotely, on the bench or at board level.',
     eyebrow: 'Nationwide · Remote & mail-in',
     lede: 'When a programming attempt fails, a module can stop communicating or end up with the wrong software. We recover the module and correct the software, remotely where possible and on the bench when not.',
     summary: 'Recovery after failed flashes, and correction of wrong software.',
@@ -213,12 +244,20 @@ export const services = [
   },
   {
     slug: 'module-coding-configuration',
+    cta: 'Request Remote Coding',
+    quick: [
+      ['Can Kaizen help?', 'A replacement module that is fitted but does not match the vehicle.'],
+      ['Can it be done remotely?', 'Often, yes, for shops anywhere in the US.'],
+      ['Your shop needs', 'An Autel tablet, a Windows laptop with an interface, or a TOPDON RLink Lite. [See setups](/remote.html#kit-h).'],
+      ['Send us', 'The module, and whether it is new, used or remanufactured.'],
+      ['We do', 'Code and configure the module with factory software, then check for codes.'],
+    ],
     scope: 'national',
     group: 'Module programming & cloning',
     name: 'Module Coding & Configuration',
     h1: 'Module Coding & Configuration',
-    metaTitle: 'Automotive Module Coding & Configuration | Kaizen Automotive',
-    metaDescription: 'Remote module coding and configuration: vehicle option data, variant coding and setup after module replacement, using manufacturer software.',
+    metaTitle: 'Remote Module Coding & Configuration | Kaizen Automotive',
+    metaDescription: 'Replaced a module and features or warning lights are wrong? We code and configure it to the vehicle remotely, with factory software. For US repair shops.',
     eyebrow: 'Nationwide · Remote',
     lede: 'Setting a module up for the exact vehicle it is installed in: the options, equipment and variant data that tell it how the vehicle is built.',
     summary: 'Vehicle option and variant data after module replacement.',
@@ -249,19 +288,28 @@ export const services = [
   // ───────────────────────────── WASHINGTON ─────────────────────────────
   {
     slug: 'local-oem-programming',
+    remoteBand: true, // nationwide remote option right under the hero (Roy 2026-12-28)
+    cta: 'Request Mobile Programming',
+    quick: [
+      ['Can Kaizen help?', 'A module, transmission or headlight was replaced, or an update is due.'],
+      ['Can it be done remotely?', 'Often, yes. See [nationwide remote programming](/remote.html).'],
+      ['Your shop needs', 'For a visit, only the vehicle and a safe place to work. We bring the equipment.'],
+      ['Send us', 'The work needed, the replaced part and your shop location.'],
+      ['We do', 'Program, code and set up the module with factory software, then check for codes.'],
+    ],
     scope: 'wa',
     collision: true, // links to /collision-sublet-services.html
     group: 'Washington services',
     name: 'Local OEM Programming',
     h1: 'OEM Programming in Washington State',
     metaTitle: 'Mobile OEM Programming, Seattle & Puget Sound | Kaizen Automotive',
-    metaDescription: 'Mobile OEM module programming for collision centers, dealerships and repair shops across Seattle, Bellevue, Everett, Tacoma and Greater Puget Sound.',
+    metaDescription: 'We come to your shop from Everett to Tacoma and program replaced modules with factory software. Outside Washington? Ask for nationwide remote programming.',
     eyebrow: 'Washington · Local',
     lede: 'Manufacturer-software programming in person for shops, collision centers and vehicle owners across Greater Puget Sound.',
     summary: 'In-person OEM programming across Greater Puget Sound.',
     overview: [
       'Some jobs are better done in person: vehicles that also need hands-on diagnosis, shops without a pass-thru setup, security procedures, or programming tied to other repairs. For Washington customers, Kaizen provides OEM programming locally with our own equipment.',
-      'If your shop has its own interface and a stable connection, [remote OEM programming](/remote.html) is also available and is often faster to schedule.',
+      'If your shop has a supported setup, [remote OEM programming](/remote.html) is also available, anywhere in the US.',
     ],
     audience: ['Collision repair facilities', 'Dealerships needing other-brand programming', 'Multi-location repair groups', 'Independent shops in Greater Puget Sound', 'Fleet operators', 'Vehicle owners'],
     problems: [
@@ -292,6 +340,14 @@ export const services = [
   },
   {
     slug: 'electrical-diagnostics',
+    cta: 'Request Electrical Diagnostics',
+    quick: [
+      ['Can Kaizen help?', 'No-starts, battery draws, intermittent faults, and electrical problems after an accident or repair.'],
+      ['Can it be done remotely?', 'Testing is done in person in Washington. Shops elsewhere can get [remote support](/remote.html).'],
+      ['Your shop needs', 'The vehicle, and any parts that were removed.'],
+      ['Send us', 'The symptoms, the codes and what has been replaced or tested.'],
+      ['We do', 'Test until the cause is proven, then report the repair it needs.'],
+    ],
     scope: 'wa',
     collision: true, // links to /collision-sublet-services.html
     group: 'Washington services',
@@ -299,7 +355,7 @@ export const services = [
     h1: 'Advanced Automotive Electrical Diagnostics',
     navTitle: 'Electrical Diagnostics',
     metaTitle: 'Advanced Electrical Diagnostics | Seattle Area | Kaizen',
-    metaDescription: 'Mobile electrical diagnostics for body shops, dealers and repair shops in Everett, Seattle, Bellevue, Kent and Tacoma: no-start, battery draw and wiring faults.',
+    metaDescription: 'No-start, battery draw or warning lights after an accident? Mobile electrical diagnostics for shops in Everett, Seattle, Bellevue, Kent and Tacoma. Request a visit.',
     eyebrow: 'Washington · Local · Remote support nationwide',
     lede: 'No-starts, parasitic draws, intermittent faults and wiring problems traced to a confirmed cause with OEM scan tools, manufacturer wiring diagrams and proper test equipment.',
     summary: 'No-starts, draws, wiring and intermittent faults, traced to the cause.',
@@ -334,6 +390,7 @@ export const services = [
       { q: 'Do you offer mobile electrical diagnostics in Everett, Bellevue, Kent and Tacoma?', a: 'Yes. We come to collision centers, dealerships and repair shops in all four, and across Greater Puget Sound from Arlington to Olympia. Our one location is in Lynnwood.' },
       { q: 'What causes a parasitic battery draw?', a: 'A module or circuit that keeps drawing current after the vehicle is shut off. Common causes include modules that will not go to sleep, aftermarket accessories, stuck relays and water intrusion. Finding it takes current measurement and patience, not guesswork.' },
       { q: 'Why is my security light on and the car will not start?', a: 'The immobilizer is not recognizing the key, or the modules involved in authorizing the start are not communicating. It can be a key, a module, wiring or software problem. See also [key and immobilizer programming](/key-programming.html).' },
+      { q: 'Can you find electrical problems after an accident or a repair?', a: 'Yes. Blown fuses, damaged wiring, loose connectors and modules left unprogrammed are common after collision work. See an [F-150 with several warnings](/knowledge/ford-f-150-multiple-warnings-after-collision.html) and why [all the warning lights can come on](/knowledge/warning-lights-on-after-accident.html).' },
       { q: 'Do you work on hybrids and EVs?', a: 'Yes, for low-voltage electrical and network diagnostics, following the manufacturer\'s safety procedures.' },
     ],
     related: ['can-bus-network-diagnostics', 'key-programming', 'pre-post-repair-scanning'],
@@ -342,13 +399,21 @@ export const services = [
   },
   {
     slug: 'can-bus-network-diagnostics',
+    cta: 'Request Network Diagnostics',
+    quick: [
+      ['Can Kaizen help?', 'Lost communication, U-codes, or a scan tool that cannot connect.'],
+      ['Can it be done remotely?', 'Finding the fault is done in person in Washington. Shops elsewhere can get [remote support](/remote.html).'],
+      ['Your shop needs', 'The vehicle, with recently disturbed connectors within reach.'],
+      ['Send us', 'The full code list, and any collision, water or repair history.'],
+      ['We do', 'Find the module, connector or wiring at fault, and program a replacement if one is needed.'],
+    ],
     scope: 'wa',
     collision: true, // links to /collision-sublet-services.html
     group: 'Washington services',
     name: 'CAN Bus & Network Diagnostics',
     h1: 'CAN Bus & Vehicle Network Diagnostics',
     metaTitle: 'CAN Bus & Network Diagnostics in Washington | Kaizen',
-    metaDescription: 'Lost communication and U-codes after a collision or repair, diagnosed at the network level. Mobile CAN bus diagnostics in Puget Sound, remote support nationwide.',
+    metaDescription: 'U-codes, lost communication or a scan tool that will not connect? We come to shops across Puget Sound and find the module or wiring at fault. Request a visit.',
     eyebrow: 'Washington · Local · Remote support nationwide',
     lede: 'Lost-communication codes, modules dropping offline and network faults diagnosed at the network level, not by swapping modules.',
     summary: 'U-codes and communication faults diagnosed at the network level.',
@@ -380,6 +445,7 @@ export const services = [
       { q: 'What is a U-code?', a: 'A U-code is a network communication trouble code. It means a module lost communication with another module, or received invalid data. The module that set the code is often not the one at fault.' },
       { q: 'Can you find a communication fault after a collision repair?', a: 'Yes. Harness damage, unplugged connectors and unprogrammed replacement modules are common after a collision. We come to the body shop and find the cause.' },
       { q: 'Do you come to shops in Everett, Bellevue, Kent and Tacoma for communication faults?', a: 'Yes. All four are in our mobile service area, from Arlington to Olympia. Send the VIN and the code list when you request service.' },
+      { q: 'Why does my scan tool say no communication?', a: 'The tool, the diagnostic port, a fuse, the network or one module can be the reason. See [what no communication means](/knowledge/scan-tool-no-communication.html).' },
       { q: 'What is CAN bus?', a: 'Controller Area Network is the main communication network modules use to share information in most modern vehicles.' },
     ],
     related: ['electrical-diagnostics', 'pre-post-repair-scanning', 'local-oem-programming'],
@@ -388,18 +454,26 @@ export const services = [
   },
   {
     slug: 'adas-calibration',
+    cta: 'Schedule ADAS Calibration',
+    quick: [
+      ['Can Kaizen help?', 'A camera, radar, blind-spot or surround-view system after glass, bumper, structural or alignment work.'],
+      ['Can it be done remotely?', 'Calibrations that need targets are done in person in Washington. [Module programming](/remote.html) is available nationwide.'],
+      ['Your shop needs', 'A level floor and clear space, or a drop-off at our Lynnwood center.'],
+      ['Send us', 'The repair estimate, your shop location and when the vehicle will be ready.'],
+      ['We do', 'Scan, program if needed, calibrate, scan again and give you the paperwork.'],
+    ],
     scope: 'wa',
     page: 'adas', // own layout: src/templates/adas.mjs (mobile sublets for body shops, Roy 2026-12-23)
     group: 'Washington services',
     name: 'ADAS Calibration',
-    h1: 'Mobile ADAS calibration for body shops',
-    metaTitle: 'Mobile ADAS Calibration for Body Shops, Seattle Area | Kaizen',
-    metaDescription: 'Sublet ADAS calibration for body shops and dealers from Everett and Seattle to Tacoma: front camera, radar, blind-spot and surround view. Mobile or in Lynnwood, WA.',
+    h1: 'Mobile ADAS calibration for body shops in Washington',
+    metaTitle: 'Mobile ADAS Calibration: Everett, Bellevue, Seattle | Kaizen',
+    metaDescription: 'Mobile ADAS calibration for body shops in Everett, Bellevue, Seattle, Kent and Tacoma. Camera, radar, blind spot and surround view, with paperwork. Schedule yours.',
     eyebrow: 'Washington · Local',
     lede: 'Camera and radar calibrations after windshield replacement, collision repair, alignment or suspension work, following the manufacturer\'s procedure for each vehicle.',
     summary: 'Static, dynamic, camera and radar calibrations.',
     pageLede: 'Sublet your camera and radar calibrations. We come to your shop, or you bring the vehicle to our Lynnwood center.',
-    partners: ['Collision repair centers', 'Dealership body shops', 'Glass shops', 'Used-car reconditioning'],
+    partners: ['Collision repair centers', 'Dealerships and their body shops', 'Glass companies', 'Independent repair shops', 'Used-car reconditioning'],
     /** Keep a multiple of 4 (full rows). `offer` is the plain name used in structured data. */
     systems: [
       { t: 'Front camera', offer: 'Front camera calibration', d: 'After windshield replacement or front-end work.', photo: 'adas-camera-mounted' },
@@ -413,6 +487,25 @@ export const services = [
       text: 'Scan reports and calibration results for your repair order and estimate.',
       photos: ['proof-piwis-front-radar-calibrated', 'proof-piwis-rear-radar-calibrated', 'proof-techstream-beam-axis-complete', 'proof-piwis-acc-calibrated'],
     },
+    /** When calibration is needed and when the part needs programming first. General: the OEM repair information for the VIN decides. */
+    need: {
+      title: 'When calibration and programming are needed',
+      head: ['System', 'Calibration is often needed after', 'Programming may be needed first'],
+      rows: [
+        ['Front camera', 'Windshield, camera or bracket replaced, or front structural work', 'When the camera is replaced'],
+        ['Front radar', 'Bumper, grille, radar or bracket removed or replaced', 'When the radar is replaced'],
+        ['Blind-spot radar', 'Rear bumper, quarter panel, sensor or bracket work', 'When the sensor is replaced'],
+        ['Surround-view cameras', 'Mirror, grille, door or tailgate work', 'When a camera or its module is replaced'],
+        ['Steering angle sensor', 'Alignment, steering or suspension work', 'When the steering module is replaced'],
+      ],
+      note: 'The manufacturer\'s repair information for the VIN decides. Send the VIN and the estimate, and we tell you what the vehicle needs. For the modules, see [programming after a collision repair](/collision-sublet-services.html#need-h).',
+    },
+    where: [
+      { t: 'We come to you', items: ['Your floor is level, with clear space around the vehicle', 'Lighting can be controlled for camera targets', 'The sensor is on and mounted properly. Some radars are calibrated with the bumper off'] },
+      { t: 'Bring it to Lynnwood', items: ['Your shop does not have the space or a level floor', 'The vehicle also needs longer diagnosis', 'You would rather drop it off'] },
+    ],
+    ready: ['VIN and repair estimate', 'Sensors installed and mounted properly', 'Glass and structural work finished', 'Alignment done, if the repair calls for it', 'Tire pressures set and cargo removed', 'Battery charged', 'Any scan report you have'],
+    areaText: 'We calibrate at collision centers, dealerships, glass companies and repair shops in Everett, Bellevue, Seattle, Kent, Tacoma and Lynnwood, and across Greater Puget Sound.',
     overview: [
       'Advanced driver-assistance systems such as lane keeping, adaptive cruise, automatic emergency braking and blind spot monitoring rely on cameras and radar sensors aimed precisely. After a windshield replacement, a collision repair, a wheel alignment or suspension work, those sensors often need to be recalibrated.',
       'Manufacturers specify one of two methods, or both, depending on the system.',
@@ -444,8 +537,12 @@ export const services = [
     ],
     faqs: [
       { q: 'Can a body shop sublet ADAS calibration to you?', a: 'Yes. We calibrate for collision centers, dealerships and glass shops, at your shop where the space allows or at our Lynnwood center.' },
-      { q: 'Do you offer mobile ADAS calibration in Seattle, Everett and Tacoma?', a: 'Yes. We are mobile from Arlington to Olympia, including Everett, Seattle, Bellevue, Kent and Tacoma. Our one location is in Lynnwood.' },
+      { q: 'Do you offer mobile ADAS calibration in Everett, Bellevue, Seattle, Kent and Tacoma?', a: 'Yes. We come to collision centers, dealerships, glass companies and repair shops in all five, and across Greater Puget Sound from Arlington to Olympia. Our one location is in Lynnwood.' },
       { q: 'Can you do the calibration, programming and scans together?', a: 'Often, yes. Send the VIN and the repair estimate, and we will tell you what the vehicle needs and what can be done together. See [collision sublet services](/collision-sublet-services.html).' },
+      { q: 'Does a replaced radar or camera need programming before calibration?', a: 'Often, yes. A new radar, camera or blind-spot sensor may need software and coding before it will calibrate. We can do both. See [blind spot warnings after a bumper replacement](/knowledge/blind-spot-warning-after-bumper-replacement.html).' },
+      { q: 'Can ADAS calibration be done remotely?', a: 'Calibrations that need targets are done in person, in Washington. If your shop has the targets but your scan tool lacks the function, we can help start the calibration [remotely](/remote.html).' },
+      { q: 'Does the bumper have to be on for a radar calibration?', a: 'Not always. Some radars are calibrated with the bumper off. What matters is that the sensor is on and mounted properly. Ask us before you refit the bumper.' },
+      { q: 'What paperwork do we get?', a: 'Scan reports and the calibration result, for your repair order and estimate.' },
       { q: 'What is the difference between static and dynamic calibration?', a: 'Static calibration uses targets with the vehicle stationary. Dynamic calibration is done by driving the vehicle under specified conditions. Some vehicles require both.' },
       { q: 'Do I need ADAS calibration after a windshield replacement?', a: 'If the vehicle has a forward-facing camera mounted on the windshield, the manufacturer almost always requires calibration after replacement.' },
       { q: 'Does an alignment affect ADAS?', a: 'Yes. Many manufacturers require camera or radar calibration after an alignment, because the sensors are aimed relative to the vehicle\'s thrust line.' },
@@ -457,6 +554,14 @@ export const services = [
   },
   {
     slug: 'key-programming',
+    cta: 'Request Key Service',
+    quick: [
+      ['Can Kaizen help?', 'A spare key, all keys lost, or an immobilizer setup after a module was replaced.'],
+      ['Can it be done remotely?', 'No. Key service is in Washington only.'],
+      ['You need', 'Title or registration, matching photo ID, and every key you have.'],
+      ['Send us', 'Year, make, model and how many keys still work.'],
+      ['We do', 'Program and test the keys, and confirm the vehicle starts.'],
+    ],
     scope: 'wa',
     group: 'Washington services',
     name: 'Key & Immobilizer Programming',
@@ -503,13 +608,21 @@ export const services = [
   },
   {
     slug: 'pre-post-repair-scanning',
+    cta: 'Request a Pre-Scan or Post-Scan',
+    quick: [
+      ['Can Kaizen help?', 'A scan before the estimate, after the repair, or both.'],
+      ['Can it be done remotely?', 'Yes, nationwide, with a [supported setup](/remote.html#kit-h). In Washington we also come to you.'],
+      ['Your shop needs', 'A charged battery, and every module plugged in for the post-scan.'],
+      ['Send us', 'The repair estimate, and where the vehicle is.'],
+      ['We do', 'Scan every module that responds, and give you the report for the repair order.'],
+    ],
     scope: 'wa',
     collision: true, // links to /collision-sublet-services.html
     group: 'Washington services',
     name: 'Pre- & Post-Repair Scanning',
     h1: 'Pre-Repair & Post-Repair Scanning',
     metaTitle: 'Pre- & Post-Repair Scans for Collision Shops, WA | Kaizen',
-    metaDescription: 'Documented pre-repair and post-repair scans with factory software for collision shops and dealerships across Greater Puget Sound. Mobile or remote.',
+    metaDescription: 'Pre-repair and post-repair scan reports for your repair order, with factory software. We come to collision shops across Puget Sound, or scan remotely nationwide.',
     eyebrow: 'Washington · Local',
     lede: 'Documented scans before and after repairs, so existing faults are recorded and every system is confirmed working before the vehicle goes back to its owner.',
     summary: 'Documented scans before and after collision repairs.',
@@ -535,8 +648,10 @@ export const services = [
     faqs: [
       { q: 'Why are pre- and post-repair scans required?', a: 'Modern vehicles can store faults with no warning light. Scans document the vehicle\'s condition and confirm the repair is complete, which many manufacturers require after collision repair.' },
       { q: 'Do you scan vehicles at body shops in Everett, Bellevue, Kent and Tacoma?', a: 'Yes. We come to the shop, from Arlington to Olympia. One visit can often include the [ADAS calibration](/adas-calibration.html) and [programming](/local-oem-programming.html) too.' },
+      { q: 'What does the shop need to have ready?', a: 'A charged battery and the VIN. For the post-scan, every module plugged in, the repairs finished and the dash warnings noted.' },
+      { q: 'What happens if the post-scan finds a fault?', a: 'We tell you what is still open. We can [diagnose it](/electrical-diagnostics.html), [program a module](/local-oem-programming.html) or [calibrate a sensor](/adas-calibration.html) if that is what it needs.' },
       { q: 'Can we attach the scan report to the repair order?', a: 'Yes. You get the scan reports for your repair order and estimate.' },
-      { q: 'Can you scan the vehicle without coming to the shop?', a: 'Yes, if you have a supported Autel tablet, or a Windows laptop with a vehicle interface. See [remote services](/remote.html).' },
+      { q: 'Can you scan the vehicle without coming to the shop?', a: 'Yes, with a supported setup at your shop. See [what you need for a remote session](/remote.html#kit-h). We confirm the equipment for the vehicle first.' },
     ],
     receiptsTitle: 'The scan report: factory software',
     receipts: [

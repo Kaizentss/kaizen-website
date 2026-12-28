@@ -4,6 +4,7 @@ seoTitle: Failed ECU Flash: Causes and Recovery Steps
 description: The common causes of failed ECU and module flashes, what a "bricked" module actually means, and the steps that give the best chance of recovery.
 type: guide
 date: 2026-12-16
+cta: Request Module Recovery
 services:
   - failed-module-recovery
   - j2534-remote-programming

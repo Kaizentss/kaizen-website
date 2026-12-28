@@ -10,6 +10,9 @@ collision: yes
 module: Steering angle sensor and 12-volt battery
 symptom: Lost communication codes
 codes: U0126, U0122, U0131
+replaced: Battery and steering angle sensor
+work: Network diagnosis, sensor calibration
+result: Codes gone, EyeSight works
 makes:
   - subaru
 services:
@@ -17,7 +20,7 @@ services:
   - electrical-diagnostics
   - adas-calibration
 remoteOption: hands
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 ## Customer concern

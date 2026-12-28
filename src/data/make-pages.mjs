@@ -58,11 +58,11 @@ const D = '2026-12-24';
 
 export const makePages = {
   bmw: {
-    updated: '2026-12-24',
+    updated: "2026-12-28",
     metaTitle: 'Remote BMW ISTA Programming, Coding & DME Cloning | Kaizen',
-    metaDescription: 'BMW programming and coding with ISTA, DME and FEM/BDC cloning, board-level work and ADAS calibration. Remote nationwide, mobile in Washington, mail-in.',
-    h1: 'BMW ISTA programming, coding and module cloning',
-    lede: 'ISTA programming and coding, DME and FEM work on the bench, and BMW calibrations.',
+    metaDescription: "Remote BMW programming and coding with ISTA for repair shops nationwide: DME, EGS, FEM, BDC and headlight modules. DME and FEM cloning by mail.",
+    h1: "Remote BMW programming and coding with ISTA",
+    lede: "DME, EGS, FEM, BDC and headlight modules programmed and coded to the car. Cloning on our bench.",
     overview: [
       'Kaizen programs, codes and initializes BMW control units with BMW\'s own ISTA software, the same diagnosis and programming platform BMW dealers use. Most jobs start with a full vehicle test and the vehicle order (FA), so the replacement unit is programmed and coded to the car it is going into.',
       'For independent shops, that means a replacement DME, EGS, FEM or BDC can be programmed without sending the car to a dealer. For collision repair facilities, Kaizen handles the pre-repair and post-repair scans and, in Washington, the camera and radar calibrations BMW requires after windshield, bumper and structural work.',
@@ -93,7 +93,7 @@ export const makePages = {
       ['Headlight modules', 'LED and adaptive headlight driver modules'],
     ],
     requirements: [
-      'BMW programming runs from a Windows laptop with ISTA. F- and G-series vehicles connect through an ENET OBD cable or BMW ICOM interface; older chassis need the ICOM.',
+      'BMW programming runs from a Windows laptop with ISTA, or a supported Autel tablet for the models it covers. F- and G-series vehicles connect through an ENET OBD cable or BMW ICOM interface; older chassis need the ICOM.',
       'A programming power supply is required. BMW sessions often run long and the battery voltage must stay steady for the whole flash.',
       'A replacement DME must match the vehicle\'s ISN with the CAS, FEM or BDC. A used DME usually needs cloning or an ISN transfer before it will start the engine.',
       'Coding uses the vehicle order (FA). Retrofits and changed equipment have to be added to the FA before coding.',
@@ -165,11 +165,11 @@ export const makePages = {
   },
 
   toyota: {
-    updated: '2026-12-24',
-    metaTitle: 'Remote Toyota Techstream & GTS+ Programming, ADAS | Kaizen',
-    metaDescription: 'Toyota ECU programming, calibration updates and Toyota Safety Sense calibrations with Techstream and GTS+, plus module cloning. Remote nationwide, mobile in WA.',
-    h1: 'Toyota Techstream programming, calibration and diagnostics',
-    lede: 'Techstream and GTS+ programming, Toyota Safety Sense calibrations and diagnostics.',
+    updated: "2026-12-28",
+    metaTitle: "Remote Toyota ECU Programming with Techstream & GTS+ | Kaizen",
+    metaDescription: "Remote Toyota ECU programming and calibration updates with Techstream and GTS+ for repair shops nationwide. ADAS calibration in person in Washington.",
+    h1: "Remote Toyota programming with Techstream and GTS+",
+    lede: "ECU programming, updates and setup after a replacement. Radar and camera calibration in Washington.",
     overview: [
       'Kaizen programs, updates and diagnoses Toyota vehicles with Techstream and GTS+, Toyota\'s own service software. Kaizen\'s founder is a Toyota Master Diagnostic Technician.',
       'Independent shops use Kaizen for ECU and ECM calibration updates, replacement module setup and network diagnostics. Collision repair facilities use Kaizen for pre-repair and post-repair scans and, in Washington, Toyota Safety Sense camera and radar calibrations after windshield and bumper work.',
@@ -211,11 +211,11 @@ export const makePages = {
   },
 
   lexus: {
-    updated: '2026-12-24',
-    metaTitle: 'Remote Lexus Techstream & GTS+ Programming, Keys | Kaizen',
-    metaDescription: 'Lexus ECU programming, smart key registration and Lexus Safety System+ calibrations with Techstream and GTS+. Remote nationwide, mobile in Washington.',
-    h1: 'Lexus Techstream programming, keys and calibration',
-    lede: 'Techstream programming, smart keys and Lexus Safety System+ calibrations.',
+    updated: "2026-12-28",
+    metaTitle: "Remote Lexus ECU Programming with Techstream & GTS+ | Kaizen",
+    metaDescription: "Remote Lexus ECU programming and updates with Techstream and GTS+ for repair shops nationwide. Smart keys and ADAS calibration in person in Washington.",
+    h1: "Remote Lexus programming with Techstream and GTS+",
+    lede: "ECU programming, updates and setup after a replacement. Smart keys and calibration in Washington.",
     overview: [
       'Kaizen programs and diagnoses Lexus vehicles with Techstream and GTS+, the same Toyota software Lexus dealers use. Lexus uses Toyota control unit architecture, so calibration updates, module replacement and network diagnostics follow Toyota procedures.',
       'In Washington, Kaizen registers Lexus smart keys and calibrates the front camera and radar after collision and glass repairs. Pre-repair and post-repair scans are available remotely anywhere in the US.',
@@ -253,7 +253,7 @@ export const makePages = {
   },
 
   ford: {
-    updated: D,
+    updated: '2026-12-28',
     metaTitle: 'Remote Ford Module Programming with FDRS, FJDS & IDS | Kaizen',
     metaDescription: 'Ford PCM, TCM, BCM and SYNC programming with FDRS and FJDS, PMI and transmission characterization, module cloning and PATS keys. Remote nationwide.',
     h1: 'Ford module programming with FDRS and FJDS',
@@ -310,11 +310,11 @@ export const makePages = {
   },
 
   chevrolet: {
-    updated: '2026-12-24',
-    metaTitle: 'Remote Chevrolet Programming, SPS2 & Techline Connect | Kaizen',
-    metaDescription: 'Chevrolet Silverado, Tahoe and passenger car module programming with GM Techline Connect, SPS2 and GDS2, plus module cloning. Remote nationwide, mobile in WA.',
-    h1: 'Chevrolet module programming with GM SPS2',
-    lede: 'Techline Connect and SPS2 programming, GDS2 diagnostics and module cloning.',
+    updated: "2026-12-28",
+    metaTitle: "Remote Chevrolet ECM, TCM & BCM Programming, SPS2 | Kaizen",
+    metaDescription: "Remote Chevrolet programming with GM SPS2 and Techline Connect. ECM, TCM, BCM and transmission jobs for repair shops nationwide. Send the VIN for an estimate.",
+    h1: "Remote Chevrolet programming with GM SPS2",
+    lede: "ECM, TCM, BCM and transmission programming with SPS2 and Techline Connect. The vehicle stays in your bay.",
     overview: [
       'Kaizen programs and sets up Chevrolet control modules with GM Techline Connect and SPS2, and diagnoses them with GDS2 (Tech 2 on older models). That covers ECM, TCM, BCM, brake, steering and body modules on Silverado and Tahoe trucks as well as cars and crossovers.',
       'Independent shops use Kaizen when a GM job needs factory programming or a setup procedure after a part is replaced. Collision repair facilities use Kaizen for pre-repair and post-repair scans and, in Washington, for camera and radar calibrations.',
@@ -356,11 +356,11 @@ export const makePages = {
   },
 
   gmc: {
-    updated: '2026-12-24',
-    metaTitle: 'Remote GMC Programming, SPS2: Sierra, Yukon & Duramax | Kaizen',
-    metaDescription: 'GMC Sierra, Yukon and Duramax ECM and TCM programming with GM Techline Connect and SPS2, GDS2 diagnostics and keys. Remote nationwide, mobile in Washington.',
-    h1: 'GMC module programming with GM SPS2',
-    lede: 'Sierra, Yukon and Duramax programming with GM Techline Connect and SPS2.',
+    updated: "2026-12-28",
+    metaTitle: "Remote GMC Programming, SPS2: Sierra, Yukon & Duramax | Kaizen",
+    metaDescription: "Remote GMC programming with GM SPS2 and Techline Connect. Duramax ECM, TCM, BCM and transmission jobs for shops nationwide. Send the VIN for an estimate.",
+    h1: "Remote GMC programming with GM SPS2",
+    lede: "Sierra, Yukon and Duramax module programming with SPS2 and Techline Connect. The truck stays in your bay.",
     overview: [
       'Kaizen programs GMC trucks and SUVs with GM Techline Connect and SPS2 and diagnoses them with GDS2. Duramax ECM and TCM work, transmission programming and body module replacement are common jobs, done remotely or on site in Washington.',
       'Independent shops and fleets use Kaizen to program a replacement module without a dealer visit. Collision repair facilities use Kaizen for pre-repair and post-repair scans and, in Washington, for camera and radar calibrations on Sierra and Yukon models.',
@@ -397,11 +397,11 @@ export const makePages = {
   },
 
   ram: {
-    updated: '2026-12-24',
+    updated: "2026-12-28",
     metaTitle: 'Remote Ram wiTECH Programming: 1500, HD & ProMaster | Kaizen',
-    metaDescription: 'Ram 1500, heavy duty and ProMaster module programming, configuration and scans with Stellantis wiTECH 2.0, plus module cloning. Remote nationwide, mobile in WA.',
-    h1: 'Ram wiTECH programming, configuration and scans',
-    lede: 'wiTECH 2.0 programming, vehicle configuration and scan reports for Ram trucks and vans.',
+    metaDescription: "Remote Ram programming with wiTECH 2.0 for repair shops nationwide: PCM, TCM, BCM, ABS and proxi alignment. Send the VIN for an estimate.",
+    h1: "Remote Ram programming with wiTECH",
+    lede: "PCM, TCM, BCM, ABS and RFHub programming, plus proxi alignment. The truck stays in your bay.",
     overview: [
       'Kaizen programs, configures and scans Ram trucks and ProMaster vans with Stellantis wiTECH 2.0. That covers flash updates, replacement module programming, proxi (vehicle configuration) alignment and network topology checks.',
       'Independent shops and fleets use Kaizen for PCM, TCM and body module programming. Collision repair facilities use Kaizen\'s wiTECH vehicle scan reports before and after the repair and, in Washington, camera and radar calibrations.',
@@ -439,11 +439,11 @@ export const makePages = {
   },
 
   jeep: {
-    updated: '2026-12-24',
-    metaTitle: 'Remote Jeep Module Programming & wiTECH Scans | Kaizen',
-    metaDescription: 'Jeep Wrangler, Grand Cherokee and Renegade module programming, configuration and scan reports with Stellantis wiTECH 2.0. Remote nationwide, mobile in Washington.',
-    h1: 'Jeep wiTECH programming, configuration and scans',
-    lede: 'wiTECH 2.0 programming, configuration and scan reports for Jeep vehicles.',
+    updated: "2026-12-28",
+    metaTitle: "Remote Jeep Module Programming with wiTECH 2.0 | Kaizen",
+    metaDescription: "Remote Jeep programming with wiTECH 2.0 for repair shops nationwide: PCM, TCM, BCM, RFHub and proxi alignment. Send the VIN for an estimate.",
+    h1: "Remote Jeep programming with wiTECH",
+    lede: "PCM, TCM, BCM, RFHub and cluster programming, plus proxi alignment. The vehicle stays in your bay.",
     overview: [
       'Kaizen programs and configures Jeep control modules with Stellantis wiTECH 2.0, from Wrangler body modules to Renegade powertrain updates. Every job can include a wiTECH vehicle scan report before and after the work.',
       'Independent shops use Kaizen for replacement module programming and configuration. Collision repair facilities use Kaizen for documented pre-repair and post-repair scans and, in Washington, for camera and radar calibrations.',
@@ -479,11 +479,11 @@ export const makePages = {
   },
 
   honda: {
-    updated: '2026-12-24',
-    metaTitle: 'Honda i-HDS Programming & Honda Sensing Calibration | Kaizen',
-    metaDescription: 'Honda PCM programming and updates with i-HDS, module replacement, Honda Sensing camera and radar calibration and cloning. Remote nationwide, mobile in WA.',
-    h1: 'Honda i-HDS programming and Honda Sensing calibration',
-    lede: 'i-HDS programming, module setup and Honda Sensing calibrations.',
+    updated: "2026-12-28",
+    metaTitle: "Remote Honda PCM Programming with i-HDS | Kaizen",
+    metaDescription: "Remote Honda programming with i-HDS for repair shops nationwide: PCM updates and module setup. Honda Sensing calibration in person in Washington.",
+    h1: "Remote Honda programming with i-HDS",
+    lede: "PCM programming, updates and module setup. Honda Sensing calibration in Washington.",
     overview: [
       'Kaizen programs and diagnoses Honda vehicles with i-HDS, Honda\'s own diagnostic system. That covers PCM updates, replacement module setup, immobilizer registration steps and network diagnostics.',
       'Collision repair facilities use Kaizen for pre-repair and post-repair scans and, in Washington, for Honda Sensing camera and radar aiming after windshield, bumper and structural repairs, confirmed with a road test.',
@@ -519,11 +519,11 @@ export const makePages = {
   },
 
   acura: {
-    updated: '2026-12-24',
-    metaTitle: 'Acura i-HDS Programming, Keys & AcuraWatch | Kaizen',
-    metaDescription: 'Acura module programming and diagnostics with i-HDS, key programming, AcuraWatch camera and radar calibration and circuit testing. Remote nationwide, mobile in WA.',
-    h1: 'Acura i-HDS programming, keys and diagnostics',
-    lede: 'i-HDS programming, key programming and circuit-level diagnostics for Acura.',
+    updated: "2026-12-28",
+    metaTitle: "Remote Acura Module Programming with i-HDS | Kaizen",
+    metaDescription: "Remote Acura programming with i-HDS for repair shops nationwide: PCM and module setup. Keys and AcuraWatch calibration in person in Washington.",
+    h1: "Remote Acura programming with i-HDS",
+    lede: "PCM and module programming and setup. Keys and AcuraWatch calibration in Washington.",
     overview: [
       'Kaizen programs and diagnoses Acura vehicles with i-HDS, the Honda system Acura dealers use. Acura shares Honda control unit architecture, so PCM updates, module setup and immobilizer steps follow Honda procedures.',
       'In Washington, Kaizen programs Acura keys, calibrates AcuraWatch cameras and radar and traces electrical faults down to the circuit with breakout boxes and meters. Scans and programming are available remotely anywhere in the US.',
@@ -557,11 +557,11 @@ export const makePages = {
   },
 
   nissan: {
-    updated: '2026-12-24',
+    updated: "2026-12-28",
     metaTitle: 'Remote Nissan ECM, TCM & CVT Programming, CONSULT | Kaizen',
-    metaDescription: 'Nissan ECM and TCM reprogramming, CVT calibration data and BCM configuration with CONSULT-III plus and CONSULT 4, plus module cloning. Remote nationwide, mobile WA.',
-    h1: 'Nissan CONSULT programming and configuration',
-    lede: 'CONSULT reprogramming, CVT calibration data and module configuration.',
+    metaDescription: "Remote Nissan programming with CONSULT for repair shops nationwide: ECM, TCM, BCM and CVT calibration data. Send the VIN for an estimate.",
+    h1: "Remote Nissan programming with CONSULT",
+    lede: "ECM, TCM, BCM and CVT programming and configuration. The vehicle stays in your bay.",
     overview: [
       'Kaizen reprograms and configures Nissan control units with CONSULT-III plus and CONSULT 4, Nissan\'s own software. Common jobs are ECM reprogramming, transmission control module replacement with its calibration data, and BCM configuration after a body module is replaced.',
       'CONSULT checks vehicle conditions before each reprogramming step and confirms each write, so the result is documented. Collision repair facilities use Kaizen for scans before and after the repair and, in Washington, for camera and radar calibrations.',
@@ -639,11 +639,11 @@ export const makePages = {
   },
 
   audi: {
-    updated: '2026-12-24',
+    updated: "2026-12-28",
     metaTitle: 'Remote Audi ODIS Programming & Component Protection | Kaizen',
-    metaDescription: 'Audi programming, coding, basic settings and driver assistance calibration with ODIS, plus module cloning and DTC scans. Remote nationwide, mobile in Washington.',
-    h1: 'Audi ODIS programming, coding and calibration',
-    lede: 'ODIS programming, coding, basic settings and driver assistance calibration.',
+    metaDescription: "Remote Audi programming and coding with ODIS for repair shops nationwide, including component protection. Module cloning by mail. Send the VIN for an estimate.",
+    h1: "Remote Audi programming and coding with ODIS",
+    lede: "Module coding, adaptation, component protection and updates. The car stays in your bay.",
     overview: [
       'Kaizen programs, codes and diagnoses Audi vehicles with ODIS, the Volkswagen Group\'s own service software. That covers software updates, control module replacement and coding, guided functions, basic settings and radar and camera calibrations.',
       'Collision repair facilities use Kaizen for DTC memory reports before and after the repair and, in Washington, for adaptive cruise, pre sense and lane assist calibrations. Independent shops use Kaizen for replacement modules that need coding or online steps.',
@@ -768,11 +768,11 @@ export const makePages = {
   },
 
   tesla: {
-    updated: '2026-12-24',
-    metaTitle: 'Tesla Toolbox 3 Programming, Diagnostics & HV Shutoff | Kaizen',
-    metaDescription: 'Tesla software reinstall, module replacement setup and diagnostics with Tesla Toolbox 3, plus high-voltage shutoff for collision repair. Remote nationwide, WA mobile.',
-    h1: 'Tesla Toolbox 3 programming and diagnostics',
-    lede: 'Toolbox 3 software reinstall, module setup, diagnostics and high-voltage shutoff.',
+    updated: "2026-12-28",
+    metaTitle: "Remote Tesla Toolbox 3 Programming for Repair Shops | Kaizen",
+    metaDescription: "Remote Tesla software reinstall and module setup with Toolbox 3 for repair shops nationwide. You need a Windows laptop and an ENET OBD cable. Send the VIN.",
+    h1: "Remote Tesla programming with Toolbox 3",
+    lede: "Software reinstall, module setup and alert review on 2017 and newer vehicles. High-voltage shutoff in Washington.",
     overview: [
       'Kaizen services Tesla vehicles with Tesla Toolbox 3, Tesla\'s own service software. That covers software reinstalls, setup after a controller is replaced, alert review in service mode and network diagnostics.',
       'Collision repair facilities in Washington use Kaizen to make the vehicle safe before work, using Tesla\'s high-voltage shutoff procedures, and to clear alerts and reinstall software after the repair. Independent shops use Kaizen for diagnostics and software work without a service center appointment.',
@@ -816,11 +816,11 @@ export const makePages = {
   // the conservative set; see each `review` list and docs/MAKE-PAGES.md.
 
   buick: {
-    updated: D,
-    metaTitle: 'Remote Buick Module Programming with GM SPS2 & GDS2 | Kaizen',
-    metaDescription: 'Buick Enclave, Encore, Envision and LaCrosse module programming and setup with GM Techline Connect, SPS2 and GDS2, plus cloning. Remote nationwide, mobile in WA.',
-    h1: 'Buick module programming and diagnostics',
-    lede: 'GM Techline Connect and SPS2 programming and GDS2 diagnostics for Buick.',
+    updated: "2026-12-28",
+    metaTitle: "Remote Buick Module Programming with GM SPS2 | Kaizen",
+    metaDescription: "Remote Buick programming with GM SPS2 and Techline Connect. ECM, TCM, BCM and security relearns for repair shops nationwide. Send the VIN for an estimate.",
+    h1: "Remote Buick programming with GM SPS2",
+    lede: "Enclave, Encore and Envision module programming with SPS2 and Techline Connect, relearns included.",
     overview: [
       'Buick vehicles use GM\'s global electrical architecture, so Kaizen programs and sets them up with the same GM Techline Connect, SPS2 and GDS2 software used on Chevrolet and GMC. That covers engine, transmission, body, brake and infotainment modules on Enclave, Encore, Envision and LaCrosse models.',
       'Independent shops use Kaizen when a Buick module needs factory programming or a setup procedure after replacement. Collision repair facilities use Kaizen for pre-repair and post-repair scans and, in Washington, camera and radar calibrations.',
@@ -857,11 +857,11 @@ export const makePages = {
   },
 
   cadillac: {
-    updated: D,
-    metaTitle: 'Remote Cadillac Module Programming, SPS2 & ADAS | Kaizen',
-    metaDescription: 'Cadillac Escalade, CT and XT module programming with GM Techline Connect and SPS2, GDS2 diagnostics, cloning and ADAS calibration. Remote nationwide, mobile in WA.',
-    h1: 'Cadillac module programming and diagnostics',
-    lede: 'GM SPS2 programming, GDS2 diagnostics and driver assistance calibration for Cadillac.',
+    updated: "2026-12-28",
+    metaTitle: "Remote Cadillac Module Programming with GM SPS2 | Kaizen",
+    metaDescription: "Remote Cadillac programming with GM SPS2 and Techline Connect. Transmission, ECM, BCM and suspension modules for shops nationwide. Send the VIN for an estimate.",
+    h1: "Remote Cadillac programming with GM SPS2",
+    lede: "Transmission, ECM, BCM, suspension and camera module programming with SPS2 and Techline Connect.",
     overview: [
       'Kaizen programs and diagnoses Cadillac vehicles with GM Techline Connect, SPS2 and GDS2. Escalade, CT and XT models carry more modules than most GM vehicles, including suspension, infotainment and driver assistance controllers, and many of them need programming and setup after replacement.',
       'Collision repair facilities use Kaizen for pre-repair and post-repair scans and, in Washington, for camera and radar calibrations. Independent shops use Kaizen for replacement module programming without a dealer visit.',
@@ -980,11 +980,11 @@ export const makePages = {
   },
 
   chrysler: {
-    updated: '2026-12-24',
+    updated: "2026-12-28",
     metaTitle: 'Remote Chrysler Programming, wiTECH: Pacifica & 300 | Kaizen',
-    metaDescription: 'Chrysler Pacifica, Voyager and 300 module programming, configuration and scan reports with Stellantis wiTECH 2.0, plus cloning. Remote nationwide, mobile in WA.',
-    h1: 'Chrysler wiTECH programming, configuration and scans',
-    lede: 'wiTECH 2.0 programming, vehicle configuration and scan reports for Chrysler.',
+    metaDescription: "Remote Chrysler programming with wiTECH 2.0 for repair shops nationwide: PCM, TCM, BCM, RFHub and proxi alignment. Send the VIN for an estimate.",
+    h1: "Remote Chrysler programming with wiTECH",
+    lede: "PCM, TCM, BCM, RFHub and radio programming, plus proxi alignment. The vehicle stays in your bay.",
     overview: [
       'Kaizen programs, configures and scans Chrysler vehicles with Stellantis wiTECH 2.0. That covers Pacifica and Voyager minivans and the 300, from flash updates and replacement module programming to proxi (vehicle configuration) alignment.',
       'Independent shops use Kaizen for PCM, TCM and body module programming. Collision repair facilities use wiTECH vehicle scan reports before and after the repair and, in Washington, camera and radar calibrations.',
@@ -1019,11 +1019,11 @@ export const makePages = {
   },
 
   dodge: {
-    updated: '2026-12-24',
+    updated: "2026-12-28",
     metaTitle: 'Remote Dodge Programming, wiTECH: Durango & Charger | Kaizen',
-    metaDescription: 'Dodge Durango, Charger and Challenger module programming, configuration and network topology scans with Stellantis wiTECH 2.0, plus cloning. Remote nationwide.',
-    h1: 'Dodge wiTECH programming, configuration and scans',
-    lede: 'wiTECH 2.0 programming, configuration and network topology for Dodge.',
+    metaDescription: "Remote Dodge programming with wiTECH 2.0 for repair shops nationwide: PCM, TCM, BCM, ABS and proxi alignment. Send the VIN for an estimate.",
+    h1: "Remote Dodge programming with wiTECH",
+    lede: "PCM, TCM, BCM, ABS and RFHub programming, plus proxi alignment. The vehicle stays in your bay.",
     overview: [
       'Kaizen programs, configures and scans Dodge vehicles with Stellantis wiTECH 2.0, including Durango, Charger and Challenger. A wiTECH session maps every module on the network, so communication faults show up before any programming starts.',
       'Independent shops use Kaizen for PCM, TCM and body module programming and configuration. Collision repair facilities use wiTECH scan reports before and after the repair and, in Washington, camera and radar calibrations.',
@@ -1249,11 +1249,11 @@ export const makePages = {
   },
 
   infiniti: {
-    updated: D,
-    metaTitle: 'Remote Infiniti Module Programming with CONSULT | Kaizen',
-    metaDescription: 'Infiniti Q50, QX60 and QX80 ECM and TCM reprogramming, BCM configuration and driver assistance calibration with CONSULT-III plus and CONSULT 4. Remote nationwide.',
-    h1: 'Infiniti programming and configuration',
-    lede: 'CONSULT reprogramming, configuration and calibration for Infiniti.',
+    updated: "2026-12-28",
+    metaTitle: "Remote Infiniti TCM, ECM & BCM Programming, CONSULT | Kaizen",
+    metaDescription: "Remote Infiniti programming with CONSULT for repair shops nationwide: TCM, transmission, ECM and BCM. Send the VIN for an estimate.",
+    h1: "Remote Infiniti programming with CONSULT",
+    lede: "TCM, transmission, ECM and BCM programming and configuration. The vehicle stays in your bay.",
     overview: [
       'Infiniti vehicles are serviced with Nissan\'s CONSULT-III plus and CONSULT 4, which Kaizen uses for ECM and TCM reprogramming, transmission calibration data and BCM configuration after a module is replaced.',
       'Q50, QX60 and QX80 models carry driver assistance and steering systems that need setup after repairs. Collision repair facilities use Kaizen for scans before and after the repair and, in Washington, camera and radar calibrations.',
@@ -1290,17 +1290,17 @@ export const makePages = {
   },
 
   mazda: {
-    updated: D,
-    metaTitle: 'Mazda PCM Programming & i-ACTIVSENSE Calibration | Kaizen',
-    metaDescription: 'Mazda CX-5, CX-50, CX-90 and Mazda3 PCM programming, module setup and i-ACTIVSENSE camera calibration with Mazda MDARS and IDS. Remote nationwide, mobile in WA.',
-    h1: 'Mazda programming and calibration',
-    lede: 'MDARS and IDS programming, module setup and i-ACTIVSENSE calibration.',
+    updated: "2026-12-28",
+    metaTitle: "Remote Mazda Programming: MDARS, MDARS2 & IDS | Kaizen",
+    metaDescription: "Remote Mazda programming with MDARS, MDARS2 and IDS for repair shops nationwide: PCM, TCM and body modules. Camera calibration in person in Washington.",
+    h1: "Remote Mazda programming with MDARS and MDARS2",
+    lede: "PCM, TCM and body module programming and setup. Camera and radar calibration in Washington.",
     overview: [
-      'Kaizen programs and diagnoses Mazda vehicles with MDARS (Mazda Diagnostic and Repair System) and IDS for older models. PCM updates, transmission control setup and body module replacement are the common jobs on CX-5, CX-50, CX-90 and Mazda3 models.',
+      'Kaizen programs and diagnoses Mazda vehicles with MDARS and MDARS2 (Mazda Diagnostic and Repair System), and with IDS on older models. PCM updates, transmission control setup and body module replacement are the common jobs on CX-5, CX-50, CX-90 and Mazda3 models.',
       'Mazda\'s i-ACTIVSENSE systems use a forward sensing camera and radar. Collision repair facilities use Kaizen for scans before and after the repair and, in Washington, for camera and radar calibrations after windshield and bumper work.',
     ],
     platforms: [
-      { name: 'MDARS', d: 'Mazda Diagnostic and Repair System for current models.' },
+      { name: 'MDARS and MDARS2', d: 'Mazda Diagnostic and Repair System for current models.' },
       { name: 'IDS', d: 'Mazda IDS for older models.' },
     ],
     services: CORE,
@@ -1318,7 +1318,7 @@ export const makePages = {
       ['CMU', 'Connectivity master unit (infotainment)'],
     ],
     requirements: [
-      'Current Mazda models use MDARS; older models use IDS. Kaizen confirms which applies from the VIN.',
+      'Current Mazda models use MDARS or MDARS2; older models use IDS. Kaizen confirms which applies from the VIN.',
       'The forward sensing camera needs aiming after windshield replacement or a camera bracket change.',
       'A programming power supply is required.',
     ],
@@ -1331,11 +1331,11 @@ export const makePages = {
   },
 
   subaru: {
-    updated: '2026-12-24',
+    updated: "2026-12-28",
     metaTitle: 'Remote Subaru Programming, SSM3, SSM4, SSM5 & GTS+ | Kaizen',
-    metaDescription: 'Subaru Outback, Forester, Crosstrek and WRX programming with SSM3, SSM4, SSM5 and GTS+, BIU setup and EyeSight calibration. Remote nationwide, mobile in WA.',
-    h1: 'Subaru SSM programming and EyeSight calibration',
-    lede: 'SSM3, SSM4, SSM5 and GTS+ programming, module setup and EyeSight calibration.',
+    metaDescription: "Remote Subaru programming with SSM3, SSM4 and SSM5 for repair shops nationwide: ABS, ECM, CVT and BIU. EyeSight calibration in person in Washington.",
+    h1: "Remote Subaru programming with SSM",
+    lede: "ABS, ECM, CVT and BIU programming with the right SSM version. EyeSight calibration in Washington.",
     overview: [
       'Kaizen reprograms and diagnoses Subaru vehicles with Subaru Select Monitor (SSM3, SSM4 and SSM5 by model year), and GTS+ where it applies. ECM and CVT control updates, BIU setup after replacement and immobilizer registration steps are the common jobs.',
       'Subaru EyeSight uses a stereo camera behind the windshield. Collision repair and glass shops use Kaizen for scans before and after the repair and, in Washington, for EyeSight calibration after windshield or camera work.',
@@ -1373,16 +1373,16 @@ export const makePages = {
   },
 
   mitsubishi: {
-    updated: '2026-12-24',
-    metaTitle: 'Remote Mitsubishi Programming with MUT-III | Kaizen',
-    metaDescription: 'Mitsubishi Outlander, Eclipse Cross and Mirage ECM, CVT and ETACS programming and automatic configuration with MUT-III. Remote nationwide, mobile in Washington.',
-    h1: 'Mitsubishi MUT-III programming and configuration',
-    lede: 'MUT-III programming, automatic configuration and diagnostics for Mitsubishi.',
+    updated: "2026-12-28",
+    metaTitle: "Remote Mitsubishi CVT & ECM Programming, MUT-III SE | Kaizen",
+    metaDescription: "Remote Mitsubishi programming with MUT-III SE for repair shops nationwide: CVT, ECM and ETACS body module. Send the VIN for an estimate.",
+    h1: "Remote Mitsubishi programming with MUT-III SE",
+    lede: "CVT, ECM and ETACS programming and configuration. The vehicle stays in your bay.",
     overview: [
-      'Kaizen programs and configures Mitsubishi vehicles with MUT-III, Mitsubishi\'s own diagnostic system. When a module such as the ETACS is replaced, MUT-III writes the vehicle\'s configuration to it so the car\'s equipment works as built.',
+      'Kaizen programs and configures Mitsubishi vehicles with MUT-III SE, Mitsubishi\'s own diagnostic system. When a module such as the ETACS is replaced, MUT-III SE writes the vehicle\'s configuration to it so the car\'s equipment works as built.',
       'Independent shops use Kaizen for ECM and CVT updates and module replacement. Collision repair facilities use Kaizen for scans before and after the repair and, in Washington, camera and radar calibrations.',
     ],
-    platforms: [{ name: 'MUT-III', d: 'Mitsubishi diagnosis, reprogramming and variant coding.' }],
+    platforms: [{ name: 'MUT-III SE', d: 'Mitsubishi diagnosis, reprogramming and variant coding.' }],
     services: CORE,
     notes: { coding: 'Automatic configuration and variant coding after replacement.' },
     modules: [
@@ -1397,14 +1397,14 @@ export const makePages = {
       ['Combination meter', 'Instrument cluster'],
     ],
     requirements: [
-      'Replacement body modules need the vehicle configuration written with MUT-III.',
+      'Replacement body modules need the vehicle configuration written with MUT-III SE.',
       'A programming power supply is required.',
     ],
     photos: [], frames: ['prog-mut'],
     faqs: [
-      { q: 'Can Kaizen program a Mitsubishi module remotely?', a: 'Yes, for most 2015 and newer models, with MUT-III through a supported interface. Older models may need additional equipment. Send the VIN and the module to confirm.' },
-      { q: 'Does a replacement Mitsubishi ETACS need programming?', a: 'Yes. A new ETACS needs the vehicle\'s configuration written with MUT-III. Kaizen does it remotely or on site in Washington.' },
-      { q: 'Can Kaizen update a Mitsubishi CVT?', a: 'Yes, for most models, with MUT-III through a supported interface. Send the VIN to confirm.' },
+      { q: 'Can Kaizen program a Mitsubishi module remotely?', a: 'Yes, for most 2015 and newer models, with MUT-III SE through a supported interface. Older models may need additional equipment. Send the VIN and the module to confirm.' },
+      { q: 'Does a replacement Mitsubishi ETACS need programming?', a: 'Yes. A new ETACS needs the vehicle\'s configuration written with MUT-III SE. Kaizen does it remotely or on site in Washington.' },
+      { q: 'Can Kaizen update a Mitsubishi CVT?', a: 'Yes, for most models, with MUT-III SE through a supported interface. Send the VIN to confirm.' },
     ],
     review: ['One Mitsubishi screen on file (MUT-III configuration). Add job photos.', 'Mitsubishi is not on the published cloning list, so cloning is left off. Keys not listed; confirm both.'],
   },
@@ -1741,11 +1741,11 @@ export const makePages = {
   },
 
   volkswagen: {
-    updated: '2026-12-24',
+    updated: "2026-12-28",
     metaTitle: 'Remote Volkswagen ODIS Programming & Coding | Kaizen',
-    metaDescription: 'Volkswagen Golf, GTI, Jetta, Tiguan, Atlas and ID.4 programming, coding, basic settings and ADAS calibration with ODIS, plus cloning. Remote nationwide, mobile in WA.',
-    h1: 'Volkswagen ODIS programming, coding and calibration',
-    lede: 'ODIS programming, coding, basic settings and driver assistance calibration.',
+    metaDescription: "Remote Volkswagen programming and coding with ODIS for repair shops nationwide: control modules, component protection and updates. Send the VIN for an estimate.",
+    h1: "Remote Volkswagen programming and coding with ODIS",
+    lede: "Module coding, adaptation, component protection and updates. The car stays in your bay.",
     overview: [
       'Kaizen programs, codes and diagnoses Volkswagen vehicles with ODIS, the Volkswagen Group\'s own service software. That covers Golf, GTI, Jetta, Tiguan, Atlas and ID.4 models: software updates, control module replacement and coding, guided functions and basic settings.',
       'Collision repair facilities use Kaizen for DTC memory reports before and after the repair and, in Washington, for front camera and radar calibrations on a target stand. Independent shops use Kaizen for replacement modules that need coding or online steps.',
@@ -1901,11 +1901,11 @@ export const makePages = {
   },
 
   volvo: {
-    updated: '2026-12-24',
+    updated: "2026-12-28",
     metaTitle: 'Remote Volvo Programming with VIDA: CEM, ECM & TCM | Kaizen',
-    metaDescription: 'Volvo XC90, XC60, XC40 and S60 software download, CEM and module programming and ADAS calibration with Volvo VIDA. Remote nationwide, mobile in Washington.',
-    h1: 'Volvo VIDA programming and diagnostics',
-    lede: 'VIDA software download, module programming and calibration for Volvo.',
+    metaDescription: "Remote Volvo programming with VIDA for repair shops nationwide: CEM, ECM, TCM, brake and door modules. ADAS calibration in person in Washington.",
+    h1: "Remote Volvo programming with VIDA",
+    lede: "CEM, ECM, TCM and other module software downloaded and configured with VIDA. The car stays in your bay.",
     overview: [
       'Kaizen programs and diagnoses Volvo vehicles with VIDA, Volvo\'s own service software. Replacement modules are downloaded and configured from Volvo\'s server, so a new CEM, DIM or door module is set up for the car it goes into.',
       'XC90, XC60, XC40 and S60 models carry many driver assistance sensors. Collision repair facilities use Kaizen for scans before and after the repair and, in Washington, forward camera and radar calibrations.',

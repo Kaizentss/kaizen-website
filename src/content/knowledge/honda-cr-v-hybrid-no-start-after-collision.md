@@ -9,6 +9,9 @@ delivery: in-person
 collision: yes
 module: Hybrid power system
 symptom: No start, “Power system problem” message
+replaced: None
+work: Diagnosis, code clearing, charging check
+result: Goes to READY
 makes:
   - honda
 services:
@@ -19,7 +22,7 @@ photos:
   - crv-hybrid-charging-voltage | Multimeter reading 14.47 volts on a Honda CR-V Hybrid
   - crv-hybrid-ready | Honda CR-V Hybrid cluster showing the green READY light
 remoteOption: hands
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 ## Customer concern

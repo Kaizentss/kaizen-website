@@ -159,7 +159,7 @@ export const makeRemote = {
     j('Software campaign', 'Control unit programming with PIWIS.'),
   ] },
   mitsubishi: { jobs: [
-    j('CVT replaced', 'Calibration data written with MUT-III.'),
+    j('CVT replaced', 'Calibration data written with MUT-III SE.'),
     j('ETACS (body module) replaced', 'Vehicle configuration written to the new unit.'),
     j('ECM replaced or updated', 'Programming to the vehicle.'),
     j('Module replaced after a collision', 'Setup and a check for codes.'),

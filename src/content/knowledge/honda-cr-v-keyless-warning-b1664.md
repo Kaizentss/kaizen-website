@@ -9,13 +9,16 @@ delivery: in-person
 module: Rear interior keyless antenna
 symptom: Keyless entry warning
 codes: B1664
+replaced: Rear interior keyless antenna
+work: Diagnosis and repair
+result: Faults gone, keyless entry works
 makes:
   - honda
 services:
   - electrical-diagnostics
   - pre-post-repair-scanning
 remoteOption: hands
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 ## Customer concern
