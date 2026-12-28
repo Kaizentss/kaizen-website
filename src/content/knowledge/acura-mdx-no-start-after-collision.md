@@ -9,6 +9,9 @@ delivery: in-person
 collision: yes
 module: Fuse box and starter
 symptom: No start, multiple warning lights
+replaced: Fuses and starter
+work: Diagnosis, repair, scan
+result: No-start resolved
 makes:
   - acura
 services:
@@ -19,7 +22,7 @@ photos:
   - acura-mdx-vsa-warning | Acura MDX cluster showing Check VSA system
   - acura-mdx-fuse-box | Acura MDX under-hood fuse box during diagnosis
 remoteOption: hands
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 ## Customer concern

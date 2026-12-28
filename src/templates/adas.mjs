@@ -1,5 +1,5 @@
 import { html, inline } from '../lib/html.mjs';
-import { layout, breadcrumb, button, requestHref, faqList, url, photo, addrLink, phoneButton } from './layout.mjs';
+import { layout, breadcrumb, button, requestHref, faqList, url, photo, addrLink, phoneButton, noVin, needTable, quickAnswers } from './layout.mjs';
 import { site } from '../data/site.mjs';
 import { manifest, alt as photoAlt, slots } from '../data/photos.mjs';
 import { breadcrumbs, webPage, service as serviceLd, faqPage } from '../lib/schema.mjs';
@@ -14,7 +14,7 @@ import { caseBlock } from './knowledge.mjs';
 export function adasPage(s, { articles = [] } = {}) {
   const path = url(s.slug);
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Mobile', path: '/mobile.html' }, { name: s.name, path }];
-  const cta = (where) => button(requestHref(s.requestType), 'Request Service / Ask for Estimate', 'primary', `data-track="cta-adas-calibration${where}" data-pulse`);
+  const cta = (where) => button(requestHref(s.requestType), s.cta, 'primary', `data-track="cta-adas-calibration${where}" data-pulse`);
   const body = html`
 <section class="vhero vhero--page">
   ${photo(slots.service[s.slug], { cls: 'vhero__img', eager: true, label: s.name })}
@@ -29,6 +29,8 @@ export function adasPage(s, { articles = [] } = {}) {
 <div class="wrap svc cat">
   <ul class="chips chips--big cat__partners" aria-label="Who we work with">${s.partners.map((p) => html`<li>${p}</li>`)}</ul>
 
+  ${quickAnswers(s.quick, { track: s.slug, label: s.cta })}
+
   <h2 class="sr-only">What we calibrate</h2>
   <ul class="cat__items cat__items--4">${s.systems.map((it) => html`<li class="cat__item"><div class="cat__link">${photo(it.photo, { cls: 'cat__img', square: true, sizes: '(max-width: 900px) 50vw, 25vw' })}<span class="cat__text"><strong>${it.t}</strong><span>${it.d}</span></span></div></li>`)}</ul>
 
@@ -37,12 +39,24 @@ export function adasPage(s, { articles = [] } = {}) {
     <ul class="chips chips--big">${s.triggers.map((t) => html`<li>${t}</li>`)}</ul>
   </section>
 
+  <section class="svc__block" aria-labelledby="need-h">
+    <h2 class="h2" id="need-h">${s.need.title}</h2>
+    ${needTable(s.need)}
+    <p class="cat__note">${inline(s.need.note)}</p>
+  </section>
+
   <section class="svc__block" aria-labelledby="ways-h">
-    <h2 class="h2" id="ways-h">Where we do it</h2>
+    <h2 class="h2" id="ways-h">Mobile, or at our center</h2>
     <ul class="mk-avail">
       <li><a href="/mobile.html"><h3 class="h3">Mobile</h3><span class="mk-avail__where">At your shop</span><span>We come to you, Arlington to Olympia.</span></a></li>
       <li><a href="${site.mapUrl}" target="_blank" rel="noopener" data-track="map"><h3 class="h3">Lynnwood center</h3><span class="mk-avail__where">Bring it to us</span><span>Tue–Fri, 8 am – 5:30 pm.</span></a></li>
     </ul>
+    <ul class="kit__grid kit__grid--2">${s.where.map((w) => html`<li><h3 class="h3">${w.t}</h3><ul>${w.items.map((x) => html`<li>${x}</li>`)}</ul></li>`)}</ul>
+  </section>
+
+  <section class="svc__block" aria-labelledby="ready-h">
+    <h2 class="h2" id="ready-h">Have ready</h2>
+    <ul class="chips chips--big">${s.ready.map((x) => html`<li>${x}</li>`)}</ul>
   </section>
 
   <section class="svc__block" aria-labelledby="docs-h">
@@ -55,6 +69,7 @@ export function adasPage(s, { articles = [] } = {}) {
 
   <section class="svc__block" aria-labelledby="area-h">
     <h2 class="h2" id="area-h">Areas we serve</h2>
+    <p class="cat__note">${s.areaText}</p>
     ${regionList()}
     <p class="cat__note">Our one location is the ${site.address.name}, ${addrLink('link-strong')}.</p>
   </section>
@@ -75,6 +90,7 @@ export function adasPage(s, { articles = [] } = {}) {
     <h2 class="h2" id="faq-h">Questions</h2>
     ${faqList(s.faqs, 'faq', { openFirst: false })}
     <div class="hero__actions cat__end">${cta('-bottom')}</div>
+    ${noVin()}
   </section>
 
   ${caseBlock(articles.filter((a) => a.type === 'case-study'), { title: 'Camera and radar jobs we solved' })}

@@ -86,3 +86,7 @@ Add a Markdown file to `src/content/knowledge/` with front matter `type: case-st
 and the page's sitemap date follows the article's date. Only publish approved, anonymized
 jobs: vehicle, module, complaint, what was found, what fixed it. No customer names, no full
 VINs. This is the intended path for approved ReggieWatch findings.
+
+## Priority makes: `src/data/make-focus.mjs`
+
+Quick answers, the request button label, four more replacement jobs and the "New, used or remanufactured" section come from this file. A make without an entry keeps the standard page. The GM tool page (`/gm-sps2-programming.html`) is `src/templates/gm.mjs`. Only list modules and services the make already has in `make-pages.mjs`.

@@ -1,9 +1,9 @@
 import { html, raw, inline } from '../lib/html.mjs';
-import { photo, layout, breadcrumb, button, requestHref, telLink, smsLink, phoneNote, mailLink, addrLink, serviceRows, verifyBox, ctaBand, url, makeLogo } from './layout.mjs';
+import { photo, layout, breadcrumb, button, requestHref, telLink, smsLink, phoneNote, mailLink, addrLink, noVin, serviceRows, verifyBox, ctaBand, url, makeLogo } from './layout.mjs';
 import { national, washington, services, requestTypes, serviceGroups } from '../data/services.mjs';
 import { makes } from '../data/makes.mjs';
 import { makePages, makeHref } from '../data/make-pages.mjs';
-import { site } from '../data/site.mjs';
+import { site, deliveryModes } from '../data/site.mjs';
 import { breadcrumbs, webPage, faqPage, person } from '../lib/schema.mjs';
 import { tileGrid, serviceTiles } from './home.mjs';
 import { collisionBanner } from './collision.mjs';
@@ -35,6 +35,9 @@ function simpleHero({ crumbs, eyebrow, title, lede, actions = '', img = '' }) {
   </div></section>`;
 }
 
+/** Remote, mobile, Lynnwood center and mail-in, told apart in one place (Services and Contact). */
+const modeList = () => html`<ul class="mk-avail">${deliveryModes.map((m) => html`<li><a href="${m.href}"><h3 class="h3">${m.t}</h3><span class="mk-avail__where">${m.where}</span><span>${m.d}</span></a></li>`)}</ul>`;
+
 /* ───────────── Services directory: the three tabs ───────────── */
 export function servicesPage() {
   const path = '/services.html';
@@ -44,9 +47,20 @@ ${simpleHero({ crumbs, eyebrow: '', title: 'Remote, mobile or mail-in', img: 'gm
 <section class="section section--tight"><div class="wrap">
   ${tileGrid(serviceTiles, { big: false })}
   ${collisionBanner({ track: 'services' })}
+</div></section>
+<section class="section section--tight"><div class="wrap svc">
+  <section class="svc__block" aria-labelledby="modes-h">
+    <h2 class="h2" id="modes-h">One company, four ways to get service</h2>
+    <p class="cat__note">${site.identity}</p>
+    ${modeList()}
+  </section>
+  <section class="svc__block" aria-labelledby="all-h">
+    <h2 class="h2" id="all-h">All services</h2>
+    ${serviceRows([...washington, ...national])}
+  </section>
 </div></section>`;
   const title = 'Remote, Mobile and Mail-In Services | Kaizen Automotive';
-  const description = 'Remote OEM programming and diagnostics nationwide, mobile service across Washington, and mail-in module cloning, VIN correction and recovery.';
+  const description = 'Remote OEM programming for shops nationwide, mobile and in-center service in Washington, and mail-in module work. Pick what fits and request service.';
   return layout({ path, title, description, body, current: 'services', schema: [webPage({ path, title, description, type: 'CollectionPage' }), breadcrumbs(crumbs)] });
 }
 
@@ -65,7 +79,7 @@ ${simpleHero({ crumbs, eyebrow: 'Manufacturer directory', title: 'Supported vehi
 <section class="section section--tight"><div class="wrap">
   ${verifyBox(['Software names are the public OEM tools for each make. Confirm any you do not use (e.g. Porsche PIWIS, Bentley ODIS, Volvo VIDA, Mitsubishi MUT-III) before launch.'])}
   ${origins.map((o) => html`<div class="mfr-group">
-    <h2 class="h2">${o}</h2>
+    <h2 class="h2">${o} makes</h2>
     <div class="table-wrap"><table class="mfr-table">
       <thead><tr><th scope="col">Make</th><th scope="col">Factory software</th></tr></thead>
       <tbody>${makes.filter((m) => m.origin === o).map((m) => html`<tr>
@@ -82,8 +96,8 @@ ${simpleHero({ crumbs, eyebrow: 'Manufacturer directory', title: 'Supported vehi
   <div><p class="eyebrow">Questions</p><h2 class="h2">Manufacturer coverage</h2></div>
   <div class="faq">${faqs.map((f) => html`<details class="faq__item"><summary><h3 class="faq__q">${f.q}</h3><span class="faq__icon" aria-hidden="true"></span></summary><div class="faq__a"><p>${f.a}</p></div></details>`)}</div>
 </div></section>`;
-  const title = 'Supported Vehicle Manufacturers | Kaizen Automotive';
-  const description = 'Makes Kaizen supports for OEM programming, module cloning and diagnostics, from GM, Ford, Stellantis and Tesla to Toyota, Honda, BMW, Mercedes and VW.';
+  const title = 'OEM Programming by Make: Supported Vehicles | Kaizen Automotive';
+  const description = 'Find your make. Factory software programming for GM, Ford, Stellantis, Tesla, Toyota, Honda, Nissan, BMW, Mercedes, VW and more.';
   return layout({ path, title, description, body, current: 'manufacturers', schema: [webPage({ path, title, description, type: 'CollectionPage' }), breadcrumbs(crumbs), faqPage(faqs)] });
 }
 
@@ -164,7 +178,7 @@ export function contactPage() {
   const path = '/contact.html';
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'Contact', path }];
   const body = html`
-${simpleHero({ crumbs, eyebrow: 'Contact', title: 'Contact Kaizen Automotive', lede: 'For a specific vehicle, Request service is fastest.' })}
+${simpleHero({ crumbs, eyebrow: 'Contact', title: 'Contact Kaizen Automotive', lede: 'Have a VIN? Request service. For anything else, text or call.' })}
 <section class="section section--tight"><div class="wrap contact">
   <dl class="spec spec--wide">
     <div class="spec__row"><dt>Phone</dt><dd>${telLink('link-strong')} · ${smsLink('link-strong', 'Text us')}<br>${phoneNote()}</dd></div>
@@ -176,7 +190,15 @@ ${simpleHero({ crumbs, eyebrow: 'Contact', title: 'Contact Kaizen Automotive', l
   </dl>
   <div class="contact__choices">
     <a class="choice" href="${site.requestUrl}" data-track="cta-contact"><span>Request Service / Ask for Estimate</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    <p class="cat__note">For a specific vehicle. The form asks for the VIN.</p>
+    ${noVin('No VIN, or a general question from your shop?')}
   </div>
+</div></section>
+<section class="section section--tight"><div class="wrap svc">
+  <section class="svc__block" aria-labelledby="modes-h">
+    <h2 class="h2" id="modes-h">Where we work</h2>
+    ${modeList()}
+  </section>
 </div></section>`;
   const title = 'Contact Kaizen Automotive | Remote Programming & Diagnostics';
   const description = `Contact Kaizen Automotive at ${site.phone.display} or ${site.email} for remote programming, module cloning, diagnostics and Washington local service.`;
@@ -335,7 +357,7 @@ export function notFoundPage() {
     <li><a href="/remote.html">Remote</a></li>
     <li><a href="/module-cloning.html">Module cloning</a></li>
     <li><a href="/services.html">All services</a></li>
-    <li><a href="${site.requestUrl}">Request Service / Ask for Estimate</a></li>
+    <li><a href="${site.requestUrl}" data-track="cta-list">Request Service / Ask for Estimate</a></li>
     <li><a href="/">Home</a></li>
   </ul>
 </div></section>`;

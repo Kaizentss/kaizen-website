@@ -32,6 +32,19 @@ const phoneNote = () => html`<span class="phone-note">${site.phone.note}</span>`
 const mailLink = (cls = '') => html`<a href="mailto:${site.email}" class="${cls}" data-track="email">${site.email}</a>`;
 const addrText = () => (site.address ? `${site.address.street}, ${site.address.suite}, ${site.address.locality}, ${site.address.region} ${site.address.postalCode}` : '');
 const addrLink = (cls = '', lines = false) => (site.address ? html`<a href="${site.mapUrl}" class="${cls}" target="_blank" rel="noopener" data-track="map">${lines ? html`${site.address.street}, ${site.address.suite}<br>${site.address.locality}, ${site.address.region} ${site.address.postalCode}` : addrText()}</a>` : '');
+/** Request form needs a VIN; this is the way in for everything else. Tracked as a call or text, like the other phone links. */
+export const noVin = (lead = 'No VIN yet, or a general question?') => html`<p class="novin">${lead} ${smsLink('link-strong', 'Text')} or ${telLink('link-strong')}.</p>`;
+
+/**
+ * Quick answers under the hero of every landing page: [question, answer] pairs (inline markdown),
+ * then "How to request" with the request link and the call/text option. Keep 5 pairs, so the grid is full.
+ */
+export const quickAnswers = (items, { track, label = 'Request service' }) => html`<section class="quick" aria-labelledby="quick-h">
+    <h2 class="sr-only" id="quick-h">Quick answers</h2>
+    <dl class="glance glance--6">${items.map(([k, v]) => html`<div><dt>${k}</dt><dd>${inline(v)}</dd></div>`)}<div><dt>How to request</dt><dd><a href="${requestHref()}" data-track="cta-${track}-quick">${label}</a> with the VIN. No VIN yet? ${smsLink('', 'Text')} or call ${telLink()}.</dd></div></dl>
+  </section>`;
+/** Small comparison table that stacks on phones. First column is the row header; cells accept inline markdown. */
+export const needTable = ({ head, rows }) => html`<table class="kit__table need-table"><thead><tr>${head.map((h) => html`<th scope="col">${h}</th>`)}</tr></thead><tbody>${rows.map(([a, ...rest]) => html`<tr><th scope="row">${inline(a)}</th>${rest.map((c, i) => html`<td data-l="${head[i + 1]}">${inline(c)}</td>`)}</tr>`)}</tbody></table>`;
 export { telLink, smsLink, phoneButton, phoneNote, mailLink, addrLink, addrText };
 
 export const url = (slug) => `/${slug}.html`;
@@ -109,7 +122,7 @@ function footer() {
     <div class="site-footer__top">
       <div class="site-footer__brand">
         <a class="brand brand--footer" href="/">${mark(56)}${brandWord()}</a>
-        <p>Automotive programming, module cloning and diagnostics. Remote service nationwide. Local service across Washington State.</p>
+        <p>Remote OEM programming for repair shops nationwide. Mobile and in-center service in Washington. Mail-in module work.</p>
         <p class="site-footer__contact">${telLink()} · ${smsLink()}<br>${phoneNote()}<br>${mailLink()}</p>
         ${site.address ? html`<p class="site-footer__addr">${addrLink('', true)}</p>` : ''}
         ${site.hours ? html`<p class="site-footer__hours">${site.hours.map((h, i) => html`${i ? html`<br>` : ''}<strong>${h.label}</strong> ${h.text}`)}</p>` : ''}
@@ -117,7 +130,7 @@ function footer() {
       </div>
       <div class="site-footer__col">
         <h2 class="site-footer__h">Services</h2>
-        <ul>${categories.map((c) => html`<li><a href="${url(c.slug)}">${c.name}</a></li>`)}<li><a href="/remote-pricing.html">Programming Pricing</a></li></ul>
+        <ul>${categories.map((c) => html`<li><a href="${url(c.slug)}">${c.name}</a></li>`)}<li><a href="/remote-pricing.html">Programming Pricing</a></li><li><a href="/gm-sps2-programming.html">GM SPS2 Programming</a></li></ul>
         <h2 class="site-footer__h site-footer__h--gap">Modules</h2>
         <ul>${national.map((s) => html`<li><a href="${url(s.slug)}">${s.navTitle || s.name}</a></li>`)}</ul>
       </div>
@@ -132,7 +145,7 @@ function footer() {
           <li><a href="/knowledge/fault-codes.html">Fault codes and symptoms</a></li>
           <li><a href="/about.html#washington">Service area</a></li>
           <li><a href="/contact.html">Contact</a></li>
-          <li><a href="${site.requestUrl}">Request Service / Ask for Estimate</a></li>
+          <li><a href="${site.requestUrl}" data-track="cta-footer">Request Service / Ask for Estimate</a></li>
         </ul>
       </div>
     </div>

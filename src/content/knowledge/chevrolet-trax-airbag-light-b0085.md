@@ -10,13 +10,16 @@ collision: yes
 module: Left front side impact sensor
 symptom: Airbag light on
 codes: B0085-05
+replaced: Left front side impact sensor
+work: Diagnosis, repair, scan
+result: Airbag light off
 makes:
   - chevrolet
 services:
   - electrical-diagnostics
   - pre-post-repair-scanning
 remoteOption: hands
-updated: 2026-12-24
+updated: 2026-12-28
 ---
 
 ## Customer concern

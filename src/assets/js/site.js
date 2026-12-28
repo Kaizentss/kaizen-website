@@ -108,6 +108,13 @@
     window.gtag('event', track === 'phone' ? 'click_to_call' : 'cta_click', p);
     if (track === 'sms') window.gtag('event', 'click_to_text', p);
     if (href.indexOf('reggiepay.app/') !== -1) window.gtag('event', 'request_service_click', p);
+    // Google Ads conversions: live site only, no form or customer details. The label is the action in Google Ads.
+    if (window.kzProd === true) {
+      var ads = href.indexOf('reggiepay.app/') !== -1 ? 'NR_XCK_Ij9QdENHx5ZpD' // Request Service click
+        : track === 'phone' || track === 'sms' ? 'CNg_CLLIj9QdENHx5ZpD' // Call or text click
+        : '';
+      if (ads) window.gtag('event', 'conversion', { send_to: 'AW-18041370833/' + ads });
+    }
   });
 
   /* ---------- Photo lightbox (Our Work): opens at the clicked photo, left/right within its section ---------- */

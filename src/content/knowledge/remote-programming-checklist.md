@@ -4,11 +4,11 @@ seoTitle: Remote Programming Checklist for Shops
 description: The interface, laptop, power and network setup that make a remote OEM programming session succeed, and the common mistakes that cause failed flashes.
 type: requirements
 date: 2026-12-16
-updated: 2026-12-23
+updated: 2026-12-28
+cta: Request Remote Programming
 services:
   - remote-oem-programming
-  - j2534-remote-programming
-  - remote-ecu-programming
+  - module-coding-configuration
 modules:
   - ECM
   - PCM
@@ -26,14 +26,24 @@ Programming can run for a few minutes or well over an hour, with the ignition on
 - Connect it to the battery or the manufacturer's designated jump points before the session starts.
 - Turn off loads you can control: headlamps, HVAC blower, heated seats, interior lights, and accessories plugged into the power outlets.
 
-## 2. Pass-thru interface
+## 2. Interface
 
-- Use a **J2534-compliant interface** or a supported Autel VCI, with current firmware and drivers installed.
+You need **one** of these:
+
+- A Windows 10 or 11 laptop with an OEM interface, a J2534 device or an ENET OBD cable
+- An Autel tablet with Remote Expert
+- A TOPDON RLink Lite
+
+Then:
+
+- Have current firmware and drivers installed.
 - Connect the interface to the laptop by USB where possible. Wireless links between the interface and laptop add a point of failure.
 - Tell your remote provider the exact make and model of your interface in advance. Some manufacturers and modules require specific hardware, and it is better to find out before the vehicle is prepped.
 - All equipment is verified case by case before the session.
 
 ## 3. Laptop
+
+Skip this part if you use an Autel tablet or a TOPDON RLink Lite.
 
 - Windows 10 or 11 with administrator access and current updates installed **before** the session. A forced update restart during a flash is a preventable failure.
 - Sleep, hibernate, screen lock and USB power saving disabled.
@@ -42,8 +52,8 @@ Programming can run for a few minutes or well over an hour, with the ignition on
 
 ## 4. Internet connection
 
-- Wired Ethernet is preferred.
-- If you must use Wi-Fi, run a speed and stability test at the vehicle, not at the front desk.
+- Use **wired internet** at the vehicle. A dropped connection can stop a flash.
+- Test it at the vehicle, not at the front desk.
 - Avoid guest networks that drop idle connections or block remote-access software.
 
 ## 5. Vehicle information and state

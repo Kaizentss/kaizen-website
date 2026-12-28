@@ -1,10 +1,11 @@
 import { html } from '../lib/html.mjs';
-import { layout, breadcrumb, button, requestHref, verifyBox, faqList, url, photo, addrLink, phoneButton } from './layout.mjs';
+import { layout, breadcrumb, button, requestHref, verifyBox, faqList, url, photo, addrLink, phoneButton, noVin, quickAnswers } from './layout.mjs';
 import { site, equipmentNote } from '../data/site.mjs';
 import { gallerySets } from '../data/gallery.mjs';
 import { breadcrumbs, webPage, service as serviceLd, faqPage } from '../lib/schema.mjs';
 import { collisionBanner, regionList } from './collision.mjs';
 import { caseBlock } from './knowledge.mjs';
+import { toolLinks } from '../data/make-focus.mjs';
 import { connSvg, connTabs } from './remote-connect.mjs';
 
 /** One service tab page: Remote, Mobile or Mail-in. */
@@ -22,7 +23,7 @@ export function categoryPage(c, { articles = [] } = {}) {
     <p class="vhero__lede">${c.lede}</p>
     ${c.badge ? html`<p class="rank-badge">${c.badge.logo ? html`<span class="rank-badge__brand"><span class="rank-badge__logo"><img src="${c.badge.logo}" alt="${c.badge.logoAlt}" width="120" height="18"></span>${c.badge.stars ? html`<span class="rank-badge__stars" role="img" aria-label="${c.badge.stars} out of 5 stars">${'\u2605'.repeat(c.badge.stars)}</span>` : ''}</span>` : ''}${c.badge.big ? html`<span class="rank-badge__big">${c.badge.big}</span>` : ''}<span class="rank-badge__text">${c.badge.text}</span></p>` : ''}
     <div class="hero__actions">
-      ${button(requestHref(c.requestType), 'Request Service / Ask for Estimate', 'primary', `data-track="cta-${c.slug}" data-pulse`)}
+      ${button(requestHref(c.requestType), c.cta, 'primary', `data-track="cta-${c.slug}" data-pulse`)}
       ${phoneButton()}
     </div>
     ${c.heroDiagram ? connTabs() : ''}
@@ -32,6 +33,7 @@ export function categoryPage(c, { articles = [] } = {}) {
 
 <div class="wrap svc cat">
   ${verifyBox(c.verify)}
+  ${c.quick ? quickAnswers(c.quick, { track: c.slug, label: c.cta }) : ''}
   ${c.collision ? collisionBanner({ track: c.slug }) : ''}
   ${c.partners ? html`<ul class="chips chips--big cat__partners" aria-label="Who we partner with">${c.partners.map((p) => html`<li>${p}</li>`)}</ul>` : ''}
 
@@ -56,6 +58,7 @@ export function categoryPage(c, { articles = [] } = {}) {
 
   ${c.profile ? html`<section class="re-profile" aria-labelledby="re-h">
     <h2 class="h2" id="re-h">Find us on Autel Remote Expert</h2>
+    ${c.profile.note ? html`<p class="cat__note">${c.profile.note}</p>` : ''}
     <div class="re-top">
     <div class="re-card">
       <div class="re-card__head">
@@ -76,16 +79,21 @@ export function categoryPage(c, { articles = [] } = {}) {
   </section>` : ''}
   ${c.kit ? html`<section class="kit" aria-labelledby="kit-h">
     <h2 class="h2" id="kit-h">What you need</h2>
-    <ul class="kit__grid">${c.kit.needs.map((k) => html`<li>${k.or ? html`<span class="kit__or">${k.or}</span>` : ''}<strong>${k.t}</strong><span>${k.d}</span></li>`)}</ul>
+    <ul class="kit__grid kit__grid--3">${c.kit.needs.map((k) => html`<li>${k.or ? html`<span class="kit__or">${k.or}</span>` : ''}<strong>${k.t}</strong><span>${k.d}</span></li>`)}</ul>
     <p class="cat__note"><strong>${equipmentNote}</strong></p>
     ${c.kit.limits ? html`<ul class="price-need__list kit__limits">${c.kit.limits.map((l) => html`<li><strong>${l.t}</strong><span>${l.d}</span></li>`)}</ul>` : ''}
     ${c.kit.fit ? html`<h3 class="kit__h">Which setup fits</h3>
-    <table class="kit__table kit__table--fit"><thead><tr><th scope="col">You have</th><th scope="col">Used for</th><th scope="col">Limits</th></tr></thead><tbody>${c.kit.fit.map((f) => html`<tr><td>${f.t}</td><td>${f.use}</td><td>${f.limit}</td></tr>`)}</tbody></table>` : ''}
+    <table class="kit__table kit__table--fit"><thead><tr><th scope="col">You have</th><th scope="col">Used for</th><th scope="col">Limits</th></tr></thead><tbody>${c.kit.fit.map((f) => html`<tr><td>${f.t}</td><td>${f.use}</td><td>${f.limit}</td></tr>`)}</tbody></table>
+    <p class="mk-links"><a class="link-arrow" href="${requestHref()}" data-track="cta-${c.slug}-compat">Have us check compatibility</a> <a class="link-arrow" href="/knowledge/remote-programming-checklist.html">Remote programming checklist</a></p>` : ''}
     <h3 class="kit__h">Autel devices with Remote Expert</h3>
     <table class="kit__table"><thead><tr><th scope="col">Autel device</th><th scope="col">Interface</th></tr></thead><tbody>${c.kit.devices.map((d) => html`<tr><td>${d.device}${d.note ? html`<small>${d.note}</small>` : ''}</td><td>${d.iface}</td></tr>`)}</tbody></table>
   </section>` : ''}
   ${c.badge?.credit ? html`<p class="fineprint cat__credit">${c.badge.credit}</p>` : ''}
-  ${c.makesLink ? html`<p class="more-link"><a class="link-arrow" href="/manufacturers.html">See all of the makes we support</a></p>` : ''}
+  ${c.makesLink ? html`<section class="svc__block" aria-labelledby="tools-h">
+    <h2 class="h2" id="tools-h">Factory software by make</h2>
+    <ul class="kit__grid kit__grid--tools">${toolLinks.map((t) => html`<li><strong>${t.t}</strong><span>${t.links.map(([n, h], i) => html`${i ? ', ' : ''}<a href="${h}">${n}</a>`)}</span></li>`)}</ul>
+    <p class="more-link"><a class="link-arrow" href="/manufacturers.html">See all of the makes we support</a></p>
+  </section>` : ''}
 
   ${c.modules ? html`<section class="svc__block" aria-labelledby="mods-h">
     <h2 class="h2" id="mods-h">Modules we program remotely</h2>
@@ -106,7 +114,7 @@ export function categoryPage(c, { articles = [] } = {}) {
   ${c.faqs?.length ? html`<section class="svc__block cat__faq" aria-labelledby="faq-h">
     <h2 class="h2" id="faq-h">Questions</h2>
     ${faqList(c.faqs, 'faq', { openFirst: false })}
-    ${c.endCta ? html`<div class="hero__actions cat__end">${button(requestHref(c.requestType), 'Request Service / Ask for Estimate', 'primary', `data-track="cta-${c.slug}-bottom" data-pulse`)}${phoneButton()}</div>` : ''}
+    ${c.endCta ? html`<div class="hero__actions cat__end">${button(requestHref(c.requestType), c.cta, 'primary', `data-track="cta-${c.slug}-bottom" data-pulse`)}${phoneButton()}</div>${noVin()}` : ''}
   </section>` : ''}
 
   ${c.cases ? caseBlock(articles.filter(c.cases.pick), { title: c.cases.title }) : ''}

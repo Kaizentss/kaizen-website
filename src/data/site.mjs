@@ -17,6 +17,12 @@ export const equipmentOptions = [
   { t: 'Autel tablet', d: 'with Remote Expert' },
   { t: 'TOPDON RLink Lite', d: '' },
 ];
+/** Also needed for every remote session, whichever setup the shop uses. Same wording on every page. */
+export const sessionNeeds = [
+  { t: 'Wired internet', d: 'at the vehicle' },
+  { t: 'Programming power supply', d: 'to hold battery voltage for the whole session' },
+  { t: 'VIN and module details', d: 'including new, used or remanufactured' },
+];
 export const equipmentList = equipmentOptions.map((o) => [o.t, o.d].filter(Boolean).join(' '));
 
 export const site = {
@@ -25,6 +31,10 @@ export const site = {
   url: 'https://kaizen-automotive.com',
   locale: 'en_US',
   descriptor: 'Automotive programming, module cloning & diagnostics',
+  /** One-line identity, used in schema, llms.txt and the Services and Contact pages. Keep all of them the same. */
+  identity: 'Kaizen Automotive is one independent company based in Lynnwood, Washington. It programs vehicle modules remotely for repair shops nationwide, works on site and at its Lynnwood center in Washington, and takes modules by mail.',
+  /** The name on the Autel Remote Expert platform (Roy 2026-12-20). Same company, so schema lists it as an alternate name. */
+  platformName: 'Kaizen RemoteExpert',
 
   phone: {
     display: '206-785-3414',
@@ -135,5 +145,13 @@ export const site = {
     allowGoogleExtended: false,
   },
 };
+
+/** The four ways to get service. One company; shown on Services and Contact, and in the Organization schema. */
+export const deliveryModes = [
+  { t: 'Remote programming', where: 'Nationwide', d: 'We program through the equipment at your shop.', href: '/remote.html', name: 'Remote OEM programming' },
+  { t: 'Mobile', where: 'Washington', d: 'We come to your shop, Arlington to Olympia.', href: '/mobile.html', name: 'Mobile programming, ADAS calibration and diagnostics' },
+  { t: 'Lynnwood center', where: 'Lynnwood, WA', d: 'Bring the vehicle to us. Tue–Fri, 8 am – 5:30 pm.', href: '/about.html#washington', name: 'Calibration and Diagnostics Center services' },
+  { t: 'Mail-in', where: 'Nationwide', d: 'Ship the module. It comes back ready to install.', href: '/mail-in.html', name: 'Mail-in module services' },
+];
 
 export const year = new Date().getFullYear();

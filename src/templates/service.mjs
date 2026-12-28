@@ -1,5 +1,5 @@
 import { html, inline, plain } from '../lib/html.mjs';
-import { layout, breadcrumb, button, requestHref, verifyBox, faqList, url, photo, addrLink, phoneButton } from './layout.mjs';
+import { layout, breadcrumb, button, requestHref, verifyBox, faqList, url, photo, addrLink, phoneButton, noVin, quickAnswers } from './layout.mjs';
 import { slots } from '../data/photos.mjs';
 import { bySlug, services } from '../data/services.mjs';
 import { tileGrid } from './home.mjs';
@@ -18,7 +18,7 @@ export function servicePage(s, { articles = [] } = {}) {
     { name: scopeLabel[s.scope], path: scopeAnchor[s.scope] },
     { name: s.navTitle || s.name, path },
   ];
-  const ctaLabel = {
+  const ctaLabel = s.cta || {
     'remote-programming': 'Request Remote Programming',
     'module-programming': 'Request Module Programming',
     'module-cloning': 'Request Module Cloning',
@@ -53,6 +53,9 @@ export function servicePage(s, { articles = [] } = {}) {
 <div class="wrap svc">
   ${verifyBox(s.verify)}
 
+  ${s.remoteBand ? remoteBand({ track: s.slug }) : ''}
+  ${s.quick ? quickAnswers(s.quick, { track: s.slug, label: ctaLabel }) : ''}
+
   ${children.length ? html`<section class="svc__block" aria-labelledby="covers-h">
     <h2 class="h2" id="covers-h">What we program</h2>
     <ul class="chips chips--big chips--links">${children.map((c) => html`<li><a href="${url(c.slug)}">${c.navTitle || c.name}</a></li>`)}</ul>
@@ -81,7 +84,7 @@ export function servicePage(s, { articles = [] } = {}) {
   <section class="svc__block" aria-labelledby="req-h">
     <h2 class="h2" id="req-h">What you need</h2>
     <ul class="chips chips--big">${s.requirements.map((r) => html`<li>${r.label}</li>`)}</ul>
-    ${s.requirements.some((r) => r.label === 'Pass-thru interface') ? html`<p class="cat__note">${equipmentNote}</p>` : ''}
+    ${s.requirements.some((r) => r.label === 'One supported setup') ? html`<p class="cat__note">${equipmentNote}</p>` : ''}
   </section>
 
   <section class="svc__block" aria-labelledby="overview-h">
@@ -116,7 +119,8 @@ export function servicePage(s, { articles = [] } = {}) {
   <section class="svc__block" aria-labelledby="faq-h">
     <h2 class="h2" id="faq-h">Questions</h2>
     ${faqList(s.faqs, 'faq', { openFirst: false })}
-    ${s.collision ? html`<div class="hero__actions cat__end">${button(requestHref(s.requestType), 'Request Service / Ask for Estimate', 'primary', `data-track="cta-${s.slug}-bottom" data-pulse`)}</div>` : ''}
+    <div class="hero__actions cat__end">${button(requestHref(s.requestType), ctaLabel, 'primary', `data-track="cta-${s.slug}-bottom" data-pulse`)}</div>
+    ${noVin()}
   </section>
 
   ${caseStudies.length || guides.length
@@ -141,6 +145,13 @@ ${relatedTiles(s.related)}
     ],
   });
 }
+
+/** Nationwide remote option for visitors who land on a Washington page from anywhere in the US. */
+export const remoteBand = ({ track }) => html`<section class="rband" aria-labelledby="rband-h">
+    <h2 class="h2" id="rband-h">Not in Washington? We program remotely, nationwide.</h2>
+    <p>Your vehicle stays in your bay. We run the factory software through the Autel tablet, Windows laptop or TOPDON RLink Lite at your shop.</p>
+    <div class="hero__actions">${button('/remote.html', 'See Remote OEM Programming', 'primary', `data-track="remote-band-${track}"`)}<a class="link-arrow" href="/remote-pricing.html" data-track="pricing-band-${track}">Remote programming prices</a></div>
+  </section>`;
 
 export function relatedTiles(slugs) {
   const list = slugs.map((x) => bySlug[x]).filter(Boolean).slice(0, 3);
