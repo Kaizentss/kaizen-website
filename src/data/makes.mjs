@@ -33,9 +33,9 @@ export const makes = [
   m('Hyundai', 'Asian', ['GDS']),
   m('Genesis', 'Asian', ['GDS'], 'Hyundai'),
   m('Kia', 'Asian', ['KDS']),
-  m('Mazda', 'Asian', ['MDARS', 'IDS']),
+  m('Mazda', 'Asian', ['MDARS', 'MDARS2', 'IDS']),
   m('Subaru', 'Asian', ['SSM3', 'SSM4', 'SSM5', 'GTS+']),
-  m('Mitsubishi', 'Asian', ['MUT-III']),
+  m('Mitsubishi', 'Asian', ['MUT-III SE']),
   m('Isuzu', 'Asian', ['IDSS']), // Roy 2026-12-20
   // European
   m('BMW', 'European', ['ISTA', 'ISTA-P']),

@@ -1291,16 +1291,16 @@ export const makePages = {
 
   mazda: {
     updated: "2026-12-28",
-    metaTitle: "Remote Mazda Programming with MDARS & IDS | Kaizen",
-    metaDescription: "Remote Mazda programming with MDARS and IDS for repair shops nationwide: PCM, TCM and body modules. Camera calibration in person in Washington.",
-    h1: "Remote Mazda programming with MDARS and IDS",
+    metaTitle: "Remote Mazda Programming: MDARS, MDARS2 & IDS | Kaizen",
+    metaDescription: "Remote Mazda programming with MDARS, MDARS2 and IDS for repair shops nationwide: PCM, TCM and body modules. Camera calibration in person in Washington.",
+    h1: "Remote Mazda programming with MDARS and MDARS2",
     lede: "PCM, TCM and body module programming and setup. Camera and radar calibration in Washington.",
     overview: [
-      'Kaizen programs and diagnoses Mazda vehicles with MDARS (Mazda Diagnostic and Repair System) and IDS for older models. PCM updates, transmission control setup and body module replacement are the common jobs on CX-5, CX-50, CX-90 and Mazda3 models.',
+      'Kaizen programs and diagnoses Mazda vehicles with MDARS and MDARS2 (Mazda Diagnostic and Repair System), and with IDS on older models. PCM updates, transmission control setup and body module replacement are the common jobs on CX-5, CX-50, CX-90 and Mazda3 models.',
       'Mazda\'s i-ACTIVSENSE systems use a forward sensing camera and radar. Collision repair facilities use Kaizen for scans before and after the repair and, in Washington, for camera and radar calibrations after windshield and bumper work.',
     ],
     platforms: [
-      { name: 'MDARS', d: 'Mazda Diagnostic and Repair System for current models.' },
+      { name: 'MDARS and MDARS2', d: 'Mazda Diagnostic and Repair System for current models.' },
       { name: 'IDS', d: 'Mazda IDS for older models.' },
     ],
     services: CORE,
@@ -1318,7 +1318,7 @@ export const makePages = {
       ['CMU', 'Connectivity master unit (infotainment)'],
     ],
     requirements: [
-      'Current Mazda models use MDARS; older models use IDS. Kaizen confirms which applies from the VIN.',
+      'Current Mazda models use MDARS or MDARS2; older models use IDS. Kaizen confirms which applies from the VIN.',
       'The forward sensing camera needs aiming after windshield replacement or a camera bracket change.',
       'A programming power supply is required.',
     ],
@@ -1374,15 +1374,15 @@ export const makePages = {
 
   mitsubishi: {
     updated: "2026-12-28",
-    metaTitle: "Remote Mitsubishi CVT & ECM Programming, MUT-III | Kaizen",
-    metaDescription: "Remote Mitsubishi programming with MUT-III for repair shops nationwide: CVT, ECM and ETACS body module. Send the VIN for an estimate.",
-    h1: "Remote Mitsubishi programming with MUT-III",
+    metaTitle: "Remote Mitsubishi CVT & ECM Programming, MUT-III SE | Kaizen",
+    metaDescription: "Remote Mitsubishi programming with MUT-III SE for repair shops nationwide: CVT, ECM and ETACS body module. Send the VIN for an estimate.",
+    h1: "Remote Mitsubishi programming with MUT-III SE",
     lede: "CVT, ECM and ETACS programming and configuration. The vehicle stays in your bay.",
     overview: [
-      'Kaizen programs and configures Mitsubishi vehicles with MUT-III, Mitsubishi\'s own diagnostic system. When a module such as the ETACS is replaced, MUT-III writes the vehicle\'s configuration to it so the car\'s equipment works as built.',
+      'Kaizen programs and configures Mitsubishi vehicles with MUT-III SE, Mitsubishi\'s own diagnostic system. When a module such as the ETACS is replaced, MUT-III SE writes the vehicle\'s configuration to it so the car\'s equipment works as built.',
       'Independent shops use Kaizen for ECM and CVT updates and module replacement. Collision repair facilities use Kaizen for scans before and after the repair and, in Washington, camera and radar calibrations.',
     ],
-    platforms: [{ name: 'MUT-III', d: 'Mitsubishi diagnosis, reprogramming and variant coding.' }],
+    platforms: [{ name: 'MUT-III SE', d: 'Mitsubishi diagnosis, reprogramming and variant coding.' }],
     services: CORE,
     notes: { coding: 'Automatic configuration and variant coding after replacement.' },
     modules: [
@@ -1397,14 +1397,14 @@ export const makePages = {
       ['Combination meter', 'Instrument cluster'],
     ],
     requirements: [
-      'Replacement body modules need the vehicle configuration written with MUT-III.',
+      'Replacement body modules need the vehicle configuration written with MUT-III SE.',
       'A programming power supply is required.',
     ],
     photos: [], frames: ['prog-mut'],
     faqs: [
-      { q: 'Can Kaizen program a Mitsubishi module remotely?', a: 'Yes, for most 2015 and newer models, with MUT-III through a supported interface. Older models may need additional equipment. Send the VIN and the module to confirm.' },
-      { q: 'Does a replacement Mitsubishi ETACS need programming?', a: 'Yes. A new ETACS needs the vehicle\'s configuration written with MUT-III. Kaizen does it remotely or on site in Washington.' },
-      { q: 'Can Kaizen update a Mitsubishi CVT?', a: 'Yes, for most models, with MUT-III through a supported interface. Send the VIN to confirm.' },
+      { q: 'Can Kaizen program a Mitsubishi module remotely?', a: 'Yes, for most 2015 and newer models, with MUT-III SE through a supported interface. Older models may need additional equipment. Send the VIN and the module to confirm.' },
+      { q: 'Does a replacement Mitsubishi ETACS need programming?', a: 'Yes. A new ETACS needs the vehicle\'s configuration written with MUT-III SE. Kaizen does it remotely or on site in Washington.' },
+      { q: 'Can Kaizen update a Mitsubishi CVT?', a: 'Yes, for most models, with MUT-III SE through a supported interface. Send the VIN to confirm.' },
     ],
     review: ['One Mitsubishi screen on file (MUT-III configuration). Add job photos.', 'Mitsubishi is not on the published cloning list, so cloning is left off. Keys not listed; confirm both.'],
   },
