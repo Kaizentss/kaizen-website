@@ -998,11 +998,11 @@ a.cat__link .cat__text strong::after { content: ' \2192'; color: var(--red-2); }
 .brand--footer .mark img { width: 56px; height: 56px; }
 .brand__word { display: inline-grid; grid-template-columns: max-content; line-height: 1; }
 .brand__name { font-size: 1.75rem; letter-spacing: .04em; margin-right: -.04em; line-height: .9; }
-.brand__sub { display: flex; justify-content: space-between; letter-spacing: 0; font-size: .8rem; font-weight: 600; margin-top: .45rem; padding: 0 .12em 0 .2em; }
+.brand__sub { --spread: .539em; letter-spacing: var(--spread); margin-right: calc(-1 * var(--spread)); white-space: nowrap; font-size: .8rem; font-weight: 600; margin-top: .45rem; padding: 0 .12em 0 .2em; }
 @media (max-width: 760px) {
   .brand .mark img { width: 42px; height: 42px; }
   .brand__name { font-size: 1.4rem; }
-  .brand__sub { font-size: .6rem; }
+  .brand__sub { --spread: .621em; font-size: .6rem; }
 }
 .rank-badge__logo { flex: none; display: grid; place-items: center; background: #fff; border-radius: 8px; padding: .7rem .85rem; }
 .rank-badge__logo img { display: block; width: 104px; height: auto; }

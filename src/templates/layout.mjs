@@ -55,8 +55,8 @@ export function verifyBox(notes, title = 'Needs confirmation before launch') {
   return html`<aside class="verify" role="note"><p class="verify__title">${title}</p><ul>${notes.map((n) => html`<li>${n}</li>`)}</ul></aside>`;
 }
 
-/** Wordmark: AUTOMOTIVE letters spread to exactly the width of KAIZEN, so both lines are centered on each other. */
-const brandWord = () => raw(`<span class="brand__word"><span class="brand__name">Kaizen</span><span class="brand__sub" aria-label="Automotive">${[...'AUTOMOTIVE'].map((l) => `<span aria-hidden="true">${l}</span>`).join('')}</span></span>`);
+/** Wordmark: "Automotive" stays one real word (single-letter spans reached Google snippets as "Kaizen OTIVE"); CSS letter-spacing spreads it to the width of KAIZEN. */
+const brandWord = () => raw('<span class="brand__word"><span class="brand__name">Kaizen</span> <span class="brand__sub">Automotive</span></span>');
 
 export function mark(size = 40, cls = 'mark') {
   return html`<picture class="${cls}"><source srcset="/assets/img/kaizen-mark-96.webp 1x, /assets/img/kaizen-mark-192.webp 2x" type="image/webp"><img src="/assets/img/kaizen-mark-96.png" width="${size}" height="${size}" alt="" decoding="async"></picture>`;
