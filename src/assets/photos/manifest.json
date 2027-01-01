@@ -192,8 +192,8 @@
  "diag-autel-ford-system-scan": {
   "h": 757,
   "large": true,
-  "w": 1275,
-  "sq": true
+  "sq": true,
+  "w": 1275
  },
  "diag-backprobe-green-connector": {
   "h": 1440,
@@ -243,8 +243,8 @@
  "diag-fjds-bcm-codes": {
   "h": 1028,
   "large": true,
-  "w": 1889,
-  "sq": true
+  "sq": true,
+  "w": 1889
  },
  "diag-fluke-resistance": {
   "h": 2048,
@@ -441,6 +441,46 @@
   "large": true,
   "w": 3024
  },
+ "forester-ac-compressor-marked": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "forester-engine-in": {
+  "h": 1824,
+  "large": true,
+  "w": 1440
+ },
+ "forester-engine-out": {
+  "h": 1440,
+  "large": true,
+  "w": 1728
+ },
+ "forester-exhaust-marked": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "forester-front-support": {
+  "h": 1593,
+  "large": true,
+  "w": 1440
+ },
+ "forester-fuse-box-battery": {
+  "h": 1920,
+  "large": true,
+  "w": 1440
+ },
+ "forester-underbody-brace": {
+  "h": 1478,
+  "large": true,
+  "w": 1440
+ },
+ "forester-wheel-torque": {
+  "h": 1632,
+  "large": true,
+  "w": 1440
+ },
  "fuse-box-circuit-test": {
   "h": 3000,
   "large": true,
@@ -564,50 +604,50 @@
  "proof-autel-gm-key-learning": {
   "h": 1440,
   "large": true,
-  "w": 1920,
-  "sq": true
+  "sq": true,
+  "w": 1920
  },
  "proof-autel-kia-network-scan": {
   "h": 877,
   "large": true,
-  "w": 1491,
-  "sq": true
+  "sq": true,
+  "w": 1491
  },
  "proof-autel-smart-key-added": {
   "h": 723,
   "large": true,
-  "w": 1483,
-  "sq": true
+  "sq": true,
+  "w": 1483
  },
  "proof-consult-calibration-saved": {
   "h": 768,
   "large": true,
-  "w": 1024,
-  "sq": true
+  "sq": true,
+  "w": 1024
  },
  "proof-consult-vehicle-condition": {
   "h": 768,
   "large": true,
-  "w": 1024,
-  "sq": true
+  "sq": true,
+  "w": 1024
  },
  "proof-consult-write-configuration": {
   "h": 766,
   "large": true,
-  "w": 1032,
-  "sq": true
+  "sq": true,
+  "w": 1032
  },
  "proof-fdrs-lin-init-complete": {
   "h": 381,
   "large": true,
-  "w": 1411,
-  "sq": true
+  "sq": true,
+  "w": 1411
  },
  "proof-fjds-transmission-characterization": {
   "h": 713,
   "large": true,
-  "w": 1327,
-  "sq": true
+  "sq": true,
+  "w": 1327
  },
  "proof-hyundai-gds-learning": {
   "h": 1344,
@@ -622,80 +662,80 @@
  "proof-odis-calibration-complete": {
   "h": 420,
   "large": false,
-  "w": 793,
-  "sq": true
+  "sq": true,
+  "w": 793
  },
  "proof-odis-initialization-complete": {
   "h": 572,
   "large": false,
-  "w": 601,
-  "sq": true
+  "sq": true,
+  "w": 601
  },
  "proof-piwis-acc-calibrated": {
   "h": 710,
   "large": true,
-  "w": 1255,
-  "sq": true
+  "sq": true,
+  "w": 1255
  },
  "proof-piwis-coding-complete": {
   "h": 1032,
   "large": true,
-  "w": 1882,
-  "sq": true
+  "sq": true,
+  "w": 1882
  },
  "proof-piwis-component-protection": {
   "h": 908,
   "large": true,
-  "w": 1749,
-  "sq": true
+  "sq": true,
+  "w": 1749
  },
  "proof-piwis-front-radar-calibrated": {
   "h": 1048,
   "large": true,
-  "w": 1891,
-  "sq": true
+  "sq": true,
+  "w": 1891
  },
  "proof-piwis-radar-programming-campaign": {
   "h": 1005,
   "large": true,
-  "w": 1753,
-  "sq": true
+  "sq": true,
+  "w": 1753
  },
  "proof-piwis-rear-radar-calibrated": {
   "h": 1028,
   "large": true,
-  "w": 1888,
-  "sq": true
+  "sq": true,
+  "w": 1888
  },
  "proof-techline-sps-complete": {
   "h": 970,
   "large": true,
-  "w": 1717,
-  "sq": true
+  "sq": true,
+  "w": 1717
  },
  "proof-techstream-beam-axis-complete": {
   "h": 454,
   "large": false,
-  "w": 576,
-  "sq": true
+  "sq": true,
+  "w": 576
  },
  "proof-topix-modules-responded": {
   "h": 930,
   "large": true,
-  "w": 1892,
-  "sq": true
+  "sq": true,
+  "w": 1892
  },
  "proof-witech-network-topology": {
   "h": 1080,
   "large": true,
-  "w": 1920,
-  "sq": true
+  "sq": true,
+  "w": 1920
  },
  "proof-witech-pcm-no-codes": {
   "h": 1080,
   "large": true,
-  "w": 1920,
-  "sq": true
+  "sq": true,
+  "w": 1920
  },
  "radar-connector": {
   "h": 1920,
@@ -737,6 +777,46 @@
   "large": true,
   "w": 1267
  },
+ "solterra-camera-position-setting": {
+  "h": 1440,
+  "large": true,
+  "w": 1440
+ },
+ "solterra-camera-verified": {
+  "h": 1440,
+  "large": true,
+  "w": 1440
+ },
+ "solterra-front-adas-bay": {
+  "h": 1440,
+  "large": true,
+  "w": 1440
+ },
+ "solterra-parking-sensor-angle": {
+  "h": 1440,
+  "large": true,
+  "w": 1440
+ },
+ "solterra-parking-sensor-height": {
+  "h": 1440,
+  "large": true,
+  "w": 1440
+ },
+ "solterra-rear-adas-bay": {
+  "h": 1440,
+  "large": true,
+  "w": 1440
+ },
+ "solterra-sensor-angles-entered": {
+  "h": 716,
+  "large": false,
+  "w": 716
+ },
+ "solterra-sensor-calibration-complete": {
+  "h": 716,
+  "large": false,
+  "w": 716
+ },
  "tesla-frunk-open": {
   "h": 3024,
   "large": true,
@@ -771,5 +851,45 @@
   "h": 1200,
   "large": true,
   "w": 1600
+ },
+ "wrx-engine-back-in": {
+  "h": 1574,
+  "large": true,
+  "w": 1440
+ },
+ "wrx-engine-belt-drive": {
+  "h": 1728,
+  "large": true,
+  "w": 1440
+ },
+ "wrx-engine-beside-car": {
+  "h": 1536,
+  "large": true,
+  "w": 1440
+ },
+ "wrx-engine-on-hoist": {
+  "h": 1593,
+  "large": true,
+  "w": 1440
+ },
+ "wrx-engine-out-bay": {
+  "h": 1440,
+  "large": true,
+  "w": 1920
+ },
+ "wrx-exhaust-marked": {
+  "h": 1536,
+  "large": true,
+  "w": 1440
+ },
+ "wrx-oil-cooler-marked": {
+  "h": 1440,
+  "large": true,
+  "w": 1440
+ },
+ "wrx-on-lift-front-apart": {
+  "h": 1420,
+  "large": true,
+  "w": 1440
  }
 }

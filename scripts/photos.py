@@ -24,7 +24,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC, OUT = ROOT / 'photos-src', ROOT / 'src/assets/photos'
 OUT.mkdir(parents=True, exist_ok=True)
 edits = json.loads((SRC / 'edits.json').read_text()) if (SRC / 'edits.json').exists() else {}
-manifest = {}
+# Start from the published manifest: photos-src/ only has to hold the photos being added or redone.
+manifest = json.loads((OUT / 'manifest.json').read_text()) if (OUT / 'manifest.json').exists() else {}
 
 for f in sorted(SRC.iterdir()):
     if f.suffix.lower() not in {'.jpg', '.jpeg', '.png', '.webp', '.heic'}:
@@ -41,7 +42,7 @@ for f in sorted(SRC.iterdir()):
         region = im.crop(b)
         d = max(24, region.height // 4)
         small = region.resize((max(1, region.width // d), max(1, region.height // d)))
-        im.paste(small.resize(region.size, Image.NEAREST).filter(ImageFilter.GaussianBlur(6)), b)
+        im.paste(small.resize(region.size, Image.BICUBIC).filter(ImageFilter.GaussianBlur(6)), b)
     W, H = im.size
     for w in (800, 1600):
         if w == 1600 and W <= 800:
