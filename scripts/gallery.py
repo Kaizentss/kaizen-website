@@ -44,7 +44,7 @@ S = {
   'prog-fdrs': dict(crop=(0, 0, 100, 48), blur=[(70.5, 2.5, 86, 6.2)]),
   'prog-odis': dict(crop=(0, 0, 100, 97), blur=[(52, 3.3, 65.5, 6.3)]),
   'prog-witech': dict(crop=(0, 0, 100, 62), blur=[(83.5, 1.2, 95, 4.8), (14, 9, 23.5, 12.2)]),
-  'prog-piwis': dict(crop=(0, 0, 100, 91), blur=[(41, 3.8, 56, 7.8)]),
+  'prog-piwis': dict(crop=(0, 0, 100, 91), blur=[(38.9, 3.8, 56, 7.8)]),
   'prog-consult': dict(crop=(0, 0, 100, 100), blur=[(30.5, 0.8, 50.5, 4.2)]),
   'prog-techstream': dict(crop=(0, 0, 64, 80), blur=[(0, 15.8, 8.5, 18.3)]),
   'prog-ista-final': dict(crop=(5, 3, 95, 50), blur=[(40, 23.8, 61.5, 26.3), (40, 37, 60, 39.6)]),

@@ -174,7 +174,7 @@ export const categories = [
       { t: 'Connector repair and replacement', d: 'Electrical connector repair and replacement, with the diagnostics behind it.', photo: 'harness-connector-repair' },
       { t: 'Warning lights', d: 'A light on the dash? We isolate the problem and resolve it.', photo: 'adas-cruise-warning' },
       { t: 'Mobile A/C service', d: 'R-134a and R-1234yf.', photo: 'mobile-ac-service' },
-      { t: 'Mechanical jobs', d: 'On site, or at our Calibration and Diagnostics Center in Lynnwood, WA.', photo: 'chevy-silverado-hd-bay' },
+      { t: 'Mechanical jobs', d: 'On site, or at our Calibration and Diagnostics Center in Lynnwood, WA.', photo: 'wrx-engine-beside-car' },
       { t: 'Automotive locksmithing', d: 'Specializing in security: transponder and smart keys, all keys lost, immobilizer relearn and lockouts.', photo: 'key-smart-fob', link: 'key-programming' },
     ],
     service: { name: 'Mobile automotive programming, calibration and diagnostics', scope: 'wa', audience: ['Collision repair centers', 'Dealerships', 'Independent mechanical shops', 'Multi-location repair groups', 'Used-car retailers and reconditioning lots'] },

@@ -1331,7 +1331,7 @@ export const makePages = {
   },
 
   subaru: {
-    updated: "2026-12-28",
+    updated: "2027-01-01",
     metaTitle: 'Remote Subaru Programming, SSM3, SSM4, SSM5 & GTS+ | Kaizen',
     metaDescription: "Remote Subaru programming with SSM3, SSM4 and SSM5 for repair shops nationwide: ABS, ECM, CVT and BIU. EyeSight calibration in person in Washington.",
     h1: "Remote Subaru programming with SSM",
@@ -1363,13 +1363,13 @@ export const makePages = {
       'EyeSight calibration needs the correct target setup after a windshield replacement or camera removal.',
       'A programming power supply is required.',
     ],
-    photos: [], frames: [],
+    photos: ['solterra-front-adas-bay', 'solterra-parking-sensor-angle', 'solterra-camera-verified', 'solterra-sensor-calibration-complete'], frames: [],
     faqs: [
       { q: 'Can you program a 2026 Subaru Outback with SSM5?', a: 'Yes. Your shop needs a Windows laptop on site and one of these pass-thru devices: CarDAQ 3, CarDAQ 4, AEZ Flasher 3 or Snap-on Pass Thru 4. All equipment is verified case by case.' },
       { q: 'Does a Subaru need EyeSight calibration after a windshield replacement?', a: 'Yes. Subaru calls for EyeSight calibration after windshield replacement. Kaizen does it in Washington.' },
       { q: 'Can Kaizen reprogram a Subaru ECM remotely?', a: 'Yes, for most models, with Subaru\'s software through a supported interface. Send the VIN to confirm.' },
     ],
-    review: ['No Subaru photos on file.', 'Subaru is not on the published cloning list, so cloning is left off. Keys not listed; confirm both.'],
+    review: ['Subaru is not on the published cloning list, so cloning is left off. Keys not listed; confirm both.'],
   },
 
   mitsubishi: {

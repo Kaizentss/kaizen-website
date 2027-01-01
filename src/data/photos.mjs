@@ -167,6 +167,30 @@ export const alt = {
   'adas-front-radar-before': 'Front radar angle reading 4.3 degrees before adjustment',
   'adas-front-radar-after': 'Front radar angle reading 0.9 degrees after adjustment',
   'gm-cluster-after-tcm': 'GM instrument cluster lit up after transmission control module programming',
+  'solterra-front-adas-bay': '2026 Subaru Solterra in the Kaizen bay for ADAS calibration',
+  'solterra-rear-adas-bay': 'Rear of a 2026 Subaru Solterra in the bay for parking sensor and camera calibration',
+  'solterra-parking-sensor-height': 'Tape measure at a rear parking sensor on a Subaru Solterra',
+  'solterra-parking-sensor-angle': 'Digital angle gauge on a Subaru Solterra rear parking sensor reading 1.2 degrees',
+  'solterra-camera-position-setting': 'Rear camera position setting on a Subaru Solterra display during calibration',
+  'solterra-camera-verified': 'Rear camera guide lines checked on a Subaru Solterra display after calibration',
+  'solterra-sensor-angles-entered': 'Factory software listing the measured angle of four rear parking sensors',
+  'solterra-sensor-calibration-complete': 'Factory software confirming the parking sensor ECU calibration is complete',
+  'wrx-on-lift-front-apart': 'Subaru WRX on a lift with the hood open and the front end removed',
+  'wrx-engine-out-bay': 'Subaru WRX engine bay with the engine out and the transmission in place',
+  'wrx-engine-beside-car': 'Subaru WRX engine on a hoist in front of the car during engine removal',
+  'wrx-engine-on-hoist': 'Subaru WRX engine hanging on a hoist after removal',
+  'wrx-engine-belt-drive': 'Front of a Subaru WRX engine with pulleys, belt and A/C compressor',
+  'wrx-oil-cooler-marked': 'Subaru WRX oil cooler with each fastener paint-marked',
+  'wrx-exhaust-marked': 'Subaru WRX exhaust manifold and lines with the fasteners paint-marked',
+  'wrx-engine-back-in': 'Subaru WRX with the engine and radiator back in place',
+  'forester-engine-out': 'Subaru Forester engine bay with the engine removed',
+  'forester-engine-in': 'Subaru Forester engine bay with the engine installed',
+  'forester-front-support': 'Subaru Forester with the hood open, engine and radiator in place',
+  'forester-fuse-box-battery': 'Subaru Forester fuse box and battery with the covers off',
+  'forester-exhaust-marked': 'Subaru Forester exhaust manifold with the fasteners paint-marked',
+  'forester-underbody-brace': 'Underbody brace on a Subaru Forester with the bolts paint-marked',
+  'forester-ac-compressor-marked': 'Subaru Forester A/C compressor lines with the bolts paint-marked',
+  'forester-wheel-torque': 'Subaru Forester on a lift with a tool on the front wheel',
 };
 
 /** Which photo appears where. Missing keys fall back to a styled placeholder. */
@@ -249,12 +273,21 @@ export const workGroups = [
     'key-smart-fob', 'key-lexus-smart-fob', 'key-acura-flip', 'key-programmer-frequency',
   ] },
   { id: 'adas', title: 'ADAS calibration', photos: [
-    // one theme per row: vehicles on targets, camera, radar, collision vehicles, dash screens
+    // one theme per row: Solterra job (car and sensors, then screens), vehicles on targets, camera, radar, collision vehicles, dash screens
+    'solterra-front-adas-bay', 'solterra-rear-adas-bay', 'solterra-parking-sensor-height', 'solterra-parking-sensor-angle',
+    'solterra-camera-position-setting', 'solterra-camera-verified', 'solterra-sensor-angles-entered', 'solterra-sensor-calibration-complete',
     'adas-clean-bay-4runner', 'adas-tacoma-calibration-frame', 'adas-gti-target-stand', 'adas-corner-reflector-setup',
     'adas-windshield-camera-level', 'adas-camera-mounted', 'adas-camera-angle-gauge', 'adas-360-camera-view',
     'adas-bsm-radar-angle', 'adas-bsm-radar-sensor', 'adas-rear-radar-bracket', 'adas-rear-radar-repair',
     'adas-crv-collision-bay', 'adas-collision-repair-rear', 'adas-floor-measurement', 'adas-road-test-crv',
     'adas-cluster-lane-display', 'adas-bmw-rear-camera-view', 'adas-presense-warning', 'adas-cruise-warning',
+  ] },
+  { id: 'mechanical', title: 'Mechanical', photos: [
+    // engine removal and installation: WRX job, WRX details, Forester job, Forester details
+    'wrx-on-lift-front-apart', 'wrx-engine-out-bay', 'wrx-engine-beside-car', 'wrx-engine-on-hoist',
+    'wrx-engine-belt-drive', 'wrx-oil-cooler-marked', 'wrx-exhaust-marked', 'wrx-engine-back-in',
+    'forester-engine-out', 'forester-engine-in', 'forester-front-support', 'forester-fuse-box-battery',
+    'forester-exhaust-marked', 'forester-underbody-brace', 'forester-ac-compressor-marked', 'forester-wheel-torque',
   ] },
   { id: 'diag', title: 'Diagnostics and wiring', photos: [
     // one theme per row: factory screens, scan tools, meters, meters in the car, fuse boxes, probing, connectors, harness repair

@@ -45,6 +45,7 @@ const HOME_WALL = [
   'adas-windshield-camera-level', 'fem-eeprom-chip', 'tesla-frunk-open', 'dme-donor-jumpers',
   'dme-connectors-mat', 'adas-corner-reflector-setup', 'bmw-ekpm-module', 'jeep-wrangler-bay',
   'adas-camera-angle-gauge', 'dme-marked-ok', 'tesla-model-y', 'gm-tcm-in-hand',
+  'wrx-engine-beside-car', 'solterra-parking-sensor-angle', 'solterra-front-adas-bay', 'wrx-engine-belt-drive',
 ];
 function homeWall() {
   const used = new Set([slots.washington, ...homeTiles.map((t) => t.photo || slots[t.slot]), ...Object.values(slots.service)]);
