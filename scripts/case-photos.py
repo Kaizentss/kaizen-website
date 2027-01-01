@@ -93,10 +93,19 @@ P = {
     'mercury-milan-operation-successful': dict(box=(0, .09, .4)),
     'pontiac-g8-tcm-programmed': dict(box=(.04, .05, .42), blur=[(.044, .131, .15, .157), (.142, .233, .225, .262)]),
     'saab-9-3-tech-2': dict(box=(0, .1, 1)),
+    'subaru-solterra-2026-front': dict(box=(0, .24, 1), blur=[(.095, .555, .205, .65)]),
+    'subaru-solterra-2026-rear': dict(box=(0, .24, 1), blur=[(.625, .495, .76, .585)]),
+    'subaru-solterra-2026-sensor-angle': dict(box=(0, .18, 1)),
+    'subaru-outback-2026-eyesight-ok': dict(box=(.353, .278, .293)),
+    'subaru-outback-2026-mono-camera-ok': dict(box=(.361, .326, .279)),
+    'subaru-outback-2026-no-codes': dict(box=(0, 0, .479)),
 }
 OUT.mkdir(parents=True, exist_ok=True)
 for name, s in P.items():
-    f = next(SRC.glob(name + '.*'))
+    f = next(SRC.glob(name + '.*'), None)
+    if f is None:  # original not on this machine: keep the published file
+        assert (OUT / f'{name}.webp').exists(), name
+        continue
     im = ImageOps.exif_transpose(Image.open(f)).convert('RGB')
     W, H = im.size
     for b in s.get('blur', []):
