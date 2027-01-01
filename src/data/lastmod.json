@@ -56,8 +56,8 @@
   "lastmod": "2026-12-28"
  },
  "/electrical-diagnostics.html": {
-  "hash": "82ec0c6fad60a7d6",
-  "lastmod": "2026-12-28"
+  "hash": "6e4842cd923e5ad3",
+  "lastmod": "2027-01-01"
  },
  "/can-bus-network-diagnostics.html": {
   "hash": "cad41cf0f5808584",
@@ -72,8 +72,8 @@
   "lastmod": "2026-12-28"
  },
  "/pre-post-repair-scanning.html": {
-  "hash": "7a0792637000e899",
-  "lastmod": "2026-12-28"
+  "hash": "c7662238a8da1e03",
+  "lastmod": "2027-01-01"
  },
  "/manufacturers.html": {
   "hash": "ba6af0cb339a2791",
@@ -252,8 +252,8 @@
   "lastmod": "2026-12-28"
  },
  "/makes/subaru/": {
-  "hash": "dbc17e56dc45db43",
-  "lastmod": "2026-12-28"
+  "hash": "8c7dce0c5582b536",
+  "lastmod": "2027-01-01"
  },
  "/makes/tesla/": {
   "hash": "dfa488175566774f",
@@ -288,12 +288,16 @@
   "lastmod": "2026-12-20"
  },
  "/knowledge/": {
-  "hash": "1618a15dd5459bee",
-  "lastmod": "2026-12-28"
+  "hash": "e574ccdf806e4877",
+  "lastmod": "2027-01-01"
  },
  "/knowledge/fault-codes.html": {
   "hash": "fc0eb148bd7ce5ad",
   "lastmod": "2026-12-28"
+ },
+ "/knowledge/2026-subaru-outback-solterra-adas-calibration.html": {
+  "hash": "110c0b029892d6a2",
+  "lastmod": "2027-01-01"
  },
  "/knowledge/abs-module-replacement-programming.html": {
   "hash": "d10be2a8199c31b5",
@@ -360,12 +364,12 @@
   "lastmod": "2026-12-28"
  },
  "/knowledge/subaru-forester-u0126-u0122-u0131.html": {
-  "hash": "b51e545deab7c152",
-  "lastmod": "2026-12-28"
+  "hash": "ed2b294909ae76f8",
+  "lastmod": "2027-01-01"
  },
  "/knowledge/subaru-outback-abs-module-programming.html": {
-  "hash": "c472e453acd9a411",
-  "lastmod": "2026-12-28"
+  "hash": "1f2b1dff4713c7f3",
+  "lastmod": "2027-01-01"
  },
  "/knowledge/used-module-clone-or-program.html": {
   "hash": "22bef9fe5e667d52",
@@ -532,8 +536,8 @@
   "lastmod": "2026-12-28"
  },
  "/knowledge/subaru-outback-blind-spot-turns-off.html": {
-  "hash": "ecbbcb79bc1f4103",
-  "lastmod": "2026-12-28"
+  "hash": "54507dd977b310db",
+  "lastmod": "2027-01-01"
  },
  "/knowledge/tesla-model-x-park-assist-unavailable.html": {
   "hash": "7190c83663fd3ae6",
