@@ -41,6 +41,8 @@ The new Outback has [three forward-facing cameras and added radar sensors](https
 
 The Solterra has [EyeSight and blind-spot monitors on every trim, and a 360-degree camera on Limited and Touring trims](https://www.subaru.com/vehicles/2026/solterra/features.html). We use GTS+, in the version made for Subaru, for the same work.
 
+**A recent job:** we calibrated the rear parking sensors on a 2026 Solterra, and GTS+ confirmed the calibration was complete. We also set and checked its rear camera.
+
 ## When to call us
 
 - The windshield, a camera or a radar was replaced
